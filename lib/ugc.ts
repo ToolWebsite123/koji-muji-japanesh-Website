@@ -1,0 +1,49 @@
+// Shared names and labels for みんなの声ボード (voices) and みんなの恋の声 (posts).
+
+export type UgcKind = "voice" | "post";
+export type Moderation = "pending" | "approved" | "rejected";
+
+export const VOICE_CATEGORIES = [
+  { id: "feature", label: "新機能がほしい" },
+  { id: "design", label: "デザイン" },
+  { id: "words", label: "恋みくじの言葉" },
+  { id: "trouble", label: "困っていること" },
+] as const;
+export type VoiceCategory = (typeof VOICE_CATEGORIES)[number]["id"];
+
+export const VOICE_STAGES = [
+  { id: "open", label: "受付中" },
+  { id: "considering", label: "検討中" },
+  { id: "building", label: "開発中" },
+  { id: "done", label: "完成" },
+] as const;
+export type VoiceStage = (typeof VOICE_STAGES)[number]["id"];
+
+export const MODERATION_LABEL: Record<Moderation, string> = {
+  pending: "確認待ち",
+  approved: "公開中",
+  rejected: "非公開（見送り）",
+};
+
+export const TITLE_MAX = 30;
+export const BODY_MAX = 200;
+export const NICKNAME_MAX = 12;
+export const REPLY_MAX = 120;
+export const POSTS_PER_DAY = 3;
+export const REPORTS_TO_HIDE = 3;
+
+export function categoryLabel(id: string): string {
+  return VOICE_CATEGORIES.find((c) => c.id === id)?.label ?? id;
+}
+
+export function stageLabel(id: string): string {
+  return VOICE_STAGES.find((s) => s.id === id)?.label ?? id;
+}
+
+export function isVoiceCategory(v: string): v is VoiceCategory {
+  return VOICE_CATEGORIES.some((c) => c.id === v);
+}
+
+export function isVoiceStage(v: string): v is VoiceStage {
+  return VOICE_STAGES.some((s) => s.id === v);
+}

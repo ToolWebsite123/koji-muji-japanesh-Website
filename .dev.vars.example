@@ -1,1 +1,7 @@
 COOKIE_SECRET=replace-with-a-long-random-string
+
+# /admin protection in production (Cloudflare Access). Empty = admin closed outside localhost.
+ACCESS_TEAM_DOMAIN=
+ACCESS_AUD=
+# Turnstile secret. This is Cloudflare's public TEST secret (always passes).
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA

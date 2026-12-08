@@ -64,6 +64,61 @@ const SCHEMA = [
     text TEXT NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS idx_next_steps_group ON next_steps(status_group)`,
+  // 0007: voices, posts, likes, reports
+  `CREATE TABLE IF NOT EXISTS voices (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  category TEXT NOT NULL,
+  title TEXT NOT NULL,
+  body TEXT NOT NULL,
+  nickname TEXT NOT NULL DEFAULT '',
+  moderation TEXT NOT NULL DEFAULT 'pending',
+  stage TEXT NOT NULL DEFAULT 'open',
+  reply TEXT NOT NULL DEFAULT '',
+  likes INTEGER NOT NULL DEFAULT 0,
+  reports INTEGER NOT NULL DEFAULT 0,
+  hidden INTEGER NOT NULL DEFAULT 0,
+  device_key TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  reviewed_at INTEGER
+)`,
+  `CREATE INDEX IF NOT EXISTS idx_voices_public ON voices(moderation, hidden, created_at)`,
+  `CREATE INDEX IF NOT EXISTS idx_voices_device ON voices(device_key, created_at)`,
+  `CREATE TABLE IF NOT EXISTS voice_likes (
+  voice_id INTEGER NOT NULL,
+  device_key TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (voice_id, device_key)
+)`,
+  `CREATE TABLE IF NOT EXISTS posts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  body TEXT NOT NULL,
+  nickname TEXT NOT NULL DEFAULT '',
+  moderation TEXT NOT NULL DEFAULT 'pending',
+  reply TEXT NOT NULL DEFAULT '',
+  likes INTEGER NOT NULL DEFAULT 0,
+  reports INTEGER NOT NULL DEFAULT 0,
+  hidden INTEGER NOT NULL DEFAULT 0,
+  care INTEGER NOT NULL DEFAULT 0,
+  device_key TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  reviewed_at INTEGER
+)`,
+  `CREATE INDEX IF NOT EXISTS idx_posts_public ON posts(moderation, hidden, created_at)`,
+  `CREATE INDEX IF NOT EXISTS idx_posts_device ON posts(device_key, created_at)`,
+  `CREATE TABLE IF NOT EXISTS post_likes (
+  post_id INTEGER NOT NULL,
+  device_key TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (post_id, device_key)
+)`,
+  `CREATE TABLE IF NOT EXISTS reports (
+  kind TEXT NOT NULL,
+  item_id INTEGER NOT NULL,
+  device_key TEXT NOT NULL,
+  reason TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (kind, item_id, device_key)
+)`,
 ];
 
 // Columns added to existing tables by later migrations.
