@@ -43,6 +43,16 @@ export function normalizeForCheck(text: string): string {
 
 const NG_PARTIAL = NG_WORDS.filter((w) => !NG_EXACT.includes(w));
 
+// Longer free text (posts, voices): these short hiragana words also appear inside
+// normal sentences (少しねむい, こころすっきり), so only their kanji forms count there.
+const NG_TEXT = NG_PARTIAL.filter((w) => !["しね", "ころす", "ころして", "じさつ", "しにたい", "自殺", "死にたい"].includes(w));
+
+// true when free text contains an NG word (self-harm words are handled as "care" instead)
+export function hasNgWord(text: string): boolean {
+  const norm = normalizeForCheck(text);
+  return NG_TEXT.some((w) => norm.includes(w));
+}
+
 export type NicknameError = "too_long" | "ng_word" | "personal_info";
 
 // Japanese messages shown under the nickname field

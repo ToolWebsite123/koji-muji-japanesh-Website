@@ -1,0 +1,49 @@
+// POST /api/report — report a public voice or post (Steps 3–4).
+// One report per device per item. At 3 reports the item hides itself until the owner checks it.
+
+import * as z from "zod/mini";
+import { getDb } from "@/lib/db";
+import { REPORT_REASONS, REPORTS_TO_HIDE } from "@/lib/ugc";
+import { deviceKey, json, sameOrigin } from "@/lib/ugc-server";
+
+const Input = z.object({
+  kind: z.enum(["voice", "post"]),
+  id: z.number().check(z.int(), z.positive()),
+  reason: z.enum(REPORT_REASONS.map((r) => r.id) as [string, ...string[]]),
+});
+
+export async function POST(request: Request): Promise<Response> {
+  if (!sameOrigin(request)) return json({ ok: false, error: "forbidden" }, 403);
+  let raw: unknown;
+  try {
+    raw = await request.json();
+  } catch {
+    return json({ ok: false, error: "bad_request" }, 400);
+  }
+  const p = Input.safeParse(raw);
+  if (!p.success) return json({ ok: false, error: "bad_request" }, 400);
+  const device = await deviceKey(request);
+  if (!device) return json({ ok: false, error: "server" }, 500);
+  const { kind, id, reason } = p.data;
+  const table = kind === "voice" ? "voices" : "posts";
+
+  try {
+    const db = await getDb();
+    const item = await db.prepare(`SELECT id FROM ${table} WHERE id = ? AND moderation = 'approved'`).bind(id).first();
+    if (!item) return json({ ok: false, error: "not_found" }, 404, device.setCookie);
+    const added = await db
+      .prepare("INSERT OR IGNORE INTO reports (kind, item_id, device_key, reason, created_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(kind, id, device.key, reason, Date.now())
+      .run();
+    if (added.meta.changes === 1) {
+      await db
+        .prepare(`UPDATE ${table} SET reports = reports + 1, hidden = CASE WHEN reports + 1 >= ? THEN 1 ELSE hidden END WHERE id = ?`)
+        .bind(REPORTS_TO_HIDE, id)
+        .run();
+    }
+    return json({ ok: true }, 200, device.setCookie);
+  } catch (err) {
+    console.error("report failed", err);
+    return json({ ok: false, error: "server" }, 500);
+  }
+}

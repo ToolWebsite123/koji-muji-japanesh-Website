@@ -32,3 +32,8 @@ export function formatJaDate(date: string): string {
   const d = new Date(`${date}T00:00:00Z`);
   return `${d.getUTCMonth() + 1}月${d.getUTCDate()}日（${WEEKDAYS[d.getUTCDay()]}）`;
 }
+
+// Epoch ms when the current fortune day started (04:00 JST)
+export function fortuneDayStartMs(nowMs: number = Date.now()): number {
+  return Date.parse(`${fortuneDay(nowMs)}T04:00:00+09:00`);
+}

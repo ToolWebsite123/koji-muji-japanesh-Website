@@ -17,7 +17,7 @@ export type AnalyticsEventMap = {
   share_click: { channel: "line" | "x" | "insta" | "download" };
   wallpaper_download: { template: string };
   kaisetsu_open: { fortune_id: string };
-  ugc_submit: { kikkyo: Kikkyo };
+  ugc_submit: { kind: "voice" | "post" };
   ad_consent: { choice: ConsentChoice };
 };
 

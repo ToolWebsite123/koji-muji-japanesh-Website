@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import CareNote from "@/components/CareNote";
 import { useState } from "react";
 import type { ContactResponse } from "@/app/api/contact/route";
 import { CONTACT_KINDS, CONTACT_LIMITS as L, type ContactKind, isEmail, needsCare } from "@/lib/contact";
@@ -212,18 +213,3 @@ export default function ContactForm() {
 }
 
 // Gentle note with public help lines (PRD Section 4)
-function CareNote() {
-  return (
-    <aside className="rounded-card border border-primary/40 bg-surface p-5">
-      <p className="font-bold">ひとりで抱えこまないでね</p>
-      <p className="mt-2 text-sm">
-        つらい気持ちを話せる場所があります。電話やSNSで、無料で相談できる窓口がまとめられています。
-      </p>
-      <p className="mt-2 text-sm">
-        <a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener noreferrer">
-          厚生労働省「まもろうよ こころ」
-        </a>
-      </p>
-    </aside>
-  );
-}

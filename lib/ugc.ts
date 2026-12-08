@@ -47,3 +47,10 @@ export function isVoiceCategory(v: string): v is VoiceCategory {
 export function isVoiceStage(v: string): v is VoiceStage {
   return VOICE_STAGES.some((s) => s.id === v);
 }
+
+export const REPORT_REASONS = [
+  { id: "personal", label: "個人情報が書かれている" },
+  { id: "mean", label: "ひどい言葉・悪口" },
+  { id: "spam", label: "宣伝・スパム" },
+  { id: "other", label: "その他" },
+] as const;
