@@ -111,6 +111,55 @@ describe("selectFortune", () => {
     expect(inSeason(xmas, "2027-07-01")).toBe(false);
   });
 
+  it("uses relation tags and falls back to 'for everyone' fortunes when no relation matches", () => {
+    const custom: Fortune[] = [
+      {
+        id: "r1",
+        kikkyo: "daikichi",
+        text: ["同じクラス"],
+        action_tip: "あいさつする",
+        lucky_color: "白",
+        lucky_time: "8時台",
+        tags: { relation: ["classmate"] },
+        author: "admin",
+      },
+      {
+        id: "r2",
+        kikkyo: "daikichi",
+        text: ["みんな向け"],
+        action_tip: "深呼吸する",
+        lucky_color: "さくら色",
+        lucky_time: "12時台",
+        tags: {},
+        author: "admin",
+      },
+    ];
+    // Matching relation can pick r1 or r2, never excluded; coworker/secret can only pick r2
+    const classmateProfile = { ...DEFAULT_PROFILE, relation: "classmate" };
+    const matchedIds = new Set(
+      Array.from({ length: 30 }, () => selectFortune({ ...base, fortunes: custom, profile: classmateProfile, kikkyo: "daikichi" })!.id),
+    );
+    expect(matchedIds.has("r1")).toBe(true);
+
+    for (const relation of ["coworker", "secret"]) {
+      const p = { ...DEFAULT_PROFILE, relation };
+      for (let i = 0; i < 20; i++) {
+        const picked = selectFortune({ ...base, fortunes: custom, profile: p, kikkyo: "daikichi" });
+        expect(picked?.id).toBe("r2");
+      }
+    }
+
+    // Even if only relation-restricted fortunes exist, falls back so a fortune is still returned
+    const onlyRestricted = [custom[0]];
+    const fallback = selectFortune({
+      ...base,
+      fortunes: onlyRestricted,
+      profile: { ...DEFAULT_PROFILE, relation: "online" },
+      kikkyo: "daikichi",
+    });
+    expect(fallback?.id).toBe("r1");
+  });
+
   it("wrap-around seasons work (12-20 → 01-07)", () => {
     const f = { season_start: "12-20", season_end: "01-07" } as Fortune;
     expect(inSeason(f, "2026-12-31")).toBe(true);

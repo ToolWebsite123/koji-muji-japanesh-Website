@@ -55,10 +55,16 @@ function tagOk(list: string[] | undefined, value: string): boolean {
 export function matchesProfile(f: Fortune, p: Profile): boolean {
   return (
     tagOk(f.tags.status, p.status) &&
+    tagOk(f.tags.relation, p.relation) &&
     tagOk(f.tags.gender, p.gender) &&
     tagOk(f.tags.targetGender, p.targetGender) &&
     tagOk(f.tags.lifeStage, p.lifeStage)
   );
+}
+
+// True when the fortune has no profile tag restrictions ("for everyone")
+function isForEveryone(f: Fortune): boolean {
+  return Object.values(f.tags).every((v) => !v || v.length === 0);
 }
 
 export type SelectInput = {
@@ -75,7 +81,7 @@ export type SelectInput = {
 export function selectFortune({ fortunes, profile, day, kikkyo, recentIds, random }: SelectInput): Fortune | null {
   const sameKind = fortunes.filter((f) => f.kikkyo === kikkyo && inSeason(f, day));
   let pool = sameKind.filter((f) => matchesProfile(f, profile));
-  if (pool.length === 0) pool = sameKind.filter((f) => Object.keys(f.tags).length === 0);
+  if (pool.length === 0) pool = sameKind.filter(isForEveryone);
   if (pool.length === 0) pool = sameKind;
 
   const fresh = pool.filter((f) => !recentIds.includes(f.id));

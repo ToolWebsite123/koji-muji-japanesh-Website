@@ -15,6 +15,7 @@ export type Fortune = {
   // A missing list means "for everyone"
   tags: {
     status?: string[];
+    relation?: string[];
     gender?: string[];
     targetGender?: string[];
     lifeStage?: string[];
