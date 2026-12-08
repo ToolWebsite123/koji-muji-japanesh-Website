@@ -12,6 +12,7 @@ import { SITE_NAME, siteOrigin } from "@/lib/site";
 import { formatJaDate } from "@/lib/time";
 import { getViewerKey } from "@/lib/viewer";
 import DiaryNote from "./DiaryNote";
+import DaikyoCare from "./DaikyoCare";
 import KaisetsuBox from "./KaisetsuBox";
 import ReactionButtons from "./ReactionButtons";
 import ResultAnalytics from "./ResultAnalytics";
@@ -124,6 +125,8 @@ export default async function ResultPage({ params }: Props) {
           ))}
         </p>
       </article>
+
+      {draw.kikkyo === "daikyo" && <DaikyoCare slug={slug} />}
 
       {fortune.kaisetsu && fortune.kaisetsu.length > 0 && (
         <KaisetsuBox

@@ -97,6 +97,14 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Headings and short quotes: even line lengths (no lonely last character) */
+  h1,
+  h2,
+  h3,
+  blockquote {
+    text-wrap: balance;
+  }
+
   /* Dark mode (F10): system preference when no manual choice, or manual data-theme="dark" */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {

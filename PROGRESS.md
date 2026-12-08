@@ -29,7 +29,7 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 - [x] 4. /post みんなの恋の声 (+ self-harm care)
 - [x] 5. /aisho ふたり相性みくじ
 - [x] 6. /signs 脈ありサイン check (no server)
-- [ ] 7. 大凶 care + おまもりの言葉
+- [x] 7. 大凶 care + おまもりの言葉
 - [ ] 8. 300+ fortunes, balanced, each with 解説 + 次の一歩, data test
 - [ ] 9. /words 恋の言葉辞典
 - [ ] 10. /about-mikuji trust page
@@ -98,3 +98,5 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 - Step 6 /signs 脈ありサインチェック: 10 original yes/no questions one at a time (progress bar, back button, focus moves to each new question), 4 gentle results (0–2 / 3–5 / 6–8 / 9–10 yes) each with 3 pieces of advice, never a verdict. Runs only in the browser: no request, nothing saved (lib/signs.ts).
   Also: /aisho share image now balances 2-line wraps (no lonely last character). PWA offline E2E made stable (waits until the page copy is in the cache before going offline; it failed once in a full run).
   Tested: unit 78/78 (questions unique, every score maps to a result), E2E 22/22 (new e2e/signs.spec.ts: back button, 7 yes -> いい空気が育っています, no network requests, retry). Browser: 375px light question screen + 1280px dark result, no console errors.
+- Step 7 大凶 care: every 大凶 result shows 「大凶は、ここから上がっていくしるし」 (kind note: 大凶 ≠ something bad will happen) and one 「おまもりの言葉」 in an お守り-shaped card (12 original lines in lib/omamori.ts, same words for the same result page). Also: headings and quotes use `text-wrap: balance` site-wide (no lonely last character on phones).
+  Tested: unit 80/80 (12 unique words, stable per slug, all used), E2E 23/23 (new e2e/daikyo-care.spec.ts draws as new devices until a 大凶 appears, checks note + words, same words after reload, nothing on 大吉). Browser: 大凶 result 375px light + 1280px dark, no console errors.
