@@ -64,12 +64,14 @@ test.describe("F5/F6 result page buttons, share links, images & reactions", () =
     const ogBuf = await ogRes.body();
     expect(ogBuf.subarray(0, 4).toString("hex")).toBe("89504e47");
 
-    // 5. Verify A1 kaisetsu button opens & tracks kaisetsu_open
+    // 5. この言葉の意味 is open by default; it can be folded and opened again (tracked)
     const kaisetsuBtn = page.getByRole("button", { name: "この言葉の意味" });
+    await expect(kaisetsuBtn).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("#kaisetsu-panel")).toContainText("占いは楽しむためのものです");
+    await kaisetsuBtn.click();
     await expect(kaisetsuBtn).toHaveAttribute("aria-expanded", "false");
     await kaisetsuBtn.click();
     await expect(kaisetsuBtn).toHaveAttribute("aria-expanded", "true");
-    await expect(page.locator("#kaisetsu-panel")).toContainText("占いは楽しむためのものです");
     expect(await hasEvent(page, "kaisetsu_open")).toBe(true);
 
     // 6. Verify F5 reactions save to D1 and survive reload

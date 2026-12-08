@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 
 export const SITE_NAME = "恋ことみくじ";
+export { SITE_URL } from "./site-url";
 
 // ---------------------------------------------------------------------------
 // Operator details shown on 運営者情報 / プライバシーポリシー (PRD F8).

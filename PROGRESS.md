@@ -19,6 +19,26 @@ Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, 
 - [ ] VAPID keys for Web Push (A4) — generated locally for dev only
 - [ ] Operator name in `lib/site.ts` (`OPERATOR.name`, placeholder)
 
+## Owner's final step list (2026-12-08) — CURRENT PLAN
+Replaces the remaining Phase 2/3 items below (G3, G8, G9, G11, A2–A7 not in this list are deferred).
+Per step: unit + E2E green, browser check 375px + desktop, light + dark, no console errors, then commit.
+SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
+- [x] 1. この言葉の意味 on every result (open by default, foldable, fallback text)
+- [ ] 2. /admin moderation (posts + voices; approve/reject/status/reply/reports). Dev: localhost only. Prod: Cloudflare Access
+- [ ] 3. /voice みんなの声ボード
+- [ ] 4. /post みんなの恋の声 (+ self-harm care)
+- [ ] 5. /aisho ふたり相性みくじ
+- [ ] 6. /signs 脈ありサイン check (no server)
+- [ ] 7. 大凶 care + おまもりの言葉
+- [ ] 8. 300+ fortunes, balanced, each with 解説 + 次の一歩, data test
+- [ ] 9. /words 恋の言葉辞典
+- [ ] 10. /about-mikuji trust page
+- [ ] 11. Japanese 404 + error pages
+- [ ] 12. Nav, privacy policy, terms updated for new features
+- [ ] 13. Full final check (pages, links, a11y, Lighthouse >= 90 mobile, forms, 4:00 reset, free limits)
+- [ ] 14. SEO (titles, OG, sitemap, robots, canonical with SITE_URL, JSON-LD, lang)
+- [ ] 15. DEPLOY.md only (no deploy until owner says "go")
+
 ## Step 0 — Setup
 - [x] Git repo exists (commits since initial baseline)
 - [x] Lint: oxlint (`npm run lint`). typescript-eslint does not support TypeScript 7, so oxlint is used.
@@ -67,3 +87,4 @@ Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, 
 - G7 plan: icons from scripts/gen-icons.mjs (192/512/maskable/apple/favicon, committed), public/manifest.webmanifest (shortcuts), public/sw.js (pages network-first with offline copy, static cache-first, API never cached), scripts/sw-precache.mjs (postbuild: writes the ~30 built JS/CSS files + version into sw.js), components/ServiceWorker.tsx (production only), /offline page, InstallPrompt card on home (Android prompt / iPhone instructions, dismiss 30 days).
 - G7 done: unit 59/59, E2E 10/10 incl. e2e/pwa.spec.ts (manifest + icons, offline: visited page opens, other page -> /offline, retry when online). Bug found and fixed: server sends `Vary: Origin`, so cached scripts did not match module requests -> `ignoreVary`. Checked /offline at 375px dark, SW active. Note: if deploy does not use `npm run build`, run it first so postbuild fills the precache list (SW still works without it, just less offline).
 - No-login change: G2 work (never committed) removed: Auth.js + D1 adapter packages, /login, /me, /api/auth, /api/me, dev login, sync code, migration 0007, AUTH_* env vars and bindings, header マイページ link, GA4 `login` event, "u:" login keys in lib/user-key.ts, /login in sw.js. Local D1: dropped accounts/sessions/users/verification_tokens/user_data and cleared 1 test draw keyed to a login id. 図鑑: lock icon and 「鍵がかかったまま」 replaced by 「？」+「まだ出会っていない」. /history title already 「恋みくじの履歴」.
+- Step 1: KaisetsuBox opens by default (foldable, kaisetsu_open tracked on manual open), general fallback text if a fortune lacks kaisetsu (none do: 44/44). Added lib/site-url.ts (SITE_URL). Unit 59/59, E2E 13/13 (result-actions updated). Checked result page 375px light + 1280px dark, no console errors.

@@ -6,14 +6,21 @@ import { trackEvent } from "@/lib/analytics";
 
 type Props = {
   fortuneId: string;
-  lines: string[];
+  lines: string[] | undefined;
   statusGroupLabel: string | null;
   statusLine: string | null;
 };
 
-// Collapsible fortune meaning (PRD Section 8 A1)
+// Fallback so the meaning is never empty (every fortune should have its own)
+const GENERAL = [
+  "恋みくじの言葉は、今日のあなたの心にそっと置いておくためのものです。",
+  "気になった一言を、今日いちにちのお守りにしてみてください。",
+];
+
+// Fortune meaning (PRD Section 8 A1). Open by default so everyone sees it; it can be folded.
 export default function KaisetsuBox({ fortuneId, lines, statusGroupLabel, statusLine }: Props) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
+  const text = lines && lines.length > 0 ? lines : GENERAL;
 
   function toggle() {
     const next = !open;
@@ -45,7 +52,7 @@ export default function KaisetsuBox({ fortuneId, lines, statusGroupLabel, status
           className="flex flex-col gap-3 rounded-card border border-line bg-surface p-5 text-sm leading-relaxed text-ink"
         >
           <div className="flex flex-col gap-2">
-            {lines.map((line, i) => (
+            {text.map((line, i) => (
               <p key={i}>{line}</p>
             ))}
           </div>
