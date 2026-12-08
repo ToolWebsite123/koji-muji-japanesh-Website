@@ -1,7 +1,7 @@
 // Fortune choosing logic (PRD F4). Pure functions: no database, no cookies,
 // so they are easy to unit test (lib/draw.test.ts).
 
-import { isTaian } from "./calendar";
+import { EVENT_DAYS, isTaian } from "./calendar";
 import type { Fortune } from "./fortunes";
 import type { Kikkyo } from "./kikkyo";
 import type { Profile } from "./profile";
@@ -17,8 +17,7 @@ export const DAIDAIKICHI_DAILY_LIMIT = 3; // whole site, per day
 export const REPEAT_DAYS = 30; // same fortune not again within 30 days
 export const RECENT_MAX = 30;
 
-// 元日, バレンタイン, ホワイトデー, 七夕, クリスマス
-export const EVENT_DAYS = ["01-01", "02-14", "03-14", "07-07", "12-24", "12-25"];
+export { EVENT_DAYS };
 
 export function isEventDay(day: string): boolean {
   return EVENT_DAYS.includes(day.slice(5));
