@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import DrawStartLink from "@/components/DrawStartLink";
+import InstallPrompt from "@/components/InstallPrompt";
 import { CalendarIcon, OmikujiIcon } from "@/components/icons";
 import { daysUntilTaian, getRokuyo } from "@/lib/calendar";
 import { getTodayDrawCount } from "@/lib/stats";
@@ -80,6 +81,7 @@ export default async function Home() {
             </dd>
           </div>
         </dl>
+        <InstallPrompt />
       </section>
 
       {/* How it works (also gives Google real text about the page) */}

@@ -29,7 +29,7 @@ Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, 
 - [x] G4 図鑑 `/collection`
 - [x] G5 streak (+ monthly freeze) and badges
 - [x] G6 恋日記 `/diary` (note + mood, monthly graph)
-- [ ] G7 PWA manifest + service worker + `/offline`
+- [x] G7 PWA manifest + service worker + `/offline`
 - [ ] G2 Auth.js login (LINE, Google, Apple) + history merge + account delete
 - [ ] G3 UGC: `/post`, auto moderation, report button, `/admin` approval, creator dashboard, `/words`
 - [ ] G8 ふたりみくじ (24 h link)
@@ -57,3 +57,5 @@ Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, 
 - G5 done: unit 54/54 (9 streak tests: chain, freeze once per month, no freeze for 2+ missed days, badges), E2E e2e/streak.spec.ts 1/1 (missed yesterday -> freeze -> 3-day streak + 三日つづけて badge, not "new" again after reload, collection shows 2 earned). Checked 375px dark. Streak/badges are per device until login sync (G2).
 - G6 plan: lib/diary.ts (local `koikoto:diary:v1`, 3 moods ◎○△, 60-char one-line note), DiaryNote form on owner result page, /diary page (month switcher, mood bars + mood calendar, list with delete), links from /history. Private: never sent to the server (D1 diary sync only with login, G2).
 - G6 done: unit 59/59 (5 diary tests), E2E e2e/diary.spec.ts 1/1 (mood required, no /api request on save, persists, graph + list, month nav, delete). Checked 375px light + dark; changed もやもや color to muted-2 for dark-mode contrast. No console errors.
+- G7 plan: icons from scripts/gen-icons.mjs (192/512/maskable/apple/favicon, committed), public/manifest.webmanifest (shortcuts), public/sw.js (pages network-first with offline copy, static cache-first, API never cached), scripts/sw-precache.mjs (postbuild: writes the ~30 built JS/CSS files + version into sw.js), components/ServiceWorker.tsx (production only), /offline page, InstallPrompt card on home (Android prompt / iPhone instructions, dismiss 30 days).
+- G7 done: unit 59/59, E2E 10/10 incl. e2e/pwa.spec.ts (manifest + icons, offline: visited page opens, other page -> /offline, retry when online). Bug found and fixed: server sends `Vary: Origin`, so cached scripts did not match module requests -> `ignoreVary`. Checked /offline at 375px dark, SW active. Note: if deploy does not use `npm run build`, run it first so postbuild fills the precache list (SW still works without it, just less offline).

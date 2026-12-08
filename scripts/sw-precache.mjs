@@ -1,0 +1,36 @@
+// After `vite build`: writes the list of built scripts/styles into the
+// service worker (PRD G7), and a version so old caches are dropped on deploy.
+// Fonts (16 MB, ~600 files) are not precached: they are cached when used.
+
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const assets = join(root, ".cloudflare", "output", "v1", "workers", "default", "assets");
+const swPath = join(assets, "sw.js");
+
+if (!existsSync(swPath)) {
+  console.error("sw-precache: build output not found, skipped");
+  process.exit(0);
+}
+
+function walk(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],
+  );
+}
+
+const files = walk(join(assets, "_next", "static"))
+  .filter((f) => /\.(js|css)$/.test(f))
+  .map((f) => `/${relative(assets, f).split("\\").join("/")}`)
+  .toSorted();
+
+const version = createHash("sha256").update(files.join("\n")).digest("hex").slice(0, 10);
+let sw = readFileSync(swPath, "utf8");
+sw = sw
+  .replace('const VERSION = "dev";', `const VERSION = "${version}";`)
+  .replace("const PRECACHE = [];", `const PRECACHE = ${JSON.stringify(files)};`);
+writeFileSync(swPath, sw);
+console.log(`sw-precache: ${files.length} files, version ${version}`);

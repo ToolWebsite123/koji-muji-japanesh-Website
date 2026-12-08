@@ -4,6 +4,7 @@ import ConsentAndAnalytics from "@/components/ConsentAndAnalytics";
 import FontLoader from "@/components/FontLoader";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import ServiceWorker from "@/components/ServiceWorker";
 import { THEME_COLOR, THEME_KEY } from "@/lib/theme";
 import "./globals.css";
 
@@ -13,6 +14,16 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "恋ことみくじ",
   description: "一日ひとつ、あなたの恋にそっと寄りそう恋みくじ。",
+  // PWA (G7): installable, with its own icon and name on the home screen
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  appleWebApp: { capable: true, title: "恋ことみくじ", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
@@ -53,6 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <BottomNav />
         <ConsentAndAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID ?? ""} />
         <FontLoader />
+        <ServiceWorker />
       </body>
     </html>
   );

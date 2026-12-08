@@ -34,6 +34,7 @@
 	"type": "module",
 	"scripts": {
 		"fonts": "node scripts/copy-fonts.mjs",
+		"icons": "node scripts/gen-icons.mjs",
 		"og": "node scripts/gen-og.mjs",
 		"contacts": "node scripts/contacts-local.mjs",
 		"test": "vitest run",
@@ -45,6 +46,7 @@
 		"dev": "vite dev",
 		"prebuild": "npm run fonts && npm run og",
 		"build": "vite build",
+		"postbuild": "node scripts/sw-precache.mjs",
 		"start": "vite preview",
 		"deploy": "vinext-cloudflare deploy",
 		"preview": "npm run build && npm run start --",
