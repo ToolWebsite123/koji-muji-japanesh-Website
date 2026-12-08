@@ -53,7 +53,7 @@ export default function ReactionButtons({ slug, initial }: { slug: string; initi
               disabled={sending}
               className={`tap flex items-center justify-center gap-2 rounded-full border px-4 py-3 font-bold transition-colors disabled:opacity-70 ${
                 selected
-                  ? "border-primary bg-soft text-primary-dark"
+                  ? "border-primary bg-soft text-primary-text"
                   : "border-line bg-surface text-ink hover:bg-soft"
               }`}
             >

@@ -13,7 +13,7 @@ export default function Footer() {
                   href={href}
                   // No prefetch: each prefetch is a Worker request (free plan: 100k/day)
                   prefetch={false}
-                  className="tap flex items-center text-sm text-muted-2 underline-offset-4 hover:text-primary-dark hover:underline"
+                  className="tap flex items-center text-sm text-muted-2 underline-offset-4 hover:text-primary-text hover:underline"
                 >
                   {label}
                 </Link>

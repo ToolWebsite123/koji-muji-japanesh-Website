@@ -35,7 +35,7 @@ export default function ChoiceGroup({ name, legend, hint, options, value, onChan
               />
               <label
                 htmlFor={id}
-                className="tap flex h-full cursor-pointer items-center justify-center rounded-full border border-line bg-surface px-2 py-2 text-center text-sm leading-snug transition-colors hover:bg-soft peer-checked:border-primary peer-checked:bg-soft peer-checked:font-bold peer-checked:text-primary-dark peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary"
+                className="tap flex h-full cursor-pointer items-center justify-center rounded-full border border-line bg-surface px-2 py-2 text-center text-sm leading-snug transition-colors hover:bg-soft peer-checked:border-primary peer-checked:bg-soft peer-checked:font-bold peer-checked:text-primary-text peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary"
               >
                 {o.label}
               </label>

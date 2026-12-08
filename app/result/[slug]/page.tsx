@@ -47,9 +47,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const BADGE: Record<Kikkyo, string> = {
-  daidaikichi: "bg-gold text-ink",
+  daidaikichi: "bg-gold text-on-gold",
   daikichi: "bg-primary text-white",
-  daikyo: "bg-ink text-white",
+  daikyo: "bg-dark-card text-white",
 };
 
 // Blur mode: the real text is never sent; a blurred placeholder is shown instead
@@ -81,7 +81,7 @@ export default async function ResultPage({ params }: Props) {
             <time dateTime={draw.day}>{formatJaDate(draw.day)}</time>の恋みくじ
           </span>
           {draw.isTaian && (
-            <span className="rounded-full bg-soft px-2 text-xs font-bold text-primary-dark">大安</span>
+            <span className="rounded-full bg-soft px-2 text-xs font-bold text-primary-text">大安</span>
           )}
         </p>
         <h1 className="text-xl font-bold">
@@ -118,15 +118,15 @@ export default async function ResultPage({ params }: Props) {
       {/* Lucky items */}
       <dl className="grid grid-cols-2 gap-3">
         <div className="col-span-2 rounded-card border border-line bg-soft p-4">
-          <dt className="text-xs font-bold text-primary-dark">今日のラッキーアクション</dt>
+          <dt className="text-xs font-bold text-primary-text">今日のラッキーアクション</dt>
           <dd className="mt-1 font-medium">{fortune.action_tip}</dd>
         </div>
         <div className="rounded-card border border-line bg-surface p-4">
-          <dt className="text-xs font-bold text-primary-dark">ラッキーカラー</dt>
+          <dt className="text-xs font-bold text-primary-text">ラッキーカラー</dt>
           <dd className="mt-1 font-medium">{fortune.lucky_color}</dd>
         </div>
         <div className="rounded-card border border-line bg-surface p-4">
-          <dt className="text-xs font-bold text-primary-dark">ラッキータイム</dt>
+          <dt className="text-xs font-bold text-primary-text">ラッキータイム</dt>
           <dd className="mt-1 font-medium">{fortune.lucky_time}</dd>
         </div>
       </dl>

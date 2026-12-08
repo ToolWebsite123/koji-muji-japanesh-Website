@@ -24,7 +24,7 @@ export default function BottomNav() {
                 prefetch={false}
                 aria-current={active ? "page" : undefined}
                 className={`flex h-16 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
-                  active ? "text-primary-dark" : "text-muted"
+                  active ? "text-primary-text" : "text-muted"
                 }`}
               >
                 <Icon className="h-6 w-6" />

@@ -68,13 +68,13 @@ export default async function Home() {
               <CalendarIcon className="h-4 w-4" />
               {taianIn === 0 ? "今日は" : "次の大安まで"}
             </dt>
-            <dd className="font-display text-xl font-extrabold text-primary-dark">
+            <dd className="font-display text-xl font-extrabold text-primary-text">
               {taianIn === null ? "—" : taianIn === 0 ? "大安" : `あと${taianIn}日`}
             </dd>
           </div>
           <div className="flex min-h-24 flex-col items-center justify-center rounded-card border border-line bg-soft px-2 py-3">
             <dt className="text-xs text-muted-2">今日ひかれた恋みくじ</dt>
-            <dd className="font-display text-xl font-extrabold text-primary-dark">
+            <dd className="font-display text-xl font-extrabold text-primary-text">
               {drawCount === null ? "—" : `${formatCount(drawCount)}枚`}
             </dd>
           </div>
@@ -93,7 +93,7 @@ export default async function Home() {
               className="flex items-start gap-4 rounded-card border border-line bg-surface p-4"
             >
               <span
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-soft font-display font-extrabold text-primary-dark"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-soft font-display font-extrabold text-primary-text"
                 aria-hidden="true"
               >
                 {i + 1}

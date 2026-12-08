@@ -36,9 +36,9 @@ export default function CalendarPage() {
         <p className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-1 text-sm text-muted-2">
           <CalendarIcon className="h-4 w-4 text-primary" />
           <time dateTime={today}>{formatJaDate(today)}</time>
-          {rokuyo && <span className="font-bold text-primary-dark">{rokuyo}</span>}
+          {rokuyo && <span className="font-bold text-primary-text">{rokuyo}</span>}
           {todayEvent && (
-            <span className="rounded-full bg-gold px-2 py-0.5 text-xs font-bold text-ink">{todayEvent}</span>
+            <span className="rounded-full bg-gold px-2 py-0.5 text-xs font-bold text-on-gold">{todayEvent}</span>
           )}
         </p>
 
@@ -49,7 +49,7 @@ export default function CalendarPage() {
 
         <div className="rounded-card border border-line bg-soft px-4 py-3">
           <p className="text-xs text-muted-2">{taianIn === 0 ? "今日は吉日" : "次の大安まで"}</p>
-          <p className="font-display text-xl font-extrabold text-primary-dark">
+          <p className="font-display text-xl font-extrabold text-primary-text">
             {taianIn === null ? "—" : taianIn === 0 ? "今日は大安です" : `あと${taianIn}日`}
           </p>
         </div>
@@ -73,12 +73,12 @@ export default function CalendarPage() {
                   {formatJaDate(item.date)}
                 </time>
                 {item.eventLabel && (
-                  <span className="rounded-full bg-gold px-2.5 py-0.5 text-xs font-bold text-ink">
+                  <span className="rounded-full bg-gold px-2.5 py-0.5 text-xs font-bold text-on-gold">
                     {item.eventLabel}
                   </span>
                 )}
               </div>
-              <span className="shrink-0 rounded-full bg-soft px-3 py-1 text-xs font-bold text-primary-dark">
+              <span className="shrink-0 rounded-full bg-soft px-3 py-1 text-xs font-bold text-primary-text">
                 {item.daysAhead === 0 ? "今日" : `あと${item.daysAhead}日`}
               </span>
             </li>
@@ -97,7 +97,7 @@ export default function CalendarPage() {
             return (
               <div key={name} className="rounded-card border border-line bg-surface p-4">
                 <dt className="flex items-baseline gap-2 font-display font-bold">
-                  <span className={name === "大安" ? "text-primary-dark" : "text-ink"}>{name}</span>
+                  <span className={name === "大安" ? "text-primary-text" : "text-ink"}>{name}</span>
                   <span className="text-xs font-normal text-muted">（{info.reading}）</span>
                 </dt>
                 <dd className="mt-1 text-sm text-muted">{info.summary}</dd>
@@ -122,7 +122,7 @@ export default function CalendarPage() {
         </Link>
         <p className="text-center text-xs text-muted">
           大安のしくみについては{" "}
-          <Link href="/faq" prefetch={false} className="text-primary-dark underline underline-offset-4">
+          <Link href="/faq" prefetch={false} className="text-primary-text underline underline-offset-4">
             よくある質問
           </Link>{" "}
           もご覧ください。

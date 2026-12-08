@@ -77,7 +77,7 @@ export default function ShareButtons({ slug, image }: Props) {
           {busy === "wallpaper" ? "作成中…" : "待ち受け画像"}
         </button>
       </div>
-      <p role="status" className="min-h-5 text-center text-sm text-primary-dark">
+      <p role="status" className="min-h-5 text-center text-sm text-primary-text">
         {error ? "画像を作れませんでした。もう一度お試しください。" : ""}
       </p>
       {preview && <ImagePreview preview={preview} onClose={closePreview} />}
@@ -119,7 +119,7 @@ function ImagePreview({
       role="dialog"
       aria-modal="true"
       aria-labelledby="preview-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div className="flex max-h-full w-full max-w-[400px] flex-col gap-3 overflow-y-auto rounded-card-lg bg-surface p-4">

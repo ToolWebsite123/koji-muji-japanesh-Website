@@ -69,7 +69,7 @@ export default function CalendarView({ today }: { today: string }) {
                   setMonth(initialMonth);
                   setSelected(today);
                 }}
-                className="text-xs font-bold text-primary-dark underline underline-offset-4"
+                className="text-xs font-bold text-primary-text underline underline-offset-4"
               >
                 今月に戻る
               </button>
@@ -93,7 +93,7 @@ export default function CalendarView({ today }: { today: string }) {
             <div
               key={w}
               className={`py-1 ${
-                idx === 0 ? "text-primary-dark" : idx === 6 ? "text-muted-2" : "text-muted"
+                idx === 0 ? "text-primary-text" : idx === 6 ? "text-muted-2" : "text-muted"
               }`}
             >
               {w}
@@ -121,15 +121,15 @@ export default function CalendarView({ today }: { today: string }) {
 
             let tone = "border-line bg-surface text-ink hover:bg-soft/70";
             if (isSelected) {
-              tone = "border-ink bg-ink text-white";
+              tone = "border-dark-card bg-dark-card text-white";
             } else if (cell.isTaian) {
-              tone = "border-primary/40 bg-soft text-primary-dark hover:bg-soft";
+              tone = "border-primary/40 bg-soft text-primary-text hover:bg-soft";
             }
 
             const dayColor = isSelected
               ? "text-white"
               : cell.isTaian || cell.weekday === 0
-                ? "text-primary-dark"
+                ? "text-primary-text"
                 : cell.weekday === 6
                   ? "text-muted-2"
                   : "text-ink";
@@ -137,7 +137,7 @@ export default function CalendarView({ today }: { today: string }) {
             const rokuyoColor = isSelected
               ? "text-white/90"
               : cell.isTaian
-                ? "font-bold text-primary-dark"
+                ? "font-bold text-primary-text"
                 : "text-muted";
 
             const labelParts = [
@@ -212,7 +212,7 @@ export default function CalendarView({ today }: { today: string }) {
             </span>
           )}
           {selectedEvent && (
-            <span className="rounded-full bg-gold px-2.5 py-0.5 text-xs font-bold text-ink">
+            <span className="rounded-full bg-gold px-2.5 py-0.5 text-xs font-bold text-on-gold">
               {selectedEvent}
             </span>
           )}
@@ -221,7 +221,7 @@ export default function CalendarView({ today }: { today: string }) {
         {selectedGuide ? (
           <>
             <p className="text-sm text-ink">{selectedGuide.summary}</p>
-            <p className="text-sm font-medium text-primary-dark">{selectedGuide.loveHint}</p>
+            <p className="text-sm font-medium text-primary-text">{selectedGuide.loveHint}</p>
             {selectedEvent && selectedRokuyo !== "大安" && (
               <p className="text-xs text-muted-2">
                 ※ {selectedEvent}は特別な日のため、めったに出ない「大大吉」のチャンスがある日です。

@@ -3,20 +3,22 @@
 /*
  * Design tokens from PRD Section 11.
  * Tailwind v4 turns every --color-*, --font-*, --radius-* below into utilities:
- *   bg-bg, text-ink, bg-primary, text-primary-dark, bg-soft, border-line,
- *   text-muted, text-muted-2, bg-gold, font-sans, font-display,
- *   rounded-card-sm, rounded-card, rounded-card-lg
- * Dark mode (F10) will later override these same variables, so components
- * never need to change.
+ *   bg-bg, text-ink, bg-primary, text-primary-dark, text-primary-text,
+ *   bg-soft, border-line, text-muted, text-muted-2, bg-gold, text-on-gold,
+ *   bg-dark-card, font-sans, font-display, rounded-card-sm, rounded-card, rounded-card-lg
+ * Dark mode (F10) overrides these variables for both system preference and manual toggle.
  */
 @theme {
   /* Colors */
   --color-bg: #fff8f5; /* Page background */
-  --color-ink: #2b1630; /* Text, dark cards */
-  --color-primary: #d6305a; /* Main button, 大吉, active */
-  --color-primary-dark: #a91f44; /* Hover, small colored text */
+  --color-ink: #2b1630; /* Main readable text */
+  --color-primary: #d6305a; /* Main button, 大吉, active (white text >= 4.5:1) */
+  --color-primary-dark: #a91f44; /* Hover fill for white-text buttons */
+  --color-primary-text: #a91f44; /* Small colored text on bg/surface/soft */
   --color-soft: #fde6ec; /* Card and chip background */
   --color-gold: #e2b86b; /* 大大吉, badges — never for text */
+  --color-on-gold: #2b1630; /* High-contrast text on gold badges */
+  --color-dark-card: #2b1630; /* Dark badge / card fill paired with white text */
   --color-muted: #6b5560; /* Small details */
   --color-muted-2: #7a4b5c; /* Small details (warmer) */
   --color-line: #f1d3da; /* Card borders */
@@ -93,6 +95,35 @@
   html {
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
+  }
+
+  /* Dark mode (F10): system preference when no manual choice, or manual data-theme="dark" */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --color-bg: #1a0e1e;
+      --color-ink: #fbf2f5;
+      --color-primary-text: #f78ba8;
+      --color-soft: #341d3a;
+      --color-dark-card: #4b2d52;
+      --color-muted: #cbb4c0;
+      --color-muted-2: #dfb5c5;
+      --color-line: #4e2f55;
+      --color-surface: #25152a;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-bg: #1a0e1e;
+    --color-ink: #fbf2f5;
+    --color-primary-text: #f78ba8;
+    --color-soft: #341d3a;
+    --color-dark-card: #4b2d52;
+    --color-muted: #cbb4c0;
+    --color-muted-2: #dfb5c5;
+    --color-line: #4e2f55;
+    --color-surface: #25152a;
   }
 
   body {
@@ -178,7 +209,7 @@
     margin-top: 0.25rem;
   }
   .legal a {
-    color: var(--color-primary-dark);
+    color: var(--color-primary-text);
     text-decoration: underline;
     text-underline-offset: 3px;
   }

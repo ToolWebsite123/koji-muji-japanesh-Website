@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="mx-auto flex max-w-[480px] flex-col items-center gap-4 px-4 py-16 text-center">
-      <p className="font-display text-5xl font-extrabold text-primary">404</p>
+      <p className="font-display text-5xl font-extrabold text-primary-text">404</p>
       <h1 className="text-2xl font-semibold">ページが見つかりません</h1>
       <p className="text-muted">
         お探しのページは移動したか、まだ準備中です。

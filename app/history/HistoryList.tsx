@@ -17,9 +17,9 @@ import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
 import { formatJaDate } from "@/lib/time";
 
 const BADGE: Record<Kikkyo, string> = {
-  daidaikichi: "bg-gold text-ink",
+  daidaikichi: "bg-gold text-on-gold",
   daikichi: "bg-primary text-white",
-  daikyo: "bg-ink text-white",
+  daikyo: "bg-dark-card text-white",
 };
 
 const ORDER: Kikkyo[] = ["daidaikichi", "daikichi", "daikyo"];
@@ -85,7 +85,7 @@ export default function HistoryList() {
                     <span className="flex items-center gap-2 text-xs text-muted-2">
                       <time dateTime={e.day}>{formatJaDate(e.day)}</time>
                       {e.taian && (
-                        <span className="rounded-full bg-soft px-2 font-bold text-primary-dark">大安</span>
+                        <span className="rounded-full bg-soft px-2 font-bold text-primary-text">大安</span>
                       )}
                     </span>
                     <span className="truncate font-display font-semibold">{e.lines.join(" ")}</span>
@@ -223,7 +223,7 @@ function Backup({ entries, onRestored }: { entries: HistoryEntry[]; onRestored: 
             </button>
           )}
           {makeState === "error" && (
-            <p role="alert" className="text-sm text-primary-dark">
+            <p role="alert" className="text-sm text-primary-text">
               コードを作れませんでした。時間をおいてお試しください。
             </p>
           )}
@@ -254,7 +254,7 @@ function Backup({ entries, onRestored }: { entries: HistoryEntry[]; onRestored: 
         <p
           id="restore-msg"
           role="status"
-          className={`min-h-5 text-sm ${restoreMsg?.error ? "text-primary-dark" : "text-muted"}`}
+          className={`min-h-5 text-sm ${restoreMsg?.error ? "text-primary-text" : "text-muted"}`}
         >
           {restoreMsg?.text ?? ""}
         </p>

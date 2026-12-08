@@ -95,10 +95,10 @@ export default function FaqPage() {
           <details key={q} className="group rounded-card border border-line bg-surface">
             <summary className="tap flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-bold [&::-webkit-details-marker]:hidden">
               <span>
-                <span className="mr-2 font-display text-primary">Q.</span>
+                <span className="mr-2 font-display text-primary-text">Q.</span>
                 {q}
               </span>
-              <span aria-hidden="true" className="shrink-0 text-primary transition-transform group-open:rotate-45">
+              <span aria-hidden="true" className="shrink-0 text-primary-text transition-transform group-open:rotate-45">
                 ＋
               </span>
             </summary>

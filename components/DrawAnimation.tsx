@@ -71,7 +71,7 @@ export default function DrawAnimation({ motionOff, onDone }: Props) {
           <OmikujiBox stickVisible={stickVisible} animateStick={!motionOff} />
         </div>
         {/* Soft shadow under the box */}
-        <div className="-mt-2 h-3 w-28 rounded-full bg-ink/10" aria-hidden="true" />
+        <div className="-mt-2 h-3 w-28 rounded-full bg-black/20" aria-hidden="true" />
       </div>
 
       <p role="status" aria-live="polite" className="font-display text-lg font-semibold text-ink">

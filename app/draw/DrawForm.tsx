@@ -145,18 +145,18 @@ export default function DrawForm() {
           aria-describedby="nickname-help nickname-error"
           placeholder="例：ゆい"
           className={`tap rounded-card-sm border bg-surface px-4 py-3 text-base text-ink placeholder:text-muted ${
-            showNicknameError ? "border-primary-dark" : "border-line"
+            showNicknameError ? "border-primary-text" : "border-line"
           }`}
         />
         <div className="flex justify-between gap-2 text-xs">
           <p id="nickname-help" className="text-muted">
             本名ではなく、ニックネームで入力してね。
           </p>
-          <p className={charCount(profile.nickname) > NICKNAME_MAX ? "text-primary-dark" : "text-muted"}>
+          <p className={charCount(profile.nickname) > NICKNAME_MAX ? "text-primary-text" : "text-muted"}>
             {charCount(profile.nickname)}/{NICKNAME_MAX}
           </p>
         </div>
-        <p id="nickname-error" role="alert" className="min-h-5 text-sm font-medium text-primary-dark">
+        <p id="nickname-error" role="alert" className="min-h-5 text-sm font-medium text-primary-text">
           {showNicknameError && nicknameError
             ? NICKNAME_ERROR_TEXT[nicknameError]
             : serverNicknameError
@@ -269,7 +269,7 @@ export default function DrawForm() {
         <p className="text-center text-xs text-muted">
           入力した内容はこの端末にだけ保存され、次回も使えます。
         </p>
-        <p role="status" className="min-h-5 text-center text-sm text-primary-dark">
+        <p role="status" className="min-h-5 text-center text-sm text-primary-text">
           {phase === "error" ? "うまくひけませんでした。時間をおいてもう一度お試しください。" : ""}
         </p>
       </div>
