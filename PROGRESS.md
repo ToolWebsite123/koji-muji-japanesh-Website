@@ -4,11 +4,18 @@ If context is lost, continue from the first unchecked task below.
 Rules: no deploy, no push, no paid services, no secrets in git, SEO skipped (done later).
 Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, dev server at 375px + dark mode.
 
+## Owner decision (2026-12-08): NO login, NO locked content
+- No login of any kind: no /login, /me, Auth.js, LINE/Google/Apple sign-in, accounts or sessions. G2 is dropped.
+- Nothing is gated: every fortune, page and feature is free for everyone. 図鑑 shows unseen fortunes as 「まだ出会っていない」, never behind login, payment or ads.
+- Everything is device-based (localStorage + anonymous signed device key `kk_uid`): history, 図鑑, 恋日記, likes, みんなの声ボード.
+- Backup code (8 chars, 30 days, no account) stays.
+- /admin is the only protected page, for the owner only, protected by Cloudflare Access (free) — not by a user login system.
+
 ## Keys / placeholders the owner must supply
 - [ ] GA4 measurement ID (currently placeholder)
-- [ ] LINE / Google / Apple login keys (G2) — placeholders in `.dev.vars`
+- [ ] Cloudflare Access policy for `/admin` (owner's email) — set up in the Cloudflare dashboard (G3)
 - [ ] Turnstile site + secret key (G3, contact) — Cloudflare test keys used locally
-- [ ] `COOKIE_SECRET` / `AUTH_SECRET` as Cloudflare Worker secrets
+- [ ] `COOKIE_SECRET` as a Cloudflare Worker secret
 - [ ] VAPID keys for Web Push (A4) — generated locally for dev only
 - [ ] Operator name in `lib/site.ts` (`OPERATOR.name`, placeholder)
 
@@ -22,7 +29,7 @@ Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, 
 - [x] Relation tag in `selectFortune` + unit test (`lib/draw.ts`, `lib/draw.test.ts`)
 - [x] Playwright E2E: reactions, LINE/X share links, story + wallpaper download (`e2e/result-actions.spec.ts`, 2 passed)
 - [x] GA4 events (Section 16): draw_start, form_submit, draw_complete, reaction, share_click, wallpaper_download, kaisetsu_open, ad_consent
-- [ ] GA4 `ugc_submit` (wired in G3), `login` (wired in G2)
+- [ ] GA4 `ugc_submit` (wired in G3). `login` event removed (no login).
 
 ## Step 2 — Phase 2
 - [x] G1 user_key cookie + unique (user_key, draw_date) in D1 + live counter cache
@@ -30,8 +37,8 @@ Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, 
 - [x] G5 streak (+ monthly freeze) and badges
 - [x] G6 恋日記 `/diary` (note + mood, monthly graph)
 - [x] G7 PWA manifest + service worker + `/offline`
-- [ ] G2 Auth.js login (LINE, Google, Apple) + history merge + account delete
-- [ ] G3 UGC: `/post`, auto moderation, report button, `/admin` approval, creator dashboard, `/words`
+- [x] ~~G2 login~~ — DROPPED by owner decision (no login). Code removed, see Log.
+- [ ] G3 UGC: `/post`, auto moderation, report button, `/admin` approval (Cloudflare Access), creator dashboard per device (anonymous key, no account), `/words`
 - [ ] G8 ふたりみくじ (24 h link)
 - [ ] G9 wallpaper editor (5 backgrounds, 3 fonts, colors, iPhone/Android sizes)
 - [ ] G11 seasonal events `/event/[name]`
@@ -50,12 +57,13 @@ Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, 
 ## Log
 - Step 0/1: lint set up (some a11y rules off as false positives: `prefer-tag-over-role`, `label-has-associated-control` with nested text, `autocomplete-valid` for `nickname`). Fixed refs-in-render in ShareButtons/DrawAnimation, removed unused imports. typecheck OK, lint 0, unit 33/33, E2E 2/2.
 - G1 plan: signed anonymous id cookie `kk_uid` (lib/user-key.ts, lib/viewer.ts), migration 0006 adds `draws.user_key` + UNIQUE(user_key, draw_date), /api/draw checks DB by user key, 30-day rule merges cookie + DB, owner check by user key (result page, reaction), GET /api/stats/today (60 s cache), privacy page updated.
-- G1 done: unit 37/37 (user-key + pruneRecent merge tests), E2E 4/4 (new e2e/daily-limit.spec.ts: lost draw cookie -> same result, parallel requests -> one result, new user -> new draw, counter cache). Lazy schema adds the column on old DBs (verified locally). Checked /privacy and home at 375px dark, no console errors. Anonymous ids nulled after 90 days (random 2% cleanup). Note: a user who deletes all cookies can draw again (inherent without login).
+- G1 done: unit 37/37 (user-key + pruneRecent merge tests), E2E 4/4 (new e2e/daily-limit.spec.ts: lost draw cookie -> same result, parallel requests -> one result, new user -> new draw, counter cache). Lazy schema adds the column on old DBs (verified locally). Checked /privacy and home at 375px dark, no console errors. Anonymous ids nulled after 90 days (random 2% cleanup). Note: a user who deletes all cookies can draw again (accepted: the site has no login).
 - G4 plan: lib/progress.ts (local store `koikoto:progress:v1`: collected fortunes + draw days), SaveHistory records fid, history entries get optional `fid`, /collection page (catalog = id + 吉凶 + text hash only, so locked words stay hidden), filters, link from /history.
-- G4 done: unit 45/45 (progress tests), E2E e2e/collection.spec.ts 2/2 (empty state, drawn card unlocked, old history matched by text hash, 大凶 filter count, history link). Checked at 375px dark: 1/44, filter, unlocked card. No console errors. Login sync of the collection comes with G2.
+- G4 done: unit 45/45 (progress tests), E2E e2e/collection.spec.ts 2/2 (empty state, drawn card unlocked, old history matched by text hash, 大凶 filter count, history link). Checked at 375px dark: 1/44, filter, unlocked card. No console errors. Device only (no login, by owner decision).
 - G5 plan: lib/streak.ts (applyFreeze, streakInfo, earnedBadges, 12 badges incl. 5 season badges), SaveHistory shows "N日つづけて" + new badges + freeze note on today's result, /collection gets streak card + badge grid (#badges).
-- G5 done: unit 54/54 (9 streak tests: chain, freeze once per month, no freeze for 2+ missed days, badges), E2E e2e/streak.spec.ts 1/1 (missed yesterday -> freeze -> 3-day streak + 三日つづけて badge, not "new" again after reload, collection shows 2 earned). Checked 375px dark. Streak/badges are per device until login sync (G2).
-- G6 plan: lib/diary.ts (local `koikoto:diary:v1`, 3 moods ◎○△, 60-char one-line note), DiaryNote form on owner result page, /diary page (month switcher, mood bars + mood calendar, list with delete), links from /history. Private: never sent to the server (D1 diary sync only with login, G2).
+- G5 done: unit 54/54 (9 streak tests: chain, freeze once per month, no freeze for 2+ missed days, badges), E2E e2e/streak.spec.ts 1/1 (missed yesterday -> freeze -> 3-day streak + 三日つづけて badge, not "new" again after reload, collection shows 2 earned). Checked 375px dark. Streak/badges are per device (no login).
+- G6 plan: lib/diary.ts (local `koikoto:diary:v1`, 3 moods ◎○△, 60-char one-line note), DiaryNote form on owner result page, /diary page (month switcher, mood bars + mood calendar, list with delete), links from /history. Private: never sent to the server (device only, no login).
 - G6 done: unit 59/59 (5 diary tests), E2E e2e/diary.spec.ts 1/1 (mood required, no /api request on save, persists, graph + list, month nav, delete). Checked 375px light + dark; changed もやもや color to muted-2 for dark-mode contrast. No console errors.
 - G7 plan: icons from scripts/gen-icons.mjs (192/512/maskable/apple/favicon, committed), public/manifest.webmanifest (shortcuts), public/sw.js (pages network-first with offline copy, static cache-first, API never cached), scripts/sw-precache.mjs (postbuild: writes the ~30 built JS/CSS files + version into sw.js), components/ServiceWorker.tsx (production only), /offline page, InstallPrompt card on home (Android prompt / iPhone instructions, dismiss 30 days).
 - G7 done: unit 59/59, E2E 10/10 incl. e2e/pwa.spec.ts (manifest + icons, offline: visited page opens, other page -> /offline, retry when online). Bug found and fixed: server sends `Vary: Origin`, so cached scripts did not match module requests -> `ignoreVary`. Checked /offline at 375px dark, SW active. Note: if deploy does not use `npm run build`, run it first so postbuild fills the precache list (SW still works without it, just less offline).
+- No-login change: G2 work (never committed) removed: Auth.js + D1 adapter packages, /login, /me, /api/auth, /api/me, dev login, sync code, migration 0007, AUTH_* env vars and bindings, header マイページ link, GA4 `login` event, "u:" login keys in lib/user-key.ts, /login in sw.js. Local D1: dropped accounts/sessions/users/verification_tokens/user_data and cleared 1 test draw keyed to a login id. 図鑑: lock icon and 「鍵がかかったまま」 replaced by 「？」+「まだ出会っていない」. /history title already 「恋みくじの履歴」.

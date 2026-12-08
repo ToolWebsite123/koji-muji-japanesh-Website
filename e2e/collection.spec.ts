@@ -17,11 +17,11 @@ const PROFILE = {
 
 // PRD G4: collected fortunes grid, "x/total" progress, locked cards, filters
 test.describe("G4 図鑑", () => {
-  test("empty collection shows locked cards and a draw button", async ({ page }) => {
+  test("empty collection shows unseen cards (not locked) and a draw button", async ({ page }) => {
     await page.goto("/collection");
     await expect(page.getByRole("heading", { name: "恋みくじ図鑑" })).toBeVisible();
     await expect(page.getByText(`/ ${FORTUNES.length}`, { exact: true })).toBeVisible();
-    await expect(page.getByText("まだひいていない恋みくじ")).toHaveCount(FORTUNES.length);
+    await expect(page.getByText("まだ出会っていない", { exact: true })).toHaveCount(FORTUNES.length);
     await expect(page.getByRole("link", { name: "恋みくじをひいて集める" })).toBeVisible();
   });
 
@@ -45,7 +45,7 @@ test.describe("G4 図鑑", () => {
     await page.goto("/collection");
     const progress = page.getByRole("progressbar", { name: "図鑑の達成率" });
     await expect(progress).toBeVisible();
-    const lockedCount = await page.getByText("まだひいていない恋みくじ").count();
+    const lockedCount = await page.getByText("まだ出会っていない", { exact: true }).count();
     // Today's fortune + the old one (unless they are the same fortune)
     expect(FORTUNES.length - lockedCount).toBeGreaterThanOrEqual(1);
     expect(FORTUNES.length - lockedCount).toBeLessThanOrEqual(2);

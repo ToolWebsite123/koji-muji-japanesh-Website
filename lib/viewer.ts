@@ -1,5 +1,5 @@
 // The current visitor's user key on the server (PRD G1).
-// G2 (login) will check the login session first and fall back to the anonymous cookie.
+// There is no login: the key is always the anonymous signed device cookie.
 
 import { env } from "cloudflare:workers";
 import { readAnonKey } from "./user-key";

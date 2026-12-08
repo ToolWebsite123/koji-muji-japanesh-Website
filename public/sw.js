@@ -12,7 +12,7 @@ const STATIC = `kk-static-${VERSION}`;
 const OFFLINE_URL = "/offline";
 const PAGES_MAX = 40;
 // Never keep a copy of these pages (they redirect or change per request)
-const NO_CACHE_PAGES = ["/draw", "/admin", "/api/", "/login", "/post"];
+const NO_CACHE_PAGES = ["/draw", "/admin", "/api/", "/post"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

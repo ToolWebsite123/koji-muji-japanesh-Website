@@ -24,7 +24,7 @@ export default function CollectionPage() {
     <div className="mx-auto flex max-w-[480px] flex-col gap-6 px-4 py-6">
       <header className="flex flex-col gap-2 text-center">
         <h1 className="text-2xl font-extrabold">恋みくじ図鑑</h1>
-        <p className="text-sm text-muted">ひいた言葉がここに集まります。まだ出会っていない言葉は、鍵がかかったまま。</p>
+        <p className="text-sm text-muted">ひいた言葉がここに集まります。まだ出会っていない言葉は、恋みくじをひくと出会えます。</p>
       </header>
       <CollectionGrid catalog={CATALOG} />
     </div>

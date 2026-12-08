@@ -1,6 +1,6 @@
 // Who is drawing (PRD G1, Section 12 "Draw logic" step 2).
-// Logged-in users: "u:<user id>" (G2). Everyone else: a random anonymous id
-// in a signed cookie, "a:<22 random chars>". No name, email or IP is stored.
+// There is no login: every device gets a random anonymous id in a signed
+// cookie, "a:<22 random chars>". No name, email or IP is stored.
 
 import { readCookie, serializeCookie, signText, verifyText } from "./cookies";
 
@@ -11,10 +11,9 @@ export const USER_COOKIE_MAX_AGE = 60 * 60 * 24 * 400;
 export const ANON_KEEP_DAYS = 90;
 
 const ANON_RE = /^a:[A-Za-z0-9_-]{22}$/;
-const USER_RE = /^u:[A-Za-z0-9_-]{1,64}$/;
 
 export function isUserKey(key: string): boolean {
-  return ANON_RE.test(key) || USER_RE.test(key);
+  return ANON_RE.test(key);
 }
 
 export function isAnonKey(key: string): boolean {

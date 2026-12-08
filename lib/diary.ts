@@ -1,5 +1,5 @@
 // 恋日記 (PRD G6): one short note + mood per fortune day.
-// Private: kept only on this device (login sync comes with G2).
+// Private: kept only on this device. Never sent to the server.
 
 export const DIARY_KEY = "koikoto:diary:v1";
 export const NOTE_MAX = 60;

@@ -1,6 +1,5 @@
 // Collection (図鑑, PRD G4) and draw days for streaks (G5), kept on this device.
 // Separate from history (max 100 entries) so the collection never shrinks.
-// Logged-in sync arrives with G2.
 
 import type { Kikkyo } from "./kikkyo";
 

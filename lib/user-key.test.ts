@@ -13,8 +13,8 @@ describe("user key", () => {
     expect(a).not.toBe(b);
   });
 
-  it("accepts login keys but not junk", () => {
-    expect(isUserKey("u:abc123")).toBe(true);
+  it("rejects anything that is not an anonymous device key", () => {
+    expect(isUserKey("u:abc123")).toBe(false);
     expect(isAnonKey("u:abc123")).toBe(false);
     expect(isUserKey("a:short")).toBe(false);
     expect(isUserKey("x:" + "a".repeat(22))).toBe(false);
@@ -28,8 +28,8 @@ describe("user key", () => {
 
     const forged = await signText(newAnonKey(), "other-secret");
     expect(await readAnonKey(`${USER_COOKIE}=${forged}`, SECRET)).toBeNull();
-    // A signed login key must not be accepted as an anonymous cookie
-    const login = await signText("u:someone", SECRET);
-    expect(await readAnonKey(`${USER_COOKIE}=${login}`, SECRET)).toBeNull();
+    // A signed value in the wrong format is not accepted either
+    const other = await signText("u:someone", SECRET);
+    expect(await readAnonKey(`${USER_COOKIE}=${other}`, SECRET)).toBeNull();
   });
 });

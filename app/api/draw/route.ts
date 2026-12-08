@@ -85,7 +85,7 @@ export async function POST(request: Request): Promise<Response> {
     const cookieHeader = request.headers.get("Cookie");
     const cookies: string[] = [];
 
-    // 2. User key: anonymous signed cookie (login id comes in G2)
+    // 2. User key: anonymous signed cookie for this device (no login on this site)
     let userKey = await readAnonKey(cookieHeader, secret);
     if (!userKey) {
       userKey = newAnonKey();

@@ -18,7 +18,6 @@ export type AnalyticsEventMap = {
   wallpaper_download: { template: string };
   kaisetsu_open: { fortune_id: string };
   ugc_submit: { kikkyo: Kikkyo };
-  login: { method: string };
   ad_consent: { choice: ConsentChoice };
 };
 

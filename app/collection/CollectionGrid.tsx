@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import DrawStartLink from "@/components/DrawStartLink";
-import { LockIcon, OmikujiIcon } from "@/components/icons";
+import { OmikujiIcon } from "@/components/icons";
 import { loadHistory } from "@/lib/history";
 import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
 import {
@@ -118,9 +118,12 @@ export default function CollectionGrid({ catalog }: { catalog: CatalogItem[] }) 
                   key={c.id}
                   className="flex min-h-36 flex-col items-center justify-center gap-2 rounded-card border border-dashed border-line bg-soft/50 p-3 text-muted"
                 >
-                  <LockIcon className="h-6 w-6" />
+                  {/* Not locked: just not drawn yet. Nothing here needs login, payment or ads. */}
+                  <span aria-hidden="true" className="font-display text-2xl">
+                    ？
+                  </span>
                   <span className="text-xs font-bold">{KIKKYO_LABEL[c.k]}</span>
-                  <span className="sr-only">まだひいていない恋みくじ</span>
+                  <span className="text-[11px]">まだ出会っていない</span>
                   {c.seasonal && <span className="text-[11px]">季節限定</span>}
                 </li>
               );
