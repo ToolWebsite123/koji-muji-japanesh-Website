@@ -26,6 +26,9 @@ test("大凶 care: kind message + おまもりの言葉, stable on reload, not o
 
   await page.goto(`/result/${found.daikyo}`);
   await expect(page.locator("#kikkyo")).toHaveText("大凶");
+  // Step 8: every result has 解説 and 次の一歩
+  await expect(page.getByRole("region", { name: "この言葉の意味" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "次の一歩" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "大凶は、ここから上がっていくしるし" })).toBeVisible();
   const words = page.locator("figure blockquote");
   await expect(page.getByText("おまもりの言葉", { exact: true })).toBeVisible();

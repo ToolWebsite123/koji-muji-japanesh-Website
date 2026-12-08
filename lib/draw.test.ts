@@ -4,6 +4,7 @@ import { signCookie, verifyCookie } from "./cookies";
 import {
   inSeason,
   isSpecialDay,
+  matchesProfile,
   pruneRecent,
   rollDaidaikichi,
   rollNormalKikkyo,
@@ -91,17 +92,20 @@ describe("selectFortune", () => {
 
   it("skips fortunes seen in the last 30 days", () => {
     const profile = { ...DEFAULT_PROFILE, status: "kataomoi" };
-    // all but f037 of the kataomoi 大吉 pool (f041 = Christmas, in season in December)
-    const recentIds = ["f001", "f035", "f036", "f041"];
+    // Everything in the kataomoi 大吉 pool except one was seen recently
+    const pool = FORTUNES.filter((f) => f.kikkyo === "daikichi" && inSeason(f, base.day) && matchesProfile(f, profile));
+    expect(pool.length).toBeGreaterThan(5);
+    const keep = pool[pool.length - 1].id;
+    const recentIds = pool.slice(0, -1).map((f) => f.id);
     for (let i = 0; i < 50; i++) {
       const f = selectFortune({ ...base, profile, kikkyo: "daikichi", recentIds })!;
-      expect(f.id).toBe("f037");
+      expect(f.id).toBe(keep);
     }
   });
 
   it("still returns a fortune when everything was seen recently", () => {
     const profile = { ...DEFAULT_PROFILE, status: "kataomoi" };
-    const recentIds = ["f001", "f035", "f036", "f037", "f041"];
+    const recentIds = FORTUNES.filter((f) => f.kikkyo === "daikichi").map((f) => f.id);
     expect(selectFortune({ ...base, profile, kikkyo: "daikichi", recentIds })).not.toBeNull();
   });
 
@@ -119,6 +123,7 @@ describe("selectFortune", () => {
         kikkyo: "daikichi",
         text: ["同じクラス"],
         action_tip: "あいさつする",
+        next_step: "あいさつから始める",
         lucky_color: "白",
         lucky_time: "8時台",
         tags: { relation: ["classmate"] },
@@ -129,6 +134,7 @@ describe("selectFortune", () => {
         kikkyo: "daikichi",
         text: ["みんな向け"],
         action_tip: "深呼吸する",
+        next_step: "ゆっくり深呼吸する",
         lucky_color: "さくら色",
         lucky_time: "12時台",
         tags: {},

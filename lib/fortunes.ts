@@ -45,7 +45,8 @@ export type Fortune = {
   text: string[]; // 1–3 lines
   kaisetsu?: string[]; // 2–4 lines explaining the meaning (A1)
   kaisetsu_by_status?: Partial<Record<StatusGroup, string>>; // optional status-group note (A1)
-  action_tip: string;
+  action_tip: string; // 今日のラッキーアクション (small, today only)
+  next_step: string; // 次の一歩 (a gentle step for the love situation)
   lucky_color: string;
   lucky_time: string;
   // A missing list means "for everyone"

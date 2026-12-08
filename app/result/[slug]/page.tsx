@@ -137,9 +137,16 @@ export default async function ResultPage({ params }: Props) {
         />
       )}
 
+      <section aria-labelledby="next-step" className="flex flex-col gap-1 rounded-card bg-soft p-5">
+        <h2 id="next-step" className="text-sm font-bold text-primary-text">
+          次の一歩
+        </h2>
+        <p className="font-medium">{fortune.next_step}</p>
+      </section>
+
       {/* Lucky items */}
       <dl className="grid grid-cols-2 gap-3">
-        <div className="col-span-2 rounded-card border border-line bg-soft p-4">
+        <div className="col-span-2 rounded-card border border-line bg-surface p-4">
           <dt className="text-xs font-bold text-primary-text">今日のラッキーアクション</dt>
           <dd className="mt-1 font-medium">{fortune.action_tip}</dd>
         </div>

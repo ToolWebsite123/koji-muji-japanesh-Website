@@ -17,6 +17,8 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   reporter: "list",
+  // The preview build runs on one local worker; give slow first loads a little more time
+  expect: { timeout: 10_000 },
   use: {
     baseURL: BASE,
     headless: true,
