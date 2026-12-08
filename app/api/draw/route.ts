@@ -27,6 +27,7 @@ import type { Kikkyo } from "@/lib/kikkyo";
 import { checkNickname } from "@/lib/ng-words";
 import { normalizeProfile } from "@/lib/profile";
 import { addDays, fortuneDay } from "@/lib/time";
+import { ANON_KEEP_DAYS, anonKeyCookie, newAnonKey, readAnonKey } from "@/lib/user-key";
 
 // Privacy policy (/privacy): results are deleted after 1 year
 const RESULT_KEEP_DAYS = 365;
@@ -47,10 +48,14 @@ export type DrawResponse =
   | { ok: true; slug: string; kikkyo: Kikkyo; already: boolean }
   | { ok: false; error: "bad_request" | "nickname" | "server"; code?: string };
 
-function json(body: DrawResponse, status = 200, setCookie?: string): Response {
+function json(body: DrawResponse, status = 200, setCookies: string[] = []): Response {
   const headers = new Headers({ "Content-Type": "application/json", "Cache-Control": "no-store" });
-  if (setCookie) headers.append("Set-Cookie", setCookie);
+  for (const c of setCookies) headers.append("Set-Cookie", c);
   return new Response(JSON.stringify(body), { status, headers });
+}
+
+function isUniqueError(err: unknown): boolean {
+  return String(err).includes("UNIQUE constraint failed");
 }
 
 export async function POST(request: Request): Promise<Response> {
@@ -76,21 +81,60 @@ export async function POST(request: Request): Promise<Response> {
   try {
     const db = await getDb();
     const day = fortuneDay(); // resets at 04:00 JST
+    const secure = new URL(request.url).protocol === "https:";
+    const cookieHeader = request.headers.get("Cookie");
+    const cookies: string[] = [];
 
-    // 2–3. Already drew today? Return the same result.
-    const cookie = await verifyCookie(readCookie(request.headers.get("Cookie"), DRAW_COOKIE), secret);
+    // 2. User key: anonymous signed cookie (login id comes in G2)
+    let userKey = await readAnonKey(cookieHeader, secret);
+    if (!userKey) {
+      userKey = newAnonKey();
+      cookies.push(await anonKeyCookie(userKey, secret, secure));
+    }
+
+    const cookie = await verifyCookie(readCookie(cookieHeader, DRAW_COOKIE), secret);
+    // Recent fortunes for the 30-day rule: from the cookie and from the database
+    const since = addDays(day, -30);
+    const { results: recentRows } = await db
+      .prepare("SELECT fortune_id, draw_date FROM draws WHERE user_key = ? AND draw_date > ?")
+      .bind(userKey, since)
+      .all<{ fortune_id: string; draw_date: string }>();
+    const recent = pruneRecent(
+      [...(cookie?.r ?? []), ...recentRows.map((r): [string, string] => [r.fortune_id, r.draw_date])],
+      day,
+    );
+
+    // Keeps the draw cookie in step with the database
+    const drawCookie = async (slug: string, list: [string, string][]) =>
+      serializeCookie(DRAW_COOKIE, await signCookie({ d: day, s: slug, r: list }, secret), {
+        maxAge: DRAW_COOKIE_MAX_AGE,
+        secure,
+      });
+
+    // 3. Already drew today? Return the same result.
+    const findToday = () =>
+      db
+        .prepare("SELECT slug, kikkyo FROM draws WHERE user_key = ? AND draw_date = ?")
+        .bind(userKey, day)
+        .first<{ slug: string; kikkyo: Kikkyo }>();
+    const sameAsBefore = async (row: { slug: string; kikkyo: Kikkyo }) => {
+      cookies.push(await drawCookie(row.slug, recent));
+      return json({ ok: true, slug: row.slug, kikkyo: row.kikkyo, already: true }, 200, cookies);
+    };
+
     if (cookie && cookie.d === day) {
       const row = await db
-        .prepare("SELECT kikkyo FROM draws WHERE slug = ?")
+        .prepare("SELECT slug, kikkyo FROM draws WHERE slug = ?")
         .bind(cookie.s)
-        .first<{ kikkyo: Kikkyo }>();
-      if (row) return json({ ok: true, slug: cookie.s, kikkyo: row.kikkyo, already: true });
+        .first<{ slug: string; kikkyo: Kikkyo }>();
+      if (row) return sameAsBefore(row);
       // Row missing (e.g. local DB was reset): fall through and draw again
     }
+    const today = await findToday();
+    if (today) return sameAsBefore(today);
 
     // 4. 六曜 of today
     const taian = isTaian(day);
-    const recent = pruneRecent(cookie?.r ?? [], day);
     const recentIds = recent.map(([id]) => id);
 
     // 5. 大大吉: small chance on special days, limited site-wide (checked + updated in one batch)
@@ -111,13 +155,14 @@ export async function POST(request: Request): Promise<Response> {
     const fortune = selectFortune({ fortunes: FORTUNES, profile, day, kikkyo, recentIds, random: secureRandom });
     if (!fortune) throw new Error(`No fortune found for ${kikkyo}`);
 
-    // 7. Save, count, set cookie
+    // 7. Save, count, set cookie. The UNIQUE (user_key, draw_date) index stops
+    // a second draw even if two requests arrive at the same time.
     const slug = randomSlug();
     const statements = [
       db
         .prepare(
-          `INSERT INTO draws (slug, fortune_id, kikkyo, draw_date, nickname, honorific, status, blur, is_taian, created_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          `INSERT INTO draws (slug, fortune_id, kikkyo, draw_date, nickname, honorific, status, blur, is_taian, user_key, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         )
         .bind(
           slug,
@@ -129,6 +174,7 @@ export async function POST(request: Request): Promise<Response> {
           profile.status,
           profile.blur ? 1 : 0,
           taian ? 1 : 0,
+          userKey,
           Date.now(),
         ),
       db
@@ -137,19 +183,27 @@ export async function POST(request: Request): Promise<Response> {
         )
         .bind(day),
     ];
-    // Privacy policy: results are kept at most 1 year. About 1 draw in 50 also
-    // deletes expired rows, so no scheduled job is needed (uses idx_draws_date).
+    // Privacy policy: results are kept at most 1 year, anonymous ids 90 days.
+    // About 1 draw in 50 also cleans up, so no scheduled job is needed.
     if (secureRandom() < 0.02) {
-      statements.push(db.prepare("DELETE FROM draws WHERE draw_date < ?").bind(addDays(day, -RESULT_KEEP_DAYS)));
+      statements.push(
+        db.prepare("DELETE FROM draws WHERE draw_date < ?").bind(addDays(day, -RESULT_KEEP_DAYS)),
+        db
+          .prepare("UPDATE draws SET user_key = NULL WHERE draw_date < ? AND user_key LIKE 'a:%'")
+          .bind(addDays(day, -ANON_KEEP_DAYS)),
+      );
     }
-    await db.batch(statements);
+    try {
+      await db.batch(statements); // one transaction: the counter only moves if the draw was saved
+    } catch (err) {
+      if (!isUniqueError(err)) throw err;
+      const row = await findToday();
+      if (!row) throw err;
+      return sameAsBefore(row);
+    }
 
-    const value = await signCookie({ d: day, s: slug, r: [...recent, [fortune.id, day]] }, secret);
-    const setCookie = serializeCookie(DRAW_COOKIE, value, {
-      maxAge: DRAW_COOKIE_MAX_AGE,
-      secure: new URL(request.url).protocol === "https:",
-    });
-    return json({ ok: true, slug, kikkyo: fortune.kikkyo, already: false }, 200, setCookie);
+    cookies.push(await drawCookie(slug, [...recent, [fortune.id, day]]));
+    return json({ ok: true, slug, kikkyo: fortune.kikkyo, already: false }, 200, cookies);
   } catch (err) {
     console.error("draw failed", err);
     return json({ ok: false, error: "server" }, 500);

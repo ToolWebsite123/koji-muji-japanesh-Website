@@ -32,21 +32,36 @@ async function hmacKey(secret: string): Promise<CryptoKey> {
   ]);
 }
 
-export async function signCookie(data: DrawCookie, secret: string): Promise<string> {
-  const body = toBase64Url(enc.encode(JSON.stringify(data)));
+// Any text + HMAC signature: "<base64url text>.<base64url signature>"
+export async function signText(text: string, secret: string): Promise<string> {
+  const body = toBase64Url(enc.encode(text));
   const sig = await crypto.subtle.sign("HMAC", await hmacKey(secret), enc.encode(body));
   return `${body}.${toBase64Url(new Uint8Array(sig))}`;
 }
 
-// Returns the data only if the signature is valid; otherwise null
-export async function verifyCookie(value: string | undefined, secret: string): Promise<DrawCookie | null> {
+// The original text if the signature is valid; otherwise null
+export async function verifyText(value: string | undefined, secret: string): Promise<string | null> {
   if (!value) return null;
   const [body, sig] = value.split(".");
   if (!body || !sig) return null;
   try {
     const ok = await crypto.subtle.verify("HMAC", await hmacKey(secret), fromBase64Url(sig), enc.encode(body));
-    if (!ok) return null;
-    const data = JSON.parse(new TextDecoder().decode(fromBase64Url(body))) as DrawCookie;
+    return ok ? new TextDecoder().decode(fromBase64Url(body)) : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function signCookie(data: DrawCookie, secret: string): Promise<string> {
+  return signText(JSON.stringify(data), secret);
+}
+
+// Returns the data only if the signature is valid; otherwise null
+export async function verifyCookie(value: string | undefined, secret: string): Promise<DrawCookie | null> {
+  const text = await verifyText(value, secret);
+  if (!text) return null;
+  try {
+    const data = JSON.parse(text) as DrawCookie;
     if (typeof data.d !== "string" || typeof data.s !== "string" || !Array.isArray(data.r)) return null;
     return data;
   } catch {

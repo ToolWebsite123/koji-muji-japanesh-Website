@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { DRAW_COOKIE, getTodaySlug } from "@/lib/results";
+import { getViewerKey } from "@/lib/viewer";
 import DrawForm from "./DrawForm";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +17,8 @@ export const metadata: Metadata = {
 export default async function DrawPage() {
   // One draw per day (PRD F4): already drew today → show today's result instead
   const cookieStore = await cookies();
-  const todaySlug = await getTodaySlug(cookieStore.get(DRAW_COOKIE)?.value);
+  const viewerKey = await getViewerKey((await headers()).get("cookie"));
+  const todaySlug = await getTodaySlug(cookieStore.get(DRAW_COOKIE)?.value, viewerKey);
   if (todaySlug) redirect(`/result/${todaySlug}`);
 
   return (

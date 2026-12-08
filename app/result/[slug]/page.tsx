@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import DrawStartLink from "@/components/DrawStartLink";
@@ -7,9 +7,10 @@ import { OmikujiIcon } from "@/components/icons";
 import { getStatusGroup, STATUS_GROUP_LABEL } from "@/lib/fortunes";
 import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
 import { OG_DEFAULT, OG_IMAGES } from "@/lib/og-manifest";
-import { DRAW_COOKIE, displayName, getCookieDraw, getDraw, statusLabel } from "@/lib/results";
+import { DRAW_COOKIE, displayName, getDraw, isDrawOwner, statusLabel } from "@/lib/results";
 import { SITE_NAME, siteOrigin } from "@/lib/site";
 import { formatJaDate } from "@/lib/time";
+import { getViewerKey } from "@/lib/viewer";
 import KaisetsuBox from "./KaisetsuBox";
 import ReactionButtons from "./ReactionButtons";
 import ResultAnalytics from "./ResultAnalytics";
@@ -69,9 +70,10 @@ export default async function ResultPage({ params }: Props) {
   const draw = await loadDraw(slug);
   if (!draw) notFound();
 
-  // Owner = the person whose signed cookie holds this slug
+  // Owner = same signed draw cookie, or same user key (G1)
   const cookieStore = await cookies();
-  const mine = (await getCookieDraw(cookieStore.get(DRAW_COOKIE)?.value))?.s === slug;
+  const viewerKey = await getViewerKey((await headers()).get("cookie"));
+  const mine = await isDrawOwner(draw, cookieStore.get(DRAW_COOKIE)?.value, viewerKey);
 
   const { fortune } = draw;
   const status = statusLabel(draw.status);

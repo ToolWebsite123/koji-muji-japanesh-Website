@@ -20,6 +20,7 @@ export type DrawView = {
   blur: boolean;
   isTaian: boolean;
   reaction: "hit" | "miss" | null;
+  userKey: string | null; // server only: never send to the browser
 };
 
 const SLUG_RE = /^[a-z0-9]{10}$/;
@@ -39,6 +40,7 @@ type Row = {
   blur: number;
   is_taian: number;
   reaction: string | null;
+  user_key: string | null;
 };
 
 export async function getDraw(slug: string): Promise<DrawView | null> {
@@ -46,7 +48,7 @@ export async function getDraw(slug: string): Promise<DrawView | null> {
   const db = await getDb();
   const row = await db
     .prepare(
-      "SELECT slug, fortune_id, kikkyo, draw_date, nickname, honorific, status, blur, is_taian, reaction FROM draws WHERE slug = ?",
+      "SELECT slug, fortune_id, kikkyo, draw_date, nickname, honorific, status, blur, is_taian, reaction, user_key FROM draws WHERE slug = ?",
     )
     .bind(slug)
     .first<Row>();
@@ -64,6 +66,7 @@ export async function getDraw(slug: string): Promise<DrawView | null> {
     blur: row.blur === 1,
     isTaian: row.is_taian === 1,
     reaction: row.reaction === "hit" || row.reaction === "miss" ? row.reaction : null,
+    userKey: row.user_key,
   };
 }
 
@@ -74,13 +77,33 @@ export async function getCookieDraw(cookieValue: string | undefined) {
   return verifyCookie(cookieValue, secret);
 }
 
-// Slug of today's draw for this visitor, if it still exists in the database
-export async function getTodaySlug(cookieValue: string | undefined): Promise<string | null> {
-  const c = await getCookieDraw(cookieValue);
-  if (!c || c.d !== fortuneDay() || !isValidSlug(c.s)) return null;
+// Slug of today's draw for this visitor, if it still exists in the database.
+// Checks the draw cookie first, then the user key (G1: works even if the
+// draw cookie was lost, and across devices once logged in).
+export async function getTodaySlug(cookieValue: string | undefined, viewerKey: string | null): Promise<string | null> {
+  const day = fortuneDay();
   const db = await getDb();
-  const row = await db.prepare("SELECT 1 AS ok FROM draws WHERE slug = ?").bind(c.s).first();
-  return row ? c.s : null;
+  const c = await getCookieDraw(cookieValue);
+  if (c && c.d === day && isValidSlug(c.s)) {
+    const row = await db.prepare("SELECT 1 AS ok FROM draws WHERE slug = ?").bind(c.s).first();
+    if (row) return c.s;
+  }
+  if (!viewerKey) return null;
+  const row = await db
+    .prepare("SELECT slug FROM draws WHERE user_key = ? AND draw_date = ?")
+    .bind(viewerKey, day)
+    .first<{ slug: string }>();
+  return row?.slug ?? null;
+}
+
+// The person who drew this fortune: same draw cookie, or same user key
+export async function isDrawOwner(
+  draw: { slug: string; userKey: string | null },
+  cookieValue: string | undefined,
+  viewerKey: string | null,
+): Promise<boolean> {
+  if (viewerKey && draw.userKey === viewerKey) return true;
+  return (await getCookieDraw(cookieValue))?.s === draw.slug;
 }
 
 export { DRAW_COOKIE };

@@ -91,8 +91,18 @@ export function selectFortune({ fortunes, profile, day, kikkyo, recentIds, rando
 }
 
 // Keep only fortunes seen in the last 30 days (max 30 entries): [id, day][]
+// Keeps the last 30 days, one entry per fortune (latest day), oldest first.
+// The list may mix the cookie and the database (G1), so duplicates are merged.
 export function pruneRecent(recent: [string, string][], today: string): [string, string][] {
-  return recent.filter(([, d]) => daysBetween(d, today) < REPEAT_DAYS).slice(-RECENT_MAX);
+  const latest = new Map<string, string>();
+  for (const [id, d] of recent) {
+    if (daysBetween(d, today) >= REPEAT_DAYS) continue;
+    const seen = latest.get(id);
+    if (!seen || d > seen) latest.set(id, d);
+  }
+  return [...latest]
+    .toSorted((a, b) => (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0))
+    .slice(-RECENT_MAX);
 }
 
 // --- Randomness (crypto quality, works in Workers and browsers) ---

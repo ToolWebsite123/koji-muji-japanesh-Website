@@ -66,12 +66,42 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS idx_next_steps_group ON next_steps(status_group)`,
 ];
 
+// Columns added to existing tables by later migrations.
+// SQLite has no "ADD COLUMN IF NOT EXISTS", so each is added only when missing.
+const ADDED_COLUMNS: { table: string; column: string; type: string }[] = [
+  { table: "draws", column: "user_key", type: "TEXT" }, // 0006
+];
+
+// Indexes that need the added columns above
+const AFTER_COLUMNS = [
+  `CREATE UNIQUE INDEX IF NOT EXISTS idx_draws_user_day ON draws(user_key, draw_date)`, // 0006
+];
+
+async function ensureSchema(db: D1Database): Promise<void> {
+  await db.batch(SCHEMA.map((sql) => db.prepare(sql)));
+  for (const { table, column, type } of ADDED_COLUMNS) {
+    const has = await db
+      .prepare("SELECT 1 AS ok FROM pragma_table_info(?) WHERE name = ?")
+      .bind(table, column)
+      .first();
+    if (!has) {
+      try {
+        await db.prepare(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`).run();
+      } catch (err) {
+        // Another request may have added it at the same moment
+        if (!String(err).includes("duplicate column")) throw err;
+      }
+    }
+  }
+  await db.batch(AFTER_COLUMNS.map((sql) => db.prepare(sql)));
+}
+
 let schemaReady: Promise<unknown> | null = null;
 
 export async function getDb(): Promise<D1Database> {
   const db = env.DB;
   if (!schemaReady) {
-    schemaReady = db.batch(SCHEMA.map((sql) => db.prepare(sql))).catch((err: unknown) => {
+    schemaReady = ensureSchema(db).catch((err: unknown) => {
       schemaReady = null; // try again on the next request
       throw err;
     });

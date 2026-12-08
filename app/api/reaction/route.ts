@@ -4,7 +4,8 @@
 import * as z from "zod/mini";
 import { DRAW_COOKIE, readCookie } from "@/lib/cookies";
 import { getDb } from "@/lib/db";
-import { getCookieDraw, isValidSlug } from "@/lib/results";
+import { isDrawOwner, isValidSlug } from "@/lib/results";
+import { getViewerKey } from "@/lib/viewer";
 
 const ReactionInput = z.object({
   slug: z.string().check(z.maxLength(16)),
@@ -28,12 +29,23 @@ export async function POST(request: Request): Promise<Response> {
   const parsed = ReactionInput.safeParse(raw);
   if (!parsed.success || !isValidSlug(parsed.data.slug)) return json({ ok: false, error: "bad_request" }, 400);
 
-  // The cookie must belong to this result: users can react only to their own fortune
-  const cookie = await getCookieDraw(readCookie(request.headers.get("Cookie"), DRAW_COOKIE));
-  if (!cookie || cookie.s !== parsed.data.slug) return json({ ok: false, error: "forbidden" }, 403);
-
   try {
     const db = await getDb();
+    // Users can react only to their own fortune (draw cookie or user key)
+    const cookieHeader = request.headers.get("Cookie");
+    const row = await db
+      .prepare("SELECT user_key FROM draws WHERE slug = ?")
+      .bind(parsed.data.slug)
+      .first<{ user_key: string | null }>();
+    const owner =
+      row &&
+      (await isDrawOwner(
+        { slug: parsed.data.slug, userKey: row.user_key },
+        readCookie(cookieHeader, DRAW_COOKIE),
+        await getViewerKey(cookieHeader),
+      ));
+    if (!owner) return json({ ok: false, error: "forbidden" }, 403);
+
     await db
       .prepare("UPDATE draws SET reaction = ? WHERE slug = ?")
       .bind(parsed.data.value, parsed.data.slug)

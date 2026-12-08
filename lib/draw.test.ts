@@ -180,6 +180,22 @@ describe("pruneRecent", () => {
     );
     expect(r).toEqual([["f002", "2026-11-20"]]);
   });
+
+  it("merges cookie and database entries without duplicates, oldest first", () => {
+    const r = pruneRecent(
+      [
+        ["f003", "2026-12-07"],
+        ["f002", "2026-11-20"],
+        ["f003", "2026-12-01"],
+        ["f002", "2026-11-20"],
+      ],
+      "2026-12-08",
+    );
+    expect(r).toEqual([
+      ["f002", "2026-11-20"],
+      ["f003", "2026-12-07"],
+    ]);
+  });
 });
 
 describe("signed cookie", () => {
