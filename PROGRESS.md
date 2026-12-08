@@ -32,7 +32,7 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 - [x] 7. 大凶 care + おまもりの言葉
 - [x] 8. 300+ fortunes, balanced, each with 解説 + 次の一歩, data test
 - [x] 9. /words 恋の言葉辞典
-- [ ] 10. /about-mikuji trust page
+- [x] 10. /about-mikuji trust page
 - [ ] 11. Japanese 404 + error pages
 - [ ] 12. Nav, privacy policy, terms updated for new features
 - [ ] 13. Full final check (pages, links, a11y, Lighthouse >= 90 mobile, forms, 4:00 reset, free limits)
@@ -104,3 +104,5 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
   Tested: unit 84/84 (new lib/fortunes.test.ts: ≥300, every field, no duplicate ids / words / 解説 / 次の一歩, balance per status and for everyone, all 4 status groups; draw tests now built from the data instead of fixed ids), E2E 23/23 (daikyo-care also checks 解説 + 次の一歩). Playwright expect timeout raised to 10 s (one flaky collection run under load). Browser: result 375px light (次の一歩 card), 図鑑 1280px dark shows 1/305, no console errors.
 - Step 9 /words 恋の言葉辞典: 33 original entries in 4 categories (気持ち / 恋の状況 / 連絡・SNS / おみくじ・暦), each with 読み, meaning and a small 「ヒント」, some link to /draw, /signs, /aisho, /calendar, /about-mikuji. Search box (ひらがな/カタカナ both match, also searches meanings), category buttons (aria-pressed), word count, each word has its own #id anchor. Static data in lib/words.ts, no server.
   Tested: unit 86/86 (ids/words unique, fields, every category used, links are internal), E2E 24/24 (new e2e/words.spec.ts: search カタカナ->ひらがな, category filter, empty result text, anchor). Browser: 375px light (no horizontal scroll) + 1280px dark (#taian), no console errors.
+- Step 10 /about-mikuji 恋ことみくじのしくみ: how a result is chosen (乱数 -> 大吉/大凶, then a message that fits the love status, no repeat within 30 days, 1 per day, reset 4:00 JST), 大安 rule (大吉 80%, 大大吉 2% only on 大安 + event days, max 3 per day site-wide), 大凶 meaning, all free (no login, no paid plan, nothing locked), no AI, no scams/selling/DMs, how data is handled (device-only items, anonymous kk_uid, posts reviewed, auto-hide at 3 reports, Turnstile, analytics only with consent). Numbers are imported from lib/draw.ts and lib/ugc.ts so the page cannot drift from the code. Linked from the footer and from /words.
+  Tested: unit 86/86, E2E 25/25 (new e2e/about-mikuji.spec.ts: footer link, all sections, real numbers, canonical, /words link). Browser: 375px light (no horizontal scroll) + 1280px dark, no console errors.

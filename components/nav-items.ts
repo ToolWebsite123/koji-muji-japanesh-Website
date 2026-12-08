@@ -10,6 +10,7 @@ export const mainNav = [
 
 // Legal and help pages (PRD F8: every page reachable from the footer in 1 click)
 export const footerNav = [
+  { href: "/about-mikuji", label: "恋ことみくじのしくみ" },
   { href: "/faq", label: "よくある質問" },
   { href: "/contact", label: "お問い合わせ" },
   { href: "/about", label: "運営者情報" },
