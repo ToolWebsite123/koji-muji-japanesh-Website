@@ -30,6 +30,8 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const draw = await loadDraw(slug);
+  // Unknown result: same title as the 404 page (the page itself calls notFound())
+  if (!draw) return { title: `ページが見つかりません｜${SITE_NAME}`, robots: { index: false, follow: false } };
   const origin = await siteOrigin();
   const title = draw ? `今日の恋みくじは「${KIKKYO_LABEL[draw.kikkyo]}」` : "恋みくじの結果";
   const description = draw ? draw.fortune.text.join(" ") : "恋ことみくじでひいた、今日の恋みくじの結果です。";

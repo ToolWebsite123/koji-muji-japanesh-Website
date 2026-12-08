@@ -33,7 +33,7 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 - [x] 8. 300+ fortunes, balanced, each with 解説 + 次の一歩, data test
 - [x] 9. /words 恋の言葉辞典
 - [x] 10. /about-mikuji trust page
-- [ ] 11. Japanese 404 + error pages
+- [x] 11. Japanese 404 + error pages
 - [ ] 12. Nav, privacy policy, terms updated for new features
 - [ ] 13. Full final check (pages, links, a11y, Lighthouse >= 90 mobile, forms, 4:00 reset, free limits)
 - [ ] 14. SEO (titles, OG, sitemap, robots, canonical with SITE_URL, JSON-LD, lang)
@@ -106,3 +106,5 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
   Tested: unit 86/86 (ids/words unique, fields, every category used, links are internal), E2E 24/24 (new e2e/words.spec.ts: search カタカナ->ひらがな, category filter, empty result text, anchor). Browser: 375px light (no horizontal scroll) + 1280px dark (#taian), no console errors.
 - Step 10 /about-mikuji 恋ことみくじのしくみ: how a result is chosen (乱数 -> 大吉/大凶, then a message that fits the love status, no repeat within 30 days, 1 per day, reset 4:00 JST), 大安 rule (大吉 80%, 大大吉 2% only on 大安 + event days, max 3 per day site-wide), 大凶 meaning, all free (no login, no paid plan, nothing locked), no AI, no scams/selling/DMs, how data is handled (device-only items, anonymous kk_uid, posts reviewed, auto-hide at 3 reports, Turnstile, analytics only with consent). Numbers are imported from lib/draw.ts and lib/ugc.ts so the page cannot drift from the code. Linked from the footer and from /words.
   Tested: unit 86/86, E2E 25/25 (new e2e/about-mikuji.spec.ts: footer link, all sections, real numbers, canonical, /words link). Browser: 375px light (no horizontal scroll) + 1280px dark, no console errors.
+- Step 11 404 + error pages: shared components/ErrorScreen.tsx (big mark, heading, kind text, トップへ戻る, 「こちらもどうぞ」 links to /draw, /calendar, /words, /faq). app/not-found.tsx (404, noindex, header/footer/nav stay), app/error.tsx (「ごめんね」 + もう一度ためす = reset, tells the user today's result is safe, logs only the digest), app/global-error.tsx (own html/body fallback if the root layout fails). Unknown /result/<slug> now has the 404 title instead of 「恋みくじの結果」.
+  Tested: unit 86/86, E2E 27/27 (new e2e/errors.spec.ts: unknown path + unknown result -> status 404, Japanese heading/title, noindex, 4 help links, back to top). Error page checked with a temporary throwing page (status 500, removed before commit). Browser: 375px light + 1280px dark for both, no horizontal scroll; text now balanced (no lonely last character).
