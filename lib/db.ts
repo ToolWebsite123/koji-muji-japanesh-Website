@@ -43,6 +43,27 @@ const SCHEMA = [
     created_at INTEGER NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS idx_contacts_created ON contacts(created_at)`,
+  `CREATE TABLE IF NOT EXISTS fortunes (
+    id TEXT PRIMARY KEY,
+    text TEXT NOT NULL,
+    kikkyo TEXT NOT NULL,
+    kaisetsu TEXT NOT NULL DEFAULT '[]',
+    kaisetsu_by_status TEXT NOT NULL DEFAULT '{}',
+    action_tip TEXT NOT NULL,
+    lucky_color TEXT NOT NULL,
+    lucky_time TEXT NOT NULL,
+    tags TEXT NOT NULL DEFAULT '{}',
+    season_start TEXT,
+    season_end TEXT,
+    author_id TEXT NOT NULL DEFAULT 'admin',
+    is_active INTEGER NOT NULL DEFAULT 1
+  )`,
+  `CREATE TABLE IF NOT EXISTS next_steps (
+    id TEXT PRIMARY KEY,
+    status_group TEXT NOT NULL,
+    text TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_next_steps_group ON next_steps(status_group)`,
 ];
 
 let schemaReady: Promise<unknown> | null = null;

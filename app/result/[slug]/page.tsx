@@ -5,11 +5,13 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import DrawStartLink from "@/components/DrawStartLink";
 import { OmikujiIcon } from "@/components/icons";
+import { getStatusGroup, STATUS_GROUP_LABEL } from "@/lib/fortunes";
 import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
 import { OG_DEFAULT, OG_IMAGES } from "@/lib/og-manifest";
 import { DRAW_COOKIE, displayName, getCookieDraw, getDraw, statusLabel } from "@/lib/results";
 import { SITE_NAME, siteOrigin } from "@/lib/site";
 import { formatJaDate } from "@/lib/time";
+import KaisetsuBox from "./KaisetsuBox";
 import ReactionButtons from "./ReactionButtons";
 import ResultAnalytics from "./ResultAnalytics";
 import SaveHistory from "./SaveHistory";
@@ -74,6 +76,10 @@ export default async function ResultPage({ params }: Props) {
 
   const { fortune } = draw;
   const status = statusLabel(draw.status);
+  // In blur mode, never expose status-specific kaisetsu hints on screen
+  const statusGroup = draw.blur ? null : getStatusGroup(draw.status);
+  const statusLine = statusGroup ? fortune.kaisetsu_by_status?.[statusGroup] ?? null : null;
+  const statusGroupLabel = statusGroup ? STATUS_GROUP_LABEL[statusGroup] : null;
 
   return (
     <div className="mx-auto flex max-w-[480px] flex-col gap-6 px-4 py-6">
@@ -116,6 +122,15 @@ export default async function ResultPage({ params }: Props) {
           ))}
         </p>
       </article>
+
+      {fortune.kaisetsu && fortune.kaisetsu.length > 0 && (
+        <KaisetsuBox
+          fortuneId={fortune.id}
+          lines={fortune.kaisetsu}
+          statusGroupLabel={statusGroupLabel}
+          statusLine={statusLine}
+        />
+      )}
 
       {/* Lucky items */}
       <dl className="grid grid-cols-2 gap-3">

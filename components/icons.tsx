@@ -169,3 +169,20 @@ export function MoonIcon({ className }: IconProps) {
     </Svg>
   );
 }
+
+export function BookOpenIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M2 6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H2Z" />
+      <path d="M22 6a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h7Z" />
+    </Svg>
+  );
+}
+
+export function ChevronDownIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="m6 9 6 6 6-6" />
+    </Svg>
+  );
+}

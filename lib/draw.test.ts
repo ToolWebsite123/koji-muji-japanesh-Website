@@ -9,7 +9,8 @@ import {
   rollNormalKikkyo,
   selectFortune,
 } from "./draw";
-import { FORTUNES, type Fortune } from "./fortunes";
+import { FORTUNES, type Fortune, getStatusGroup, STATUS_GROUPS } from "./fortunes";
+import { NEXT_STEPS } from "./next-steps";
 import { checkNickname } from "./ng-words";
 import { DEFAULT_PROFILE, LOVE_STATUSES } from "./profile";
 import { fortuneDay } from "./time";
@@ -206,7 +207,7 @@ describe("nickname check", () => {
 });
 
 describe("fortune data", () => {
-  it("every line is at most ~12 characters and ids are unique", () => {
+  it("every line is at most ~12 characters, ids are unique, and kaisetsu is present (2-4 lines)", () => {
     const ids = new Set<string>();
     for (const f of FORTUNES) {
       expect(ids.has(f.id)).toBe(false);
@@ -214,6 +215,23 @@ describe("fortune data", () => {
       expect(f.text.length).toBeGreaterThanOrEqual(1);
       expect(f.text.length).toBeLessThanOrEqual(3);
       for (const line of f.text) expect([...line].length).toBeLessThanOrEqual(12);
+      expect(Array.isArray(f.kaisetsu)).toBe(true);
+      expect(f.kaisetsu!.length).toBeGreaterThanOrEqual(2);
+      expect(f.kaisetsu!.length).toBeLessThanOrEqual(4);
+      if (f.kaisetsu_by_status) {
+        for (const key of Object.keys(f.kaisetsu_by_status)) {
+          expect(STATUS_GROUPS).toContain(key);
+        }
+      }
     }
+  });
+
+  it("maps statuses to status groups and loads next_steps starter data", () => {
+    expect(getStatusGroup("kataomoi")).toBe("kataomoi");
+    expect(getStatusGroup("kidoku-through")).toBe("henshin-machi");
+    expect(getStatusGroup("enkyori")).toBe("koukaichu");
+    expect(getStatusGroup("shitsuren")).toBe("fukuen");
+    expect(getStatusGroup("secret")).toBeNull();
+    expect(NEXT_STEPS.length).toBeGreaterThan(0);
   });
 });
