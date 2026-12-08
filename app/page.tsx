@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import DrawStartLink from "@/components/DrawStartLink";
 import { CalendarIcon, OmikujiIcon } from "@/components/icons";
 import { daysUntilTaian, getRokuyo } from "@/lib/calendar";

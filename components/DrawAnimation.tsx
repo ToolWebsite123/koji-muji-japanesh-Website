@@ -21,7 +21,9 @@ const VIBRATION = [40, 110, 40, 110, 40, 130, 40, 150, 70];
 export default function DrawAnimation({ motionOff, onDone }: Props) {
   const [phase, setPhase] = useState<Phase>(motionOff ? "ready" : "shake");
   const onDoneRef = useRef(onDone);
-  onDoneRef.current = onDone;
+  useEffect(() => {
+    onDoneRef.current = onDone;
+  }, [onDone]);
 
   useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = [];

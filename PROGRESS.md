@@ -1,0 +1,51 @@
+# PROGRESS — 恋ことみくじ autonomous build
+
+If context is lost, continue from the first unchecked task below.
+Rules: no deploy, no push, no paid services, no secrets in git, SEO skipped (done later).
+Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, dev server at 375px + dark mode.
+
+## Keys / placeholders the owner must supply
+- [ ] GA4 measurement ID (currently placeholder)
+- [ ] LINE / Google / Apple login keys (G2) — placeholders in `.dev.vars`
+- [ ] Turnstile site + secret key (G3, contact) — Cloudflare test keys used locally
+- [ ] `COOKIE_SECRET` / `AUTH_SECRET` as Cloudflare Worker secrets
+- [ ] VAPID keys for Web Push (A4) — generated locally for dev only
+- [ ] Operator name in `lib/site.ts` (`OPERATOR.name`, placeholder)
+
+## Step 0 — Setup
+- [x] Git repo exists (commits since initial baseline)
+- [x] Lint: oxlint (`npm run lint`). typescript-eslint does not support TypeScript 7, so oxlint is used.
+- [x] `npm run check` = typecheck + lint + unit tests
+- [x] PROGRESS.md created
+
+## Step 1 — Phase 1 leftovers
+- [x] Relation tag in `selectFortune` + unit test (`lib/draw.ts`, `lib/draw.test.ts`)
+- [x] Playwright E2E: reactions, LINE/X share links, story + wallpaper download (`e2e/result-actions.spec.ts`, 2 passed)
+- [x] GA4 events (Section 16): draw_start, form_submit, draw_complete, reaction, share_click, wallpaper_download, kaisetsu_open, ad_consent
+- [ ] GA4 `ugc_submit` (wired in G3), `login` (wired in G2)
+
+## Step 2 — Phase 2
+- [ ] G1 user_key cookie + unique (user_key, draw_date) in D1 + live counter cache
+- [ ] G4 図鑑 `/collection`
+- [ ] G5 streak (+ monthly freeze) and badges
+- [ ] G6 恋日記 `/diary` (note + mood, monthly graph)
+- [ ] G7 PWA manifest + service worker + `/offline`
+- [ ] G2 Auth.js login (LINE, Google, Apple) + history merge + account delete
+- [ ] G3 UGC: `/post`, auto moderation, report button, `/admin` approval, creator dashboard, `/words`
+- [ ] G8 ふたりみくじ (24 h link)
+- [ ] G9 wallpaper editor (5 backgrounds, 3 fonts, colors, iPhone/Android sizes)
+- [ ] G11 seasonal events `/event/[name]`
+
+## Step 3 — Phase 3
+- [ ] A2 次の一歩 cards (random + 他のヒント)
+- [ ] A4 Web Push opt-in (no pushes after 22:00 JST)
+- [ ] A5 print kit `/print` with QR
+- [ ] A6 admin analytics (per-fortune draws, ❤️ rate) + simple A/B
+- [ ] A7 personalization from ❤️ tags
+
+## Step 4 — Content
+- [ ] kaisetsu for every fortune
+- [ ] new fortunes in batches of 50 up to 300 (all `draft: true`)
+
+## Log
+- Step 0/1: lint set up (some a11y rules off as false positives: `prefer-tag-over-role`, `label-has-associated-control` with nested text, `autocomplete-valid` for `nickname`). Fixed refs-in-render in ShareButtons/DrawAnimation, removed unused imports. typecheck OK, lint 0, unit 33/33, E2E 2/2.

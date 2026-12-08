@@ -110,7 +110,9 @@ function ImagePreview({
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
   const [canShare, setCanShare] = useState(false);
 
   useEffect(() => {
@@ -137,6 +139,8 @@ function ImagePreview({
   }
 
   return (
+    // Backdrop click closes; keyboard users close with Escape (window listener above)
+    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
     <div
       role="dialog"
       aria-modal="true"
