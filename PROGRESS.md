@@ -31,7 +31,7 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 - [x] 6. /signs 脈ありサイン check (no server)
 - [x] 7. 大凶 care + おまもりの言葉
 - [x] 8. 300+ fortunes, balanced, each with 解説 + 次の一歩, data test
-- [ ] 9. /words 恋の言葉辞典
+- [x] 9. /words 恋の言葉辞典
 - [ ] 10. /about-mikuji trust page
 - [ ] 11. Japanese 404 + error pages
 - [ ] 12. Nav, privacy policy, terms updated for new features
@@ -102,3 +102,5 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
   Tested: unit 80/80 (12 unique words, stable per slug, all used), E2E 23/23 (new e2e/daikyo-care.spec.ts draws as new devices until a 大凶 appears, checks note + words, same words after reload, nothing on 大吉). Browser: 大凶 result 375px light + 1280px dark, no console errors.
 - Step 8 fortunes 44 -> 305 (all original, all `draft: true` until a native check): every one of the 17 love statuses has 8 大吉 + 7 大凶; for everyone: 21 大吉, 17 大凶, 12 大大吉. Every fortune has 3 lines (max 12 chars), 解説 (2–3 sentences), new field `next_step` 次の一歩 (shown as its own card on the result page, above ラッキーアクション), action_tip, lucky color/time. The first 44 got 次の一歩 too (rewritten where it repeated the lucky action).
   Tested: unit 84/84 (new lib/fortunes.test.ts: ≥300, every field, no duplicate ids / words / 解説 / 次の一歩, balance per status and for everyone, all 4 status groups; draw tests now built from the data instead of fixed ids), E2E 23/23 (daikyo-care also checks 解説 + 次の一歩). Playwright expect timeout raised to 10 s (one flaky collection run under load). Browser: result 375px light (次の一歩 card), 図鑑 1280px dark shows 1/305, no console errors.
+- Step 9 /words 恋の言葉辞典: 33 original entries in 4 categories (気持ち / 恋の状況 / 連絡・SNS / おみくじ・暦), each with 読み, meaning and a small 「ヒント」, some link to /draw, /signs, /aisho, /calendar, /about-mikuji. Search box (ひらがな/カタカナ both match, also searches meanings), category buttons (aria-pressed), word count, each word has its own #id anchor. Static data in lib/words.ts, no server.
+  Tested: unit 86/86 (ids/words unique, fields, every category used, links are internal), E2E 24/24 (new e2e/words.spec.ts: search カタカナ->ひらがな, category filter, empty result text, anchor). Browser: 375px light (no horizontal scroll) + 1280px dark (#taian), no console errors.
