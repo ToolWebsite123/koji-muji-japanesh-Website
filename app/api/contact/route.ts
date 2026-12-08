@@ -1,0 +1,61 @@
+// POST /api/contact — saves an お問い合わせ message in D1 (PRD F8).
+// The operator reads messages with a D1 query (see README / F8 notes).
+
+import * as z from "zod/mini";
+import { CONTACT_KINDS, CONTACT_LIMITS, isEmail } from "@/lib/contact";
+import { getDb } from "@/lib/db";
+
+const L = CONTACT_LIMITS;
+
+const ContactInput = z.object({
+  kind: z.enum(CONTACT_KINDS.map((k) => k.id) as [string, ...string[]]),
+  name: z.string().check(z.maxLength(L.name)),
+  email: z.string().check(z.maxLength(L.email)),
+  message: z.string().check(z.maxLength(L.messageMax + 200)),
+  agree: z.literal(true),
+  website: z.optional(z.string()), // honeypot: hidden from people, bots fill it in
+});
+
+export type ContactResponse = { ok: true } | { ok: false; error: "bad_request" | "server" };
+
+function json(body: ContactResponse, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+}
+
+export async function POST(request: Request): Promise<Response> {
+  let raw: unknown;
+  try {
+    raw = await request.json();
+  } catch {
+    return json({ ok: false, error: "bad_request" }, 400);
+  }
+  const parsed = ContactInput.safeParse(raw);
+  if (!parsed.success) return json({ ok: false, error: "bad_request" }, 400);
+  const d = parsed.data;
+
+  // Bot filled the hidden field: answer "ok" but keep nothing
+  if (d.website) return json({ ok: true });
+
+  const name = d.name.trim();
+  const email = d.email.trim();
+  const message = d.message.trim();
+  if ([...message].length < L.messageMin || [...message].length > L.messageMax) {
+    return json({ ok: false, error: "bad_request" }, 400);
+  }
+  if (email && !isEmail(email)) return json({ ok: false, error: "bad_request" }, 400);
+
+  try {
+    const db = await getDb();
+    await db
+      .prepare("INSERT INTO contacts (kind, name, email, message, created_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(d.kind, name, email, message, Date.now())
+      .run();
+    return json({ ok: true });
+  } catch (err) {
+    console.error("contact failed", err);
+    return json({ ok: false, error: "server" }, 500);
+  }
+}

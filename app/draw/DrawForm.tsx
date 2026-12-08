@@ -1,0 +1,279 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import type { DrawResponse } from "@/app/api/draw/route";
+import ChoiceGroup from "@/components/ChoiceGroup";
+import DrawAnimation from "@/components/DrawAnimation";
+import { loadSettings, saveSettings, systemPrefersReducedMotion } from "@/lib/settings";
+import { checkNickname, NICKNAME_ERROR_TEXT } from "@/lib/ng-words";
+import {
+  charCount,
+  DEFAULT_PROFILE,
+  GENDERS,
+  HONORIFICS,
+  LIFE_STAGES,
+  LOVE_STATUSES,
+  NICKNAME_MAX,
+  normalizeProfile,
+  RELATIONS,
+  type Profile,
+} from "@/lib/profile";
+
+const STORAGE_KEY = "koikoto:profile:v1";
+
+// Ask the server for today's fortune (runs while the box is shaking)
+async function requestDraw(profile: Profile): Promise<DrawResponse> {
+  try {
+    const res = await fetch("/api/draw", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(profile),
+    });
+    return (await res.json()) as DrawResponse;
+  } catch {
+    return { ok: false, error: "server" };
+  }
+}
+
+// Saved answers live only in this browser (PRD F2: remember previous answers)
+function loadProfile(): Profile | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? normalizeProfile(JSON.parse(raw)) : null;
+  } catch {
+    return null; // private mode / storage blocked: just start fresh
+  }
+}
+
+function saveProfile(p: Profile) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
+  } catch {
+    // ignore: the form still works without saving
+  }
+}
+
+export default function DrawForm() {
+  const [profile, setProfile] = useState<Profile>(DEFAULT_PROFILE);
+  const [nicknameTouched, setNicknameTouched] = useState(false);
+  const [phase, setPhase] = useState<"form" | "drawing" | "error">("form");
+  const router = useRouter();
+  // Animation setting (PRD F3): user's choice, or forced off by the phone's "reduce motion"
+  const [motionOff, setMotionOff] = useState(false);
+  const [systemReduced, setSystemReduced] = useState(false);
+
+  // Restore previous answers and settings after the page loads
+  useEffect(() => {
+    const stored = loadProfile();
+    if (stored) setProfile(stored);
+    setMotionOff(loadSettings().motionOff);
+    setSystemReduced(systemPrefersReducedMotion());
+  }, []);
+
+  const set = <K extends keyof Profile>(key: K, value: Profile[K]) => {
+    setPhase("form");
+    setProfile((p) => ({ ...p, [key]: value }));
+  };
+
+  function toggleMotion(off: boolean) {
+    setMotionOff(off);
+    saveSettings({ motionOff: off });
+  }
+
+  const drawRequest = useRef<Promise<DrawResponse> | null>(null);
+  const [serverNicknameError, setServerNicknameError] = useState(false);
+
+  // Animation finished: wait for the server answer (usually already here)
+  const handleAnimationDone = useCallback(async () => {
+    const r = drawRequest.current ? await drawRequest.current : null;
+    drawRequest.current = null;
+    if (r && !r.ok && r.error === "nickname") {
+      setServerNicknameError(true);
+      setPhase("form");
+      document.getElementById("nickname")?.focus();
+      return;
+    }
+    if (r && r.ok) {
+      // Keep the overlay on screen while the result page loads (F5)
+      router.push(`/result/${r.slug}`);
+      return;
+    }
+    setPhase("error");
+  }, [router]);
+
+  const nicknameError = checkNickname(profile.nickname);
+  const showNicknameError = nicknameError !== null && (nicknameTouched || charCount(profile.nickname) > NICKNAME_MAX);
+
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setNicknameTouched(true);
+    if (nicknameError) {
+      document.getElementById("nickname")?.focus();
+      return;
+    }
+    const clean = normalizeProfile(profile);
+    saveProfile(clean);
+    setServerNicknameError(false);
+    drawRequest.current = requestDraw(clean);
+    setPhase("drawing");
+  }
+
+  return (
+    <>
+    {phase === "drawing" && (
+      <DrawAnimation motionOff={motionOff || systemReduced} onDone={handleAnimationDone} />
+    )}
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-7">
+      {/* Nickname */}
+      <div className="flex flex-col gap-2">
+        <label htmlFor="nickname" className="font-bold">
+          ニックネーム
+          <span className="ml-2 text-xs font-normal text-muted">空らんなら「ひみつ」</span>
+        </label>
+        <input
+          id="nickname"
+          name="nickname"
+          type="text"
+          inputMode="text"
+          autoComplete="off"
+          enterKeyHint="done"
+          value={profile.nickname}
+          onChange={(e) => set("nickname", e.target.value)}
+          onBlur={() => setNicknameTouched(true)}
+          aria-invalid={showNicknameError}
+          aria-describedby="nickname-help nickname-error"
+          placeholder="例：ゆい"
+          className={`tap rounded-card-sm border bg-surface px-4 py-3 text-base text-ink placeholder:text-muted ${
+            showNicknameError ? "border-primary-dark" : "border-line"
+          }`}
+        />
+        <div className="flex justify-between gap-2 text-xs">
+          <p id="nickname-help" className="text-muted">
+            本名ではなく、ニックネームで入力してね。
+          </p>
+          <p className={charCount(profile.nickname) > NICKNAME_MAX ? "text-primary-dark" : "text-muted"}>
+            {charCount(profile.nickname)}/{NICKNAME_MAX}
+          </p>
+        </div>
+        <p id="nickname-error" role="alert" className="min-h-5 text-sm font-medium text-primary-dark">
+          {showNicknameError && nicknameError
+            ? NICKNAME_ERROR_TEXT[nicknameError]
+            : serverNicknameError
+              ? NICKNAME_ERROR_TEXT.ng_word
+              : ""}
+        </p>
+      </div>
+
+      <ChoiceGroup
+        name="honorific"
+        legend="呼ばれかた"
+        hint="ニックネームのあとにつける敬称"
+        options={HONORIFICS}
+        value={profile.honorific}
+        onChange={(v) => set("honorific", v)}
+      />
+
+      <ChoiceGroup
+        name="gender"
+        legend="あなたの性別"
+        options={GENDERS}
+        value={profile.gender}
+        onChange={(v) => set("gender", v)}
+        columns={2}
+      />
+
+      <ChoiceGroup
+        name="targetGender"
+        legend="気になる人の性別"
+        options={GENDERS}
+        value={profile.targetGender}
+        onChange={(v) => set("targetGender", v)}
+        columns={2}
+      />
+
+      <ChoiceGroup
+        name="lifeStage"
+        legend="あなたについて"
+        options={LIFE_STAGES}
+        value={profile.lifeStage}
+        onChange={(v) => set("lifeStage", v)}
+      />
+
+      <ChoiceGroup
+        name="relation"
+        legend="相手との関係"
+        options={RELATIONS}
+        value={profile.relation}
+        onChange={(v) => set("relation", v)}
+        columns={2}
+      />
+
+      <ChoiceGroup
+        name="status"
+        legend="いまの恋の状況"
+        options={LOVE_STATUSES}
+        value={profile.status}
+        onChange={(v) => set("status", v)}
+        columns={2}
+      />
+
+      {/* Blur mode: hides nickname and status on the result screen (F5) */}
+      <div className="rounded-card border border-line bg-soft p-4">
+        <label htmlFor="blur" className="tap flex cursor-pointer items-start gap-3">
+          <input
+            id="blur"
+            type="checkbox"
+            checked={profile.blur}
+            onChange={(e) => set("blur", e.target.checked)}
+            className="mt-1 h-5 w-5 shrink-0 accent-primary"
+          />
+          <span>
+            <span className="block font-bold">ぼかしモード</span>
+            <span className="block text-sm text-muted">
+              結果画面でニックネームと恋の状況をぼかします。スクショを人に見られても安心。
+            </span>
+          </span>
+        </label>
+      </div>
+
+      {/* Animation off (PRD F3). Locked on when the phone asks for less motion. */}
+      <div className="-mt-4 rounded-card border border-line bg-surface p-4">
+        <label htmlFor="motion-off" className="tap flex cursor-pointer items-start gap-3">
+          <input
+            id="motion-off"
+            type="checkbox"
+            checked={motionOff || systemReduced}
+            disabled={systemReduced}
+            onChange={(e) => toggleMotion(e.target.checked)}
+            className="mt-1 h-5 w-5 shrink-0 accent-primary"
+          />
+          <span>
+            <span className="block font-bold">演出をオフにする</span>
+            <span className="block text-sm text-muted">
+              {systemReduced
+                ? "端末の「動きを減らす」設定がオンのため、演出はオフになっています。"
+                : "みくじ箱のアニメーションと振動をオフにします。"}
+            </span>
+          </span>
+        </label>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <button
+          type="submit"
+          className="tap w-full rounded-full bg-primary px-6 py-4 text-lg font-bold text-white shadow-sm transition-colors hover:bg-primary-dark"
+        >
+          この内容でみくじをひく
+        </button>
+        <p className="text-center text-xs text-muted">
+          入力した内容はこの端末にだけ保存され、次回も使えます。
+        </p>
+        <p role="status" className="min-h-5 text-center text-sm text-primary-dark">
+          {phase === "error" ? "うまくひけませんでした。時間をおいてもう一度お試しください。" : ""}
+        </p>
+      </div>
+    </form>
+    </>
+  );
+}

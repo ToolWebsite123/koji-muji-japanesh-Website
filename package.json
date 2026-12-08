@@ -1,0 +1,47 @@
+{
+	"name": "koikoto-mikuji",
+	"version": "0.1.0",
+	"private": true,
+	"packageManager": "npm",
+	"dependencies": {
+		"@vinext/cloudflare": "1.5.0",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"react-server-dom-webpack": "19.3.1",
+		"vinext": "1.4.7",
+		"zod": "4.6.7"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "2.0.0-rc.10",
+		"@fontsource/shippori-mincho": "5.3.1",
+		"@fontsource/zen-maru-gothic": "5.3.2",
+		"@resvg/resvg-wasm": "2.4.1",
+		"@tailwindcss/postcss": "4.3.5",
+		"@types/node": "26.6.11",
+		"@types/react": "19.3.3",
+		"@types/react-dom": "19.3.0",
+		"@vitejs/plugin-react": "6.3.1",
+		"@vitejs/plugin-rsc": "0.5.41",
+		"cf": "1.0.0-rc.8",
+		"satori": "0.33.5",
+		"tailwindcss": "4.3.5",
+		"typescript": "7.0.2",
+		"vite": "8.3.0",
+		"vitest": "5.1.2"
+	},
+	"type": "module",
+	"scripts": {
+		"fonts": "node scripts/copy-fonts.mjs",
+		"og": "node scripts/gen-og.mjs",
+		"contacts": "node scripts/contacts-local.mjs",
+		"test": "vitest run",
+		"predev": "npm run fonts && npm run og",
+		"dev": "vite dev",
+		"prebuild": "npm run fonts && npm run og",
+		"build": "vite build",
+		"start": "vite preview",
+		"deploy": "vinext-cloudflare deploy",
+		"preview": "npm run build && npm run start --",
+		"cf-typegen": "cf workers types"
+	}
+}

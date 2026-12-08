@@ -1,0 +1,243 @@
+// Builds the 1200×630 OGP images (the picture shown when a result link is
+// shared on LINE / X) for every fortune, at build time.
+//
+// Why at build time: drawing an image with Japanese fonts takes 30–100 ms of
+// CPU, but the Cloudflare free plan allows 10 ms per request. Static PNGs cost
+// the Worker nothing. Nicknames are never on these images (privacy).
+//
+// Output:
+//   public/og/<fortune id>-<hash>.png   (gitignored, rebuilt when text changes)
+//   public/og/default-<hash>.png        (brand image, fallback)
+//   lib/og-manifest.ts                  (id → image path, used by the result page)
+//
+// Runs automatically before `npm run dev` and `npm run build` (see package.json).
+
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { initWasm, Resvg } from "@resvg/resvg-wasm";
+import satori from "satori";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const outDir = join(root, "public", "og");
+const require = createRequire(import.meta.url);
+
+// Bump when the design below changes, so every image is redrawn
+const DESIGN_VERSION = "4";
+
+// PRD Section 11 design tokens
+const C = {
+  bg: "#FFF8F5",
+  ink: "#2B1630",
+  primary: "#D6305A",
+  primaryDark: "#A91F44",
+  soft: "#FDE6EC",
+  gold: "#E2B86B",
+  muted2: "#7A4B5C",
+  line: "#F1D3DA",
+  surface: "#FFFFFF",
+};
+
+const KIKKYO = {
+  daidaikichi: { label: "大大吉", bg: C.gold, fg: C.ink },
+  daikichi: { label: "大吉", bg: C.primary, fg: "#FFFFFF" },
+  daikyo: { label: "大凶", bg: C.ink, fg: "#FFFFFF" },
+};
+
+const BRAND = "恋ことみくじ";
+const HASHTAG = "#恋ことみくじ";
+const TAGLINE = ["恋みくじで、", "いまの恋にやさしい一言を"];
+
+// ---------- fonts ----------
+// @fontsource splits each font into ~120 pieces by character range.
+// Load only the .woff pieces that contain characters we actually draw.
+// Satori only falls back between fonts with different names, so every piece
+// gets its own name ("Shippori Mincho 800 3") and elements list them all.
+
+const families = new Map(); // "Shippori Mincho|800" → "name1, name2, …"
+
+// Style for text in one family + weight
+function font(family, weight) {
+  return { fontFamily: families.get(`${family}|${weight}`), fontWeight: weight };
+}
+
+function loadFont(pkg, family, weight, text) {
+  const pkgDir = join(root, "node_modules", "@fontsource", pkg);
+  const css = readFileSync(join(pkgDir, `${weight}.css`), "utf8");
+  const codepoints = new Set([...text].map((ch) => ch.codePointAt(0)));
+  const fonts = [];
+  for (const block of css.split("@font-face").slice(1)) {
+    const file = block.match(/url\(\.\/files\/([^)]+\.woff)\) format\('woff'\)/)?.[1];
+    const range = block.match(/unicode-range:\s*([^;]+);/)?.[1];
+    if (!file || !range) continue;
+    const covers = range.split(",").some((part) => {
+      const [a, b] = part.trim().replace("U+", "").split("-");
+      const lo = parseInt(a, 16);
+      const hi = b ? parseInt(b, 16) : lo;
+      for (const cp of codepoints) if (cp >= lo && cp <= hi) return true;
+      return false;
+    });
+    if (!covers) continue;
+    const name = `${family} ${weight} ${fonts.length}`;
+    fonts.push({ name, weight, style: "normal", data: readFileSync(join(pkgDir, "files", file)) });
+  }
+  families.set(`${family}|${weight}`, fonts.map((f) => f.name).join(", "));
+  return fonts;
+}
+
+// ---------- tiny element helper (satori takes React-like objects) ----------
+
+function h(type, style, ...children) {
+  const flat = children.flat().filter((c) => c !== null && c !== undefined && c !== false);
+  return { type, props: { style: { display: "flex", ...style }, children: flat.length === 1 ? flat[0] : flat } };
+}
+
+// Card frame shared by every image
+function frame(...content) {
+  return h(
+    "div",
+    { width: "100%", height: "100%", backgroundColor: C.bg, padding: 36 },
+    h(
+      "div",
+      {
+        flex: 1,
+        flexDirection: "column",
+        backgroundColor: C.surface,
+        border: `3px solid ${C.line}`,
+        borderRadius: 32,
+      },
+      // No overflow:hidden here: resvg drops text inside rounded clip masks
+      h("div", { height: 12, backgroundColor: C.primary, borderRadius: "29px 29px 0 0" }),
+      h(
+        "div",
+        { flex: 1, flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "8px 48px" },
+        ...content,
+      ),
+      h(
+        "div",
+        {
+          justifyContent: "space-between",
+          alignItems: "center",
+          padding: "18px 44px",
+          backgroundColor: C.soft,
+          borderRadius: "0 0 29px 29px",
+        },
+        h("div", { ...font("Shippori Mincho", 800), fontSize: 34, color: C.primaryDark }, BRAND),
+        h("div", { ...font("Zen Maru Gothic", 700), fontSize: 28, color: C.primaryDark }, HASHTAG),
+      ),
+    ),
+  );
+}
+
+function fortuneImage(f) {
+  const k = KIKKYO[f.kikkyo];
+  return frame(
+    h("div", { ...font("Zen Maru Gothic", 700), fontSize: 26, color: C.muted2 }, "今日の恋みくじ"),
+    h(
+      "div",
+      {
+        marginTop: 14,
+        padding: "6px 40px 6px 48px", // letterSpacing adds space after the last character
+        borderRadius: 999,
+        backgroundColor: k.bg,
+        color: k.fg,
+        ...font("Shippori Mincho", 800),
+        fontSize: 64,
+        letterSpacing: 8,
+      },
+      k.label,
+    ),
+    h(
+      "div",
+      { flexDirection: "column", alignItems: "center", marginTop: 26 },
+      f.text.map((line) =>
+        h("div", { ...font("Shippori Mincho", 600), fontSize: 46, color: C.ink, lineHeight: 1.55 }, line),
+      ),
+    ),
+  );
+}
+
+function defaultImage() {
+  return frame(
+    h(
+      "div",
+      { ...font("Shippori Mincho", 800), fontSize: 92, color: C.primary, letterSpacing: 6 },
+      BRAND,
+    ),
+    h(
+      "div",
+      { flexDirection: "column", alignItems: "center", marginTop: 28 },
+      TAGLINE.map((line) =>
+        h("div", { ...font("Shippori Mincho", 600), fontSize: 44, color: C.ink, lineHeight: 1.5 }, line),
+      ),
+    ),
+  );
+}
+
+// ---------- main ----------
+
+const fortunes = JSON.parse(readFileSync(join(root, "data", "fortunes.json"), "utf8"));
+
+const jobs = [
+  { id: "default", key: TAGLINE.join(""), make: defaultImage },
+  ...fortunes.map((f) => ({ id: f.id, key: `${f.kikkyo}|${f.text.join("|")}`, make: () => fortuneImage(f) })),
+];
+
+const hash = (s) => createHash("sha1").update(`${DESIGN_VERSION}|${s}`).digest("hex").slice(0, 8);
+for (const job of jobs) job.file = `${job.id}-${hash(job.key)}.png`;
+
+mkdirSync(outDir, { recursive: true });
+const todo = jobs.filter((j) => !existsSync(join(outDir, j.file)));
+
+if (todo.length > 0) {
+  // Every character drawn on any image
+  const allText =
+    BRAND + HASHTAG + "今日の恋みくじ" + TAGLINE.join("") +
+    Object.values(KIKKYO).map((k) => k.label).join("") +
+    fortunes.map((f) => f.text.join("")).join("");
+
+  const fonts = [
+    ...loadFont("shippori-mincho", "Shippori Mincho", 600, allText),
+    ...loadFont("shippori-mincho", "Shippori Mincho", 800, allText),
+    ...loadFont("zen-maru-gothic", "Zen Maru Gothic", 700, allText),
+  ];
+
+  await initWasm(readFileSync(require.resolve("@resvg/resvg-wasm/index_bg.wasm")));
+
+  for (const job of todo) {
+    const svg = await satori(job.make(), { width: 1200, height: 630, fonts });
+    const png = new Resvg(svg, { fitTo: { mode: "width", value: 1200 } }).render().asPng();
+    writeFileSync(join(outDir, job.file), png);
+  }
+}
+
+// Remove images of fortunes that changed or were deleted
+const keep = new Set(jobs.map((j) => j.file));
+let removed = 0;
+for (const name of readdirSync(outDir)) {
+  if (!keep.has(name)) {
+    rmSync(join(outDir, name));
+    removed++;
+  }
+}
+
+// Map for the result page
+const entries = jobs
+  .filter((j) => j.id !== "default")
+  .map((j) => `  ${j.id}: "/og/${j.file}",`)
+  .join("\n");
+const manifest = `// GENERATED by scripts/gen-og.mjs — do not edit.
+// Fortune id → OGP image path (1200×630, in public/og/).
+
+export const OG_DEFAULT = "/og/${jobs[0].file}";
+
+export const OG_IMAGES: Record<string, string> = {
+${entries}
+};
+`;
+const manifestPath = join(root, "lib", "og-manifest.ts");
+if (!existsSync(manifestPath) || readFileSync(manifestPath, "utf8") !== manifest) writeFileSync(manifestPath, manifest);
+
+console.log(`og: ${todo.length} drawn, ${jobs.length - todo.length} unchanged, ${removed} removed`);

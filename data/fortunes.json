@@ -1,0 +1,65 @@
+[
+  { "id": "f001", "kikkyo": "daikichi", "text": ["目が合う回数は", "偶然だけじゃない", "今日は笑顔でいて"], "action_tip": "自分から「おはよう」と言ってみる", "lucky_color": "さくら色", "lucky_time": "8時台", "tags": { "status": ["kataomoi"] }, "author": "admin", "draft": true },
+  { "id": "f002", "kikkyo": "daikyo", "text": ["見ているだけの恋は", "今日でおしまい", "一歩だけ近づこう"], "action_tip": "相手の好きなものをひとつ調べてみる", "lucky_color": "ネイビー", "lucky_time": "17時台", "tags": { "status": ["kataomoi"] }, "author": "admin", "draft": true },
+
+  { "id": "f003", "kikkyo": "daikichi", "text": ["気になる気持ちは", "恋のはじまりの音", "大切に育てて"], "action_tip": "相手の名前を呼んで話しかけてみる", "lucky_color": "コーラルピンク", "lucky_time": "12時台", "tags": { "status": ["kininaru"] }, "author": "admin", "draft": true },
+  { "id": "f004", "kikkyo": "daikyo", "text": ["様子見ばかりだと", "チャンスは素通り", "今日は一言だけ"], "action_tip": "話せそうな話題をひとつメモしておく", "lucky_color": "ミントグリーン", "lucky_time": "15時台", "tags": { "status": ["kininaru"] }, "author": "admin", "draft": true },
+
+  { "id": "f005", "kikkyo": "daikichi", "text": ["その予感は", "たぶん当たってる", "やさしさを返そう"], "action_tip": "もらった言葉に「うれしかった」と伝える", "lucky_color": "レモンイエロー", "lucky_time": "19時台", "tags": { "status": ["ryouomoi-kamo"] }, "author": "admin", "draft": true },
+  { "id": "f006", "kikkyo": "daikyo", "text": ["確かめたい気持ちが", "空回りしそう", "今日は焦らずに"], "action_tip": "相手の話を最後まで聞いてみる", "lucky_color": "ミルクティー色", "lucky_time": "21時台", "tags": { "status": ["ryouomoi-kamo"] }, "author": "admin", "draft": true },
+
+  { "id": "f007", "kikkyo": "daikichi", "text": ["伝えたい言葉は", "もう胸の中にある", "あとは信じるだけ"], "action_tip": "伝えたいことを一行だけ書き出してみる", "lucky_color": "ボルドー", "lucky_time": "17時台", "tags": { "status": ["kokuhaku-mayoi"] }, "author": "admin", "draft": true },
+  { "id": "f008", "kikkyo": "daikyo", "text": ["勢いだけでは", "想いが届きにくい", "今日は準備の日"], "action_tip": "ふたりで話せるタイミングを考えておく", "lucky_color": "空色", "lucky_time": "7時台", "tags": { "status": ["kokuhaku-mayoi"] }, "author": "admin", "draft": true },
+
+  { "id": "f009", "kikkyo": "daikichi", "text": ["待つ時間は", "相手が真剣な証", "深呼吸してね"], "action_tip": "好きな音楽を聴いてゆっくり過ごす", "lucky_color": "ラベンダー", "lucky_time": "22時台", "tags": { "status": ["kokuhaku-henji"] }, "author": "admin", "draft": true },
+  { "id": "f010", "kikkyo": "daikyo", "text": ["答えをせかすと", "心が遠のくかも", "今日は自分を大切に"], "action_tip": "返事のことを考えない時間を30分つくる", "lucky_color": "白", "lucky_time": "15時台", "tags": { "status": ["kokuhaku-henji"] }, "author": "admin", "draft": true },
+
+  { "id": "f011", "kikkyo": "daikichi", "text": ["スマホを置いたとき", "うれしい通知が", "届くかもしれない"], "action_tip": "通知をオフにして好きなことに集中する", "lucky_color": "空色", "lucky_time": "19時台", "tags": { "status": ["henshin-machi"] }, "author": "admin", "draft": true },
+  { "id": "f012", "kikkyo": "daikyo", "text": ["何度も見返すほど", "不安はふくらむ", "画面から離れよう"], "action_tip": "少し散歩をして外の空気を吸う", "lucky_color": "ミントグリーン", "lucky_time": "12時台", "tags": { "status": ["henshin-machi"] }, "author": "admin", "draft": true },
+
+  { "id": "f013", "kikkyo": "daikichi", "text": ["読んでくれたなら", "言葉は届いてる", "次は軽い話題で"], "action_tip": "次は質問ではなく、スタンプひとつで送ってみる", "lucky_color": "レモンイエロー", "lucky_time": "21時台", "tags": { "status": ["kidoku-through"] }, "author": "admin", "draft": true },
+  { "id": "f014", "kikkyo": "daikyo", "text": ["追いかけるほど", "相手は身がまえる", "今日は送らない日"], "action_tip": "送りたい言葉はメモに書いてとっておく", "lucky_color": "ネイビー", "lucky_time": "8時台", "tags": { "status": ["kidoku-through"] }, "author": "admin", "draft": true },
+
+  { "id": "f015", "kikkyo": "daikichi", "text": ["忙しいだけかも", "悪い想像は", "いったんお休み"], "action_tip": "好きなおやつを食べてひと息つく", "lucky_color": "コーラルピンク", "lucky_time": "15時台", "tags": { "status": ["midoku-through"] }, "author": "admin", "draft": true },
+  { "id": "f016", "kikkyo": "daikyo", "text": ["返事の数で", "あなたの価値は", "決まらないよ"], "action_tip": "友だちと楽しい話をする", "lucky_color": "ミルクティー色", "lucky_time": "19時台", "tags": { "status": ["midoku-through"] }, "author": "admin", "draft": true },
+
+  { "id": "f017", "kikkyo": "daikichi", "text": ["ぎこちなさも", "ふたりの思い出に", "今を楽しんで"], "action_tip": "今日あったことをひとつ話してみる", "lucky_color": "さくら色", "lucky_time": "19時台", "tags": { "status": ["tsukiai-hajime"] }, "author": "admin", "draft": true },
+  { "id": "f018", "kikkyo": "daikyo", "text": ["完璧でいようと", "がんばりすぎてない？", "素のままで大丈夫"], "action_tip": "「ありがとう」をいつもより一回多く伝える", "lucky_color": "白", "lucky_time": "7時台", "tags": { "status": ["tsukiai-hajime"] }, "author": "admin", "draft": true },
+
+  { "id": "f019", "kikkyo": "daikichi", "text": ["いつもの笑顔が", "一番のお守り", "感謝を言葉に"], "action_tip": "相手のいいところをひとつ伝える", "lucky_color": "レモンイエロー", "lucky_time": "22時台", "tags": { "status": ["koukaichu"] }, "author": "admin", "draft": true },
+  { "id": "f020", "kikkyo": "daikyo", "text": ["慣れは油断の", "入り口になりやすい", "小さな気づかいを"], "action_tip": "次に会う約束を自分から提案する", "lucky_color": "ボルドー", "lucky_time": "12時台", "tags": { "status": ["koukaichu"] }, "author": "admin", "draft": true },
+
+  { "id": "f021", "kikkyo": "daikichi", "text": ["新しいことを", "ふたりで始めると", "ときめきが戻る"], "action_tip": "行ったことのないお店を一緒に調べる", "lucky_color": "ミントグリーン", "lucky_time": "17時台", "tags": { "status": ["kentaiki"] }, "author": "admin", "draft": true },
+  { "id": "f022", "kikkyo": "daikyo", "text": ["退屈のせいに", "する前に", "自分を楽しませて"], "action_tip": "ひとりで夢中になれることを探す", "lucky_color": "ラベンダー", "lucky_time": "21時台", "tags": { "status": ["kentaiki"] }, "author": "admin", "draft": true },
+
+  { "id": "f023", "kikkyo": "daikichi", "text": ["仲直りの言葉は", "短いほど伝わる", "「ごめんね」から"], "action_tip": "素直な一言を先に伝えてみる", "lucky_color": "白", "lucky_time": "19時台", "tags": { "status": ["kenka"] }, "author": "admin", "draft": true },
+  { "id": "f024", "kikkyo": "daikyo", "text": ["正しさを競うと", "心は離れていく", "今日は一晩おこう"], "action_tip": "気持ちが落ち着くまで返信を急がない", "lucky_color": "空色", "lucky_time": "8時台", "tags": { "status": ["kenka"] }, "author": "admin", "draft": true },
+
+  { "id": "f025", "kikkyo": "daikichi", "text": ["離れているから", "言葉が宝物になる", "今夜は長めに話そう"], "action_tip": "次に会う日をカレンダーに書いて楽しみにする", "lucky_color": "ネイビー", "lucky_time": "22時台", "tags": { "status": ["enkyori"] }, "author": "admin", "draft": true },
+  { "id": "f026", "kikkyo": "daikyo", "text": ["会えない寂しさを", "ぶつけないで", "声で笑い合おう"], "action_tip": "相手の今日一日をたずねてみる", "lucky_color": "コーラルピンク", "lucky_time": "21時台", "tags": { "status": ["enkyori"] }, "author": "admin", "draft": true },
+
+  { "id": "f027", "kikkyo": "daikichi", "text": ["泣いた分だけ", "あなたはやさしくなる", "明日は少し軽い"], "action_tip": "早めに寝て、心と体を休める", "lucky_color": "ラベンダー", "lucky_time": "22時台", "tags": { "status": ["shitsuren"] }, "author": "admin", "draft": true },
+  { "id": "f028", "kikkyo": "daikyo", "text": ["思い出を", "何度もなぞるのは", "今日でひと休み"], "action_tip": "写真を見返す時間を少しだけ減らす", "lucky_color": "ミルクティー色", "lucky_time": "15時台", "tags": { "status": ["shitsuren"] }, "author": "admin", "draft": true },
+
+  { "id": "f029", "kikkyo": "daikichi", "text": ["離れていた時間が", "ふたりを大人にした", "自然体でいこう"], "action_tip": "共通の友だちとの会話を楽しむ", "lucky_color": "さくら色", "lucky_time": "17時台", "tags": { "status": ["fukuen"] }, "author": "admin", "draft": true },
+  { "id": "f030", "kikkyo": "daikyo", "text": ["戻ることだけが", "答えじゃない", "まず自分を磨こう"], "action_tip": "新しい趣味をひとつ始めてみる", "lucky_color": "ボルドー", "lucky_time": "7時台", "tags": { "status": ["fukuen"] }, "author": "admin", "draft": true },
+
+  { "id": "f031", "kikkyo": "daikichi", "text": ["忘れなくていい", "大切な記憶として", "しまっておこう"], "action_tip": "今の自分が好きなものを三つ書き出す", "lucky_color": "空色", "lucky_time": "21時台", "tags": { "status": ["wasurerarenai"] }, "author": "admin", "draft": true },
+  { "id": "f032", "kikkyo": "daikyo", "text": ["過去を見つめる目を", "ほんの少しだけ", "前に向けてみて"], "action_tip": "行ったことのない場所に出かけてみる", "lucky_color": "レモンイエロー", "lucky_time": "12時台", "tags": { "status": ["wasurerarenai"] }, "author": "admin", "draft": true },
+
+  { "id": "f033", "kikkyo": "daikichi", "text": ["出会いは", "いつもの道の先で", "待っているかも"], "action_tip": "いつもと違う道を歩いてみる", "lucky_color": "ミントグリーン", "lucky_time": "8時台", "tags": { "status": ["deai"] }, "author": "admin", "draft": true },
+  { "id": "f034", "kikkyo": "daikyo", "text": ["待っているだけでは", "扉は開かない", "自分から笑顔を"], "action_tip": "新しい集まりにひとつ参加してみる", "lucky_color": "コーラルピンク", "lucky_time": "19時台", "tags": { "status": ["deai"] }, "author": "admin", "draft": true },
+
+  { "id": "f035", "kikkyo": "daikichi", "text": ["焦らなくていい", "あなたのペースが", "恋を育てていく"], "action_tip": "鏡の前で一回笑ってみる", "lucky_color": "さくら色", "lucky_time": "7時台", "tags": {}, "author": "admin", "draft": true },
+  { "id": "f036", "kikkyo": "daikichi", "text": ["今日のあなたは", "いつもより", "ちょっと輝いてる"], "action_tip": "お気に入りの服を着て出かける", "lucky_color": "レモンイエロー", "lucky_time": "12時台", "tags": {}, "author": "admin", "draft": true },
+  { "id": "f037", "kikkyo": "daikichi", "text": ["小さな勇気が", "大きな一歩に", "変わる日"], "action_tip": "気になる人に明るくあいさつする", "lucky_color": "コーラルピンク", "lucky_time": "17時台", "tags": {}, "author": "admin", "draft": true },
+  { "id": "f038", "kikkyo": "daikyo", "text": ["不安な夜は", "考えすぎのサイン", "早めに眠ろう"], "action_tip": "寝る前はスマホを置いて目を閉じる", "lucky_color": "ネイビー", "lucky_time": "22時台", "tags": {}, "author": "admin", "draft": true },
+  { "id": "f039", "kikkyo": "daikyo", "text": ["誰かと比べるほど", "自分が見えなくなる", "今日は自分に優しく"], "action_tip": "自分をほめる言葉をひとつ書く", "lucky_color": "ラベンダー", "lucky_time": "21時台", "tags": {}, "author": "admin", "draft": true },
+  { "id": "f040", "kikkyo": "daikyo", "text": ["うまくいかない日も", "恋の大事な一ページ", "明日はきっと晴れる"], "action_tip": "温かい飲み物でひと息つく", "lucky_color": "ミルクティー色", "lucky_time": "15時台", "tags": {}, "author": "admin", "draft": true },
+
+  { "id": "f041", "kikkyo": "daikichi", "text": ["冬の街の灯りが", "ふたりの距離を", "近づけてくれる"], "action_tip": "見つけたイルミネーションの写真を撮ってみる", "lucky_color": "白", "lucky_time": "19時台", "tags": {}, "season_start": "12-01", "season_end": "12-25", "author": "admin", "draft": true },
+
+  { "id": "f042", "kikkyo": "daidaikichi", "text": ["今日は特別な日", "あなたの想いに", "追い風が吹く"], "action_tip": "一番伝えたいことを言葉にしてみる", "lucky_color": "さくら色", "lucky_time": "19時台", "tags": {}, "author": "admin", "draft": true },
+  { "id": "f043", "kikkyo": "daidaikichi", "text": ["星が味方する日", "笑顔のあなたに", "幸せが集まる"], "action_tip": "大切な人に「ありがとう」を伝える", "lucky_color": "レモンイエロー", "lucky_time": "8時台", "tags": {}, "author": "admin", "draft": true },
+  { "id": "f044", "kikkyo": "daidaikichi", "text": ["めったに出ない", "最高のしるし", "自分を信じて進もう"], "action_tip": "今日の気持ちを日記に書き残す", "lucky_color": "ボルドー", "lucky_time": "21時台", "tags": {}, "author": "admin", "draft": true }
+]

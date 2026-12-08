@@ -1,0 +1,105 @@
+// Fortune choosing logic (PRD F4). Pure functions: no database, no cookies,
+// so they are easy to unit test (lib/draw.test.ts).
+
+import { isTaian } from "./calendar";
+import type { Fortune } from "./fortunes";
+import type { Kikkyo } from "./kikkyo";
+import type { Profile } from "./profile";
+import { daysBetween } from "./time";
+
+export type RandomFn = () => number; // returns 0 <= n < 1
+
+// --- Rules (decided with the project owner) ---
+export const DAIKICHI_CHANCE_NORMAL = 0.6; // 大吉 60% / 大凶 40%
+export const DAIKICHI_CHANCE_TAIAN = 0.8; // 大安: 大吉 80%
+export const DAIDAIKICHI_CHANCE = 0.02; // 2% per draw, only on special days
+export const DAIDAIKICHI_DAILY_LIMIT = 3; // whole site, per day
+export const REPEAT_DAYS = 30; // same fortune not again within 30 days
+export const RECENT_MAX = 30;
+
+// 元日, バレンタイン, ホワイトデー, 七夕, クリスマス
+export const EVENT_DAYS = ["01-01", "02-14", "03-14", "07-07", "12-24", "12-25"];
+
+export function isEventDay(day: string): boolean {
+  return EVENT_DAYS.includes(day.slice(5));
+}
+
+// 大大吉 can only appear on 大安 or an event day
+export function isSpecialDay(day: string): boolean {
+  return isTaian(day) || isEventDay(day);
+}
+
+// Should we TRY for 大大吉? (The site-wide quota is checked in the database.)
+export function rollDaidaikichi(day: string, random: RandomFn): boolean {
+  return isSpecialDay(day) && random() < DAIDAIKICHI_CHANCE;
+}
+
+export function rollNormalKikkyo(day: string, random: RandomFn): Kikkyo {
+  const chance = isTaian(day) ? DAIKICHI_CHANCE_TAIAN : DAIKICHI_CHANCE_NORMAL;
+  return random() < chance ? "daikichi" : "daikyo";
+}
+
+// Seasonal fortunes only appear between season_start and season_end ("MM-DD")
+export function inSeason(f: Fortune, day: string): boolean {
+  if (!f.season_start || !f.season_end) return true;
+  const md = day.slice(5);
+  return f.season_start <= f.season_end
+    ? md >= f.season_start && md <= f.season_end
+    : md >= f.season_start || md <= f.season_end; // e.g. 12-20 .. 01-07
+}
+
+// A tag list only allows the listed values; "secret" never matches a list
+function tagOk(list: string[] | undefined, value: string): boolean {
+  return !list || list.includes(value);
+}
+
+export function matchesProfile(f: Fortune, p: Profile): boolean {
+  return (
+    tagOk(f.tags.status, p.status) &&
+    tagOk(f.tags.gender, p.gender) &&
+    tagOk(f.tags.targetGender, p.targetGender) &&
+    tagOk(f.tags.lifeStage, p.lifeStage)
+  );
+}
+
+export type SelectInput = {
+  fortunes: Fortune[];
+  profile: Profile;
+  day: string;
+  kikkyo: Kikkyo;
+  recentIds: string[];
+  random: RandomFn;
+};
+
+// Tags filter -> remove recently seen -> random pick.
+// Falls back step by step so a fortune is always found.
+export function selectFortune({ fortunes, profile, day, kikkyo, recentIds, random }: SelectInput): Fortune | null {
+  const sameKind = fortunes.filter((f) => f.kikkyo === kikkyo && inSeason(f, day));
+  let pool = sameKind.filter((f) => matchesProfile(f, profile));
+  if (pool.length === 0) pool = sameKind.filter((f) => Object.keys(f.tags).length === 0);
+  if (pool.length === 0) pool = sameKind;
+
+  const fresh = pool.filter((f) => !recentIds.includes(f.id));
+  const finalPool = fresh.length > 0 ? fresh : pool; // small pools: allow repeats
+  if (finalPool.length === 0) return null;
+  return finalPool[Math.floor(random() * finalPool.length)];
+}
+
+// Keep only fortunes seen in the last 30 days (max 30 entries): [id, day][]
+export function pruneRecent(recent: [string, string][], today: string): [string, string][] {
+  return recent.filter(([, d]) => daysBetween(d, today) < REPEAT_DAYS).slice(-RECENT_MAX);
+}
+
+// --- Randomness (crypto quality, works in Workers and browsers) ---
+export function secureRandom(): number {
+  const buf = new Uint32Array(1);
+  crypto.getRandomValues(buf);
+  return buf[0] / 2 ** 32;
+}
+
+const SLUG_ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789"; // no 0/o, 1/l/i
+export function randomSlug(length = 10): string {
+  const bytes = new Uint8Array(length);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => SLUG_ALPHABET[b % SLUG_ALPHABET.length]).join("");
+}

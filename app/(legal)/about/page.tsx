@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import LegalPage from "@/components/LegalPage";
+import { OPERATOR, SITE_NAME } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: `運営者情報｜${SITE_NAME}`,
+  description: `${SITE_NAME}の運営者と、サイトに込めた思いについて。`,
+  alternates: { canonical: "/about" },
+};
+
+export default function AboutPage() {
+  return (
+    <LegalPage title="運営者情報" showUpdated={false}>
+      <h2>サイトについて</h2>
+      <p>
+        {SITE_NAME}は、恋に悩んだり、少しだけ背中を押してほしかったりする日に、そっと寄りそう言葉を届ける無料の恋みくじです。
+      </p>
+      <p>
+        片思い、返信待ち、復縁したい気持ちなど、いまの恋の状況にあわせたメッセージと、今日すぐにできる小さな行動を一緒にお届けします。結果がどうであっても、読んだあとに少し気持ちが軽くなることを大切にしています。
+      </p>
+
+      <h2>大切にしていること</h2>
+      <ul>
+        <li>無料で、登録なしで、すぐに使えること</li>
+        <li>本名や連絡先を入力しなくても楽しめること</li>
+        <li>不安をあおる言葉ではなく、前向きになれる言葉を届けること</li>
+        <li>メッセージはすべて、このサイトのために書き下ろしたオリジナルであること</li>
+      </ul>
+
+      <h2>運営者</h2>
+      <table>
+        <tbody>
+          <tr>
+            <th scope="row">サイト名</th>
+            <td>{SITE_NAME}</td>
+          </tr>
+          <tr>
+            <th scope="row">運営者</th>
+            <td>{OPERATOR.name}</td>
+          </tr>
+          <tr>
+            <th scope="row">開設</th>
+            <td>{OPERATOR.established}</td>
+          </tr>
+          <tr>
+            <th scope="row">料金</th>
+            <td>無料</td>
+          </tr>
+          <tr>
+            <th scope="row">お問い合わせ</th>
+            <td>
+              <Link href="/contact" prefetch={false}>
+                お問い合わせフォーム
+              </Link>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </LegalPage>
+  );
+}

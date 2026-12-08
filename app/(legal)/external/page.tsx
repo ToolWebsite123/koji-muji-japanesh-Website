@@ -1,0 +1,75 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import LegalPage from "@/components/LegalPage";
+import { SITE_NAME } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: `外部送信ポリシー｜${SITE_NAME}`,
+  description: `${SITE_NAME}から外部の事業者へ送信される情報についての公表です（電気通信事業法の外部送信規律）。`,
+  alternates: { canonical: "/external" },
+};
+
+// PRD Section 15: 電気通信事業法 外部送信規律.
+// F9 (ads + analytics) must add a row to TAGS for every new tag (GA4, AdSense, consent tool).
+type Tag = { name: string; company: string; data: string; purpose: string; policy: string };
+const TAGS: Tag[] = [];
+
+export default function ExternalPage() {
+  return (
+    <LegalPage
+      title="外部送信ポリシー"
+      lead="電気通信事業法の外部送信規律にもとづき、利用者の端末から外部の事業者へ送信される情報を公表します。"
+    >
+      <h2>1. 現在の外部送信</h2>
+      {TAGS.length === 0 ? (
+        <p>
+          現在、本サービスには、利用者の端末から外部の事業者へ情報を自動的に送信するプログラム（アクセス解析や広告のタグなど）は設置していません。文字のフォントも本サービスのサーバーから配信しています。
+        </p>
+      ) : (
+        TAGS.map((t) => (
+          <table key={t.name}>
+            <tbody>
+              <tr>
+                <th scope="row">サービス名</th>
+                <td>{t.name}</td>
+              </tr>
+              <tr>
+                <th scope="row">送信先の事業者</th>
+                <td>{t.company}</td>
+              </tr>
+              <tr>
+                <th scope="row">送信される情報</th>
+                <td>{t.data}</td>
+              </tr>
+              <tr>
+                <th scope="row">利用目的</th>
+                <td>{t.purpose}</td>
+              </tr>
+              <tr>
+                <th scope="row">送信先のプライバシーポリシー</th>
+                <td>
+                  <a href={t.policy} target="_blank" rel="noopener noreferrer">
+                    {t.policy}
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        ))
+      )}
+
+      <h2>2. シェアボタンについて</h2>
+      <p>
+        結果ページの「LINEで送る」「Xでポスト」は、ボタンを押したときにだけ LINE または X のページを開くリンクです。ページを開いただけで、これらの事業者に情報が送られることはありません。ボタンを押した後の情報の扱いは、各事業者のプライバシーポリシーにしたがいます。
+      </p>
+
+      <h2>3. 今後の変更</h2>
+      <p>
+        アクセス解析や広告などのしくみを新しく導入するときは、導入前にこのページを更新し、送信される情報・送信先・利用目的をお知らせします。
+      </p>
+      <p>
+        本サービス自体での情報の扱いは、<Link href="/privacy" prefetch={false}>プライバシーポリシー</Link>をご確認ください。
+      </p>
+    </LegalPage>
+  );
+}
