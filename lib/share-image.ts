@@ -19,11 +19,11 @@ export type ShareImageData = {
   host: string; // "koikoto.example"
 };
 
-const W = 1080;
-const H = 1920;
+export const W = 1080;
+export const H = 1920;
 
 // PRD Section 11 tokens
-const C = {
+export const C = {
   bg: "#FFF8F5",
   ink: "#2B1630",
   primary: "#D6305A",
@@ -35,8 +35,8 @@ const C = {
   surface: "#FFFFFF",
 };
 
-const MINCHO = '"Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif';
-const MARU = '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif';
+export const MINCHO = '"Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif';
+export const MARU = '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif';
 
 const PILL: Record<Kikkyo, { bg: string; fg: string }> = {
   daidaikichi: { bg: C.gold, fg: C.ink },
@@ -46,7 +46,7 @@ const PILL: Record<Kikkyo, { bg: string; fg: string }> = {
 
 // Make sure the web fonts are ready before drawing (else the canvas uses a fallback).
 // Gives up after 3 s on slow networks: a system font is better than no image.
-async function loadFonts(text: string) {
+export async function loadFonts(text: string) {
   try {
     await Promise.race([
       Promise.all([
@@ -61,7 +61,7 @@ async function loadFonts(text: string) {
   }
 }
 
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+export function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
   ctx.arcTo(x + w, y, x + w, y + h, r);
@@ -71,14 +71,14 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.closePath();
 }
 
-function text(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, font: string, color: string) {
+export function text(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, font: string, color: string) {
   ctx.font = font;
   ctx.fillStyle = color;
   ctx.fillText(s, x, y);
 }
 
 // Japanese has no spaces: wrap by character, keeping 、。 off the start of a line
-function wrap(ctx: CanvasRenderingContext2D, s: string, maxWidth: number): string[] {
+export function wrap(ctx: CanvasRenderingContext2D, s: string, maxWidth: number): string[] {
   const lines: string[] = [];
   let cur = "";
   for (const ch of s) {
