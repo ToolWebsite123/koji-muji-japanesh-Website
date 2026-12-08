@@ -27,6 +27,29 @@ export async function deviceKey(request: Request): Promise<{ key: string; setCoo
   return { key, setCookie: await anonKeyCookie(key, secret, secure) };
 }
 
+// Public ideas for the "similar ideas" hint. Called while people type, so the list is
+// kept in memory for a minute (free plan: D1 5M rows read/day) instead of reading up to
+// 500 rows every time. Cleared when the owner changes a voice in /admin.
+type SimilarRow = { id: number; title: string; body: string; likes: number; stage: string };
+const SIMILAR_CACHE_MS = 60_000;
+let similarCache: { at: number; rows: SimilarRow[] } | null = null;
+
+export async function publicVoicesForSimilar(): Promise<SimilarRow[]> {
+  if (similarCache && Date.now() - similarCache.at < SIMILAR_CACHE_MS) return similarCache.rows;
+  const db = await getDb();
+  const { results } = await db
+    .prepare(
+      "SELECT id, title, body, likes, stage FROM voices WHERE moderation = 'approved' AND hidden = 0 ORDER BY likes DESC, created_at DESC LIMIT 500",
+    )
+    .all<SimilarRow>();
+  similarCache = { at: Date.now(), rows: results };
+  return results;
+}
+
+export function clearSimilarCache(): void {
+  similarCache = null;
+}
+
 // About 1 new post in 50 also cleans up old UGC (see ugcCleanupSql). Never blocks a post.
 export async function maybeCleanupUgc(db: D1Database, now: number, random = Math.random): Promise<void> {
   if (random() >= 0.02) return;

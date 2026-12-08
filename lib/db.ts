@@ -111,6 +111,8 @@ const SCHEMA = [
   created_at INTEGER NOT NULL,
   PRIMARY KEY (post_id, device_key)
 )`,
+  `CREATE INDEX IF NOT EXISTS idx_voice_likes_device ON voice_likes(device_key)`, // 0008
+  `CREATE INDEX IF NOT EXISTS idx_post_likes_device ON post_likes(device_key)`, // 0008
   `CREATE TABLE IF NOT EXISTS reports (
   kind TEXT NOT NULL,
   item_id INTEGER NOT NULL,

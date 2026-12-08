@@ -3,7 +3,7 @@
 export const CONTACT_KINDS = [
   { id: "usage", label: "使いかたについて" },
   { id: "bug", label: "不具合の報告" },
-  { id: "delete", label: "結果ページ・情報の削除や訂正" },
+  { id: "delete", label: "結果ページ・投稿・情報の削除や訂正" },
   { id: "other", label: "その他（ご意見・取材など）" },
 ] as const;
 

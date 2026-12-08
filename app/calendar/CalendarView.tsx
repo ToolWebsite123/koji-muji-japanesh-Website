@@ -102,18 +102,11 @@ export default function CalendarView({ today }: { today: string }) {
         </div>
 
         {/* Day grid */}
-        <div className="grid grid-cols-7 gap-1" role="grid" aria-label={`${formatMonthHeading(month)}の六曜カレンダー`}>
+        <div className="grid grid-cols-7 gap-1" role="group" aria-label={`${formatMonthHeading(month)}の六曜カレンダー`}>
           {cells.map((cell) => {
+            // Days of the next/previous month: empty spacer (nothing to read or press)
             if (!cell.inMonth) {
-              return (
-                <div
-                  key={cell.date}
-                  aria-hidden="true"
-                  className="flex min-h-[52px] flex-col items-center justify-center rounded-card-sm text-xs text-muted/40"
-                >
-                  <span>{cell.dayNumber}</span>
-                </div>
-              );
+              return <div key={cell.date} aria-hidden="true" className="min-h-[52px]" />;
             }
 
             const isToday = cell.date === today;

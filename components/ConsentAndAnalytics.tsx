@@ -79,7 +79,7 @@ export default function ConsentAndAnalytics({ gaId }: { gaId: string }) {
   if (!open || choice === undefined) return null;
 
   return (
-    <aside
+    <div
       role="dialog"
       aria-label="アクセス解析とCookieの設定"
       className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 px-3 md:bottom-4"
@@ -117,6 +117,6 @@ export default function ConsentAndAnalytics({ gaId }: { gaId: string }) {
           </button>
         </div>
       </div>
-    </aside>
+    </div>
   );
 }

@@ -5,6 +5,7 @@ import * as z from "zod/mini";
 import { isAdminRequest } from "@/lib/admin";
 import { getDb } from "@/lib/db";
 import { isVoiceStage, REPLY_MAX } from "@/lib/ugc";
+import { clearSimilarCache } from "@/lib/ugc-server";
 
 const Input = z.object({
   kind: z.enum(["voice", "post"]),
@@ -73,6 +74,7 @@ export async function POST(request: Request): Promise<Response> {
     const db = await getDb();
     const r = await db.prepare(sql).bind(...args).run();
     if (r.meta.changes !== 1) return json({ ok: false, error: "not_found" }, 404);
+    if (kind === "voice") clearSimilarCache();
     return json({ ok: true });
   } catch (err) {
     console.error("admin update failed", err);
