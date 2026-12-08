@@ -28,7 +28,7 @@ Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, 
 - [x] G1 user_key cookie + unique (user_key, draw_date) in D1 + live counter cache
 - [x] G4 図鑑 `/collection`
 - [x] G5 streak (+ monthly freeze) and badges
-- [ ] G6 恋日記 `/diary` (note + mood, monthly graph)
+- [x] G6 恋日記 `/diary` (note + mood, monthly graph)
 - [ ] G7 PWA manifest + service worker + `/offline`
 - [ ] G2 Auth.js login (LINE, Google, Apple) + history merge + account delete
 - [ ] G3 UGC: `/post`, auto moderation, report button, `/admin` approval, creator dashboard, `/words`
@@ -55,3 +55,5 @@ Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, 
 - G4 done: unit 45/45 (progress tests), E2E e2e/collection.spec.ts 2/2 (empty state, drawn card unlocked, old history matched by text hash, 大凶 filter count, history link). Checked at 375px dark: 1/44, filter, unlocked card. No console errors. Login sync of the collection comes with G2.
 - G5 plan: lib/streak.ts (applyFreeze, streakInfo, earnedBadges, 12 badges incl. 5 season badges), SaveHistory shows "N日つづけて" + new badges + freeze note on today's result, /collection gets streak card + badge grid (#badges).
 - G5 done: unit 54/54 (9 streak tests: chain, freeze once per month, no freeze for 2+ missed days, badges), E2E e2e/streak.spec.ts 1/1 (missed yesterday -> freeze -> 3-day streak + 三日つづけて badge, not "new" again after reload, collection shows 2 earned). Checked 375px dark. Streak/badges are per device until login sync (G2).
+- G6 plan: lib/diary.ts (local `koikoto:diary:v1`, 3 moods ◎○△, 60-char one-line note), DiaryNote form on owner result page, /diary page (month switcher, mood bars + mood calendar, list with delete), links from /history. Private: never sent to the server (D1 diary sync only with login, G2).
+- G6 done: unit 59/59 (5 diary tests), E2E e2e/diary.spec.ts 1/1 (mood required, no /api request on save, persists, graph + list, month nav, delete). Checked 375px light + dark; changed もやもや color to muted-2 for dark-mode contrast. No console errors.

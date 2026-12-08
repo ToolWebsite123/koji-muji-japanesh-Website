@@ -11,6 +11,7 @@ import { DRAW_COOKIE, displayName, getDraw, isDrawOwner, statusLabel } from "@/l
 import { SITE_NAME, siteOrigin } from "@/lib/site";
 import { formatJaDate } from "@/lib/time";
 import { getViewerKey } from "@/lib/viewer";
+import DiaryNote from "./DiaryNote";
 import KaisetsuBox from "./KaisetsuBox";
 import ReactionButtons from "./ReactionButtons";
 import ResultAnalytics from "./ResultAnalytics";
@@ -156,6 +157,7 @@ export default async function ResultPage({ params }: Props) {
             entry={{ slug, day: draw.day, kikkyo: draw.kikkyo, lines: fortune.text, taian: draw.isTaian, fid: fortune.id }}
           />
           <ReactionButtons slug={slug} fortuneId={fortune.id} initial={draw.reaction} />
+          <DiaryNote day={draw.day} slug={slug} />
           <ShareButtons
             slug={slug}
             image={{

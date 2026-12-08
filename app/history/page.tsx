@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRightIcon, GridIcon } from "@/components/icons";
+import { BookOpenIcon, ChevronRightIcon, GridIcon } from "@/components/icons";
 import HistoryList from "./HistoryList";
 
 // Personal page: not indexed (PRD Section 17)
@@ -24,6 +24,15 @@ export default function HistoryPage() {
       >
         <GridIcon className="h-6 w-6 text-primary-text" />
         <span className="flex-1">恋みくじ図鑑を見る</span>
+        <ChevronRightIcon className="h-5 w-5 text-muted" />
+      </Link>
+      <Link
+        href="/diary"
+        prefetch={false}
+        className="tap -mt-3 flex items-center gap-3 rounded-card border border-line bg-surface p-4 font-bold transition-colors hover:bg-soft"
+      >
+        <BookOpenIcon className="h-6 w-6 text-primary-text" />
+        <span className="flex-1">恋日記を見る</span>
         <ChevronRightIcon className="h-5 w-5 text-muted" />
       </Link>
       <HistoryList />
