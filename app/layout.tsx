@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import BottomNav from "@/components/BottomNav";
+import ConsentAndAnalytics from "@/components/ConsentAndAnalytics";
 import FontLoader from "@/components/FontLoader";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </main>
         <Footer />
         <BottomNav />
+        <ConsentAndAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID ?? ""} />
         <FontLoader />
       </body>
     </html>

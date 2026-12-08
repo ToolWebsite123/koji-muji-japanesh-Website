@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ChatIcon, DownloadIcon, ImageIcon, PhoneIcon, SendIcon } from "@/components/icons";
+import { trackEvent } from "@/lib/analytics";
 import { KIKKYO_LABEL } from "@/lib/kikkyo";
 import { makeShareImage, type ShareImageData, type ShareImageKind } from "@/lib/share-image";
 
@@ -42,6 +43,7 @@ export default function ShareButtons({ slug, image }: Props) {
       const blob = await makeShareImage(kind, { ...image, host: window.location.host });
       const file = new File([blob], FILE_NAME[kind], { type: "image/png" });
       setPreview({ kind, url: URL.createObjectURL(blob), file });
+      if (kind === "story") trackEvent("share_click", { channel: "insta" });
     } catch {
       setError(true);
     } finally {
@@ -60,11 +62,25 @@ export default function ShareButtons({ slug, image }: Props) {
         結果をシェアする
       </h2>
       <div className="grid grid-cols-2 gap-3">
-        <a href={lineHref} target="_blank" rel="noopener noreferrer" className={btn} aria-disabled={!origin}>
+        <a
+          href={lineHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackEvent("share_click", { channel: "line" })}
+          className={btn}
+          aria-disabled={!origin}
+        >
           <ChatIcon className="h-5 w-5 text-[#06C755]" />
           LINEで送る
         </a>
-        <a href={xHref} target="_blank" rel="noopener noreferrer" className={btn} aria-disabled={!origin}>
+        <a
+          href={xHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackEvent("share_click", { channel: "x" })}
+          className={btn}
+          aria-disabled={!origin}
+        >
           <SendIcon className="h-5 w-5" />
           Xでポスト
         </a>
@@ -109,9 +125,15 @@ function ImagePreview({
   async function share() {
     try {
       await navigator.share({ files: [preview.file] });
+      if (preview.kind === "wallpaper") trackEvent("wallpaper_download", { template: "default" });
     } catch {
       // user closed the share sheet: nothing to do
     }
+  }
+
+  function recordDownload() {
+    if (preview.kind === "wallpaper") trackEvent("wallpaper_download", { template: "default" });
+    else trackEvent("share_click", { channel: "download" });
   }
 
   return (
@@ -140,7 +162,7 @@ function ImagePreview({
               アプリでシェア・保存
             </button>
           ) : null}
-          <a href={preview.url} download={preview.file.name} className={btn}>
+          <a href={preview.url} download={preview.file.name} onClick={recordDownload} className={btn}>
             <DownloadIcon className="h-5 w-5" />
             ダウンロード
           </a>

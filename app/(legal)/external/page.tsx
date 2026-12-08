@@ -12,7 +12,15 @@ export const metadata: Metadata = {
 // PRD Section 15: 電気通信事業法 外部送信規律.
 // F9 (ads + analytics) must add a row to TAGS for every new tag (GA4, AdSense, consent tool).
 type Tag = { name: string; company: string; data: string; purpose: string; policy: string };
-const TAGS: Tag[] = [];
+const TAGS: Tag[] = [
+  {
+    name: "Google Analytics 4（同意いただいた場合のみ動作）",
+    company: "Google LLC",
+    data: "Cookie等の識別子、閲覧ページURL、利用状況イベント（恋みくじの結果種別・反応・シェア操作など。ニックネーム等の個人情報は送信しません）",
+    purpose: "サイトの利用状況を把握し、機能やメッセージを改善するため",
+    policy: "https://policies.google.com/privacy",
+  },
+];
 
 export default function ExternalPage() {
   return (

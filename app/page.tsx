@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DrawStartLink from "@/components/DrawStartLink";
 import { CalendarIcon, OmikujiIcon } from "@/components/icons";
 import { daysUntilTaian, getRokuyo } from "@/lib/calendar";
 import { getTodayDrawCount } from "@/lib/stats";
@@ -53,13 +54,14 @@ export default async function Home() {
           今日のあなたに届く言葉をお渡しします。
         </p>
 
-        <Link
+        <DrawStartLink
           href="/draw"
+          source="home"
           className="tap flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-4 text-lg font-bold text-white shadow-sm transition-colors hover:bg-primary-dark"
         >
           <OmikujiIcon className="h-6 w-6" />
           恋みくじをひく
-        </Link>
+        </DrawStartLink>
 
         {/* Today info: fixed sizes so nothing shifts while loading (CLS) */}
         <dl className="grid w-full grid-cols-2 gap-3">

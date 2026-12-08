@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ConsentSettingsButton } from "./ConsentAndAnalytics";
 import { footerNav } from "./nav-items";
 
 export default function Footer() {
@@ -19,6 +20,9 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <ConsentSettingsButton />
+            </li>
           </ul>
         </nav>
         <p className="mt-6 text-xs text-muted">

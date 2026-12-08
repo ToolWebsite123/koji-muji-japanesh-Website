@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CloudIcon, HeartIcon } from "@/components/icons";
+import { trackEvent } from "@/lib/analytics";
 
 type Value = "hit" | "miss";
 
@@ -10,7 +11,15 @@ const OPTIONS: { value: Value; label: string; Icon: typeof HeartIcon }[] = [
   { value: "miss", label: "ピンとこない", Icon: CloudIcon },
 ];
 
-export default function ReactionButtons({ slug, initial }: { slug: string; initial: Value | null }) {
+export default function ReactionButtons({
+  slug,
+  fortuneId,
+  initial,
+}: {
+  slug: string;
+  fortuneId: string;
+  initial: Value | null;
+}) {
   const [value, setValue] = useState<Value | null>(initial);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
@@ -28,6 +37,7 @@ export default function ReactionButtons({ slug, initial }: { slug: string; initi
         body: JSON.stringify({ slug, value: next }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      trackEvent("reaction", { fortune_id: fortuneId, value: next });
     } catch {
       setValue(before);
       setError(true);

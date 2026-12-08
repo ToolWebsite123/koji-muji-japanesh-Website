@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DrawStartLink from "@/components/DrawStartLink";
 import { CalendarIcon, OmikujiIcon } from "@/components/icons";
 import {
   daysUntilTaian,
@@ -112,14 +113,15 @@ export default function CalendarPage() {
 
       {/* Primary CTA */}
       <div className="flex flex-col gap-3">
-        <Link
+        <DrawStartLink
           href="/draw"
           prefetch={false}
+          source="calendar"
           className="tap flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-4 text-lg font-bold text-white shadow-sm transition-colors hover:bg-primary-dark"
         >
           <OmikujiIcon className="h-6 w-6" />
           今日の恋みくじをひく
-        </Link>
+        </DrawStartLink>
         <p className="text-center text-xs text-muted">
           大安のしくみについては{" "}
           <Link href="/faq" prefetch={false} className="text-primary-text underline underline-offset-4">

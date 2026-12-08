@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { DrawResponse } from "@/app/api/draw/route";
 import ChoiceGroup from "@/components/ChoiceGroup";
 import DrawAnimation from "@/components/DrawAnimation";
+import { trackEvent } from "@/lib/analytics";
 import { loadSettings, saveSettings, systemPrefersReducedMotion } from "@/lib/settings";
 import { checkNickname, NICKNAME_ERROR_TEXT } from "@/lib/ng-words";
 import {
@@ -115,6 +116,7 @@ export default function DrawForm() {
     const clean = normalizeProfile(profile);
     saveProfile(clean);
     setServerNicknameError(false);
+    trackEvent("form_submit", { status: clean.status, relation: clean.relation });
     drawRequest.current = requestDraw(clean);
     setPhase("drawing");
   }

@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import DrawStartLink from "@/components/DrawStartLink";
 import { OmikujiIcon } from "@/components/icons";
 import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
 import { OG_DEFAULT, OG_IMAGES } from "@/lib/og-manifest";
@@ -10,6 +11,7 @@ import { DRAW_COOKIE, displayName, getCookieDraw, getDraw, statusLabel } from "@
 import { SITE_NAME, siteOrigin } from "@/lib/site";
 import { formatJaDate } from "@/lib/time";
 import ReactionButtons from "./ReactionButtons";
+import ResultAnalytics from "./ResultAnalytics";
 import SaveHistory from "./SaveHistory";
 import ShareButtons from "./ShareButtons";
 
@@ -133,10 +135,11 @@ export default async function ResultPage({ params }: Props) {
 
       {mine ? (
         <>
+          <ResultAnalytics slug={slug} kikkyo={draw.kikkyo} isTaian={draw.isTaian} fortuneId={fortune.id} />
           <SaveHistory
             entry={{ slug, day: draw.day, kikkyo: draw.kikkyo, lines: fortune.text, taian: draw.isTaian }}
           />
-          <ReactionButtons slug={slug} initial={draw.reaction} />
+          <ReactionButtons slug={slug} fortuneId={fortune.id} initial={draw.reaction} />
           <ShareButtons
             slug={slug}
             image={{
@@ -152,14 +155,15 @@ export default async function ResultPage({ params }: Props) {
           <p className="text-center text-sm text-muted">次の恋みくじは、明日の朝4時からひけます。</p>
         </>
       ) : (
-        <Link
+        <DrawStartLink
           href="/"
           prefetch={false}
+          source="result"
           className="tap flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-4 text-lg font-bold text-white shadow-sm transition-colors hover:bg-primary-dark"
         >
           <OmikujiIcon className="h-6 w-6" />
           自分もひいてみる
-        </Link>
+        </DrawStartLink>
       )}
 
       <p className="rounded-card-sm bg-soft/60 px-4 py-3 text-center text-xs text-muted">

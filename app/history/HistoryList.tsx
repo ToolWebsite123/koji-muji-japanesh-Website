@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { BackupResponse } from "@/app/api/backup/route";
 import type { RestoreResponse } from "@/app/api/backup/restore/route";
+import DrawStartLink from "@/components/DrawStartLink";
 import { OmikujiIcon } from "@/components/icons";
 import {
   clearHistory,
@@ -45,14 +46,15 @@ export default function HistoryList() {
         <section className="flex flex-col items-center gap-4 rounded-card border border-line bg-surface px-6 py-10 text-center">
           <p className="font-bold">まだ履歴がありません</p>
           <p className="text-sm text-muted">恋みくじをひくと、ここに残っていきます。</p>
-          <Link
+          <DrawStartLink
             href="/draw"
             prefetch={false}
+            source="history"
             className="tap flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-4 text-lg font-bold text-white shadow-sm transition-colors hover:bg-primary-dark"
           >
             <OmikujiIcon className="h-6 w-6" />
             恋みくじをひく
-          </Link>
+          </DrawStartLink>
         </section>
       ) : (
         <>
