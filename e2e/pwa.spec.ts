@@ -30,6 +30,10 @@ test.describe("G7 PWA", () => {
     // Visit once while online so the page is saved
     await page.goto("/history");
     await expect(page.getByRole("heading", { name: "恋みくじの履歴" })).toBeVisible();
+    // The worker saves the copy in the background: wait until it is really there
+    await expect
+      .poll(() => page.evaluate(async () => !!(await caches.match("/history", { ignoreVary: true, ignoreSearch: true }))), { timeout: 10_000 })
+      .toBe(true);
 
     await context.setOffline(true);
     await page.goto("/history");

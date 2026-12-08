@@ -28,7 +28,7 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 - [x] 3. /voice みんなの声ボード
 - [x] 4. /post みんなの恋の声 (+ self-harm care)
 - [x] 5. /aisho ふたり相性みくじ
-- [ ] 6. /signs 脈ありサイン check (no server)
+- [x] 6. /signs 脈ありサイン check (no server)
 - [ ] 7. 大凶 care + おまもりの言葉
 - [ ] 8. 300+ fortunes, balanced, each with 解説 + 次の一歩, data test
 - [ ] 9. /words 恋の言葉辞典
@@ -95,3 +95,6 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
   Tested: unit 73/73, E2E 20/20 (new e2e/post.spec.ts: phone number blocked, pending -> approve -> public, わかる/undo, report; distress -> help lines with tel links, 要配慮 in admin, approve refused). Browser: 375px light + 1280px dark incl. care message, no console errors, no horizontal scroll.
 - Step 5 /aisho ふたり相性みくじ: fully in the browser, names only in localStorage `koikoto:aisho:v1` (never sent; 「名前を消す」 removes them). Result = hash(fortune day + pair) so the same pair (any order, カタカナ/ひらがな, 全角/半角) gets the same result all day = one per day per pair, changes at 04:00 JST. 15 original results, 5 ranks 大吉/中吉/吉/小吉/末吉 (no 凶), each with 3 lines + 解説 + 次の一歩 (lib/aisho.ts). Share image 1080×1920 (lib/aisho-image.ts), names in the image only if the user ticks the box. ImagePreview moved to components/ImagePreview.tsx (shared with result page). GA4 event aisho_complete (rank only).
   Tested: unit 76/76 (aisho data fields/unique, same pair same result, spread over days), E2E 21/21 (new e2e/aisho.spec.ts: empty-name error, result + 解説 + 次の一歩, image preview, remembered names, swapped order same result, forget names, no request contains the names). One run had streak.spec time out while the 4173 preview ran at the same time; passed alone. Browser: 375px light + 1280px dark, image preview checked, no console errors.
+- Step 6 /signs 脈ありサインチェック: 10 original yes/no questions one at a time (progress bar, back button, focus moves to each new question), 4 gentle results (0–2 / 3–5 / 6–8 / 9–10 yes) each with 3 pieces of advice, never a verdict. Runs only in the browser: no request, nothing saved (lib/signs.ts).
+  Also: /aisho share image now balances 2-line wraps (no lonely last character). PWA offline E2E made stable (waits until the page copy is in the cache before going offline; it failed once in a full run).
+  Tested: unit 78/78 (questions unique, every score maps to a result), E2E 22/22 (new e2e/signs.spec.ts: back button, 7 yes -> いい空気が育っています, no network requests, retry). Browser: 375px light question screen + 1280px dark result, no console errors.
