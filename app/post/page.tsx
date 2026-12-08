@@ -1,0 +1,116 @@
+import type { Metadata } from "next";
+import { headers } from "next/headers";
+import Link from "next/link";
+import LikeButton from "@/components/ugc/LikeButton";
+import ReportButton from "@/components/ugc/ReportButton";
+import { getDb } from "@/lib/db";
+import { turnstileSiteKey } from "@/lib/turnstile";
+import { getViewerKey } from "@/lib/viewer";
+import PostForm from "./PostForm";
+
+export const metadata: Metadata = {
+  title: "みんなの恋の声｜恋ことみくじ",
+  description: "名前を出さずに、恋のうれしかったこと・せつなかったことを書ける場所です。「わかる」で気持ちを分けあえます。",
+};
+export const dynamic = "force-dynamic";
+
+type Post = { id: number; body: string; nickname: string; reply: string; likes: number; created_at: number };
+
+type Props = { searchParams: Promise<{ sort?: string }> };
+
+export default async function PostPage({ searchParams }: Props) {
+  const sort = (await searchParams).sort === "popular" ? "popular" : "new";
+  const viewer = await getViewerKey((await headers()).get("cookie"));
+  const db = await getDb();
+  const order = sort === "popular" ? "likes DESC, created_at DESC" : "created_at DESC";
+  const [{ results: posts }, liked, mine] = await Promise.all([
+    db.prepare(`SELECT * FROM posts WHERE moderation = 'approved' AND hidden = 0 AND care = 0 ORDER BY ${order} LIMIT 100`).all<Post>(),
+    viewer
+      ? db.prepare("SELECT post_id FROM post_likes WHERE device_key = ?").bind(viewer).all<{ post_id: number }>()
+      : Promise.resolve({ results: [] as { post_id: number }[] }),
+    viewer
+      ? db
+          .prepare(
+            "SELECT id, body, moderation FROM posts WHERE device_key = ? AND care = 0 AND moderation != 'approved' AND created_at > ? ORDER BY created_at DESC LIMIT 5",
+          )
+          .bind(viewer, Date.now() - 30 * 86_400_000)
+          .all<{ id: number; body: string; moderation: string }>()
+      : Promise.resolve({ results: [] as { id: number; body: string; moderation: string }[] }),
+  ]);
+  const likedSet = new Set(liked.results.map((r) => r.post_id));
+  const chip = (active: boolean) =>
+    `tap rounded-full border px-3 py-1.5 text-sm font-bold no-underline ${active ? "border-primary bg-primary text-white" : "border-line bg-surface text-ink"}`;
+
+  return (
+    <div className="mx-auto flex max-w-[640px] flex-col gap-8 px-4 py-6">
+      <header className="flex flex-col gap-2 text-center">
+        <h1 className="text-2xl font-extrabold">みんなの恋の声</h1>
+        <p className="text-sm text-muted">
+          名前を出さずに、恋のうれしかったこと・せつなかったことを書ける場所です。
+          <br />
+          読んで「わかる」と思ったら、そっと押してあげてください。
+        </p>
+      </header>
+
+      <section aria-labelledby="post-form-heading" className="flex flex-col gap-3">
+        <h2 id="post-form-heading" className="text-lg font-extrabold">
+          恋の声を書く
+        </h2>
+        {mine.results.length > 0 && (
+          <div className="rounded-card-sm bg-soft p-3 text-sm">
+            <p className="font-bold">あなたが書いた声</p>
+            <ul className="mt-1 flex flex-col gap-1">
+              {mine.results.map((m) => (
+                <li key={m.id} className="flex justify-between gap-2">
+                  <span className="min-w-0 truncate">{m.body}</span>
+                  <span className="shrink-0 text-xs text-muted">{m.moderation === "pending" ? "確認中" : "今回は掲載を見送りました"}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <PostForm siteKey={turnstileSiteKey()} />
+      </section>
+
+      <section aria-labelledby="post-list-heading" className="flex flex-col gap-3">
+        <h2 id="post-list-heading" className="text-lg font-extrabold">
+          みんなの声
+        </h2>
+        <nav aria-label="並びかえ" className="flex gap-2">
+          <Link href="/post" className={chip(sort === "new")} aria-current={sort === "new" ? "page" : undefined} prefetch={false}>
+            新着順
+          </Link>
+          <Link href="/post?sort=popular" className={chip(sort === "popular")} aria-current={sort === "popular" ? "page" : undefined} prefetch={false}>
+            「わかる」が多い順
+          </Link>
+        </nav>
+        {posts.length === 0 ? (
+          <p className="rounded-card border border-line bg-surface p-6 text-center text-sm text-muted">
+            まだ公開された恋の声はありません。最初のひとつを書いてみませんか？
+          </p>
+        ) : (
+          <ul aria-label="恋の声一覧" className="flex flex-col gap-3">
+            {posts.map((p) => (
+              <li key={p.id} id={`post-${p.id}`} className="flex scroll-mt-20 flex-col gap-2 rounded-card border border-line bg-surface p-4">
+                <p className="whitespace-pre-wrap break-words">{p.body}</p>
+                <p className="text-xs text-muted">
+                  {p.nickname || "ひみつ"}・{new Date(p.created_at).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" })}
+                </p>
+                {p.reply && (
+                  <p className="rounded-card-sm bg-soft p-3 text-sm">
+                    <span className="mr-1 font-bold">運営より</span>
+                    {p.reply}
+                  </p>
+                )}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <LikeButton endpoint="/api/post/like" id={p.id} label="わかる" initialLiked={likedSet.has(p.id)} initialCount={p.likes} />
+                  <ReportButton kind="post" id={p.id} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}

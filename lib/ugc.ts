@@ -27,6 +27,7 @@ export const MODERATION_LABEL: Record<Moderation, string> = {
 
 export const TITLE_MAX = 30;
 export const BODY_MAX = 200;
+export const POST_MIN = 10; // 恋の声: at least a short sentence
 export const NICKNAME_MAX = 12;
 export const REPLY_MAX = 120;
 export const POSTS_PER_DAY = 3;

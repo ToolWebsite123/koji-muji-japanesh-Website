@@ -40,7 +40,7 @@ test.describe("みんなの声ボード", () => {
     await expect(page.getByRole("listitem").filter({ hasText: title })).toHaveCount(0);
 
     // Public now; like and undo (one per device)
-    await page.goto("/voice?sort=new&cat=design");
+    await gotoForm(page, "/voice?sort=new&cat=design");
     const item = page.locator(`#voice-${id}`);
     await expect(item.getByRole("heading", { name: title })).toBeVisible();
     const like = item.getByRole("button", { name: /わたしも欲しい/ });
@@ -88,7 +88,7 @@ test.describe("みんなの声ボード", () => {
       const ctx = await browser.newContext();
       const p = await ctx.newPage();
       await stubTurnstile(p);
-      await p.goto(`/voice?sort=new&cat=design`);
+      await gotoForm(p, "/voice?sort=new&cat=design");
       const it = p.locator(`#voice-${id}`);
       await it.getByRole("button", { name: "報告する" }).click();
       await it.getByLabel("宣伝・スパム").check();

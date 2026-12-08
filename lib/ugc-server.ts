@@ -1,6 +1,7 @@
 // Server helpers shared by the みんなの声 / 恋の声 APIs.
 
 import { env } from "cloudflare:workers";
+import { getDb } from "./db";
 import { anonKeyCookie, newAnonKey, readAnonKey } from "./user-key";
 
 export function json(body: unknown, status = 200, setCookie?: string | null): Response {
@@ -23,4 +24,47 @@ export async function deviceKey(request: Request): Promise<{ key: string; setCoo
   const key = newAnonKey();
   const secure = new URL(request.url).protocol === "https:";
   return { key, setCookie: await anonKeyCookie(key, secret, secure) };
+}
+
+// Like / undo-like for one device (「わたしも欲しい」 on voices, 「わかる」 on posts)
+const LIKE_TABLES = {
+  voice: { items: "voices", likes: "voice_likes", col: "voice_id", extra: "" },
+  post: { items: "posts", likes: "post_likes", col: "post_id", extra: " AND care = 0" },
+} as const;
+
+export async function toggleLike(request: Request, kind: "voice" | "post"): Promise<Response> {
+  if (!sameOrigin(request)) return json({ ok: false, error: "forbidden" }, 403);
+  let id: unknown;
+  try {
+    id = ((await request.json()) as { id?: unknown }).id;
+  } catch {
+    return json({ ok: false, error: "bad_request" }, 400);
+  }
+  if (typeof id !== "number" || !Number.isInteger(id) || id <= 0) return json({ ok: false, error: "bad_request" }, 400);
+  const device = await deviceKey(request);
+  if (!device) return json({ ok: false, error: "server" }, 500);
+  const t = LIKE_TABLES[kind];
+
+  try {
+    const db = await getDb();
+    const item = await db
+      .prepare(`SELECT id FROM ${t.items} WHERE id = ? AND moderation = 'approved' AND hidden = 0${t.extra}`)
+      .bind(id)
+      .first();
+    if (!item) return json({ ok: false, error: "not_found" }, 404, device.setCookie);
+    const added = await db
+      .prepare(`INSERT OR IGNORE INTO ${t.likes} (${t.col}, device_key, created_at) VALUES (?, ?, ?)`)
+      .bind(id, device.key, Date.now())
+      .run();
+    const liked = added.meta.changes === 1;
+    if (!liked) await db.prepare(`DELETE FROM ${t.likes} WHERE ${t.col} = ? AND device_key = ?`).bind(id, device.key).run();
+    const row = await db
+      .prepare(`UPDATE ${t.items} SET likes = (SELECT COUNT(*) FROM ${t.likes} WHERE ${t.col} = ?) WHERE id = ? RETURNING likes`)
+      .bind(id, id)
+      .first<{ likes: number }>();
+    return json({ ok: true, liked, likes: row?.likes ?? 0 }, 200, device.setCookie);
+  } catch (err) {
+    console.error(`${kind} like failed`, err);
+    return json({ ok: false, error: "server" }, 500);
+  }
 }

@@ -44,7 +44,8 @@ export async function POST(request: Request): Promise<Response> {
     case "approve":
     case "reject":
     case "pending":
-      sql = `UPDATE ${table} SET moderation = ?, reviewed_at = ? WHERE id = ?`;
+      // Posts with words of serious distress can never be made public
+      sql = `UPDATE ${table} SET moderation = ?, reviewed_at = ? WHERE id = ?${kind === "post" && action === "approve" ? " AND care = 0" : ""}`;
       args = [action === "approve" ? "approved" : action === "reject" ? "rejected" : "pending", now, id];
       break;
     case "hide":
