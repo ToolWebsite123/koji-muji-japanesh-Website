@@ -9,7 +9,7 @@ import { charCount } from "@/lib/profile";
 import { fortuneDayStartMs } from "@/lib/time";
 import { BODY_MAX, POSTS_PER_DAY, TITLE_MAX, VOICE_CATEGORIES } from "@/lib/ugc";
 import { checkUgcText, needsCare } from "@/lib/ugc-check";
-import { deviceKey, json, sameOrigin } from "@/lib/ugc-server";
+import { deviceKey, json, maybeCleanupUgc, sameOrigin } from "@/lib/ugc-server";
 import { verifyTurnstile } from "@/lib/turnstile";
 
 const Input = z.object({
@@ -62,6 +62,7 @@ export async function POST(request: Request): Promise<Response> {
       .prepare("INSERT INTO voices (category, title, body, nickname, device_key, created_at) VALUES (?, ?, ?, ?, ?, ?) RETURNING id")
       .bind(p.data.category, title, body, nickname, device.key, now)
       .first<{ id: number }>();
+    await maybeCleanupUgc(db, now);
     return json({ ok: true, id: row?.id }, 200, device.setCookie);
   } catch (err) {
     console.error("voice create failed", err);

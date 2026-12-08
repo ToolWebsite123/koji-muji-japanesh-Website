@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import DrawStartLink from "@/components/DrawStartLink";
 import InstallPrompt from "@/components/InstallPrompt";
 import { CalendarIcon, OmikujiIcon } from "@/components/icons";
+import { featureNav } from "@/components/nav-items";
+import Link from "next/link";
 import { daysUntilTaian, getRokuyo } from "@/lib/calendar";
 import { getTodayDrawCount } from "@/lib/stats";
 import { formatJaDate, fortuneDay } from "@/lib/time";
@@ -110,6 +112,33 @@ export default async function Home() {
         </ol>
         <p className="text-center text-sm text-muted">
           恋みくじは一日一回。毎朝4時に新しいみくじに変わります。
+        </p>
+      </section>
+
+      {/* Other free things to enjoy (no login, nothing locked) */}
+      <section className="flex flex-col gap-4" aria-labelledby="more-title">
+        <h2 id="more-title" className="text-center text-xl font-semibold">
+          ほかにも、こんな楽しみかた
+        </h2>
+        <ul className="grid grid-cols-2 gap-3">
+          {featureNav.map(({ href, label, text }) => (
+            <li key={href} className="last:odd:col-span-2">
+              <Link
+                href={href}
+                prefetch={false}
+                className="flex h-full min-h-24 flex-col gap-1 rounded-card border border-line bg-surface p-3 transition-colors hover:bg-soft"
+              >
+                <span className="text-sm font-bold text-primary-text">{label}</span>
+                <span className="text-xs text-muted">{text}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="text-center text-sm">
+          <Link href="/about-mikuji" prefetch={false} className="text-primary-text underline underline-offset-4">
+            恋ことみくじのしくみ
+          </Link>
+          <span className="text-muted">（ぜんぶ無料・登録なし）</span>
         </p>
       </section>
     </div>

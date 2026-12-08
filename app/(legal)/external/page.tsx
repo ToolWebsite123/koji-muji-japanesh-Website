@@ -16,9 +16,16 @@ const TAGS: Tag[] = [
   {
     name: "Google Analytics 4（同意いただいた場合のみ動作）",
     company: "Google LLC",
-    data: "Cookie等の識別子、閲覧ページURL、利用状況イベント（恋みくじの結果種別・反応・シェア操作など。ニックネーム等の個人情報は送信しません）",
+    data: "Cookie等の識別子、閲覧ページURL、利用状況イベント（恋みくじの結果種別・反応・シェア操作、投稿したかどうか、相性みくじの結果の種類など。ニックネーム・投稿の本文・名前などは送信しません）",
     purpose: "サイトの利用状況を把握し、機能やメッセージを改善するため",
     policy: "https://policies.google.com/privacy",
+  },
+  {
+    name: "Cloudflare Turnstile（みんなの声ボード・みんなの恋の声の投稿フォームのみ）",
+    company: "Cloudflare, Inc.",
+    data: "IPアドレス、ブラウザの種類や設定などの端末の情報、ページ上での操作に関する情報",
+    purpose: "ロボットによる大量投稿や迷惑な送信を防ぐため",
+    policy: "https://www.cloudflare.com/turnstile-privacy-policy/",
   },
 ];
 

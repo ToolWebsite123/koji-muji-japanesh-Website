@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 import { SITE_NAME } from "@/lib/site";
+import { REPORTS_TO_HIDE } from "@/lib/ugc";
 
 export const metadata: Metadata = {
   title: `よくある質問｜${SITE_NAME}`,
@@ -13,7 +14,16 @@ export const metadata: Metadata = {
 const FAQ: { q: string; a: string; extra?: React.ReactNode }[] = [
   {
     q: "無料で使えますか？",
-    a: "はい、すべて無料です。会員登録も必要ありません。",
+    a: "はい、すべての機能が無料です。会員登録やログインもありません。お金を払うと見られる結果や、鍵のかかった内容もありません。",
+    extra: (
+      <>
+        くわしくは<Link href="/about-mikuji" prefetch={false}>恋ことみくじのしくみ</Link>をご覧ください。
+      </>
+    ),
+  },
+  {
+    q: "AIで占っていますか？",
+    a: "いいえ。メッセージはすべて人の手で書き下ろしたオリジナルで、結果はコンピューターの乱数と、入力してくれた恋の状況から選んでいます。入力内容をAIに送ることもありません。",
   },
   {
     q: "1日に何回ひけますか？",
@@ -64,6 +74,19 @@ const FAQ: { q: string; a: string; extra?: React.ReactNode }[] = [
   {
     q: "「大凶」が出てしまいました…。",
     a: "大凶は、悪いことが起きるという意味ではありません。今日は少し立ち止まって、気をつけたいことを教えてくれるメッセージです。ラッキーアクションも参考にしてみてください。",
+  },
+  {
+    q: "投稿すると、すぐに公開されますか？",
+    a: "いいえ。みんなの声ボードとみんなの恋の声への投稿は、運営者が内容を確認してから公開します。確認中のあいだは、投稿したあなたの端末にだけ「確認中」として表示されます。",
+  },
+  {
+    q: "自分の投稿を消したいです。",
+    a: "会員登録のしくみがないため、画面から直接は消せません。お問い合わせフォームから、投稿の内容とおおよその日時を教えてください。確認して削除します。",
+    extra: <Link href="/contact" prefetch={false}>お問い合わせフォームへ</Link>,
+  },
+  {
+    q: "気になる投稿を見つけました。",
+    a: `投稿の「報告」ボタンから理由を選んで送ってください。報告が${REPORTS_TO_HIDE}件集まった投稿は自動で非表示になり、運営者が確認します。`,
   },
   {
     q: "結果は当たりますか？",

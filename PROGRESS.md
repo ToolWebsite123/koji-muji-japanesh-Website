@@ -34,7 +34,7 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 - [x] 9. /words 恋の言葉辞典
 - [x] 10. /about-mikuji trust page
 - [x] 11. Japanese 404 + error pages
-- [ ] 12. Nav, privacy policy, terms updated for new features
+- [x] 12. Nav, privacy policy, terms updated for new features
 - [ ] 13. Full final check (pages, links, a11y, Lighthouse >= 90 mobile, forms, 4:00 reset, free limits)
 - [ ] 14. SEO (titles, OG, sitemap, robots, canonical with SITE_URL, JSON-LD, lang)
 - [ ] 15. DEPLOY.md only (no deploy until owner says "go")
@@ -108,3 +108,7 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
   Tested: unit 86/86, E2E 25/25 (new e2e/about-mikuji.spec.ts: footer link, all sections, real numbers, canonical, /words link). Browser: 375px light (no horizontal scroll) + 1280px dark, no console errors.
 - Step 11 404 + error pages: shared components/ErrorScreen.tsx (big mark, heading, kind text, トップへ戻る, 「こちらもどうぞ」 links to /draw, /calendar, /words, /faq). app/not-found.tsx (404, noindex, header/footer/nav stay), app/error.tsx (「ごめんね」 + もう一度ためす = reset, tells the user today's result is safe, logs only the digest), app/global-error.tsx (own html/body fallback if the root layout fails). Unknown /result/<slug> now has the 404 title instead of 「恋みくじの結果」.
   Tested: unit 86/86, E2E 27/27 (new e2e/errors.spec.ts: unknown path + unknown result -> status 404, Japanese heading/title, noindex, 4 help links, back to top). Error page checked with a temporary throwing page (status 500, removed before commit). Browser: 375px light + 1280px dark for both, no horizontal scroll; text now balanced (no lonely last character).
+- Step 12 nav + legal: new `featureNav` (相性みくじ, 脈ありサイン, 言葉辞典, 恋の声, 図鑑, 日記, 声ボード). Home gets 「ほかにも、こんな楽しみかた」 cards + link to /about-mikuji; footer gets a 「楽しむ」 group above 「サイト情報」 (which now starts with 恋ことみくじのしくみ). Bottom nav stays 4 items.
+  Privacy: device-only items listed (図鑑, 日記, 相性 names; サインの答え not saved), new (4) posts / likes / reports, new (5) Cloudflare Turnstile, retention rows (public posts while public, device link 90 days; rejected + care posts 30 days; likes/reports until the post is deleted), Cloudflare Access for the admin page, how to ask for a post to be deleted. Terms: new 第4条（投稿について） (review before publish, banned contents, auto-hide at 3 reports, license to show posts, 3 per day, Turnstile, no DMs), forbidden acts extended, articles renumbered to 第10条, 「すべての機能が無料」. External: Turnstile row; GA4 row lists the new events (no text/names sent). FAQ: +4 (AI?, posts reviewed?, delete my post, report).
+  Code to make the policy true: lib/ugc.ts `ugcCleanupSql` + lib/ugc-server.ts `maybeCleanupUgc` (runs on ~2% of new posts): deletes rejected/care posts after 30 days, clears device_key after 90 days, removes likes/reports of deleted posts. SQL checked against the real migrations in an in-memory SQLite (approved kept, rejected/care deleted, orphans removed).
+  Tested: unit 88/88 (+2 retention tests), E2E 29/29 (new e2e/nav-legal.spec.ts: home cards + footer links to all 7 features, all return 200; privacy/terms/external/FAQ content incl. FAQ JSON-LD). admin.spec locator scoped to main (footer now also links 恋の声). Browser: home cards + footer 375px light, privacy + terms 1280px dark, no horizontal scroll, no new console errors.

@@ -7,7 +7,7 @@ test.describe("admin", () => {
     await page.goto("/admin");
     await expect(page.getByRole("heading", { name: "管理画面" })).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    await page.getByRole("link", { name: /恋の声/ }).click();
+    await page.getByRole("main").getByRole("link", { name: /恋の声/ }).click();
     await expect(page).toHaveURL(/kind=post/);
   });
 

@@ -1,12 +1,29 @@
 import Link from "next/link";
 import { ConsentSettingsButton } from "./ConsentAndAnalytics";
-import { footerNav } from "./nav-items";
+import { featureNav, footerNav } from "./nav-items";
 
 export default function Footer() {
   return (
     <footer className="mt-12 border-t border-line bg-soft/60">
       <div className="mx-auto max-w-5xl px-4 py-8">
+        <nav aria-label="楽しむ" className="mb-6">
+          <p className="mb-1 text-xs font-bold text-muted-2">楽しむ</p>
+          <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-3 md:grid-cols-4">
+            {featureNav.map(({ href, label }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  prefetch={false}
+                  className="tap flex items-center text-sm text-muted-2 underline-offset-4 hover:text-primary-text hover:underline"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <nav aria-label="サイト情報">
+          <p className="mb-1 text-xs font-bold text-muted-2">サイト情報</p>
           <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-3 md:grid-cols-4">
             {footerNav.map(({ href, label }) => (
               <li key={href}>

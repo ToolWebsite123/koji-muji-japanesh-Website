@@ -2,6 +2,7 @@
 
 import { env } from "cloudflare:workers";
 import { getDb } from "./db";
+import { ugcCleanupSql } from "./ugc";
 import { anonKeyCookie, newAnonKey, readAnonKey } from "./user-key";
 
 export function json(body: unknown, status = 200, setCookie?: string | null): Response {
@@ -24,6 +25,16 @@ export async function deviceKey(request: Request): Promise<{ key: string; setCoo
   const key = newAnonKey();
   const secure = new URL(request.url).protocol === "https:";
   return { key, setCookie: await anonKeyCookie(key, secret, secure) };
+}
+
+// About 1 new post in 50 also cleans up old UGC (see ugcCleanupSql). Never blocks a post.
+export async function maybeCleanupUgc(db: D1Database, now: number, random = Math.random): Promise<void> {
+  if (random() >= 0.02) return;
+  try {
+    await db.batch(ugcCleanupSql(now).map(({ sql, binds }) => db.prepare(sql).bind(...binds)));
+  } catch (err) {
+    console.error("ugc cleanup failed", err);
+  }
 }
 
 // Like / undo-like for one device (「わたしも欲しい」 on voices, 「わかる」 on posts)

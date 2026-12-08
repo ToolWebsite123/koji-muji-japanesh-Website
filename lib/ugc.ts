@@ -33,6 +33,28 @@ export const REPLY_MAX = 120;
 export const POSTS_PER_DAY = 3;
 export const REPORTS_TO_HIDE = 3;
 
+// Privacy policy: rejected (and never-public care) posts are deleted after 30 days;
+// the link between a post and the anonymous device id is removed after 90 days.
+export const UGC_REJECTED_KEEP_DAYS = 30;
+export const UGC_DEVICE_KEEP_DAYS = 90;
+const DAY_MS = 86_400_000;
+
+// SQL for the occasional cleanup (run on ~2% of new posts, no scheduled job needed)
+export function ugcCleanupSql(now: number): { sql: string; binds: number[] }[] {
+  const rejected = now - UGC_REJECTED_KEEP_DAYS * DAY_MS;
+  const device = now - UGC_DEVICE_KEEP_DAYS * DAY_MS;
+  return [
+    { sql: "DELETE FROM voices WHERE moderation = 'rejected' AND created_at < ?", binds: [rejected] },
+    { sql: "DELETE FROM posts WHERE (moderation = 'rejected' OR care = 1) AND created_at < ?", binds: [rejected] },
+    { sql: "UPDATE voices SET device_key = '' WHERE device_key <> '' AND created_at < ?", binds: [device] },
+    { sql: "UPDATE posts SET device_key = '' WHERE device_key <> '' AND created_at < ?", binds: [device] },
+    { sql: "DELETE FROM voice_likes WHERE voice_id NOT IN (SELECT id FROM voices)", binds: [] },
+    { sql: "DELETE FROM post_likes WHERE post_id NOT IN (SELECT id FROM posts)", binds: [] },
+    { sql: "DELETE FROM reports WHERE kind = 'voice' AND item_id NOT IN (SELECT id FROM voices)", binds: [] },
+    { sql: "DELETE FROM reports WHERE kind = 'post' AND item_id NOT IN (SELECT id FROM posts)", binds: [] },
+  ];
+}
+
 export function categoryLabel(id: string): string {
   return VOICE_CATEGORIES.find((c) => c.id === id)?.label ?? id;
 }

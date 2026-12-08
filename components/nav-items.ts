@@ -8,6 +8,17 @@ export const mainNav = [
   { href: "/calendar", label: "カレンダー", Icon: CalendarIcon },
 ] as const;
 
+// Everything else to enjoy (home page cards + footer). All free, no login.
+export const featureNav = [
+  { href: "/aisho", label: "ふたり相性みくじ", text: "ふたりの名前で、今日の相性を" },
+  { href: "/signs", label: "脈ありサインチェック", text: "10の質問で、恋の空気をチェック" },
+  { href: "/words", label: "恋の言葉辞典", text: "恋の言葉を、やさしく解説" },
+  { href: "/post", label: "みんなの恋の声", text: "匿名の恋のひとことを読む・書く" },
+  { href: "/collection", label: "恋みくじ図鑑", text: "出会ったみくじと、つづけた日数" },
+  { href: "/diary", label: "恋の日記", text: "気持ちを一行だけ、端末に残す" },
+  { href: "/voice", label: "みんなの声ボード", text: "ほしい機能をリクエスト" },
+] as const;
+
 // Legal and help pages (PRD F8: every page reachable from the footer in 1 click)
 export const footerNav = [
   { href: "/about-mikuji", label: "恋ことみくじのしくみ" },
