@@ -14,6 +14,8 @@ import {
   saveProgress,
   syncFromHistory,
 } from "@/lib/progress";
+import { fortuneDay } from "@/lib/time";
+import { BadgeList, StreakCard } from "./StreakAndBadges";
 
 const BADGE: Record<Kikkyo, string> = {
   daidaikichi: "bg-gold text-on-gold",
@@ -51,8 +53,13 @@ export default function CollectionGrid({ catalog }: { catalog: CatalogItem[] }) 
     filter === "all" ? true : filter === "seasonal" ? c.seasonal : c.k === filter,
   );
 
+  const today = fortuneDay();
+
   return (
     <>
+      <StreakCard progress={progress} today={today} />
+
+      <h2 className="-mb-3 text-center font-bold">集めた恋みくじ</h2>
       <section aria-label="集めた数" className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4">
         <p className="text-center">
           <span className="font-display text-3xl font-bold text-primary-text">{stats.got}</span>
@@ -157,6 +164,7 @@ export default function CollectionGrid({ catalog }: { catalog: CatalogItem[] }) 
           恋みくじをひいて集める
         </DrawStartLink>
       )}
+      <BadgeList progress={progress} today={today} />
     </>
   );
 }
