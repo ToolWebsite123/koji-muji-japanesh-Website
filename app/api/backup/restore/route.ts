@@ -44,7 +44,7 @@ export async function POST(request: Request): Promise<Response> {
     const entries = saved
       .map((e) => {
         const fortune = getFortune(e.f);
-        return { slug: e.s, day: e.d, kikkyo: e.k, lines: fortune?.text ?? [], taian: e.t === 1 };
+        return { slug: e.s, day: e.d, kikkyo: e.k, lines: fortune?.text ?? [], taian: e.t === 1, ...(fortune ? { fid: fortune.id } : {}) };
       })
       .filter(isHistoryEntry);
     return json({ ok: true, entries });

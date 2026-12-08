@@ -153,7 +153,7 @@ export default async function ResultPage({ params }: Props) {
         <>
           <ResultAnalytics slug={slug} kikkyo={draw.kikkyo} isTaian={draw.isTaian} fortuneId={fortune.id} />
           <SaveHistory
-            entry={{ slug, day: draw.day, kikkyo: draw.kikkyo, lines: fortune.text, taian: draw.isTaian }}
+            entry={{ slug, day: draw.day, kikkyo: draw.kikkyo, lines: fortune.text, taian: draw.isTaian, fid: fortune.id }}
           />
           <ReactionButtons slug={slug} fortuneId={fortune.id} initial={draw.reaction} />
           <ShareButtons

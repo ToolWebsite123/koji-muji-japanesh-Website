@@ -26,7 +26,7 @@ Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, 
 
 ## Step 2 — Phase 2
 - [x] G1 user_key cookie + unique (user_key, draw_date) in D1 + live counter cache
-- [ ] G4 図鑑 `/collection`
+- [x] G4 図鑑 `/collection`
 - [ ] G5 streak (+ monthly freeze) and badges
 - [ ] G6 恋日記 `/diary` (note + mood, monthly graph)
 - [ ] G7 PWA manifest + service worker + `/offline`
@@ -51,3 +51,5 @@ Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, 
 - Step 0/1: lint set up (some a11y rules off as false positives: `prefer-tag-over-role`, `label-has-associated-control` with nested text, `autocomplete-valid` for `nickname`). Fixed refs-in-render in ShareButtons/DrawAnimation, removed unused imports. typecheck OK, lint 0, unit 33/33, E2E 2/2.
 - G1 plan: signed anonymous id cookie `kk_uid` (lib/user-key.ts, lib/viewer.ts), migration 0006 adds `draws.user_key` + UNIQUE(user_key, draw_date), /api/draw checks DB by user key, 30-day rule merges cookie + DB, owner check by user key (result page, reaction), GET /api/stats/today (60 s cache), privacy page updated.
 - G1 done: unit 37/37 (user-key + pruneRecent merge tests), E2E 4/4 (new e2e/daily-limit.spec.ts: lost draw cookie -> same result, parallel requests -> one result, new user -> new draw, counter cache). Lazy schema adds the column on old DBs (verified locally). Checked /privacy and home at 375px dark, no console errors. Anonymous ids nulled after 90 days (random 2% cleanup). Note: a user who deletes all cookies can draw again (inherent without login).
+- G4 plan: lib/progress.ts (local store `koikoto:progress:v1`: collected fortunes + draw days), SaveHistory records fid, history entries get optional `fid`, /collection page (catalog = id + 吉凶 + text hash only, so locked words stay hidden), filters, link from /history.
+- G4 done: unit 45/45 (progress tests), E2E e2e/collection.spec.ts 2/2 (empty state, drawn card unlocked, old history matched by text hash, 大凶 filter count, history link). Checked at 375px dark: 1/44, filter, unlocked card. No console errors. Login sync of the collection comes with G2.

@@ -12,6 +12,7 @@ export type HistoryEntry = {
   kikkyo: Kikkyo;
   lines: string[];
   taian: boolean;
+  fid?: string; // fortune id (added for the 図鑑, G4; missing in older entries)
 };
 
 const KIKKYO_IDS: readonly string[] = ["daidaikichi", "daikichi", "daikyo"];
@@ -30,7 +31,8 @@ export function isHistoryEntry(v: unknown): v is HistoryEntry {
     Array.isArray(e.lines) &&
     e.lines.length <= 5 &&
     e.lines.every((l) => typeof l === "string" && l.length <= 40) &&
-    typeof e.taian === "boolean"
+    typeof e.taian === "boolean" &&
+    (e.fid === undefined || (typeof e.fid === "string" && /^[a-z0-9_-]{1,32}$/.test(e.fid)))
   );
 }
 
