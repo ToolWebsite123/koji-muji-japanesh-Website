@@ -43,6 +43,10 @@ const C = {
 const KIKKYO = {
   daidaikichi: { label: "大大吉", bg: C.gold, fg: C.ink },
   daikichi: { label: "大吉", bg: C.primary, fg: "#FFFFFF" },
+  chukichi: { label: "中吉", bg: "#A91F44", fg: "#FFFFFF" },
+  shokichi: { label: "小吉", bg: "#F7BCCB", fg: C.ink },
+  kichi: { label: "吉", bg: "#CFE3C8", fg: C.ink },
+  suekichi: { label: "末吉", bg: "#D9CFE6", fg: C.ink },
   daikyo: { label: "大凶", bg: C.ink, fg: "#FFFFFF" },
 };
 

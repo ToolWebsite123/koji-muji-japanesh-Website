@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
+import { KIKKYO_ODDS } from "@/lib/draw";
 import { MESSAGE_ORIGIN } from "@/lib/message-origin";
 import { SITE_NAME } from "@/lib/site";
 import { REPORTS_TO_HIDE } from "@/lib/ugc";
@@ -31,12 +32,21 @@ const FAQ: { q: string; a: string; extra?: React.ReactNode }[] = [
     a: "恋みくじは1日1回です。毎朝4時に新しいみくじに切り替わります。同じ日にもう一度ひこうとすると、その日の結果が表示されます。",
   },
   {
+    q: "どんな運勢がありますか？",
+    a: `大吉・中吉・小吉・吉・末吉・大凶の6つと、特別な日にだけ出ることがある大大吉です。ふだんの日に大凶が出るのは${KIKKYO_ODDS.normal.daikyo}%ほどです。`,
+    extra: (
+      <>
+        くわしい割合は<Link href="/about-mikuji#odds" prefetch={false}>恋ことみくじのしくみ</Link>にのせています。
+      </>
+    ),
+  },
+  {
     q: "「大大吉」とは何ですか？",
     a: "大安の日や、バレンタイン・七夕・クリスマスなどの特別な日にだけ、ごくまれに出る特別なみくじです。1日に出る数にも限りがあります。",
   },
   {
     q: "大安とは何ですか？",
-    a: "大安は「六曜」と呼ばれる暦の考えかたのひとつで、「大いに安し」という意味から、何をするにもよい日とされています。大安の日は「大吉」が少し出やすくなります。",
+    a: "大安は「六曜」と呼ばれる暦の考えかたのひとつで、「大いに安し」という意味から、何をするにもよい日とされています。大安の日は「大吉」がぐっと出やすくなります。",
   },
   {
     q: "ニックネームや恋の状況は、ほかの人に見られますか？",

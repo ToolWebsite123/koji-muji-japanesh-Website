@@ -1,7 +1,7 @@
 // Fortune history kept on this device only (PRD F7: last 100, localStorage).
 // No nickname is stored here: only what is needed to list past results.
 
-import type { Kikkyo } from "./kikkyo";
+import { isKikkyo, type Kikkyo } from "./kikkyo";
 
 export const HISTORY_KEY = "koikoto:history:v1";
 export const HISTORY_MAX = 100;
@@ -15,8 +15,6 @@ export type HistoryEntry = {
   fid?: string; // fortune id (added for the 図鑑, G4; missing in older entries)
 };
 
-const KIKKYO_IDS: readonly string[] = ["daidaikichi", "daikichi", "daikyo"];
-
 // Accept only well-formed entries (storage can be edited by hand or be from an old version)
 export function isHistoryEntry(v: unknown): v is HistoryEntry {
   if (!v || typeof v !== "object") return false;
@@ -26,8 +24,7 @@ export function isHistoryEntry(v: unknown): v is HistoryEntry {
     /^[a-z0-9]{10}$/.test(e.slug) &&
     typeof e.day === "string" &&
     /^\d{4}-\d{2}-\d{2}$/.test(e.day) &&
-    typeof e.kikkyo === "string" &&
-    KIKKYO_IDS.includes(e.kikkyo) &&
+    isKikkyo(e.kikkyo) &&
     Array.isArray(e.lines) &&
     e.lines.length <= 5 &&
     e.lines.every((l) => typeof l === "string" && l.length <= 40) &&

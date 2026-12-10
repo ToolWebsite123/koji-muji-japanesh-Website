@@ -41,6 +41,8 @@ test.describe("G4 図鑑", () => {
     const { slug } = await res.json();
     await page.goto(`/result/${slug}`);
     await expect(page.getByRole("button", { name: "刺さった" })).toBeVisible();
+    // Saved on this device before we leave the page
+    await page.waitForFunction((s) => localStorage.getItem("koikoto:progress:v1")?.includes(s), slug);
 
     await page.goto("/collection");
     const progress = page.getByRole("progressbar", { name: "図鑑の達成率" });

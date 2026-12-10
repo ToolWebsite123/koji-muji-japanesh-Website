@@ -51,7 +51,7 @@
   },
   {
     "id": "f003",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "気になる気持ちは",
       "恋のはじまりの音",
@@ -76,7 +76,7 @@
   },
   {
     "id": "f004",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "様子見ばかりだと",
       "チャンスは素通り",
@@ -101,7 +101,7 @@
   },
   {
     "id": "f005",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "その予感は",
       "たぶん当たってる",
@@ -126,7 +126,7 @@
   },
   {
     "id": "f006",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "確かめたい気持ちが",
       "空回りしそう",
@@ -151,7 +151,7 @@
   },
   {
     "id": "f007",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "伝えたい言葉は",
       "もう胸の中にある",
@@ -176,7 +176,7 @@
   },
   {
     "id": "f008",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "勢いだけでは",
       "想いが届きにくい",
@@ -201,7 +201,7 @@
   },
   {
     "id": "f009",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "待つ時間は",
       "相手が真剣な証",
@@ -226,7 +226,7 @@
   },
   {
     "id": "f010",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "答えをせかすと",
       "心が遠のくかも",
@@ -301,7 +301,7 @@
   },
   {
     "id": "f013",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "読んでくれたなら",
       "言葉は届いてる",
@@ -351,7 +351,7 @@
   },
   {
     "id": "f015",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "忙しいだけかも",
       "悪い想像は",
@@ -376,7 +376,7 @@
   },
   {
     "id": "f016",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "返事の数で",
       "あなたの価値は",
@@ -401,7 +401,7 @@
   },
   {
     "id": "f017",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "ぎこちなさも",
       "ふたりの思い出に",
@@ -426,7 +426,7 @@
   },
   {
     "id": "f018",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "完璧でいようと",
       "がんばりすぎてない？",
@@ -451,7 +451,7 @@
   },
   {
     "id": "f019",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "いつもの笑顔が",
       "一番のお守り",
@@ -476,7 +476,7 @@
   },
   {
     "id": "f020",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "慣れは油断の",
       "入り口になりやすい",
@@ -501,7 +501,7 @@
   },
   {
     "id": "f021",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "新しいことを",
       "ふたりで始めると",
@@ -526,7 +526,7 @@
   },
   {
     "id": "f022",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "退屈のせいに",
       "する前に",
@@ -551,7 +551,7 @@
   },
   {
     "id": "f023",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "仲直りの言葉は",
       "短いほど伝わる",
@@ -576,7 +576,7 @@
   },
   {
     "id": "f024",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "正しさを競うと",
       "心は離れていく",
@@ -601,7 +601,7 @@
   },
   {
     "id": "f025",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "離れているから",
       "言葉が宝物になる",
@@ -651,7 +651,7 @@
   },
   {
     "id": "f027",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "泣いた分だけ",
       "あなたはやさしくなる",
@@ -676,7 +676,7 @@
   },
   {
     "id": "f028",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "思い出を",
       "何度もなぞるのは",
@@ -701,7 +701,7 @@
   },
   {
     "id": "f029",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "離れていた時間が",
       "ふたりを大人にした",
@@ -726,7 +726,7 @@
   },
   {
     "id": "f030",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "戻ることだけが",
       "答えじゃない",
@@ -751,7 +751,7 @@
   },
   {
     "id": "f031",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "忘れなくていい",
       "大切な記憶として",
@@ -776,7 +776,7 @@
   },
   {
     "id": "f032",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "過去を見つめる目を",
       "ほんの少しだけ",
@@ -801,7 +801,7 @@
   },
   {
     "id": "f033",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "出会いは",
       "いつもの道の先で",
@@ -826,7 +826,7 @@
   },
   {
     "id": "f034",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "待っているだけでは",
       "扉は開かない",
@@ -851,7 +851,7 @@
   },
   {
     "id": "f035",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "焦らなくていい",
       "あなたのペースが",
@@ -932,7 +932,7 @@
   },
   {
     "id": "f038",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "不安な夜は",
       "考えすぎのサイン",
@@ -986,7 +986,7 @@
   },
   {
     "id": "f040",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "うまくいかない日も",
       "恋の大事な一ページ",
@@ -1123,7 +1123,7 @@
   },
   {
     "id": "f045",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "好きな気持ちは",
       "隠さなくていい",
@@ -1171,7 +1171,7 @@
   },
   {
     "id": "f047",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "同じ空の下で",
       "同じ一日を",
@@ -1219,7 +1219,7 @@
   },
   {
     "id": "f049",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "話しかける理由は",
       "小さくていい",
@@ -1243,7 +1243,7 @@
   },
   {
     "id": "f050",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "想いを重ねた日々は",
       "あなたを",
@@ -1315,7 +1315,7 @@
   },
   {
     "id": "f053",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "うわさ話より",
       "自分の目で見た",
@@ -1363,7 +1363,7 @@
   },
   {
     "id": "f055",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "見ているだけの時間が",
       "長くなりすぎて",
@@ -1387,7 +1387,7 @@
   },
   {
     "id": "f056",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "期待しすぎると",
       "ささいなことで",
@@ -1411,7 +1411,7 @@
   },
   {
     "id": "f057",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "ひとりで考えこむと",
       "答えが",
@@ -1435,7 +1435,7 @@
   },
   {
     "id": "f058",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "気になる理由を",
       "数えるたびに",
@@ -1459,7 +1459,7 @@
   },
   {
     "id": "f059",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "知りたい気持ちが",
       "そのまま",
@@ -1555,7 +1555,7 @@
   },
   {
     "id": "f063",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "まだ名前のない",
       "この気持ちを",
@@ -1651,7 +1651,7 @@
   },
   {
     "id": "f067",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "今日はタイミングが",
       "すこし",
@@ -1699,7 +1699,7 @@
   },
   {
     "id": "f069",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "比べる相手は",
       "ほかの誰かじゃなく",
@@ -1723,7 +1723,7 @@
   },
   {
     "id": "f070",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "あれこれ考えて",
       "動けないなら",
@@ -1747,7 +1747,7 @@
   },
   {
     "id": "f071",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "ふたりの間の",
       "やわらかな空気は",
@@ -1843,7 +1843,7 @@
   },
   {
     "id": "f075",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "確かめたくなる",
       "気持ちごと",
@@ -1867,7 +1867,7 @@
   },
   {
     "id": "f076",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "やりとりの",
       "ちょっとした返事に",
@@ -1939,7 +1939,7 @@
   },
   {
     "id": "f079",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "「たぶん両思い」は",
       "まだ",
@@ -2011,7 +2011,7 @@
   },
   {
     "id": "f082",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "うれしさのあまり",
       "話しすぎて",
@@ -2035,7 +2035,7 @@
   },
   {
     "id": "f083",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "不安になったら",
       "ふたりの",
@@ -2155,7 +2155,7 @@
   },
   {
     "id": "f088",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "どんな答えでも",
       "伝えたことは",
@@ -2179,7 +2179,7 @@
   },
   {
     "id": "f089",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "いつもの会話の",
       "延長線に",
@@ -2203,7 +2203,7 @@
   },
   {
     "id": "f090",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "心の準備は",
       "もう少しで",
@@ -2299,7 +2299,7 @@
   },
   {
     "id": "f094",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "結果ばかり",
       "考えていると",
@@ -2323,7 +2323,7 @@
   },
   {
     "id": "f095",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "相手の状況も",
       "少しだけ",
@@ -2347,7 +2347,7 @@
   },
   {
     "id": "f096",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "今日は準備の日",
       "あせらなくても",
@@ -2419,7 +2419,7 @@
   },
   {
     "id": "f099",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "いつも通りの",
       "あなたでいることが",
@@ -2443,7 +2443,7 @@
   },
   {
     "id": "f100",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "待つ時間が",
       "あなたの心を",
@@ -2491,7 +2491,7 @@
   },
   {
     "id": "f102",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "気持ちを伝えあえた",
       "それだけで",
@@ -2563,7 +2563,7 @@
   },
   {
     "id": "f105",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "悪い想像は",
       "ほとんどが",
@@ -2611,7 +2611,7 @@
   },
   {
     "id": "f107",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "スマホを何度も",
       "見るたびに",
@@ -2659,7 +2659,7 @@
   },
   {
     "id": "f109",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "答えを待つ間も",
       "あなたの毎日は",
@@ -2683,7 +2683,7 @@
   },
   {
     "id": "f110",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "返事を待つ時間も",
       "ふたりの物語の",
@@ -2755,7 +2755,7 @@
   },
   {
     "id": "f113",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "あなたの送った言葉は",
       "ちゃんと",
@@ -2779,7 +2779,7 @@
   },
   {
     "id": "f114",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "返事の速さより",
       "言葉のあたたかさを",
@@ -2827,7 +2827,7 @@
   },
   {
     "id": "f116",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "待てるあなたは",
       "それだけで",
@@ -2875,7 +2875,7 @@
   },
   {
     "id": "f118",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "「既読」の文字に",
       "心を",
@@ -2899,7 +2899,7 @@
   },
   {
     "id": "f119",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "返事がないのは",
       "あなたのせいとは",
@@ -2923,7 +2923,7 @@
   },
   {
     "id": "f120",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "長い文章を",
       "送りたくなったら",
@@ -2947,7 +2947,7 @@
   },
   {
     "id": "f121",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "待つことに",
       "一日を使うのは",
@@ -3019,7 +3019,7 @@
   },
   {
     "id": "f124",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "次のメッセージは",
       "軽やかな話題で",
@@ -3067,7 +3067,7 @@
   },
   {
     "id": "f126",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "返しにくかった",
       "だけかもしれない",
@@ -3091,7 +3091,7 @@
   },
   {
     "id": "f127",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "やりとりの間が",
       "ふたりの関係を",
@@ -3187,7 +3187,7 @@
   },
   {
     "id": "f131",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "「なんで返事ないの」は",
       "今日は",
@@ -3235,7 +3235,7 @@
   },
   {
     "id": "f133",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "SNSのチェックは",
       "心のために",
@@ -3259,7 +3259,7 @@
   },
   {
     "id": "f134",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "自分の価値を",
       "返事の有無で",
@@ -3283,7 +3283,7 @@
   },
   {
     "id": "f135",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "気持ちを",
       "切りかえることも",
@@ -3307,7 +3307,7 @@
   },
   {
     "id": "f136",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "まだ読めていない",
       "だけのこともある",
@@ -3331,7 +3331,7 @@
   },
   {
     "id": "f137",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "相手の毎日にも",
       "いろいろな",
@@ -3451,7 +3451,7 @@
   },
   {
     "id": "f142",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "時間をおいた",
       "やりとりのほうが",
@@ -3499,7 +3499,7 @@
   },
   {
     "id": "f144",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "「ブロックされたかも」は",
       "ほとんどが",
@@ -3523,7 +3523,7 @@
   },
   {
     "id": "f145",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "返事のない画面を",
       "見つめるより",
@@ -3595,7 +3595,7 @@
   },
   {
     "id": "f148",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "待ちつかれたら",
       "自分の気持ちを",
@@ -3643,7 +3643,7 @@
   },
   {
     "id": "f150",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "照れくさい言葉ほど",
       "今のうちに",
@@ -3691,7 +3691,7 @@
   },
   {
     "id": "f152",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "ふたりのペースで",
       "ゆっくり歩けば",
@@ -3715,7 +3715,7 @@
   },
   {
     "id": "f153",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "小さな約束を",
       "守るたびに",
@@ -3811,7 +3811,7 @@
   },
   {
     "id": "f157",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "連絡の回数で",
       "気持ちを",
@@ -3835,7 +3835,7 @@
   },
   {
     "id": "f158",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "まわりへの報告は",
       "ふたりで",
@@ -3907,7 +3907,7 @@
   },
   {
     "id": "f161",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "ひとりの時間も",
       "ふたりの関係を",
@@ -3955,7 +3955,7 @@
   },
   {
     "id": "f163",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "となりにいるのが",
       "あたりまえじゃない",
@@ -4003,7 +4003,7 @@
   },
   {
     "id": "f165",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "相手の話を",
       "最後まで聞くことが",
@@ -4075,7 +4075,7 @@
   },
   {
     "id": "f168",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "いつもの景色も",
       "ふたりなら",
@@ -4147,7 +4147,7 @@
   },
   {
     "id": "f171",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "スマホを見ながらの",
       "会話は",
@@ -4195,7 +4195,7 @@
   },
   {
     "id": "f173",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "つかれているときは",
       "無理に会わなくても",
@@ -4219,7 +4219,7 @@
   },
   {
     "id": "f174",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "比べるのは",
       "ほかのカップルじゃなく",
@@ -4243,7 +4243,7 @@
   },
   {
     "id": "f175",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "安心できる関係は",
       "長く続く",
@@ -4291,7 +4291,7 @@
   },
   {
     "id": "f177",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "出会ったころの",
       "気持ちを",
@@ -4387,7 +4387,7 @@
   },
   {
     "id": "f181",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "おだやかな時間こそ",
       "ふたりで",
@@ -4459,7 +4459,7 @@
   },
   {
     "id": "f184",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "会話が",
       "事務連絡だけに",
@@ -4507,7 +4507,7 @@
   },
   {
     "id": "f186",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "ひとりで楽しめる",
       "ことがあると",
@@ -4531,7 +4531,7 @@
   },
   {
     "id": "f187",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "「いつも同じ」を",
       "責めるより",
@@ -4603,7 +4603,7 @@
   },
   {
     "id": "f190",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "ぶつかりあえるのは",
       "本気で",
@@ -4651,7 +4651,7 @@
   },
   {
     "id": "f192",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "けんかのあとの",
       "ふたりは",
@@ -4699,7 +4699,7 @@
   },
   {
     "id": "f194",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "手紙のような",
       "ていねいな言葉が",
@@ -4747,7 +4747,7 @@
   },
   {
     "id": "f196",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "感情が高ぶったら",
       "今日は",
@@ -4819,7 +4819,7 @@
   },
   {
     "id": "f199",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "返事をしないで",
       "相手を困らせるのは",
@@ -4843,7 +4843,7 @@
   },
   {
     "id": "f200",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "自分の気持ちも",
       "大切にしながら",
@@ -4867,7 +4867,7 @@
   },
   {
     "id": "f201",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "会えない時間が",
       "会えた日を",
@@ -4915,7 +4915,7 @@
   },
   {
     "id": "f203",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "声を聞くだけで",
       "一日のつかれが",
@@ -4963,7 +4963,7 @@
   },
   {
     "id": "f205",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "同じ映画を",
       "同じ時間に見れば",
@@ -5059,7 +5059,7 @@
   },
   {
     "id": "f209",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "連絡がとれない時間を",
       "悪いほうに",
@@ -5107,7 +5107,7 @@
   },
   {
     "id": "f211",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "自分の毎日を",
       "楽しめないと",
@@ -5131,7 +5131,7 @@
   },
   {
     "id": "f212",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "会う日の予定を",
       "つめこみすぎると",
@@ -5155,7 +5155,7 @@
   },
   {
     "id": "f213",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "未来の話を",
       "あせって",
@@ -5179,7 +5179,7 @@
   },
   {
     "id": "f214",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "泣いた夜の",
       "あとには",
@@ -5227,7 +5227,7 @@
   },
   {
     "id": "f216",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "心の傷は",
       "ゆっくり",
@@ -5299,7 +5299,7 @@
   },
   {
     "id": "f219",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "自分のために",
       "使う時間が",
@@ -5371,7 +5371,7 @@
   },
   {
     "id": "f222",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "「自分が悪かった」と",
       "ひとりで",
@@ -5443,7 +5443,7 @@
   },
   {
     "id": "f225",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "夜にひとりで",
       "考えこむと",
@@ -5467,7 +5467,7 @@
   },
   {
     "id": "f226",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "強がりは",
       "今日は",
@@ -5493,9 +5493,9 @@
     "id": "f227",
     "kikkyo": "daikichi",
     "text": [
-      "離れていた時間が",
-      "ふたりを",
-      "少し大人にした"
+      "成長したふたりに",
+      "新しい会話が",
+      "待っている"
     ],
     "kaisetsu": [
       "はなれていた時間に、おたがい成長したところがあるはずです。",
@@ -5515,7 +5515,7 @@
   },
   {
     "id": "f228",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "自然な会話が",
       "ふたりの距離を",
@@ -5563,7 +5563,7 @@
   },
   {
     "id": "f230",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "「ありがとう」から",
       "始まる関係も",
@@ -5635,7 +5635,7 @@
   },
   {
     "id": "f233",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "ゆっくり",
       "あたためなおす",
@@ -5683,7 +5683,7 @@
   },
   {
     "id": "f235",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "別れた理由からも",
       "目をそらさずに",
@@ -5707,7 +5707,7 @@
   },
   {
     "id": "f236",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "戻ることだけが",
       "幸せの答えとは",
@@ -5779,7 +5779,7 @@
   },
   {
     "id": "f239",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "今日は心を",
       "休めることを",
@@ -5827,7 +5827,7 @@
   },
   {
     "id": "f241",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "その人がくれた",
       "やさしさは",
@@ -5851,7 +5851,7 @@
   },
   {
     "id": "f242",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "思い出に",
       "「ありがとう」を言えたら",
@@ -5923,7 +5923,7 @@
   },
   {
     "id": "f245",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "ゆっくり",
       "時間をかけて",
@@ -5995,7 +5995,7 @@
   },
   {
     "id": "f248",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "過去と今を",
       "比べすぎると",
@@ -6019,7 +6019,7 @@
   },
   {
     "id": "f249",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "連絡したい気持ちが",
       "強い日は",
@@ -6091,7 +6091,7 @@
   },
   {
     "id": "f252",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "夜のセンチメンタルに",
       "ひたりすぎず",
@@ -6115,7 +6115,7 @@
   },
   {
     "id": "f253",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "いつもの毎日の中に",
       "出会いのたねが",
@@ -6187,7 +6187,7 @@
   },
   {
     "id": "f256",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "好きなことに",
       "夢中なあなたが",
@@ -6211,7 +6211,7 @@
   },
   {
     "id": "f257",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "新しいことを",
       "始めると",
@@ -6355,7 +6355,7 @@
   },
   {
     "id": "f263",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "自分を",
       "よく見せようとしすぎると",
@@ -6379,7 +6379,7 @@
   },
   {
     "id": "f264",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "過去の恋を",
       "引きずったままだと",
@@ -6403,7 +6403,7 @@
   },
   {
     "id": "f265",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "オンラインの出会いは",
       "ゆっくり",
@@ -6467,7 +6467,7 @@
   },
   {
     "id": "f268",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "やわらかな言葉が",
       "やわらかな縁を",
@@ -6527,7 +6527,7 @@
   },
   {
     "id": "f271",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "ていねいに",
       "すごした一日は",
@@ -6567,7 +6567,7 @@
   },
   {
     "id": "f273",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "自分を大切にする人は",
       "人からも",
@@ -6607,7 +6607,7 @@
   },
   {
     "id": "f275",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "さりげない親切が",
       "めぐりめぐって",
@@ -6647,7 +6647,7 @@
   },
   {
     "id": "f277",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "迷ったときは",
       "心があたたかくなるほうを",
@@ -6667,7 +6667,7 @@
   },
   {
     "id": "f278",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "小さな約束が",
       "大きな",
@@ -6727,7 +6727,7 @@
   },
   {
     "id": "f281",
-    "kikkyo": "daikichi",
+    "kikkyo": "chukichi",
     "text": [
       "ゆっくり休んだ心が",
       "明日の恋を",
@@ -6807,7 +6807,7 @@
   },
   {
     "id": "f285",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "がんばりすぎた心に",
       "少し",
@@ -6847,7 +6847,7 @@
   },
   {
     "id": "f287",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "うまくいかない日は",
       "明日のための",
@@ -6887,7 +6887,7 @@
   },
   {
     "id": "f289",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "完璧を目指すより",
       "今日のあなたを",
@@ -6947,7 +6947,7 @@
   },
   {
     "id": "f292",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "ひとりで",
       "かかえこまないで",
@@ -6967,7 +6967,7 @@
   },
   {
     "id": "f293",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "今日は",
       "「待つ」が",
@@ -7027,7 +7027,7 @@
   },
   {
     "id": "f296",
-    "kikkyo": "daikyo",
+    "kikkyo": "suekichi",
     "text": [
       "心がざわつく日は",
       "好きなものに",
@@ -7222,6 +7222,2854 @@
     "lucky_time": "21時台",
     "tags": {},
     "next_step": "まわりの人を笑顔にすることを、ひとつする",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f306",
+    "kikkyo": "kichi",
+    "text": [
+      "あいさつの数だけ",
+      "ふたりの距離は",
+      "縮まっていく"
+    ],
+    "kaisetsu": [
+      "目立つことをしなくても、毎日のあいさつは相手の記憶に残ります。",
+      "いつも通りの積み重ねが、いちばんたしかな近道になりそうです。"
+    ],
+    "action_tip": "朝いちばんに鏡の前でほほえむ",
+    "lucky_color": "さくら色",
+    "lucky_time": "12時台",
+    "tags": {
+      "status": [
+        "kataomoi"
+      ]
+    },
+    "next_step": "次に会ったら、名前をつけてあいさつする",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f307",
+    "kikkyo": "kichi",
+    "text": [
+      "知っていることが",
+      "ひとつふえる",
+      "おだやかな日"
+    ],
+    "kaisetsu": [
+      "大きな進展はなくても、相手の好きなものや考え方を知れそうな日です。",
+      "知った分だけ、次の会話がしやすくなります。"
+    ],
+    "action_tip": "気になっていた曲を最後まで聴く",
+    "lucky_color": "空色",
+    "lucky_time": "18時台",
+    "tags": {
+      "status": [
+        "kataomoi"
+      ]
+    },
+    "next_step": "相手が話していた好きなものを、ひとつメモする",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f308",
+    "kikkyo": "kichi",
+    "text": [
+      "いつもの場所で",
+      "いつものあなたが",
+      "いちばん伝わる"
+    ],
+    "kaisetsu": [
+      "背のびをしない姿は、見ている人に安心感をあたえます。",
+      "今日は作戦よりも、自然体でいることを大切にしてみましょう。"
+    ],
+    "action_tip": "着なれたお気に入りの服を選ぶ",
+    "lucky_color": "さくら色",
+    "lucky_time": "7時台",
+    "tags": {
+      "status": [
+        "kataomoi"
+      ]
+    },
+    "next_step": "がんばって話題を作らず、相手の話にうなずいてみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f309",
+    "kikkyo": "shokichi",
+    "text": [
+      "遠くから聞こえた",
+      "笑い声に",
+      "心がはずむ"
+    ],
+    "kaisetsu": [
+      "話せなくても、相手の元気な様子がわかるだけでうれしい日。",
+      "小さな喜びを数えると、片思いの時間もあたたかくなります。"
+    ],
+    "action_tip": "温かい飲みものをゆっくり飲む",
+    "lucky_color": "空色",
+    "lucky_time": "13時台",
+    "tags": {
+      "status": [
+        "kataomoi"
+      ]
+    },
+    "next_step": "今日うれしかったことを、ひとつ書きとめる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f310",
+    "kikkyo": "shokichi",
+    "text": [
+      "ひと言だけの会話も",
+      "立派な",
+      "前進です"
+    ],
+    "kaisetsu": [
+      "長く話せなかったとしても、言葉をかわせたことに意味があります。",
+      "短い会話は、次に話しかけるときの勇気になってくれます。"
+    ],
+    "action_tip": "くつをきれいにみがく",
+    "lucky_color": "さくら色",
+    "lucky_time": "19時台",
+    "tags": {
+      "status": [
+        "kataomoi"
+      ]
+    },
+    "next_step": "「おつかれさま」をいつもより笑顔で言う",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f311",
+    "kikkyo": "shokichi",
+    "text": [
+      "目立たない親切が",
+      "そっと",
+      "届きそうな日"
+    ],
+    "kaisetsu": [
+      "すぐに反応がなくても、あなたの気づかいは伝わっていきます。",
+      "見返りを求めない親切ほど、心に長く残るものです。"
+    ],
+    "action_tip": "落ちているものを拾って元に戻す",
+    "lucky_color": "空色",
+    "lucky_time": "8時台",
+    "tags": {
+      "status": [
+        "kataomoi"
+      ]
+    },
+    "next_step": "相手が困っていたら、ひとつだけ手伝う",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f312",
+    "kikkyo": "kichi",
+    "text": [
+      "気になる人の話を",
+      "ゆっくり聞ける",
+      "いい一日"
+    ],
+    "kaisetsu": [
+      "自分をアピールするより、聞き役になるとうまくいく日です。",
+      "相手の話の中に、次につながる言葉が見つかるかもしれません。"
+    ],
+    "action_tip": "部屋の空気を入れかえる",
+    "lucky_color": "さくら色",
+    "lucky_time": "15時台",
+    "tags": {
+      "status": [
+        "kininaru"
+      ]
+    },
+    "next_step": "「それでどうなったの？」と一度聞いてみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f313",
+    "kikkyo": "kichi",
+    "text": [
+      "急がなくても",
+      "毎日の中で",
+      "縁は育っていく"
+    ],
+    "kaisetsu": [
+      "無理に予定を作らなくても、顔を合わせるうちに親しさは増します。",
+      "今はその流れに、ゆったり乗ってみましょう。"
+    ],
+    "action_tip": "一駅分だけ歩いてみる",
+    "lucky_color": "空色",
+    "lucky_time": "20時台",
+    "tags": {
+      "status": [
+        "kininaru"
+      ]
+    },
+    "next_step": "会える場所に、いつもの時間に行く",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f314",
+    "kikkyo": "kichi",
+    "text": [
+      "好きか迷う気持ちも",
+      "そのまま",
+      "持っていていい"
+    ],
+    "kaisetsu": [
+      "答えを出さないままでも、相手との時間は楽しめます。",
+      "気持ちがはっきりするまで、観察を楽しむくらいがちょうどいいでしょう。"
+    ],
+    "action_tip": "ノートに今の気分を一言書く",
+    "lucky_color": "さくら色",
+    "lucky_time": "9時台",
+    "tags": {
+      "status": [
+        "kininaru"
+      ]
+    },
+    "next_step": "一緒にいて楽だった場面を思い出してみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f315",
+    "kikkyo": "shokichi",
+    "text": [
+      "新しい一面が",
+      "ちらっと見える",
+      "かもしれない日"
+    ],
+    "kaisetsu": [
+      "いつもとちがう表情や言葉に、はっとすることがありそうです。",
+      "小さな発見が、気になる理由をひとつふやしてくれます。"
+    ],
+    "action_tip": "いつもとちがう飲みものを選ぶ",
+    "lucky_color": "空色",
+    "lucky_time": "16時台",
+    "tags": {
+      "status": [
+        "kininaru"
+      ]
+    },
+    "next_step": "相手の持ちものや好みに、ひとつ気づいてみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f316",
+    "kikkyo": "shokichi",
+    "text": [
+      "同じ話で",
+      "少し笑えたら",
+      "今日は十分"
+    ],
+    "kaisetsu": [
+      "盛り上がらなくても、笑いが重なった瞬間は大切なしるしです。",
+      "その空気を覚えておくと、次はもっと話しやすくなります。"
+    ],
+    "action_tip": "笑える動画をひとつ見る",
+    "lucky_color": "さくら色",
+    "lucky_time": "21時台",
+    "tags": {
+      "status": [
+        "kininaru"
+      ]
+    },
+    "next_step": "最近おもしろかったことを、短く話してみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f317",
+    "kikkyo": "shokichi",
+    "text": [
+      "軽いあいさつに",
+      "軽い返事",
+      "それでいい日"
+    ],
+    "kaisetsu": [
+      "気のきいた言葉を探さなくても大丈夫です。",
+      "気楽なやりとりのほうが、相手も肩の力をぬけます。"
+    ],
+    "action_tip": "肩をぐるぐる回してほぐす",
+    "lucky_color": "空色",
+    "lucky_time": "10時台",
+    "tags": {
+      "status": [
+        "kininaru"
+      ]
+    },
+    "next_step": "すれちがったら「やっほー」くらいの軽さで声をかける",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f318",
+    "kikkyo": "kichi",
+    "text": [
+      "心地よい距離を",
+      "保てているのは",
+      "ふたりの相性"
+    ],
+    "kaisetsu": [
+      "近すぎず遠すぎない関係は、おたがいへの思いやりからできています。",
+      "この安心感を土台に、ゆっくり進んでいきましょう。"
+    ],
+    "action_tip": "よく使うものをひとつ整理する",
+    "lucky_color": "さくら色",
+    "lucky_time": "17時台",
+    "tags": {
+      "status": [
+        "ryouomoi-kamo"
+      ]
+    },
+    "next_step": "次の予定を、相手に選んでもらう",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f319",
+    "kikkyo": "kichi",
+    "text": [
+      "また話そうねが",
+      "自然に言える",
+      "あたたかい日"
+    ],
+    "kaisetsu": [
+      "約束というほどではない言葉が、ふたりを次へつなげてくれます。",
+      "今日はさりげないひと言を大切にしてみて。"
+    ],
+    "action_tip": "お気に入りのハンカチを持つ",
+    "lucky_color": "空色",
+    "lucky_time": "22時台",
+    "tags": {
+      "status": [
+        "ryouomoi-kamo"
+      ]
+    },
+    "next_step": "別れぎわに「また話そうね」と伝える",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f320",
+    "kikkyo": "kichi",
+    "text": [
+      "答え合わせは",
+      "急がなくても",
+      "楽しみは続く"
+    ],
+    "kaisetsu": [
+      "気持ちを確かめるまでの時間は、今しか味わえないものです。",
+      "わくわくする毎日を、そのまま楽しんでみましょう。"
+    ],
+    "action_tip": "夕やけの空を少しながめる",
+    "lucky_color": "さくら色",
+    "lucky_time": "12時台",
+    "tags": {
+      "status": [
+        "ryouomoi-kamo"
+      ]
+    },
+    "next_step": "今のふたりの好きなところを、三つあげてみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f321",
+    "kikkyo": "shokichi",
+    "text": [
+      "小さなおそろいが",
+      "見つかると",
+      "少しうれしい"
+    ],
+    "kaisetsu": [
+      "同じ飲みものや同じ口ぐせなど、ささいな重なりが見つかりそう。",
+      "気づいたら、明るく口に出してみるのもいいでしょう。"
+    ],
+    "action_tip": "コンビニで新しいお菓子を選ぶ",
+    "lucky_color": "空色",
+    "lucky_time": "18時台",
+    "tags": {
+      "status": [
+        "ryouomoi-kamo"
+      ]
+    },
+    "next_step": "「それ、私も好き」と素直に言ってみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f322",
+    "kikkyo": "shokichi",
+    "text": [
+      "返事の中の",
+      "やさしいひと言を",
+      "見のがさないで"
+    ],
+    "kaisetsu": [
+      "何気ない文の中に、相手の気づかいがかくれていそうです。",
+      "受けとったやさしさには、同じくらいのやさしさを返しましょう。"
+    ],
+    "action_tip": "スマホの画面をきれいにふく",
+    "lucky_color": "さくら色",
+    "lucky_time": "7時台",
+    "tags": {
+      "status": [
+        "ryouomoi-kamo"
+      ]
+    },
+    "next_step": "相手の気づかいに「助かったよ」と返す",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f323",
+    "kikkyo": "shokichi",
+    "text": [
+      "ほんの五分の",
+      "おしゃべりが",
+      "一日を明るくする"
+    ],
+    "kaisetsu": [
+      "長い時間をとれなくても、短い会話で気持ちは通います。",
+      "忙しい日ほど、五分を大切に使ってみて。"
+    ],
+    "action_tip": "休けい時間に外の空気を吸う",
+    "lucky_color": "空色",
+    "lucky_time": "13時台",
+    "tags": {
+      "status": [
+        "ryouomoi-kamo"
+      ]
+    },
+    "next_step": "帰る前に、少しだけ立ち話をする",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f324",
+    "kikkyo": "kichi",
+    "text": [
+      "迷いながらでも",
+      "気持ちは少しずつ",
+      "形になっていく"
+    ],
+    "kaisetsu": [
+      "すぐに決められないのは、真剣に考えているからです。",
+      "今日は言葉を整える日と決めて、ゆっくり進めましょう。"
+    ],
+    "action_tip": "つくえの上を片づける",
+    "lucky_color": "さくら色",
+    "lucky_time": "19時台",
+    "tags": {
+      "status": [
+        "kokuhaku-mayoi"
+      ]
+    },
+    "next_step": "伝えたいことを、一文だけ書いてみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f325",
+    "kikkyo": "kichi",
+    "text": [
+      "ふたりで話す",
+      "ふつうの時間が",
+      "下地になる"
+    ],
+    "kaisetsu": [
+      "大切な話は、ふだんの会話の信頼の上にのるものです。",
+      "特別なことをせず、いつもの時間を重ねていきましょう。"
+    ],
+    "action_tip": "温かいスープを飲む",
+    "lucky_color": "空色",
+    "lucky_time": "8時台",
+    "tags": {
+      "status": [
+        "kokuhaku-mayoi"
+      ]
+    },
+    "next_step": "ふたりで話せる時間を、十分だけ作ってみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f326",
+    "kikkyo": "kichi",
+    "text": [
+      "伝える時期は",
+      "あなたが",
+      "選んでいい"
+    ],
+    "kaisetsu": [
+      "まわりに急かされても、決めるのはあなた自身です。",
+      "自分の心が落ち着くタイミングを大切にしてください。"
+    ],
+    "action_tip": "カレンダーに楽しみな予定を書く",
+    "lucky_color": "さくら色",
+    "lucky_time": "15時台",
+    "tags": {
+      "status": [
+        "kokuhaku-mayoi"
+      ]
+    },
+    "next_step": "信頼できる人に、迷っていることを話してみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f327",
+    "kikkyo": "shokichi",
+    "text": [
+      "勇気のかけらが",
+      "ひとつ",
+      "見つかる日"
+    ],
+    "kaisetsu": [
+      "誰かの言葉や歌の歌詞が、そっと背中を支えてくれそうです。",
+      "大きな決心でなくても、心が少し動けばそれで十分。"
+    ],
+    "action_tip": "元気の出る歌を口ずさむ",
+    "lucky_color": "空色",
+    "lucky_time": "20時台",
+    "tags": {
+      "status": [
+        "kokuhaku-mayoi"
+      ]
+    },
+    "next_step": "勇気の出る曲を一曲決めておく",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f328",
+    "kikkyo": "shokichi",
+    "text": [
+      "好きと言う前に",
+      "ありがとうを",
+      "ひとつだけ"
+    ],
+    "kaisetsu": [
+      "感謝の言葉は、気持ちを伝える練習にもなります。",
+      "照れずに言えたら、次の言葉も少し出やすくなるはず。"
+    ],
+    "action_tip": "お世話になった人の名前を思い出す",
+    "lucky_color": "さくら色",
+    "lucky_time": "9時台",
+    "tags": {
+      "status": [
+        "kokuhaku-mayoi"
+      ]
+    },
+    "next_step": "最近してもらったことに、お礼を伝える",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f329",
+    "kikkyo": "shokichi",
+    "text": [
+      "いいところを",
+      "伝えるだけでも",
+      "心は近づく"
+    ],
+    "kaisetsu": [
+      "告白ではなくても、ほめ言葉はまっすぐ相手に届きます。",
+      "思ったことを、短く素直に言ってみましょう。"
+    ],
+    "action_tip": "自分のいいところも、ひとつ見つける",
+    "lucky_color": "空色",
+    "lucky_time": "16時台",
+    "tags": {
+      "status": [
+        "kokuhaku-mayoi"
+      ]
+    },
+    "next_step": "相手のすてきだと思うところを、ひとつほめる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f330",
+    "kikkyo": "kichi",
+    "text": [
+      "待つと決めた心が",
+      "あなたを",
+      "おだやかにする"
+    ],
+    "kaisetsu": [
+      "返事の日を予想するより、待つと決めたほうが楽になります。",
+      "落ち着いたあなたの様子は、相手にも安心をあたえます。"
+    ],
+    "action_tip": "ゆっくり湯船につかる",
+    "lucky_color": "さくら色",
+    "lucky_time": "21時台",
+    "tags": {
+      "status": [
+        "kokuhaku-henji"
+      ]
+    },
+    "next_step": "次に会ったときも、いつもの話題で話す",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f331",
+    "kikkyo": "kichi",
+    "text": [
+      "伝え終えた今日は",
+      "ほっと",
+      "ひと息ついていい"
+    ],
+    "kaisetsu": [
+      "気持ちを言葉にするのは、とても力のいることです。",
+      "まずはがんばった自分を、ゆっくり休ませてあげましょう。"
+    ],
+    "action_tip": "好きな香りのものを使う",
+    "lucky_color": "空色",
+    "lucky_time": "10時台",
+    "tags": {
+      "status": [
+        "kokuhaku-henji"
+      ]
+    },
+    "next_step": "がんばった自分に、小さなごほうびを用意する",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f332",
+    "kikkyo": "kichi",
+    "text": [
+      "返事の前も後も",
+      "あなたらしさは",
+      "変わらない"
+    ],
+    "kaisetsu": [
+      "どんな返事でも、あなたの良さがなくなることはありません。",
+      "そのことを心の真ん中に置いて、いつもの毎日をすごしましょう。"
+    ],
+    "action_tip": "毎日使うペンを新しくする",
+    "lucky_color": "さくら色",
+    "lucky_time": "17時台",
+    "tags": {
+      "status": [
+        "kokuhaku-henji"
+      ]
+    },
+    "next_step": "今週やりたいことを、ひとつ予定に入れる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f333",
+    "kikkyo": "shokichi",
+    "text": [
+      "気がまぎれる",
+      "楽しいことが",
+      "ひとつある日"
+    ],
+    "kaisetsu": [
+      "ずっと考えつづけていると、心がつかれてしまいます。",
+      "短い時間でも夢中になれることがあれば、気持ちが軽くなりそう。"
+    ],
+    "action_tip": "パズルやゲームを少し楽しむ",
+    "lucky_color": "空色",
+    "lucky_time": "22時台",
+    "tags": {
+      "status": [
+        "kokuhaku-henji"
+      ]
+    },
+    "next_step": "友だちと、恋とは関係のない話をする",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f334",
+    "kikkyo": "shokichi",
+    "text": [
+      "ふつうに交わした",
+      "あいさつが",
+      "心を軽くする"
+    ],
+    "kaisetsu": [
+      "気まずくなるかもという不安は、あいさつひとつでやわらぎます。",
+      "こちらから明るく声をかけると、相手もほっとするでしょう。"
+    ],
+    "action_tip": "背すじを伸ばして歩く",
+    "lucky_color": "さくら色",
+    "lucky_time": "12時台",
+    "tags": {
+      "status": [
+        "kokuhaku-henji"
+      ]
+    },
+    "next_step": "自分から先に「おはよう」と声をかける",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f335",
+    "kikkyo": "shokichi",
+    "text": [
+      "返事を待つ夜に",
+      "小さなあかりが",
+      "ともる"
+    ],
+    "kaisetsu": [
+      "友だちの言葉や家族の気づかいに、心があたたまりそうです。",
+      "ひとりで待っているわけではないと、思い出せる日。"
+    ],
+    "action_tip": "あかりを少し落として早めに休む",
+    "lucky_color": "空色",
+    "lucky_time": "18時台",
+    "tags": {
+      "status": [
+        "kokuhaku-henji"
+      ]
+    },
+    "next_step": "そばにいてくれる人に、ありがとうを伝える",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f336",
+    "kikkyo": "kichi",
+    "text": [
+      "返事は返事の",
+      "時間で",
+      "ちゃんとやってくる"
+    ],
+    "kaisetsu": [
+      "相手には相手の生活のリズムがあります。",
+      "気長にかまえるほど、届いたときの喜びも大きくなりそうです。"
+    ],
+    "action_tip": "本を十ページだけ読む",
+    "lucky_color": "さくら色",
+    "lucky_time": "7時台",
+    "tags": {
+      "status": [
+        "henshin-machi"
+      ]
+    },
+    "next_step": "返事が来たら、まず「ありがとう」から始める",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f337",
+    "kikkyo": "kichi",
+    "text": [
+      "連絡のない時間も",
+      "あなたの一日は",
+      "ゆたかにできる"
+    ],
+    "kaisetsu": [
+      "待つだけの時間にせず、自分の予定を楽しむといい日です。",
+      "すごした一日の話が、次のやりとりの話題になります。"
+    ],
+    "action_tip": "気になっていた場所に寄り道する",
+    "lucky_color": "空色",
+    "lucky_time": "13時台",
+    "tags": {
+      "status": [
+        "henshin-machi"
+      ]
+    },
+    "next_step": "今日あったことを、次の話題として覚えておく",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f338",
+    "kikkyo": "kichi",
+    "text": [
+      "ゆっくり続く",
+      "やりとりには",
+      "ゆっくりの良さ"
+    ],
+    "kaisetsu": [
+      "間があいても続いているなら、それはふたりのちょうどいい速さ。",
+      "急がせずに、その調子を楽しんでみましょう。"
+    ],
+    "action_tip": "お茶をていねいにいれる",
+    "lucky_color": "さくら色",
+    "lucky_time": "19時台",
+    "tags": {
+      "status": [
+        "henshin-machi"
+      ]
+    },
+    "next_step": "返事が来てもあわてず、落ち着いて言葉を選ぶ",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f339",
+    "kikkyo": "shokichi",
+    "text": [
+      "通知がひとつ",
+      "ちょっと",
+      "ほほえむ日"
+    ],
+    "kaisetsu": [
+      "待っていた相手でなくても、うれしい連絡が届くかもしれません。",
+      "小さなやりとりが、心のすき間をやさしくうめてくれます。"
+    ],
+    "action_tip": "写真フォルダの好きな一枚を見る",
+    "lucky_color": "空色",
+    "lucky_time": "8時台",
+    "tags": {
+      "status": [
+        "henshin-machi"
+      ]
+    },
+    "next_step": "しばらく話していない友だちに連絡してみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f340",
+    "kikkyo": "shokichi",
+    "text": [
+      "短い返事にも",
+      "時間を使ってくれた",
+      "やさしさがある"
+    ],
+    "kaisetsu": [
+      "文章の長さだけでは、気持ちの大きさは決まりません。",
+      "返してくれたことを、まず素直に喜んでみましょう。"
+    ],
+    "action_tip": "好きなスタンプをひとつ選ぶ",
+    "lucky_color": "さくら色",
+    "lucky_time": "15時台",
+    "tags": {
+      "status": [
+        "henshin-machi"
+      ]
+    },
+    "next_step": "短い返事には、こちらも軽く返してみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f341",
+    "kikkyo": "shokichi",
+    "text": [
+      "スマホを置いた",
+      "三十分が",
+      "心を元気にする"
+    ],
+    "kaisetsu": [
+      "画面から離れる時間を作ると、気持ちが落ち着いてきます。",
+      "戻ってきたとき、返事のことも前より軽く考えられそう。"
+    ],
+    "action_tip": "ベランダやまどぎわで空を見る",
+    "lucky_color": "空色",
+    "lucky_time": "20時台",
+    "tags": {
+      "status": [
+        "henshin-machi"
+      ]
+    },
+    "next_step": "三十分だけ、スマホを別の部屋に置く",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f342",
+    "kikkyo": "kichi",
+    "text": [
+      "話題が変われば",
+      "流れも",
+      "変わっていく"
+    ],
+    "kaisetsu": [
+      "返事が止まったのは、その話がひと区切りしただけかもしれません。",
+      "日をあけて、別の話から始めれば大丈夫です。"
+    ],
+    "action_tip": "今日のニュースを一つ読む",
+    "lucky_color": "さくら色",
+    "lucky_time": "9時台",
+    "tags": {
+      "status": [
+        "kidoku-through"
+      ]
+    },
+    "next_step": "数日あけて、新しい話題をひとつ送る",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f343",
+    "kikkyo": "kichi",
+    "text": [
+      "文字より",
+      "会って話すほうが",
+      "伝わるふたり"
+    ],
+    "kaisetsu": [
+      "メッセージが苦手な人もいます。",
+      "顔を合わせたときの様子のほうが、ふたりの関係をよく教えてくれそうです。"
+    ],
+    "action_tip": "電話の声のトーンを少し明るくする",
+    "lucky_color": "空色",
+    "lucky_time": "16時台",
+    "tags": {
+      "status": [
+        "kidoku-through"
+      ]
+    },
+    "next_step": "次に会えたら、メッセージのことにはふれず笑顔で話す",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f344",
+    "kikkyo": "kichi",
+    "text": [
+      "送った言葉は",
+      "もう十分",
+      "あとはおまかせ"
+    ],
+    "kaisetsu": [
+      "伝えることは伝えたので、今はあなたにできることを終えた時間。",
+      "気持ちを切りかえて、自分の予定に戻りましょう。"
+    ],
+    "action_tip": "たまっていた用事をひとつ終わらせる",
+    "lucky_color": "さくら色",
+    "lucky_time": "21時台",
+    "tags": {
+      "status": [
+        "kidoku-through"
+      ]
+    },
+    "next_step": "今日の残りの時間は、自分の用事に使う",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f345",
+    "kikkyo": "shokichi",
+    "text": [
+      "小さな用事が",
+      "会話を",
+      "また運んでくる"
+    ],
+    "kaisetsu": [
+      "連絡する理由が、自然にできそうな日です。",
+      "気負わない用件のほうが、相手も気軽に返せます。"
+    ],
+    "action_tip": "予定表を見直してみる",
+    "lucky_color": "空色",
+    "lucky_time": "10時台",
+    "tags": {
+      "status": [
+        "kidoku-through"
+      ]
+    },
+    "next_step": "用事のついでに、ひと言だけ近況をそえる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f346",
+    "kikkyo": "shokichi",
+    "text": [
+      "ほかの人との",
+      "楽しい会話が",
+      "心をほぐす"
+    ],
+    "kaisetsu": [
+      "ひとつの返事ばかり気にしていると、視野がせまくなります。",
+      "今日は気楽に話せる人との時間が、心を軽くしてくれそう。"
+    ],
+    "action_tip": "友だちのおすすめをひとつ試す",
+    "lucky_color": "さくら色",
+    "lucky_time": "17時台",
+    "tags": {
+      "status": [
+        "kidoku-through"
+      ]
+    },
+    "next_step": "気軽に話せる人と、お茶の約束をする",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f347",
+    "kikkyo": "shokichi",
+    "text": [
+      "読んだしるしは",
+      "今日の",
+      "小さな安心"
+    ],
+    "kaisetsu": [
+      "少なくとも、あなたの言葉は相手の目に入っています。",
+      "それ以上は考えこまず、今日はそこで区切りをつけましょう。"
+    ],
+    "action_tip": "スマホの通知を一時間だけ切る",
+    "lucky_color": "空色",
+    "lucky_time": "22時台",
+    "tags": {
+      "status": [
+        "kidoku-through"
+      ]
+    },
+    "next_step": "トーク画面を閉じて、別のことを始める",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f348",
+    "kikkyo": "kichi",
+    "text": [
+      "待つ日があっても",
+      "ふたりの思い出は",
+      "そのまま残る"
+    ],
+    "kaisetsu": [
+      "今すぐ読まれなくても、これまで話したことは消えません。",
+      "楽しかったやりとりを思い出して、ゆったりかまえましょう。"
+    ],
+    "action_tip": "アルバムを少し整理する",
+    "lucky_color": "さくら色",
+    "lucky_time": "12時台",
+    "tags": {
+      "status": [
+        "midoku-through"
+      ]
+    },
+    "next_step": "楽しかったやりとりを、ひとつだけ思い出す",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f349",
+    "kikkyo": "kichi",
+    "text": [
+      "相手の忙しさを",
+      "そっと思いやれる",
+      "やさしい日"
+    ],
+    "kaisetsu": [
+      "事情がわからないときに相手を思いやれるのは、あなたの強さです。",
+      "そのやさしさは、いつか話せたときに伝わります。"
+    ],
+    "action_tip": "自分のつかれも早めにいやす",
+    "lucky_color": "空色",
+    "lucky_time": "18時台",
+    "tags": {
+      "status": [
+        "midoku-through"
+      ]
+    },
+    "next_step": "次に話せたら「忙しかった？」とやさしく聞く",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f350",
+    "kikkyo": "kichi",
+    "text": [
+      "時間がたてば",
+      "ちがう道も",
+      "見えてくる"
+    ],
+    "kaisetsu": [
+      "今はわからないことも、少し先で理由がはっきりすることがあります。",
+      "答えを急がず、毎日のリズムを整えておきましょう。"
+    ],
+    "action_tip": "いつもより早く起きてみる",
+    "lucky_color": "さくら色",
+    "lucky_time": "7時台",
+    "tags": {
+      "status": [
+        "midoku-through"
+      ]
+    },
+    "next_step": "一週間は様子を見ると、自分で決めておく",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f351",
+    "kikkyo": "shokichi",
+    "text": [
+      "画面の外で",
+      "小さないいことが",
+      "待っている"
+    ],
+    "kaisetsu": [
+      "スマホから目を離すと、身近な楽しみに気づけそうです。",
+      "空の色や季節の花が、気持ちを明るくしてくれるでしょう。"
+    ],
+    "action_tip": "道ばたの花に目を向ける",
+    "lucky_color": "空色",
+    "lucky_time": "13時台",
+    "tags": {
+      "status": [
+        "midoku-through"
+      ]
+    },
+    "next_step": "外に出て、季節を感じるものをひとつ見つける",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f352",
+    "kikkyo": "shokichi",
+    "text": [
+      "心配の重さが",
+      "昨日より",
+      "少し軽い日"
+    ],
+    "kaisetsu": [
+      "気にしていたことが、ほんの少し遠くに感じられるかもしれません。",
+      "その軽さを大切に、楽しいことをひとつ選んでみて。"
+    ],
+    "action_tip": "軽いストレッチをする",
+    "lucky_color": "さくら色",
+    "lucky_time": "19時台",
+    "tags": {
+      "status": [
+        "midoku-through"
+      ]
+    },
+    "next_step": "気になっていた映画や本を、ひとつ予定に入れる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f353",
+    "kikkyo": "shokichi",
+    "text": [
+      "ほかの誰かの",
+      "「元気？」が",
+      "うれしい日"
+    ],
+    "kaisetsu": [
+      "待っている人とは別のところから、あたたかい言葉が届きそう。",
+      "あなたを気にかけている人は、ちゃんといます。"
+    ],
+    "action_tip": "家族や友だちにひと言送る",
+    "lucky_color": "空色",
+    "lucky_time": "8時台",
+    "tags": {
+      "status": [
+        "midoku-through"
+      ]
+    },
+    "next_step": "声をかけてくれた人に、近況をひとつ話す",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f354",
+    "kikkyo": "kichi",
+    "text": [
+      "ふたりの「普通」が",
+      "少しずつ",
+      "できていく"
+    ],
+    "kaisetsu": [
+      "連絡の回数や会う日のペースは、話しながら決めていけば大丈夫。",
+      "今日は、ふたりに合う形がひとつ見つかりそうです。"
+    ],
+    "action_tip": "週末の予定をゆるく立てる",
+    "lucky_color": "さくら色",
+    "lucky_time": "15時台",
+    "tags": {
+      "status": [
+        "tsukiai-hajime"
+      ]
+    },
+    "next_step": "連絡しやすい時間を、おたがいに教えあう",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f355",
+    "kikkyo": "kichi",
+    "text": [
+      "緊張がとけて",
+      "いつもの笑顔が",
+      "出てくるころ"
+    ],
+    "kaisetsu": [
+      "はじめのぎこちなさは、だんだんやわらいでいきます。",
+      "自然に笑えた瞬間を、ふたりで喜びましょう。"
+    ],
+    "action_tip": "深呼吸をしてから出かける",
+    "lucky_color": "空色",
+    "lucky_time": "20時台",
+    "tags": {
+      "status": [
+        "tsukiai-hajime"
+      ]
+    },
+    "next_step": "緊張していることを、笑いながら打ち明けてみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f356",
+    "kikkyo": "kichi",
+    "text": [
+      "帰り道の会話が",
+      "ふたりを",
+      "仲良くする"
+    ],
+    "kaisetsu": [
+      "特別なデートでなくても、並んで歩く時間は心に残ります。",
+      "今日は寄り道のような会話を楽しんでみて。"
+    ],
+    "action_tip": "歩きやすいくつを選ぶ",
+    "lucky_color": "さくら色",
+    "lucky_time": "9時台",
+    "tags": {
+      "status": [
+        "tsukiai-hajime"
+      ]
+    },
+    "next_step": "一緒に帰れる日に、少しだけ遠回りする",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f357",
+    "kikkyo": "shokichi",
+    "text": [
+      "呼び方ひとつで",
+      "ちょっと照れる",
+      "かわいい日"
+    ],
+    "kaisetsu": [
+      "名前の呼び方が変わるだけで、距離がぐっと近く感じられます。",
+      "照れくささも、今だけの楽しみです。"
+    ],
+    "action_tip": "自分の名前の由来を思い出す",
+    "lucky_color": "空色",
+    "lucky_time": "16時台",
+    "tags": {
+      "status": [
+        "tsukiai-hajime"
+      ]
+    },
+    "next_step": "呼ばれたい名前を、相手に伝えてみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f358",
+    "kikkyo": "shokichi",
+    "text": [
+      "好きな食べものを",
+      "ひとつ知る",
+      "うれしい日"
+    ],
+    "kaisetsu": [
+      "相手の好みを知ることは、次の楽しみを作ることでもあります。",
+      "小さな情報を、ふたりで集めていきましょう。"
+    ],
+    "action_tip": "気になるお店をひとつ調べる",
+    "lucky_color": "さくら色",
+    "lucky_time": "21時台",
+    "tags": {
+      "status": [
+        "tsukiai-hajime"
+      ]
+    },
+    "next_step": "相手の好きな食べものを聞いて、次に一緒に食べる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f359",
+    "kikkyo": "shokichi",
+    "text": [
+      "「着いたよ」の",
+      "ひと言に",
+      "ほっとする"
+    ],
+    "kaisetsu": [
+      "ささいな連絡が、相手への気づかいになります。",
+      "義務ではなく、思いついたときに送るくらいがちょうどいいでしょう。"
+    ],
+    "action_tip": "かぎやさいふの置き場所を決める",
+    "lucky_color": "空色",
+    "lucky_time": "10時台",
+    "tags": {
+      "status": [
+        "tsukiai-hajime"
+      ]
+    },
+    "next_step": "家に着いたら、ひと言だけ連絡する",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f360",
+    "kikkyo": "kichi",
+    "text": [
+      "変わらない毎日が",
+      "ふたりの",
+      "いちばんの土台"
+    ],
+    "kaisetsu": [
+      "大きな出来事がなくても、続いていること自体が力になります。",
+      "今日はいつもの時間を、ゆっくり味わってみましょう。"
+    ],
+    "action_tip": "夕ごはんをゆっくり味わう",
+    "lucky_color": "さくら色",
+    "lucky_time": "17時台",
+    "tags": {
+      "status": [
+        "koukaichu"
+      ]
+    },
+    "next_step": "今日あったことを、ふたりで話し合う時間を作る",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f361",
+    "kikkyo": "kichi",
+    "text": [
+      "役割を分けあうと",
+      "ふたりの時間に",
+      "ゆとりができる"
+    ],
+    "kaisetsu": [
+      "片方ががんばりすぎないことが、長く仲良くいるこつです。",
+      "お願いすることも、信頼のしるしになります。"
+    ],
+    "action_tip": "家の用事をひとつ先に済ませる",
+    "lucky_color": "空色",
+    "lucky_time": "22時台",
+    "tags": {
+      "status": [
+        "koukaichu"
+      ]
+    },
+    "next_step": "手伝ってほしいことを、ひとつ素直に頼む",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f362",
+    "kikkyo": "kichi",
+    "text": [
+      "ちがう意見も",
+      "聞きあえたら",
+      "ふたりは安定"
+    ],
+    "kaisetsu": [
+      "考えがちがうのは、わるいことではありません。",
+      "どちらが正しいかより、理由を聞きあうとうまくいきそうです。"
+    ],
+    "action_tip": "いつもとちがう席にすわる",
+    "lucky_color": "さくら色",
+    "lucky_time": "12時台",
+    "tags": {
+      "status": [
+        "koukaichu"
+      ]
+    },
+    "next_step": "意見がちがったら、まず相手の理由を聞く",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f363",
+    "kikkyo": "shokichi",
+    "text": [
+      "半分こした",
+      "おやつの分だけ",
+      "仲良くなる"
+    ],
+    "kaisetsu": [
+      "わけあう時間には、言葉にしない親しさがあります。",
+      "小さなものほど、気軽にふたりで楽しめる日。"
+    ],
+    "action_tip": "おやつを器にもりつける",
+    "lucky_color": "空色",
+    "lucky_time": "18時台",
+    "tags": {
+      "status": [
+        "koukaichu"
+      ]
+    },
+    "next_step": "相手の好きなおやつを、ひとつ買って帰る",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f364",
+    "kikkyo": "shokichi",
+    "text": [
+      "寝る前のひと言で",
+      "今日が",
+      "やさしく終わる"
+    ],
+    "kaisetsu": [
+      "どんな一日でも、最後の言葉があたたかいとほっとします。",
+      "短くてもいいので、気持ちをそえてみましょう。"
+    ],
+    "action_tip": "明日着る服を用意しておく",
+    "lucky_color": "さくら色",
+    "lucky_time": "7時台",
+    "tags": {
+      "status": [
+        "koukaichu"
+      ]
+    },
+    "next_step": "寝る前に「今日もありがとう」と伝える",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f365",
+    "kikkyo": "shokichi",
+    "text": [
+      "なつかしい話に",
+      "ふたりの",
+      "笑いがこぼれる"
+    ],
+    "kaisetsu": [
+      "昔の写真や出来事が、会話のきっかけになりそうです。",
+      "同じ思い出を持っているうれしさを感じられるでしょう。"
+    ],
+    "action_tip": "古い写真を一枚見返す",
+    "lucky_color": "空色",
+    "lucky_time": "13時台",
+    "tags": {
+      "status": [
+        "koukaichu"
+      ]
+    },
+    "next_step": "はじめて出かけた日の話をしてみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f366",
+    "kikkyo": "kichi",
+    "text": [
+      "静かな時間は",
+      "ふたりが",
+      "休んでいるだけ"
+    ],
+    "kaisetsu": [
+      "話すことが少ない日があっても、仲がわるくなったとはかぎりません。",
+      "だまっていても平気な関係を、前向きに受けとめてみましょう。"
+    ],
+    "action_tip": "好きな音楽を小さく流す",
+    "lucky_color": "さくら色",
+    "lucky_time": "19時台",
+    "tags": {
+      "status": [
+        "kentaiki"
+      ]
+    },
+    "next_step": "同じ部屋で、それぞれ好きなことをしてすごす",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f367",
+    "kikkyo": "kichi",
+    "text": [
+      "暮らしを整えると",
+      "気持ちも",
+      "整いはじめる"
+    ],
+    "kaisetsu": [
+      "なんとなくの不満は、つかれや忙しさから来ていることもあります。",
+      "まず自分の毎日を整えると、相手にもやさしくなれそう。"
+    ],
+    "action_tip": "まどをふいて光を入れる",
+    "lucky_color": "空色",
+    "lucky_time": "8時台",
+    "tags": {
+      "status": [
+        "kentaiki"
+      ]
+    },
+    "next_step": "ふたりで使う場所を、一緒に片づける",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f368",
+    "kikkyo": "kichi",
+    "text": [
+      "ほどよい距離が",
+      "また会いたいを",
+      "育てている"
+    ],
+    "kaisetsu": [
+      "いつも一緒でなくても、関係は続いていきます。",
+      "それぞれの時間を楽しんだ後は、話すこともふえるはずです。"
+    ],
+    "action_tip": "ひとりで行きたい場所に行く",
+    "lucky_color": "さくら色",
+    "lucky_time": "15時台",
+    "tags": {
+      "status": [
+        "kentaiki"
+      ]
+    },
+    "next_step": "別々にすごす日を作り、後で感想を話しあう",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f369",
+    "kikkyo": "shokichi",
+    "text": [
+      "新しいメニューが",
+      "ふたりに",
+      "話題をくれる"
+    ],
+    "kaisetsu": [
+      "いつもの食事を少し変えるだけで、会話が生まれそうです。",
+      "おいしくてもそうでなくても、一緒に笑えれば上出来。"
+    ],
+    "action_tip": "料理にひとつ新しい味を足す",
+    "lucky_color": "空色",
+    "lucky_time": "20時台",
+    "tags": {
+      "status": [
+        "kentaiki"
+      ]
+    },
+    "next_step": "食べたことのないメニューを、ふたりで選ぶ",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f370",
+    "kikkyo": "shokichi",
+    "text": [
+      "相手の鼻歌に",
+      "なつかしい",
+      "気持ちがよみがえる"
+    ],
+    "kaisetsu": [
+      "見なれた姿の中に、好きになったころの面影が見えるかもしれません。",
+      "気づいたことを、心の中でそっと喜んでみて。"
+    ],
+    "action_tip": "昔よく聴いた曲をかける",
+    "lucky_color": "さくら色",
+    "lucky_time": "9時台",
+    "tags": {
+      "status": [
+        "kentaiki"
+      ]
+    },
+    "next_step": "相手の変わらないところを、ひとつ口に出してほめる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f371",
+    "kikkyo": "shokichi",
+    "text": [
+      "「おかえり」を",
+      "明るく言うだけで",
+      "空気が変わる"
+    ],
+    "kaisetsu": [
+      "慣れた言葉でも、声の明るさで伝わり方は変わります。",
+      "今日はあいさつを少しだけていねいにしてみましょう。"
+    ],
+    "action_tip": "玄関のくつをそろえる",
+    "lucky_color": "空色",
+    "lucky_time": "16時台",
+    "tags": {
+      "status": [
+        "kentaiki"
+      ]
+    },
+    "next_step": "顔を見て「おかえり」「おつかれさま」を言う",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f372",
+    "kikkyo": "kichi",
+    "text": [
+      "時間が少しずつ",
+      "ふたりの熱を",
+      "さましてくれる"
+    ],
+    "kaisetsu": [
+      "けんかの直後より、気持ちは落ち着いてきているはずです。",
+      "おだやかに話せる時間が、自然とやってきそうです。"
+    ],
+    "action_tip": "冷たい水を一杯飲む",
+    "lucky_color": "さくら色",
+    "lucky_time": "21時台",
+    "tags": {
+      "status": [
+        "kenka"
+      ]
+    },
+    "next_step": "落ち着いたら話したいと、短く伝えておく",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f373",
+    "kikkyo": "kichi",
+    "text": [
+      "話す順番を",
+      "ゆずれる人が",
+      "空気をやわらげる"
+    ],
+    "kaisetsu": [
+      "先に聞く側になると、相手もあなたの話を聞きやすくなります。",
+      "今日はゆっくり言葉を交わせる日です。"
+    ],
+    "action_tip": "やわらかい座り方をしてみる",
+    "lucky_color": "空色",
+    "lucky_time": "10時台",
+    "tags": {
+      "status": [
+        "kenka"
+      ]
+    },
+    "next_step": "相手の話を、さえぎらずに最後まで聞く",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f374",
+    "kikkyo": "kichi",
+    "text": [
+      "いつもの生活が",
+      "仲直りへの",
+      "橋になる"
+    ],
+    "kaisetsu": [
+      "あらたまって話さなくても、ふだんのやりとりで空気は戻っていきます。",
+      "いつもの声かけを、止めずに続けてみましょう。"
+    ],
+    "action_tip": "おにぎりやパンを用意する",
+    "lucky_color": "さくら色",
+    "lucky_time": "17時台",
+    "tags": {
+      "status": [
+        "kenka"
+      ]
+    },
+    "next_step": "いつも通りに「ごはん食べた？」と聞いてみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f375",
+    "kikkyo": "shokichi",
+    "text": [
+      "小さくうなずく",
+      "それだけで",
+      "伝わることがある"
+    ],
+    "kaisetsu": [
+      "すぐに言葉が出なくても、態度で気持ちは示せます。",
+      "相手の話に反応するところから始めてみて。"
+    ],
+    "action_tip": "鏡で表情をほぐしてみる",
+    "lucky_color": "空色",
+    "lucky_time": "22時台",
+    "tags": {
+      "status": [
+        "kenka"
+      ]
+    },
+    "next_step": "相手の言葉に、一度うなずいてから答える",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f376",
+    "kikkyo": "shokichi",
+    "text": [
+      "あたたかい飲みもの",
+      "ふたつ分で",
+      "空気がなごむ"
+    ],
+    "kaisetsu": [
+      "何を言うか迷うときは、行動が助けてくれます。",
+      "さりげない気づかいが、話すきっかけになりそうです。"
+    ],
+    "action_tip": "お気に入りのカップを使う",
+    "lucky_color": "さくら色",
+    "lucky_time": "12時台",
+    "tags": {
+      "status": [
+        "kenka"
+      ]
+    },
+    "next_step": "相手の分の飲みものも、一緒に用意する",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f377",
+    "kikkyo": "shokichi",
+    "text": [
+      "言いすぎたことに",
+      "気づけたあなたは",
+      "もう大丈夫"
+    ],
+    "kaisetsu": [
+      "ふり返る気持ちがあるなら、関係は良いほうへ向かっていきます。",
+      "気づいたことをひとつだけ、素直に言葉にしてみましょう。"
+    ],
+    "action_tip": "今日の気持ちを紙に書き出す",
+    "lucky_color": "空色",
+    "lucky_time": "18時台",
+    "tags": {
+      "status": [
+        "kenka"
+      ]
+    },
+    "next_step": "言いすぎたところを、ひとつだけあやまる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f378",
+    "kikkyo": "kichi",
+    "text": [
+      "決まった時間の",
+      "「おやすみ」が",
+      "ふたりの習慣に"
+    ],
+    "kaisetsu": [
+      "短いやりとりでも、続けるうちに安心へ変わっていきます。",
+      "無理のない回数で、ふたりらしい習慣を作りましょう。"
+    ],
+    "action_tip": "夜のあかりをやさしい色にする",
+    "lucky_color": "さくら色",
+    "lucky_time": "7時台",
+    "tags": {
+      "status": [
+        "enkyori"
+      ]
+    },
+    "next_step": "おたがいに楽な連絡の時間を決める",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f379",
+    "kikkyo": "kichi",
+    "text": [
+      "別々の街の話が",
+      "ふたりの世界を",
+      "広げてくれる"
+    ],
+    "kaisetsu": [
+      "ちがう場所にいるからこそ、話せることがたくさんあります。",
+      "今日見つけたものを、おみやげのように届けてみて。"
+    ],
+    "action_tip": "通ったことのない道を歩く",
+    "lucky_color": "空色",
+    "lucky_time": "13時台",
+    "tags": {
+      "status": [
+        "enkyori"
+      ]
+    },
+    "next_step": "自分の街の好きな場所を、写真で送る",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f380",
+    "kikkyo": "kichi",
+    "text": [
+      "次に会う日まで",
+      "それぞれの毎日を",
+      "しっかりと"
+    ],
+    "kaisetsu": [
+      "おたがいに自分の生活を大切にすることが、関係の支えになります。",
+      "会えたときに話せることを、ためていきましょう。"
+    ],
+    "action_tip": "部屋の一か所を模様がえする",
+    "lucky_color": "さくら色",
+    "lucky_time": "19時台",
+    "tags": {
+      "status": [
+        "enkyori"
+      ]
+    },
+    "next_step": "会ったら話したいことを、三つメモしておく",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f381",
+    "kikkyo": "shokichi",
+    "text": [
+      "届いた写真に",
+      "となりにいる",
+      "気分がする日"
+    ],
+    "kaisetsu": [
+      "何気ない風景でも、相手が見たものだと思うとうれしくなります。",
+      "返事には、感じたことをひと言そえてみましょう。"
+    ],
+    "action_tip": "今日の空を写真にとる",
+    "lucky_color": "空色",
+    "lucky_time": "8時台",
+    "tags": {
+      "status": [
+        "enkyori"
+      ]
+    },
+    "next_step": "届いた写真に、感想をひとつ返す",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f382",
+    "kikkyo": "shokichi",
+    "text": [
+      "時計を見て",
+      "「今なにしてる？」と",
+      "ほほえむ日"
+    ],
+    "kaisetsu": [
+      "相手を思い出すだけで、心があたたかくなりそうです。",
+      "責める気持ちではなく、思いやりとして伝えてみて。"
+    ],
+    "action_tip": "相手の街の天気を見てみる",
+    "lucky_color": "さくら色",
+    "lucky_time": "15時台",
+    "tags": {
+      "status": [
+        "enkyori"
+      ]
+    },
+    "next_step": "「がんばってるかなと思って」と短く送る",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f383",
+    "kikkyo": "shokichi",
+    "text": [
+      "会う日が",
+      "一日ずつ近づく",
+      "それが楽しみ"
+    ],
+    "kaisetsu": [
+      "先が長く感じても、時間はちゃんと進んでいます。",
+      "小さな目印を作ると、待つことも楽しくなります。"
+    ],
+    "action_tip": "手帳に小さなしるしをつける",
+    "lucky_color": "空色",
+    "lucky_time": "20時台",
+    "tags": {
+      "status": [
+        "enkyori"
+      ]
+    },
+    "next_step": "次に会うまでの日数を、ふたりで数える",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f384",
+    "kikkyo": "kichi",
+    "text": [
+      "いつもの毎日が",
+      "あなたを",
+      "静かに支えている"
+    ],
+    "kaisetsu": [
+      "食べて、眠って、出かける。ふつうの暮らしが心を守ってくれます。",
+      "今日できたことを、ひとつずつ認めてあげましょう。"
+    ],
+    "action_tip": "栄養のあるものを食べる",
+    "lucky_color": "さくら色",
+    "lucky_time": "9時台",
+    "tags": {
+      "status": [
+        "shitsuren"
+      ]
+    },
+    "next_step": "今日できたことを、三つ書き出す",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f385",
+    "kikkyo": "kichi",
+    "text": [
+      "話せる相手が",
+      "いることに",
+      "ほっとする日"
+    ],
+    "kaisetsu": [
+      "気持ちを聞いてもらうと、胸のつかえが少しとれます。",
+      "うまく話せなくても、そばにいてもらうだけで大丈夫。"
+    ],
+    "action_tip": "やわらかい毛布にくるまる",
+    "lucky_color": "空色",
+    "lucky_time": "16時台",
+    "tags": {
+      "status": [
+        "shitsuren"
+      ]
+    },
+    "next_step": "信頼できる人に「少し聞いて」と頼んでみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f386",
+    "kikkyo": "kichi",
+    "text": [
+      "片づけた分だけ",
+      "心にも",
+      "すき間ができる"
+    ],
+    "kaisetsu": [
+      "急いで捨てなくても、しまう場所を変えるだけで気分は変わります。",
+      "自分のペースで、少しずつ整えていきましょう。"
+    ],
+    "action_tip": "引き出しをひとつだけ整理する",
+    "lucky_color": "さくら色",
+    "lucky_time": "21時台",
+    "tags": {
+      "status": [
+        "shitsuren"
+      ]
+    },
+    "next_step": "見るとつらいものを、箱にしまってみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f387",
+    "kikkyo": "shokichi",
+    "text": [
+      "おいしいと",
+      "思えたら",
+      "それは回復のしるし"
+    ],
+    "kaisetsu": [
+      "小さな感覚が戻ってくると、心も少しずつ動きはじめます。",
+      "今日は自分の好きな味を選んであげましょう。"
+    ],
+    "action_tip": "温かいごはんを食べる",
+    "lucky_color": "空色",
+    "lucky_time": "10時台",
+    "tags": {
+      "status": [
+        "shitsuren"
+      ]
+    },
+    "next_step": "好きだった食べものを、ゆっくり味わう",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f388",
+    "kikkyo": "shokichi",
+    "text": [
+      "思い出さない",
+      "五分間が",
+      "ふえていく"
+    ],
+    "kaisetsu": [
+      "忘れようとしなくても、別のことを考える時間は自然にふえます。",
+      "その短い時間を、よかったねと受けとめてみて。"
+    ],
+    "action_tip": "好きな番組を一本見る",
+    "lucky_color": "さくら色",
+    "lucky_time": "17時台",
+    "tags": {
+      "status": [
+        "shitsuren"
+      ]
+    },
+    "next_step": "夢中になれることを、五分だけやってみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f389",
+    "kikkyo": "shokichi",
+    "text": [
+      "友だちの冗談に",
+      "少しだけ",
+      "笑えた日"
+    ],
+    "kaisetsu": [
+      "笑えたからといって、想いが軽かったわけではありません。",
+      "笑ってもいいと、自分に許してあげましょう。"
+    ],
+    "action_tip": "明るい色のものを身につける",
+    "lucky_color": "空色",
+    "lucky_time": "22時台",
+    "tags": {
+      "status": [
+        "shitsuren"
+      ]
+    },
+    "next_step": "一緒にいて楽な友だちと、短い時間だけ会う",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f390",
+    "kikkyo": "kichi",
+    "text": [
+      "落ち着いた心で",
+      "ふたりのことを",
+      "考えられる日"
+    ],
+    "kaisetsu": [
+      "感情の波が静かになり、前より広く見られそうです。",
+      "戻りたい理由を、ゆっくり整理してみましょう。"
+    ],
+    "action_tip": "静かな場所で十分すごす",
+    "lucky_color": "さくら色",
+    "lucky_time": "12時台",
+    "tags": {
+      "status": [
+        "fukuen"
+      ]
+    },
+    "next_step": "戻りたい理由と、不安なことを書き分けてみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f391",
+    "kikkyo": "kichi",
+    "text": [
+      "ふつうに話せる",
+      "関係も",
+      "ひとつの良い形"
+    ],
+    "kaisetsu": [
+      "すぐに恋人に戻らなくても、おだやかに話せることには意味があります。",
+      "今の関係を大切にしながら、先を考えていきましょう。"
+    ],
+    "action_tip": "聞き上手な人のまねをしてみる",
+    "lucky_color": "空色",
+    "lucky_time": "18時台",
+    "tags": {
+      "status": [
+        "fukuen"
+      ]
+    },
+    "next_step": "会えたら、今のおたがいの話だけをする",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f392",
+    "kikkyo": "kichi",
+    "text": [
+      "自分の暮らしが",
+      "整うほど",
+      "答えも見えてくる"
+    ],
+    "kaisetsu": [
+      "毎日が安定すると、相手への気持ちも冷静に見つめられます。",
+      "まずは自分の生活に力を注いでみて。"
+    ],
+    "action_tip": "朝ごはんをきちんと食べる",
+    "lucky_color": "さくら色",
+    "lucky_time": "7時台",
+    "tags": {
+      "status": [
+        "fukuen"
+      ]
+    },
+    "next_step": "これからひとりでもやりたいことを、ひとつ始める",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f393",
+    "kikkyo": "shokichi",
+    "text": [
+      "なつかしい歌に",
+      "今は少し",
+      "やさしくなれる"
+    ],
+    "kaisetsu": [
+      "つらかった思い出も、前よりおだやかに感じられるかもしれません。",
+      "それは心が回復してきたしるしです。"
+    ],
+    "action_tip": "新しい曲をひとつ聴いてみる",
+    "lucky_color": "空色",
+    "lucky_time": "13時台",
+    "tags": {
+      "status": [
+        "fukuen"
+      ]
+    },
+    "next_step": "思い出をふり返る時間は、一曲分だけにする",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f394",
+    "kikkyo": "shokichi",
+    "text": [
+      "元気そうと聞いて",
+      "ほっとする",
+      "そんな日"
+    ],
+    "kaisetsu": [
+      "相手の様子を耳にして、心が少し落ち着きそうです。",
+      "幸せを願える気持ちを、大切にしてください。"
+    ],
+    "action_tip": "神社や公園をゆっくり歩く",
+    "lucky_color": "さくら色",
+    "lucky_time": "19時台",
+    "tags": {
+      "status": [
+        "fukuen"
+      ]
+    },
+    "next_step": "相手の幸せを、心の中で静かに願う",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f395",
+    "kikkyo": "shokichi",
+    "text": [
+      "あの日言えなかった",
+      "ひと言を",
+      "心で言える日"
+    ],
+    "kaisetsu": [
+      "実際に送らなくても、言葉にすると気持ちは整理できます。",
+      "急がずに、自分の本音を聞いてあげましょう。"
+    ],
+    "action_tip": "書きやすいペンを使ってみる",
+    "lucky_color": "空色",
+    "lucky_time": "8時台",
+    "tags": {
+      "status": [
+        "fukuen"
+      ]
+    },
+    "next_step": "送らない手紙として、気持ちを紙に書く",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f396",
+    "kikkyo": "kichi",
+    "text": [
+      "思い出と今が",
+      "おだやかに",
+      "となりあう日"
+    ],
+    "kaisetsu": [
+      "忘れなくても、今を楽しむことはできます。",
+      "どちらも大切にしながら、ゆっくり進んでいきましょう。"
+    ],
+    "action_tip": "花や植物を近くに置く",
+    "lucky_color": "さくら色",
+    "lucky_time": "15時台",
+    "tags": {
+      "status": [
+        "wasurerarenai"
+      ]
+    },
+    "next_step": "今週の楽しみを、ひとつ決める",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f397",
+    "kikkyo": "kichi",
+    "text": [
+      "あの恋で知った",
+      "やさしさを",
+      "今日は誰かへ"
+    ],
+    "kaisetsu": [
+      "大切にされた経験は、ほかの人を思いやる力になります。",
+      "まわりにやさしくすると、自分の心もあたたまるでしょう。"
+    ],
+    "action_tip": "席や順番をひとつゆずる",
+    "lucky_color": "空色",
+    "lucky_time": "20時台",
+    "tags": {
+      "status": [
+        "wasurerarenai"
+      ]
+    },
+    "next_step": "身近な人に、してもらってうれしかったことをする",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f398",
+    "kikkyo": "kichi",
+    "text": [
+      "心の中の場所が",
+      "少しずつ",
+      "変わっていく"
+    ],
+    "kaisetsu": [
+      "思い出す回数や気持ちの強さは、自然に変わっていくものです。",
+      "変化をこわがらず、そのまま受けとめてみて。"
+    ],
+    "action_tip": "写真立ての場所を変えてみる",
+    "lucky_color": "さくら色",
+    "lucky_time": "9時台",
+    "tags": {
+      "status": [
+        "wasurerarenai"
+      ]
+    },
+    "next_step": "今の気持ちを、ひと月前の自分とくらべてみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f399",
+    "kikkyo": "shokichi",
+    "text": [
+      "ふと笑顔で",
+      "思い出せたら",
+      "それでいい"
+    ],
+    "kaisetsu": [
+      "涙ではなく笑顔で思い出せる瞬間が、あるかもしれません。",
+      "その一瞬を、小さな前進として喜びましょう。"
+    ],
+    "action_tip": "明るい時間に散歩をする",
+    "lucky_color": "空色",
+    "lucky_time": "16時台",
+    "tags": {
+      "status": [
+        "wasurerarenai"
+      ]
+    },
+    "next_step": "楽しかった思い出を、ひとつだけ人に話す",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f400",
+    "kikkyo": "shokichi",
+    "text": [
+      "知らない街角に",
+      "新しいお気に入りが",
+      "見つかる日"
+    ],
+    "kaisetsu": [
+      "思い出のない場所は、気持ちを軽くしてくれます。",
+      "今日のあなただけの好きなものを見つけてみて。"
+    ],
+    "action_tip": "地図を見て気になる場所を探す",
+    "lucky_color": "さくら色",
+    "lucky_time": "21時台",
+    "tags": {
+      "status": [
+        "wasurerarenai"
+      ]
+    },
+    "next_step": "行ったことのないお店に、ひとつ入ってみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f401",
+    "kikkyo": "shokichi",
+    "text": [
+      "友だちのひと言で",
+      "ふっと肩の力が",
+      "ぬける日"
+    ],
+    "kaisetsu": [
+      "自分では気づかなかった見方を、教えてもらえそうです。",
+      "全部話さなくても、少し話すだけで十分。"
+    ],
+    "action_tip": "肩まで温かくしてすごす",
+    "lucky_color": "空色",
+    "lucky_time": "10時台",
+    "tags": {
+      "status": [
+        "wasurerarenai"
+      ]
+    },
+    "next_step": "気持ちの一部だけを、友だちに話してみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f402",
+    "kikkyo": "kichi",
+    "text": [
+      "顔なじみの人との",
+      "会話が",
+      "縁を広げてくれる"
+    ],
+    "kaisetsu": [
+      "新しい場所だけでなく、今のつながりからも出会いは生まれます。",
+      "いつもの人との会話を、少し長めに楽しんでみましょう。"
+    ],
+    "action_tip": "持ちものをひとつ明るい色にする",
+    "lucky_color": "さくら色",
+    "lucky_time": "17時台",
+    "tags": {
+      "status": [
+        "deai"
+      ]
+    },
+    "next_step": "知り合いに、最近楽しいことを聞いてみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f403",
+    "kikkyo": "kichi",
+    "text": [
+      "心の準備が",
+      "ととのう",
+      "おだやかな日"
+    ],
+    "kaisetsu": [
+      "すぐに誰かと出会わなくても、準備の時間は大切です。",
+      "どんな人とどうすごしたいか、やさしく考えてみて。"
+    ],
+    "action_tip": "よく着る服にアイロンをかける",
+    "lucky_color": "空色",
+    "lucky_time": "22時台",
+    "tags": {
+      "status": [
+        "deai"
+      ]
+    },
+    "next_step": "一緒にいて楽な人の特徴を、三つ書いてみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f404",
+    "kikkyo": "kichi",
+    "text": [
+      "参加してみれば",
+      "思ったより",
+      "居心地がいい"
+    ],
+    "kaisetsu": [
+      "はじめての集まりも、行ってみると気楽に楽しめそうです。",
+      "恋を探すより、まず場を楽しむ気持ちで出かけましょう。"
+    ],
+    "action_tip": "出かける前に好きな曲を聴く",
+    "lucky_color": "さくら色",
+    "lucky_time": "12時台",
+    "tags": {
+      "status": [
+        "deai"
+      ]
+    },
+    "next_step": "気になる集まりや教室を、ひとつ調べる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f405",
+    "kikkyo": "shokichi",
+    "text": [
+      "店員さんとの",
+      "短い会話に",
+      "心がほどける"
+    ],
+    "kaisetsu": [
+      "何気ないやりとりが、人と話す楽しさを思い出させてくれます。",
+      "目を見てお礼を言うだけで、気持ちのいい一日に。"
+    ],
+    "action_tip": "いつもとちがうお店に入る",
+    "lucky_color": "空色",
+    "lucky_time": "18時台",
+    "tags": {
+      "status": [
+        "deai"
+      ]
+    },
+    "next_step": "お店で「ありがとう」を目を見て言う",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f406",
+    "kikkyo": "shokichi",
+    "text": [
+      "似た趣味の人と",
+      "すれちがう",
+      "かもしれない日"
+    ],
+    "kaisetsu": [
+      "好きなものを身につけていると、会話のきっかけになります。",
+      "気づいてもらえたら、楽しく話してみましょう。"
+    ],
+    "action_tip": "趣味の道具を手入れする",
+    "lucky_color": "さくら色",
+    "lucky_time": "7時台",
+    "tags": {
+      "status": [
+        "deai"
+      ]
+    },
+    "next_step": "好きなものがわかる小物を、かばんにつける",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f407",
+    "kikkyo": "shokichi",
+    "text": [
+      "「はじめまして」が",
+      "昨日より",
+      "言いやすい日"
+    ],
+    "kaisetsu": [
+      "緊張しても、最初のひと言が言えれば大丈夫。",
+      "うまく話すことより、感じよくいることを大切に。"
+    ],
+    "action_tip": "明るい声であいさつの練習をする",
+    "lucky_color": "空色",
+    "lucky_time": "13時台",
+    "tags": {
+      "status": [
+        "deai"
+      ]
+    },
+    "next_step": "自己紹介を、短くひとつ考えておく",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f408",
+    "kikkyo": "kichi",
+    "text": [
+      "大きな波のない日は",
+      "心をそっと",
+      "育てる日"
+    ],
+    "kaisetsu": [
+      "何も起きない一日にも、休んで整える役割があります。",
+      "おだやかさを味わうことが、次の元気につながります。"
+    ],
+    "action_tip": "ゆっくり呼吸を十回する",
+    "lucky_color": "さくら色",
+    "lucky_time": "19時台",
+    "tags": {},
+    "next_step": "今日のおだやかだった場面を、ひとつ思い出す",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f409",
+    "kikkyo": "kichi",
+    "text": [
+      "続けてきたことが",
+      "静かに",
+      "力になっている"
+    ],
+    "kaisetsu": [
+      "すぐに目に見えなくても、積み重ねはあなたの中に残っています。",
+      "今日も同じ一歩を、安心して続けてみましょう。"
+    ],
+    "action_tip": "いつもの道をていねいに歩く",
+    "lucky_color": "空色",
+    "lucky_time": "8時台",
+    "tags": {},
+    "next_step": "続けていることを、今日も少しだけ進める",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f410",
+    "kikkyo": "kichi",
+    "text": [
+      "ほどほどの力で",
+      "進むのが",
+      "ちょうどいい"
+    ],
+    "kaisetsu": [
+      "全力でなくても、物事はちゃんと前に進みます。",
+      "少しゆとりを残すと、人にもやさしくなれそうです。"
+    ],
+    "action_tip": "休けいを先に予定に入れる",
+    "lucky_color": "さくら色",
+    "lucky_time": "15時台",
+    "tags": {},
+    "next_step": "予定をひとつ減らして、ゆとりを作る",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f411",
+    "kikkyo": "kichi",
+    "text": [
+      "聞き役になると",
+      "いい話が",
+      "集まってくる"
+    ],
+    "kaisetsu": [
+      "自分が話すより、相手の話に耳をかたむけると良い日です。",
+      "思わぬ発見や、うれしい言葉に出会えるかもしれません。"
+    ],
+    "action_tip": "静かな音楽を流す",
+    "lucky_color": "空色",
+    "lucky_time": "20時台",
+    "tags": {},
+    "next_step": "今日は相手より一回多く、質問してみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f412",
+    "kikkyo": "kichi",
+    "text": [
+      "足もとを見れば",
+      "しあわせは",
+      "ちゃんとそこに"
+    ],
+    "kaisetsu": [
+      "遠くの願いだけでなく、今あるものにも目を向けてみましょう。",
+      "あたりまえに思えることが、心を支えてくれています。"
+    ],
+    "action_tip": "よく使うものをきれいにふく",
+    "lucky_color": "さくら色",
+    "lucky_time": "9時台",
+    "tags": {},
+    "next_step": "今あるうれしいことを、三つ数えてみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f413",
+    "kikkyo": "kichi",
+    "text": [
+      "約束の時間に",
+      "少し早く着く",
+      "それだけで整う"
+    ],
+    "kaisetsu": [
+      "五分のゆとりが、心にも表情にもゆとりを作ります。",
+      "あわてない一日は、人との会話もおだやかになります。"
+    ],
+    "action_tip": "時計の時間を合わせておく",
+    "lucky_color": "空色",
+    "lucky_time": "16時台",
+    "tags": {},
+    "next_step": "次の待ち合わせに、五分早く着く",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f414",
+    "kikkyo": "kichi",
+    "text": [
+      "わからないことは",
+      "わからないまま",
+      "置いておこう"
+    ],
+    "kaisetsu": [
+      "全部に答えを出さなくても、毎日は進んでいきます。",
+      "考えつづけるより、できることをひとつ選んでみて。"
+    ],
+    "action_tip": "紙に書いて引き出しにしまう",
+    "lucky_color": "さくら色",
+    "lucky_time": "21時台",
+    "tags": {},
+    "next_step": "答えの出ない悩みを、明日まで休ませる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f415",
+    "kikkyo": "kichi",
+    "text": [
+      "いつもの味に",
+      "ほっとする",
+      "心の元気な日"
+    ],
+    "kaisetsu": [
+      "慣れ親しんだものが、あなたを落ち着かせてくれます。",
+      "安心できるものを、大切な人ともわけあってみましょう。"
+    ],
+    "action_tip": "定番のメニューを選ぶ",
+    "lucky_color": "空色",
+    "lucky_time": "10時台",
+    "tags": {},
+    "next_step": "好きなお店を、大切な人に教える",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f416",
+    "kikkyo": "kichi",
+    "text": [
+      "やわらかな返事が",
+      "まわりとの空気を",
+      "整える"
+    ],
+    "kaisetsu": [
+      "同じ内容でも、言い方ひとつで伝わり方が変わります。",
+      "今日は少しだけ、語尾をやさしくしてみましょう。"
+    ],
+    "action_tip": "のどにやさしい飲みものを飲む",
+    "lucky_color": "さくら色",
+    "lucky_time": "17時台",
+    "tags": {},
+    "next_step": "返事の最初に「いいね」をひとつ足してみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f417",
+    "kikkyo": "kichi",
+    "text": [
+      "自分で選んだ道を",
+      "自分で",
+      "信じられる日"
+    ],
+    "kaisetsu": [
+      "人の意見を聞いた後は、自分の気持ちに戻ってみましょう。",
+      "納得して選んだことは、あなたの自信になります。"
+    ],
+    "action_tip": "好きな色のものを手に取る",
+    "lucky_color": "空色",
+    "lucky_time": "22時台",
+    "tags": {},
+    "next_step": "今日のことをひとつ、人に聞かずに決める",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f418",
+    "kikkyo": "shokichi",
+    "text": [
+      "ポケットの中に",
+      "小さないいことが",
+      "ひとつある日"
+    ],
+    "kaisetsu": [
+      "見つけようとすると、うれしいことは案外近くにあります。",
+      "大きな幸運でなくても、十分に心はあたたまります。"
+    ],
+    "action_tip": "ポケットやかばんの中を整理する",
+    "lucky_color": "さくら色",
+    "lucky_time": "12時台",
+    "tags": {},
+    "next_step": "今日のいいことを、誰かにひとつ話す",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f419",
+    "kikkyo": "shokichi",
+    "text": [
+      "信号が青に変わる",
+      "ような",
+      "ちょっとした幸運"
+    ],
+    "kaisetsu": [
+      "タイミングの合う、気持ちのいい場面がありそうです。",
+      "流れに乗って、後回しにしていたことを始めてみて。"
+    ],
+    "action_tip": "早歩きで少しだけ歩く",
+    "lucky_color": "空色",
+    "lucky_time": "18時台",
+    "tags": {},
+    "next_step": "後回しにしていた連絡を、ひとつ済ませる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f420",
+    "kikkyo": "shokichi",
+    "text": [
+      "誰かのくしゃみに",
+      "「大丈夫？」と",
+      "言えるやさしさ"
+    ],
+    "kaisetsu": [
+      "とっさに出る気づかいは、あなたの自然な魅力です。",
+      "小さなひと言が、まわりの空気をあたためます。"
+    ],
+    "action_tip": "ティッシュやハンカチを多めに持つ",
+    "lucky_color": "さくら色",
+    "lucky_time": "7時台",
+    "tags": {},
+    "next_step": "まわりの人の様子に、ひとつ気づいて声をかける",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f421",
+    "kikkyo": "shokichi",
+    "text": [
+      "ひと口分の",
+      "甘さが",
+      "がんばる力になる"
+    ],
+    "kaisetsu": [
+      "つかれる前に、少しだけ自分を甘やかしてもいい日です。",
+      "元気が戻れば、人にもやさしくなれます。"
+    ],
+    "action_tip": "小さな甘いものを味わう",
+    "lucky_color": "空色",
+    "lucky_time": "13時台",
+    "tags": {},
+    "next_step": "つかれを感じたら、早めに休けいをとる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f422",
+    "kikkyo": "shokichi",
+    "text": [
+      "今日の失敗は",
+      "あとで笑える",
+      "話のたね"
+    ],
+    "kaisetsu": [
+      "小さなつまずきがあっても、気にしすぎなくて大丈夫。",
+      "話してみると、誰かとの距離が縮まるかもしれません。"
+    ],
+    "action_tip": "予備の持ちものをひとつ用意する",
+    "lucky_color": "さくら色",
+    "lucky_time": "19時台",
+    "tags": {},
+    "next_step": "小さな失敗を、明るく人に話してみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f423",
+    "kikkyo": "shokichi",
+    "text": [
+      "雲の切れ間から",
+      "少しだけ",
+      "光がさす日"
+    ],
+    "kaisetsu": [
+      "すっきり晴れなくても、明るいきざしが見えてきそうです。",
+      "その光を見のがさないように、顔を上げてみましょう。"
+    ],
+    "action_tip": "外に出て空を見上げる",
+    "lucky_color": "空色",
+    "lucky_time": "8時台",
+    "tags": {},
+    "next_step": "よくなってきたことを、ひとつ見つける",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f424",
+    "kikkyo": "shokichi",
+    "text": [
+      "なくしたものが",
+      "ひょっこり",
+      "見つかるような日"
+    ],
+    "kaisetsu": [
+      "忘れていた楽しみや、しまっていた気持ちに気づけそうです。",
+      "なつかしさを、今の元気に変えてみて。"
+    ],
+    "action_tip": "部屋のすみを片づける",
+    "lucky_color": "さくら色",
+    "lucky_time": "15時台",
+    "tags": {},
+    "next_step": "昔好きだったことを、少しだけやってみる",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f425",
+    "kikkyo": "shokichi",
+    "text": [
+      "となりの人の",
+      "親切に",
+      "心がぽっと温まる"
+    ],
+    "kaisetsu": [
+      "やさしくされたら、遠慮せずに受けとっていい日です。",
+      "お礼の言葉が、やさしさの輪を広げます。"
+    ],
+    "action_tip": "手をあたためてからあいさつする",
+    "lucky_color": "空色",
+    "lucky_time": "20時台",
+    "tags": {},
+    "next_step": "親切にされたら、理由もそえてお礼を言う",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f426",
+    "kikkyo": "shokichi",
+    "text": [
+      "いつもの道で",
+      "小さな季節を",
+      "見つけた日"
+    ],
+    "kaisetsu": [
+      "急いでいると見のがすものに、今日は気づけそうです。",
+      "心にゆとりがあるしるしとして、喜んでみましょう。"
+    ],
+    "action_tip": "風のにおいを感じてみる",
+    "lucky_color": "さくら色",
+    "lucky_time": "9時台",
+    "tags": {},
+    "next_step": "見つけた季節のことを、会話の最初に話す",
+    "author": "admin",
+    "draft": true
+  },
+  {
+    "id": "f427",
+    "kikkyo": "shokichi",
+    "text": [
+      "早起きした分",
+      "ちょっと得した",
+      "気分になる"
+    ],
+    "kaisetsu": [
+      "少しの時間のゆとりが、気持ちを明るくしてくれます。",
+      "あいた時間は、自分のために使ってみて。"
+    ],
+    "action_tip": "いつもより十分早く起きる",
+    "lucky_color": "空色",
+    "lucky_time": "16時台",
+    "tags": {},
+    "next_step": "できた時間で、会いたい人への言葉を考える",
     "author": "admin",
     "draft": true
   }

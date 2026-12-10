@@ -5,11 +5,11 @@ import { EVENT_LABELS } from "@/lib/calendar";
 import {
   DAIDAIKICHI_CHANCE,
   DAIDAIKICHI_DAILY_LIMIT,
-  DAIKICHI_CHANCE_NORMAL,
-  DAIKICHI_CHANCE_TAIAN,
+  KIKKYO_ODDS,
   REPEAT_DAYS,
 } from "@/lib/draw";
 import { MESSAGE_ORIGIN } from "@/lib/message-origin";
+import { KIKKYO_LABEL, KIKKYO_ORDER } from "@/lib/kikkyo";
 import { SITE_NAME } from "@/lib/site";
 import { REPORTS_TO_HIDE } from "@/lib/ugc";
 
@@ -34,8 +34,8 @@ export default function AboutMikujiPage() {
       <p>恋みくじは、次の順番で一枚を選んでいます。</p>
       <ol>
         <li>
-          まず、運勢（大吉か大凶か）をコンピューターの乱数で決めます。ふだんの日は大吉が{pct(DAIKICHI_CHANCE_NORMAL)}、大凶が
-          {pct(1 - DAIKICHI_CHANCE_NORMAL)}です。
+          まず、運勢を大吉・中吉・小吉・吉・末吉・大凶の中から、コンピューターの乱数で決めます。それぞれの割合は
+          <a href="#odds">下の表</a>のとおりです。
         </li>
         <li>つぎに、入力してくれた恋の状況や相手との関係にあうメッセージの中から、ひとつを選びます。</li>
         <li>最近{REPEAT_DAYS}日のあいだに出たメッセージは、なるべく出ないようにしています。</li>
@@ -47,9 +47,30 @@ export default function AboutMikujiPage() {
         {MESSAGE_ORIGIN}
       </p>
 
+      <h2 id="odds">運勢の割合</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">運勢</th>
+            <th scope="col">ふだんの日</th>
+            <th scope="col">大安の日</th>
+          </tr>
+        </thead>
+        <tbody>
+          {KIKKYO_ORDER.filter((k) => k !== "daidaikichi").map((k) => (
+            <tr key={k}>
+              <th scope="row">{KIKKYO_LABEL[k]}</th>
+              <td>{KIKKYO_ODDS.normal[k]}%</td>
+              <td>{KIKKYO_ODDS.taian[k]}%</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>「大大吉」は特別な運勢なので、この表とは別に決まります（大大吉が出たときは、表の結果と入れかわります）。</p>
+
       <h2 id="taian">大安の日のルール</h2>
       <p>
-        六曜の「大安」の日は、大吉が出る割合が{pct(DAIKICHI_CHANCE_TAIAN)}に上がります。次の大安は
+        六曜の「大安」の日は、大吉が出る割合が{KIKKYO_ODDS.taian.daikichi}%に上がります。次の大安は
         <Link href="/calendar" prefetch={false}>
           恋みくじカレンダー
         </Link>

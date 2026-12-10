@@ -3,15 +3,19 @@
 
 import { EVENT_DAYS, isTaian } from "./calendar";
 import type { Fortune } from "./fortunes";
-import type { Kikkyo } from "./kikkyo";
+import { KIKKYO_ORDER, type Kikkyo } from "./kikkyo";
 import type { Profile } from "./profile";
 import { daysBetween } from "./time";
 
 export type RandomFn = () => number; // returns 0 <= n < 1
 
 // --- Rules (decided with the project owner) ---
-export const DAIKICHI_CHANCE_NORMAL = 0.6; // 大吉 60% / 大凶 40%
-export const DAIKICHI_CHANCE_TAIAN = 0.8; // 大安: 大吉 80%
+// Chance of each level in percent (each list adds up to 100). The しくみ page shows this table.
+type DrawLevel = Exclude<Kikkyo, "daidaikichi">;
+export const KIKKYO_ODDS: Record<"normal" | "taian", Record<DrawLevel, number>> = {
+  normal: { daikichi: 25, chukichi: 20, shokichi: 18, kichi: 17, suekichi: 13, daikyo: 7 },
+  taian: { daikichi: 80, chukichi: 7, shokichi: 4, kichi: 4, suekichi: 3, daikyo: 2 },
+};
 export const DAIDAIKICHI_CHANCE = 0.02; // 2% per draw, only on special days
 export const DAIDAIKICHI_DAILY_LIMIT = 3; // whole site, per day
 export const REPEAT_DAYS = 30; // same fortune not again within 30 days
@@ -34,8 +38,14 @@ export function rollDaidaikichi(day: string, random: RandomFn): boolean {
 }
 
 export function rollNormalKikkyo(day: string, random: RandomFn): Kikkyo {
-  const chance = isTaian(day) ? DAIKICHI_CHANCE_TAIAN : DAIKICHI_CHANCE_NORMAL;
-  return random() < chance ? "daikichi" : "daikyo";
+  const odds = KIKKYO_ODDS[isTaian(day) ? "taian" : "normal"];
+  let roll = random() * 100;
+  for (const level of KIKKYO_ORDER) {
+    if (level === "daidaikichi") continue; // own rule: rollDaidaikichi + daily limit
+    roll -= odds[level];
+    if (roll < 0) return level;
+  }
+  return "kichi"; // not reachable: each list adds up to 100 (lib/draw.test.ts)
 }
 
 // Seasonal fortunes only appear between season_start and season_end ("MM-DD")

@@ -5,7 +5,7 @@ import { cache } from "react";
 import DrawStartLink from "@/components/DrawStartLink";
 import { OmikujiIcon } from "@/components/icons";
 import { getStatusGroup, STATUS_GROUP_LABEL } from "@/lib/fortunes";
-import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
+import { KIKKYO_BADGE, KIKKYO_LABEL } from "@/lib/kikkyo";
 import { OG_DEFAULT, OG_IMAGES } from "@/lib/og-manifest";
 import { DRAW_COOKIE, displayName, getDraw, isDrawOwner, statusLabel } from "@/lib/results";
 import { SITE_NAME, siteOrigin } from "@/lib/site";
@@ -53,12 +53,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
-
-const BADGE: Record<Kikkyo, string> = {
-  daidaikichi: "bg-gold text-on-gold",
-  daikichi: "bg-primary text-white",
-  daikyo: "bg-dark-card text-white",
-};
 
 // Blur mode: the real text is never sent; a blurred placeholder is shown instead
 function Hidden({ label }: { label: string }) {
@@ -115,7 +109,7 @@ export default async function ResultPage({ params }: Props) {
       >
         <p
           id="kikkyo"
-          className={`rounded-full px-8 py-2 font-display text-3xl font-extrabold tracking-widest ${BADGE[draw.kikkyo]}`}
+          className={`rounded-full px-8 py-2 font-display text-3xl font-extrabold tracking-widest ${KIKKYO_BADGE[draw.kikkyo]}`}
         >
           {KIKKYO_LABEL[draw.kikkyo]}
         </p>

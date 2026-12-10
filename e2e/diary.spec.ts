@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { hydrated } from "./ugc-helpers";
 
 const PROFILE = {
   nickname: "",
@@ -17,6 +18,8 @@ test.describe("G6 恋日記", () => {
     await page.goto("/");
     const { slug } = await (await page.request.post("/api/draw", { data: PROFILE })).json();
     await page.goto(`/result/${slug}`);
+
+    await hydrated(page, "main form button");
 
     const form = page.getByRole("form", { name: "今日の恋日記" });
     const save = form.getByRole("button", { name: "日記に残す" });

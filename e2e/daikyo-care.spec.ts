@@ -13,16 +13,17 @@ const PROFILE = {
 
 // Step 7: a 大凶 result gets a kind note and one おまもりの言葉; other results don't
 test("大凶 care: kind message + おまもりの言葉, stable on reload, not on 大吉", async ({ page, baseURL }) => {
-  // Draw as new devices until both a 大凶 and a non-大凶 result exist (大凶 is 20–40%)
+  // Draw as new devices until both a 大凶 and a non-大凶 result exist (大凶 is 7%, on 大安 2%)
+  test.setTimeout(180_000);
   const found: Record<string, string> = {};
-  for (let i = 0; i < 30 && !(found.daikyo && found.other); i++) {
+  for (let i = 0; i < 500 && !(found.daikyo && found.other); i++) {
     const ctx = await pwRequest.newContext({ baseURL });
     const res = await ctx.post("/api/draw", { data: PROFILE });
     const d = (await res.json()) as { slug: string; kikkyo: string };
     found[d.kikkyo === "daikyo" ? "daikyo" : "other"] ??= d.slug;
     await ctx.dispose();
   }
-  expect(found.daikyo, "no 大凶 in 30 draws").toBeTruthy();
+  expect(found.daikyo, "no 大凶 in 500 draws").toBeTruthy();
 
   await page.goto(`/result/${found.daikyo}`);
   await expect(page.locator("#kikkyo")).toHaveText("大凶");

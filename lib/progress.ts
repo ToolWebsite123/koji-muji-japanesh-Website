@@ -1,7 +1,7 @@
 // Collection (図鑑, PRD G4) and draw days for streaks (G5), kept on this device.
 // Separate from history (max 100 entries) so the collection never shrinks.
 
-import type { Kikkyo } from "./kikkyo";
+import { isKikkyo, KIKKYO_ORDER, type Kikkyo } from "./kikkyo";
 
 export const PROGRESS_KEY = "koikoto:progress:v1";
 // About 13 months of draw days is enough for streaks and monthly badges
@@ -30,7 +30,6 @@ export function emptyProgress(): Progress {
 
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const FID_RE = /^[a-z0-9_-]{1,32}$/;
-const KIKKYO_IDS: readonly string[] = ["daidaikichi", "daikichi", "daikyo"];
 
 // Storage can be edited by hand or come from an older version: keep only valid parts
 export function parseProgress(raw: unknown): Progress {
@@ -44,7 +43,7 @@ export function parseProgress(raw: unknown): Progress {
         FID_RE.test(id) &&
         c &&
         typeof c.k === "string" &&
-        KIKKYO_IDS.includes(c.k) &&
+        isKikkyo(c.k) &&
         Array.isArray(c.l) &&
         c.l.every((x) => typeof x === "string") &&
         typeof c.d === "string" &&
@@ -102,11 +101,7 @@ export type CatalogItem = {
 export type CollectionStats = { total: number; got: number; byKikkyo: Record<Kikkyo, { total: number; got: number }> };
 
 export function collectionStats(catalog: CatalogItem[], p: Progress): CollectionStats {
-  const byKikkyo: CollectionStats["byKikkyo"] = {
-    daidaikichi: { total: 0, got: 0 },
-    daikichi: { total: 0, got: 0 },
-    daikyo: { total: 0, got: 0 },
-  };
+  const byKikkyo = Object.fromEntries(KIKKYO_ORDER.map((k) => [k, { total: 0, got: 0 }])) as CollectionStats["byKikkyo"];
   let got = 0;
   for (const c of catalog) {
     byKikkyo[c.k].total++;

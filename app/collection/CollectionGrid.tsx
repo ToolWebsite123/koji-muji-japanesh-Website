@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import DrawStartLink from "@/components/DrawStartLink";
 import { OmikujiIcon } from "@/components/icons";
 import { loadHistory } from "@/lib/history";
-import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
+import { KIKKYO_BADGE, KIKKYO_LABEL, KIKKYO_ORDER, type Kikkyo } from "@/lib/kikkyo";
 import {
   type CatalogItem,
   collectionStats,
@@ -17,19 +17,12 @@ import {
 import { fortuneDay } from "@/lib/time";
 import { BadgeList, StreakCard } from "./StreakAndBadges";
 
-const BADGE: Record<Kikkyo, string> = {
-  daidaikichi: "bg-gold text-on-gold",
-  daikichi: "bg-primary text-white",
-  daikyo: "bg-dark-card text-white",
-};
 
 type Filter = "all" | Kikkyo | "seasonal";
 
 const FILTERS: { id: Filter; label: string }[] = [
   { id: "all", label: "すべて" },
-  { id: "daidaikichi", label: "大大吉" },
-  { id: "daikichi", label: "大吉" },
-  { id: "daikyo", label: "大凶" },
+  ...KIKKYO_ORDER.map((k) => ({ id: k, label: KIKKYO_LABEL[k] })),
   { id: "seasonal", label: "季節限定" },
 ];
 
@@ -75,10 +68,10 @@ export default function CollectionGrid({ catalog }: { catalog: CatalogItem[] }) 
         >
           <div className="h-full rounded-full bg-primary" style={{ width: `${percent}%` }} />
         </div>
-        <dl className="grid grid-cols-3 gap-2 text-center text-sm">
-          {(["daidaikichi", "daikichi", "daikyo"] as const).map((k) => (
+        <dl className="grid grid-cols-4 gap-x-2 gap-y-3 text-center text-sm">
+          {KIKKYO_ORDER.map((k) => (
             <div key={k} className="flex flex-col items-center gap-1">
-              <dt className={`rounded-full px-3 font-display text-xs font-bold ${BADGE[k]}`}>{KIKKYO_LABEL[k]}</dt>
+              <dt className={`rounded-full px-3 font-display text-xs font-bold ${KIKKYO_BADGE[k]}`}>{KIKKYO_LABEL[k]}</dt>
               <dd>
                 {stats.byKikkyo[k].got}
                 <span className="text-muted"> / {stats.byKikkyo[k].total}</span>
@@ -135,8 +128,8 @@ export default function CollectionGrid({ catalog }: { catalog: CatalogItem[] }) 
                   prefetch={false}
                   className="flex min-h-36 h-full flex-col gap-2 rounded-card border border-line bg-surface p-3 transition-colors hover:bg-soft"
                 >
-                  <span className={`self-start rounded-full px-2.5 font-display text-xs font-bold ${BADGE[got.k]}`}>
-                    {KIKKYO_LABEL[got.k]}
+                  <span className={`self-start rounded-full px-2.5 font-display text-xs font-bold ${KIKKYO_BADGE[c.k]}`}>
+                    {KIKKYO_LABEL[c.k]}
                   </span>
                   <span className="flex-1 font-display text-sm leading-relaxed">
                     {got.l.map((line, i) => (

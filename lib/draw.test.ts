@@ -4,13 +4,16 @@ import { signCookie, verifyCookie } from "./cookies";
 import {
   inSeason,
   isSpecialDay,
+  KIKKYO_ODDS,
   matchesProfile,
   pruneRecent,
   rollDaidaikichi,
   rollNormalKikkyo,
+  secureRandom,
   selectFortune,
 } from "./draw";
 import { FORTUNES, type Fortune, getStatusGroup, STATUS_GROUPS } from "./fortunes";
+import { KIKKYO_ORDER } from "./kikkyo";
 import { NEXT_STEPS } from "./next-steps";
 import { checkNickname } from "./ng-words";
 import { DEFAULT_PROFILE, LOVE_STATUSES } from "./profile";
@@ -42,14 +45,40 @@ describe("4:00 JST reset", () => {
 });
 
 describe("吉凶 chances", () => {
-  const count = (day: string) => {
-    const r = seq(1000);
-    let kichi = 0;
-    for (let i = 0; i < 1000; i++) if (rollNormalKikkyo(day, r) === "daikichi") kichi++;
-    return kichi / 1000;
+  // Share of each level in percent
+  const shares = (day: string, n: number, random: () => number) => {
+    const c: Record<string, number> = {};
+    for (let i = 0; i < n; i++) {
+      const k = rollNormalKikkyo(day, random);
+      c[k] = (c[k] ?? 0) + 100 / n;
+    }
+    return c;
   };
-  it("normal day: 大吉 60%", () => expect(count(NORMAL)).toBeCloseTo(0.6, 2));
-  it("大安: 大吉 80%", () => expect(count(TAIAN)).toBeCloseTo(0.8, 2));
+
+  it("each list of odds adds up to 100", () => {
+    for (const odds of Object.values(KIKKYO_ODDS)) expect(Object.values(odds).reduce((a, b) => a + b, 0)).toBe(100);
+  });
+
+  it("owner's rules: 大凶 5–10% on normal days, rarer on 大安; 大吉 about 80% on 大安", () => {
+    expect(KIKKYO_ODDS.normal.daikyo).toBeGreaterThanOrEqual(5);
+    expect(KIKKYO_ODDS.normal.daikyo).toBeLessThanOrEqual(10);
+    expect(KIKKYO_ODDS.taian.daikyo).toBeLessThan(KIKKYO_ODDS.normal.daikyo);
+    expect(KIKKYO_ODDS.taian.daikichi).toBeGreaterThanOrEqual(78);
+  });
+
+  it("the roll gives exactly these odds (evenly spaced numbers)", () => {
+    for (const [day, odds] of [[NORMAL, KIKKYO_ODDS.normal], [TAIAN, KIKKYO_ODDS.taian]] as const) {
+      const got = shares(day, 1000, seq(1000));
+      for (const [k, p] of Object.entries(odds)) expect(got[k], `${day} ${k}`).toBeCloseTo(p, 5);
+    }
+  });
+
+  it("the real random source is close to the odds (20,000 draws)", () => {
+    for (const [day, odds] of [[NORMAL, KIKKYO_ODDS.normal], [TAIAN, KIKKYO_ODDS.taian]] as const) {
+      const got = shares(day, 20_000, secureRandom);
+      for (const [k, p] of Object.entries(odds)) expect(Math.abs(got[k] - p), `${day} ${k}`).toBeLessThan(1.5);
+    }
+  });
 });
 
 describe("大大吉", () => {
@@ -82,11 +111,13 @@ describe("selectFortune", () => {
     }
   });
 
-  it("every love status can get both 大吉 and 大凶", () => {
+  it("every love status can get every level", () => {
     for (const s of LOVE_STATUSES) {
       const profile = { ...DEFAULT_PROFILE, status: s.id };
-      expect(selectFortune({ ...base, profile, kikkyo: "daikichi" })).not.toBeNull();
-      expect(selectFortune({ ...base, profile, kikkyo: "daikyo" })).not.toBeNull();
+      for (const kikkyo of KIKKYO_ORDER) {
+        const f = selectFortune({ ...base, profile, kikkyo });
+        expect(f?.kikkyo, `${s.id} ${kikkyo}`).toBe(kikkyo);
+      }
     }
   });
 

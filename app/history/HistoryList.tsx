@@ -14,16 +14,8 @@ import {
   loadHistory,
   normalizeBackupCode,
 } from "@/lib/history";
-import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
+import { KIKKYO_BADGE, KIKKYO_LABEL, KIKKYO_ORDER } from "@/lib/kikkyo";
 import { formatJaDate } from "@/lib/time";
-
-const BADGE: Record<Kikkyo, string> = {
-  daidaikichi: "bg-gold text-on-gold",
-  daikichi: "bg-primary text-white",
-  daikyo: "bg-dark-card text-white",
-};
-
-const ORDER: Kikkyo[] = ["daidaikichi", "daikichi", "daikyo"];
 
 const secondaryBtn =
   "tap flex items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 py-3 text-sm font-bold text-ink transition-colors hover:bg-soft disabled:opacity-60";
@@ -38,7 +30,7 @@ export default function HistoryList() {
     return <p className="py-10 text-center text-sm text-muted">読み込み中…</p>;
   }
 
-  const counts = ORDER.map((k) => ({ k, n: entries.filter((e) => e.kikkyo === k).length }));
+  const counts = KIKKYO_ORDER.map((k) => ({ k, n: entries.filter((e) => e.kikkyo === k).length }));
 
   return (
     <>
@@ -58,10 +50,10 @@ export default function HistoryList() {
         </section>
       ) : (
         <>
-          <dl className="grid grid-cols-3 gap-2" aria-label="これまでの結果">
+          <dl className="grid grid-cols-4 gap-2" aria-label="これまでの結果">
             {counts.map(({ k, n }) => (
               <div key={k} className="flex flex-col items-center gap-1 rounded-card border border-line bg-surface py-3">
-                <dt className={`rounded-full px-3 font-display text-sm font-bold ${BADGE[k]}`}>{KIKKYO_LABEL[k]}</dt>
+                <dt className={`rounded-full px-3 font-display text-sm font-bold ${KIKKYO_BADGE[k]}`}>{KIKKYO_LABEL[k]}</dt>
                 <dd className="text-lg font-bold">
                   {n}
                   <span className="ml-0.5 text-sm font-normal text-muted">回</span>
@@ -79,7 +71,7 @@ export default function HistoryList() {
                   className="flex items-center gap-4 rounded-card border border-line bg-surface p-4 transition-colors hover:bg-soft"
                 >
                   <span
-                    className={`flex h-12 w-14 shrink-0 items-center justify-center rounded-card-sm font-display text-base font-extrabold ${BADGE[e.kikkyo]}`}
+                    className={`flex h-12 w-14 shrink-0 items-center justify-center rounded-card-sm font-display text-base font-extrabold ${KIKKYO_BADGE[e.kikkyo]}`}
                   >
                     {KIKKYO_LABEL[e.kikkyo]}
                   </span>

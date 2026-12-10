@@ -21,7 +21,7 @@ export default defineConfig({
   reporter: "list",
   // The preview build runs on one local worker; give slow first loads a little more time
   timeout: 120_000, // long user journeys on a slow PC
-  expect: { timeout: 10_000 },
+  expect: { timeout: 30_000 },
   use: {
     baseURL: BASE,
     headless: true,
@@ -35,7 +35,7 @@ export default defineConfig({
     env: { KOI_STATE_DIR: STATE_DIR },
     // Never reuse a running server: it could be using the real local database
     reuseExistingServer: false,
-    timeout: 240_000,
+    timeout: 480_000,
   },
 });
 

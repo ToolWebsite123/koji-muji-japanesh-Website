@@ -41,6 +41,10 @@ export const MARU = '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic"
 const PILL: Record<Kikkyo, { bg: string; fg: string }> = {
   daidaikichi: { bg: C.gold, fg: C.ink },
   daikichi: { bg: C.primary, fg: "#FFFFFF" },
+  chukichi: { bg: "#A91F44", fg: "#FFFFFF" },
+  shokichi: { bg: "#F7BCCB", fg: C.ink },
+  kichi: { bg: "#CFE3C8", fg: C.ink },
+  suekichi: { bg: "#D9CFE6", fg: C.ink },
   daikyo: { bg: C.ink, fg: "#FFFFFF" },
 };
 

@@ -33,7 +33,7 @@ describe("history (F7)", () => {
 
   it("rejects broken entries", () => {
     expect(isHistoryEntry(entry("aaaaaaaaaa", "2026-12-05"))).toBe(true);
-    expect(isHistoryEntry({ ...entry("aaaaaaaaaa", "2026-12-05"), kikkyo: "kichi" })).toBe(false);
+    expect(isHistoryEntry({ ...entry("aaaaaaaaaa", "2026-12-05"), kikkyo: "unknown" })).toBe(false);
     expect(isHistoryEntry({ ...entry("short", "2026-12-05") })).toBe(false);
     expect(isHistoryEntry(null)).toBe(false);
   });

@@ -45,7 +45,7 @@ export default function CalendarPage() {
 
         <h1 className="text-2xl font-extrabold">大安・六曜カレンダー</h1>
         <p className="text-sm text-muted">
-          恋みくじを引く日や、想いを伝える日の目安に使える六曜カレンダーです。大安の日は「大吉」が少し出やすくなります。
+          恋みくじを引く日や、想いを伝える日の目安に使える六曜カレンダーです。大安の日は「大吉」がぐっと出やすくなります。
         </p>
 
         <div className="rounded-card border border-line bg-soft px-4 py-3">

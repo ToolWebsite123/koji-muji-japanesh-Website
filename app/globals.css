@@ -17,6 +17,9 @@
   --color-primary-text: #a91f44; /* Small colored text on bg/surface/soft */
   --color-soft: #fde6ec; /* Card and chip background */
   --color-gold: #e2b86b; /* 大大吉, badges — never for text */
+  --color-kikkyo-pink: #f7bccb; /* 小吉 badge (dark text, same in both themes) */
+  --color-kikkyo-green: #cfe3c8; /* 吉 badge */
+  --color-kikkyo-lavender: #d9cfe6; /* 末吉 badge */
   --color-on-gold: #2b1630; /* High-contrast text on gold badges */
   --color-dark-card: #2b1630; /* Dark badge / card fill paired with white text */
   --color-muted: #6b5560; /* Small details */

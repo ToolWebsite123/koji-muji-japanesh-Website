@@ -27,7 +27,7 @@ export const ROKUYO_GUIDE: Record<Rokuyo, { reading: string; summary: string; lo
   大安: {
     reading: "たいあん",
     summary: "一日を通して良い日とされ、新しいことを始めるのにも向いています。",
-    loveHint: "大吉が少し出やすく、大大吉に出会えるチャンスもある日です。",
+    loveHint: "大吉がぐっと出やすく、大大吉に出会えるチャンスもある日です。",
   },
   友引: {
     reading: "ともびき",

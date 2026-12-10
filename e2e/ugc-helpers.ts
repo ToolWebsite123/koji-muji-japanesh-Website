@@ -26,8 +26,13 @@ export async function gotoForm(page: Page, url: string) {
 // Open /admin and wait until React runs: a click before that does nothing
 export async function gotoAdmin(page: Page, url: string) {
   await page.goto(url);
-  await page.waitForFunction(() => {
-    const btn = document.querySelector("main li button");
-    return btn && Object.keys(btn).some((k) => k.startsWith("__react"));
-  });
+  await hydrated(page, "main li button");
+}
+
+// Wait until React runs on this element (server HTML is visible before that)
+export async function hydrated(page: Page, selector: string) {
+  await page.waitForFunction((s) => {
+    const el = document.querySelector(s);
+    return el && Object.keys(el).some((k) => k.startsWith("__react"));
+  }, selector);
 }
