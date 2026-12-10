@@ -8,6 +8,23 @@ export const mainNav = [
   { href: "/calendar", label: "カレンダー", Icon: CalendarIcon },
 ] as const;
 
+// Extra links in the header (wide screens) and first in the phone menu
+export const headerNav = [
+  { href: "/aisho", label: "相性みくじ" },
+  { href: "/signs", label: "脈ありサイン" },
+  { href: "/voice", label: "みんなの声" },
+] as const;
+
+// The rest of the menu (phones and tablets)
+export const menuNav = [
+  { href: "/post", label: "みんなの恋の声" },
+  { href: "/words", label: "恋の言葉辞典" },
+  { href: "/collection", label: "恋みくじ図鑑" },
+  { href: "/diary", label: "恋の日記" },
+  { href: "/about-mikuji", label: "しくみ" },
+  { href: "/faq", label: "よくある質問" },
+] as const;
+
 // Everything else to enjoy (home page cards + footer). All free, no login.
 export const featureNav = [
   { href: "/aisho", label: "ふたり相性みくじ", text: "ふたりの名前で、今日の相性を" },

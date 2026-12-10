@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const FEATURES = ["/aisho", "/signs", "/words", "/post", "/collection", "/diary", "/voice"];
@@ -38,4 +39,44 @@ test("privacy, terms, external and FAQ describe posts, likes, reports, Turnstile
   const qs = ld.mainEntity.map((e: { name: string }) => e.name);
   expect(qs).toContain("投稿すると、すぐに公開されますか？");
   expect(qs).toContain("AIで占っていますか？");
+});
+
+// Owner fix 5: the three features are in the header, not only in the footer
+const HEADER = [
+  ["相性みくじ", "/aisho"],
+  ["脈ありサイン", "/signs"],
+  ["みんなの声", "/voice"],
+] as const;
+
+test("wide screen: header links to 相性みくじ, 脈ありサイン, みんなの声", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const nav = page.getByRole("banner").getByRole("navigation", { name: "メインメニュー" });
+  for (const [label, href] of HEADER) {
+    await expect(nav.getByRole("link", { name: label, exact: true })).toHaveAttribute("href", href);
+  }
+  await expect(page.getByText("メニュー", { exact: true })).toBeHidden();
+  await page.goto("/signs");
+  await expect(nav.getByRole("link", { name: "脈ありサイン", exact: true })).toHaveAttribute("aria-current", "page");
+});
+
+test("phone: the header menu opens, links work, closes with Escape and after a tap", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await page.waitForFunction(() => Object.keys(document.querySelector("summary")!).some((k) => k.startsWith("__react")));
+  const button = page.getByRole("banner").getByText("メニュー", { exact: true });
+  const menu = page.getByRole("navigation", { name: "すべてのメニュー" });
+  await expect(menu).toBeHidden();
+  await button.click();
+  for (const [label, href] of HEADER) {
+    await expect(menu.getByRole("link", { name: label, exact: true })).toHaveAttribute("href", href);
+  }
+  const a11y = await new AxeBuilder({ page }).include("header").analyze();
+  expect(a11y.violations.map((v) => v.id)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await button.click();
+  await menu.getByRole("link", { name: "みんなの声", exact: true }).click();
+  await expect(page).toHaveURL(/\/voice$/);
+  await expect(menu).toBeHidden();
 });

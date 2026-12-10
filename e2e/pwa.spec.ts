@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { hydrated } from "./ugc-helpers";
 
 // PRD G7: installable (manifest + icons), offline page via service worker
 test.describe("G7 PWA", () => {
@@ -43,6 +44,7 @@ test.describe("G7 PWA", () => {
     await expect(page.getByRole("heading", { name: "いまはオフラインです" })).toBeVisible();
     await expect(page.getByRole("button", { name: "もう一度読み込む" })).toBeVisible();
 
+    await hydrated(page, "main button");
     await context.setOffline(false);
     await page.getByRole("button", { name: "もう一度読み込む" }).click();
     await expect(page.getByRole("heading", { name: "よくある質問" })).toBeVisible();
