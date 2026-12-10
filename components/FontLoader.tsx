@@ -8,11 +8,21 @@ import { useEffect } from "react";
 export default function FontLoader() {
   useEffect(() => {
     if (document.getElementById("site-fonts")) return;
-    const link = document.createElement("link");
-    link.id = "site-fonts";
-    link.rel = "stylesheet";
-    link.href = "/fonts/fonts.css";
-    document.head.appendChild(link);
+    const add = () => {
+      if (document.getElementById("site-fonts")) return;
+      const link = document.createElement("link");
+      link.id = "site-fonts";
+      link.rel = "stylesheet";
+      link.href = "/fonts/fonts.css";
+      document.head.appendChild(link);
+    };
+    // When the browser has a free moment, at the latest after 2 seconds (Safari has no idle callback)
+    if ("requestIdleCallback" in window) {
+      const id = requestIdleCallback(add, { timeout: 2000 });
+      return () => cancelIdleCallback(id);
+    }
+    const id = setTimeout(add, 200);
+    return () => clearTimeout(id);
   }, []);
 
   return null;

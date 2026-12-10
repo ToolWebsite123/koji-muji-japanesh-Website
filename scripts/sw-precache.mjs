@@ -1,6 +1,6 @@
 // After `vite build`: writes the list of built scripts/styles into the
 // service worker (PRD G7), and a version so old caches are dropped on deploy.
-// Fonts (16 MB, ~600 files) are not precached: they are cached when used.
+// Fonts (~200 files) are not precached: they are cached when used.
 
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -27,7 +27,8 @@ const files = walk(join(assets, "_next", "static"))
   .map((f) => `/${relative(assets, f).split("\\").join("/")}`)
   .toSorted();
 
-const version = createHash("sha256").update(files.join("\n")).digest("hex").slice(0, 10);
+// fonts.css keeps its name, so its content is part of the version
+const version = createHash("sha256").update(files.join("\n")).update(readFileSync(join(assets, "fonts", "fonts.css"))).digest("hex").slice(0, 10);
 let sw = readFileSync(swPath, "utf8");
 sw = sw
   .replace('const VERSION = "dev";', `const VERSION = "${version}";`)

@@ -11,7 +11,7 @@ import {
   ROKUYO_GUIDE,
 } from "@/lib/calendar";
 import { SITE_NAME } from "@/lib/site";
-import { formatJaDate, jstDate } from "@/lib/time";
+import { formatJaDate, fortuneDay } from "@/lib/time";
 import CalendarView from "./CalendarView";
 
 // Today's date and upcoming 大安 list change every day in JST
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default function CalendarPage() {
-  const today = jstDate();
+  const today = fortuneDay(); // same day as the draw and the home page (changes at 4:00 JST)
   const rokuyo = getRokuyo(today);
   const taianIn = daysUntilTaian(today);
   const todayEvent = getEventLabel(today);
