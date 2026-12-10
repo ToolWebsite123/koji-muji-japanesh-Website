@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { gotoForm, stubTurnstile, uniq } from "./ugc-helpers";
+import { gotoAdmin, gotoForm, stubTurnstile, uniq } from "./ugc-helpers";
 
 // Step 3: みんなの声ボード
 test.describe("みんなの声ボード", () => {
@@ -34,7 +34,7 @@ test.describe("みんなの声ボード", () => {
     await expect(page.locator(`#voice-${id}`)).toHaveCount(0);
 
     // Owner approves in /admin (localhost)
-    await page.goto("/admin?kind=voice&view=pending");
+    await gotoAdmin(page, "/admin?kind=voice&view=pending");
     const card = page.getByRole("listitem").filter({ hasText: title });
     await card.getByRole("button", { name: "承認して公開" }).click();
     await expect(page.getByRole("listitem").filter({ hasText: title })).toHaveCount(0);
@@ -98,7 +98,7 @@ test.describe("みんなの声ボード", () => {
     }
     await page.goto("/voice?sort=new&cat=design");
     await expect(page.locator(`#voice-${id}`)).toHaveCount(0);
-    await page.goto("/admin?kind=voice&view=reported");
+    await gotoAdmin(page, "/admin?kind=voice&view=reported");
     await expect(page.getByRole("listitem").filter({ hasText: title })).toContainText("報告3");
   });
 

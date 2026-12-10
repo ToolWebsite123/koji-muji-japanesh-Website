@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
+import { MESSAGE_ORIGIN } from "@/lib/message-origin";
 import { SITE_NAME } from "@/lib/site";
 import { REPORTS_TO_HIDE } from "@/lib/ugc";
 
@@ -23,7 +24,7 @@ const FAQ: { q: string; a: string; extra?: React.ReactNode }[] = [
   },
   {
     q: "AIで占っていますか？",
-    a: "いいえ。メッセージはすべて人の手で書き下ろしたオリジナルで、結果はコンピューターの乱数と、入力してくれた恋の状況から選んでいます。入力内容をAIに送ることもありません。",
+    a: `いいえ。結果は、コンピューターの乱数と、入力してくれた恋の状況から選んでいます。${MESSAGE_ORIGIN}`,
   },
   {
     q: "1日に何回ひけますか？",

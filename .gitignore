@@ -20,6 +20,7 @@ next-env.d.ts
 
 # playwright E2E artifacts
 /test-results/
+/fortunes-review.md
 /playwright-report/
 /blob-report/
 /playwright/.cache/

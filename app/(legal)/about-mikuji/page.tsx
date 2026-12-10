@@ -9,12 +9,13 @@ import {
   DAIKICHI_CHANCE_TAIAN,
   REPEAT_DAYS,
 } from "@/lib/draw";
+import { MESSAGE_ORIGIN } from "@/lib/message-origin";
 import { SITE_NAME } from "@/lib/site";
 import { REPORTS_TO_HIDE } from "@/lib/ugc";
 
 export const metadata: Metadata = {
   title: `恋ことみくじのしくみ｜${SITE_NAME}`,
-  description: `${SITE_NAME}の結果の決まりかた、大安の日のルール、すべて無料であること、AIを使っていないこと、データの扱いをわかりやすく説明します。`,
+  description: `${SITE_NAME}の結果の決まりかた、大安の日のルール、すべて無料であること、メッセージとデータの扱いをわかりやすく説明します。`,
   alternates: { canonical: "/about-mikuji" },
 };
 
@@ -43,7 +44,7 @@ export default function AboutMikujiPage() {
         恋みくじは1日1回。日付は毎朝4:00（日本時間）に切りかわります。同じ日にもう一度ひらいても、その日の結果が表示されます。
       </p>
       <p>
-        すべてのメッセージは、このサイトのために人の手で書き下ろしたオリジナルです。AI（人工知能）で文章を作ったり、入力内容をAIに送ったりはしていません。
+        {MESSAGE_ORIGIN}
       </p>
 
       <h2 id="taian">大安の日のルール</h2>

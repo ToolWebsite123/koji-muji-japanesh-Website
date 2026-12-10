@@ -11,7 +11,7 @@ test("恋ことみくじのしくみ: rules, free, no AI, data, linked from foot
   }
   await expect(page.getByText("大吉が60%")).toBeVisible();
   await expect(page.getByText("80%に上がります", { exact: false })).toBeVisible();
-  await expect(page.getByText("AI（人工知能）", { exact: false })).toBeVisible();
+  await expect(page.getByText("サイトの中でAIが文章を作ることはなく", { exact: false })).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/about-mikuji$/);
 
   await page.goto("/words#omikuji");

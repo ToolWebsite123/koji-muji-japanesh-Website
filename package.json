@@ -38,6 +38,8 @@
 		"icons": "node scripts/gen-icons.mjs",
 		"og": "node scripts/gen-og.mjs",
 		"contacts": "node scripts/contacts-local.mjs",
+		"fortunes:review": "node scripts/fortunes-review.mjs review",
+		"fortunes:approve": "node scripts/fortunes-review.mjs approve",
 		"test": "vitest run",
 		"lint": "oxlint --deny-warnings",
 		"typecheck": "tsc --noEmit",

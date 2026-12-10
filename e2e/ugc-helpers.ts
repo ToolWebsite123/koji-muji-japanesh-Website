@@ -22,3 +22,12 @@ export async function gotoForm(page: Page, url: string) {
   await page.goto(url);
   await ready;
 }
+
+// Open /admin and wait until React runs: a click before that does nothing
+export async function gotoAdmin(page: Page, url: string) {
+  await page.goto(url);
+  await page.waitForFunction(() => {
+    const btn = document.querySelector("main li button");
+    return btn && Object.keys(btn).some((k) => k.startsWith("__react"));
+  });
+}
