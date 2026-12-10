@@ -1,9 +1,12 @@
 // POST /api/contact — saves an お問い合わせ message in D1 (PRD F8).
 // The operator reads messages with a D1 query (see README / F8 notes).
 
+import { env } from "cloudflare:workers";
 import * as z from "zod/mini";
 import { CONTACT_KINDS, CONTACT_LIMITS, isEmail } from "@/lib/contact";
 import { getDb } from "@/lib/db";
+import { checkTurnstile } from "@/lib/turnstile";
+import { sameOrigin } from "@/lib/ugc-server";
 
 const L = CONTACT_LIMITS;
 
@@ -13,10 +16,11 @@ const ContactInput = z.object({
   email: z.string().check(z.maxLength(L.email)),
   message: z.string().check(z.maxLength(L.messageMax + 200)),
   agree: z.literal(true),
+  token: z.string().check(z.maxLength(2048)), // Turnstile
   website: z.optional(z.string()), // honeypot: hidden from people, bots fill it in
 });
 
-export type ContactResponse = { ok: true } | { ok: false; error: "bad_request" | "server" };
+export type ContactResponse = { ok: true } | { ok: false; error: "bad_request" | "forbidden" | "turnstile" | "server" };
 
 function json(body: ContactResponse, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -26,6 +30,7 @@ function json(body: ContactResponse, status = 200): Response {
 }
 
 export async function POST(request: Request): Promise<Response> {
+  if (!sameOrigin(request)) return json({ ok: false, error: "forbidden" }, 403);
   let raw: unknown;
   try {
     raw = await request.json();
@@ -46,6 +51,8 @@ export async function POST(request: Request): Promise<Response> {
     return json({ ok: false, error: "bad_request" }, 400);
   }
   if (email && !isEmail(email)) return json({ ok: false, error: "bad_request" }, 400);
+
+  if (!(await checkTurnstile(request, d.token, env.TURNSTILE_SECRET))) return json({ ok: false, error: "turnstile" }, 400);
 
   try {
     const db = await getDb();

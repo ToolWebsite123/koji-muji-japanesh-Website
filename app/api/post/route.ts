@@ -11,7 +11,7 @@ import { fortuneDayStartMs } from "@/lib/time";
 import { POST_MIN, BODY_MAX, POSTS_PER_DAY } from "@/lib/ugc";
 import { checkUgcText, needsCare } from "@/lib/ugc-check";
 import { deviceKey, json, maybeCleanupUgc, sameOrigin } from "@/lib/ugc-server";
-import { verifyTurnstile } from "@/lib/turnstile";
+import { checkTurnstile } from "@/lib/turnstile";
 
 const Input = z.object({
   body: z.string().check(z.maxLength(BODY_MAX * 2)),
@@ -39,7 +39,7 @@ export async function POST(request: Request): Promise<Response> {
     if (e) return json({ ok: false, error: e }, 400);
   }
 
-  if (!(await verifyTurnstile(p.data.token, env.TURNSTILE_SECRET, request.headers.get("CF-Connecting-IP")))) {
+  if (!(await checkTurnstile(request, p.data.token, env.TURNSTILE_SECRET))) {
     return json({ ok: false, error: "turnstile" }, 400);
   }
   const device = await deviceKey(request);

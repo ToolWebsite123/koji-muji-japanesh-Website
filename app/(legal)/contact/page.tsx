@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 import { SITE_NAME } from "@/lib/site";
+import { turnstileSiteKey } from "@/lib/turnstile";
 import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export default function ContactPage() {
         送信の前に、<Link href="/faq" prefetch={false}>よくある質問</Link>
         もご覧ください。お返事が必要な場合は、メールアドレスをご入力ください。内容によってはお返事できない場合や、お時間をいただく場合があります。
       </p>
-      <ContactForm />
+      <ContactForm siteKey={turnstileSiteKey()} />
     </LegalPage>
   );
 }

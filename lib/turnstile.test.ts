@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { DUMMY_TOKEN, TEST_SECRET, verifyTurnstile } from "./turnstile";
+import { checkTurnstile, DUMMY_TOKEN, TEST_SECRET, verifyTurnstile } from "./turnstile";
 
 describe("verifyTurnstile", () => {
   it("fails closed without a secret or token", async () => {
@@ -18,5 +19,26 @@ describe("verifyTurnstile", () => {
     const no = (async () => new Response(JSON.stringify({ success: false }))) as unknown as typeof fetch;
     expect(await verifyTurnstile("tok", "real", "1.2.3.4", ok)).toBe(true);
     expect(await verifyTurnstile("tok", "real", "1.2.3.4", no)).toBe(false);
+  });
+});
+
+describe("checkTurnstile", () => {
+  const at = (url: string) => ({ url, headers: new Headers() });
+  it("the public test secret works only on localhost", async () => {
+    expect(await checkTurnstile(at("http://localhost:5173/api/voice"), DUMMY_TOKEN, TEST_SECRET)).toBe(true);
+    expect(await checkTurnstile(at("https://koimikujido.com/api/voice"), DUMMY_TOKEN, TEST_SECRET)).toBe(false);
+  });
+  it("real secret: Cloudflare decides, the dummy token is not special", async () => {
+    const no = (async () => new Response(JSON.stringify({ success: false }))) as unknown as typeof fetch;
+    expect(await checkTurnstile(at("https://koimikujido.com/api/voice"), DUMMY_TOKEN, "real", no)).toBe(false);
+  });
+});
+
+// Every API that stores what a visitor writes must use the check
+describe("posting APIs", () => {
+  it.each(["voice", "post", "contact"])("/api/%s calls checkTurnstile and sameOrigin", (name) => {
+    const src = readFileSync(`app/api/${name}/route.ts`, "utf8");
+    expect(src).toContain("await checkTurnstile(request,");
+    expect(src).toContain("if (!sameOrigin(request))");
   });
 });

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import CareNote from "@/components/CareNote";
+import Turnstile from "@/components/Turnstile";
 import { useState } from "react";
 import type { ContactResponse } from "@/app/api/contact/route";
 import { CONTACT_KINDS, CONTACT_LIMITS as L, type ContactKind, isEmail, needsCare } from "@/lib/contact";
@@ -11,7 +12,7 @@ const field =
 
 type Errors = Partial<Record<"message" | "email" | "agree", string>>;
 
-export default function ContactForm() {
+export default function ContactForm({ siteKey }: { siteKey: string }) {
   const [kind, setKind] = useState<ContactKind>("usage");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -19,7 +20,9 @@ export default function ContactForm() {
   const [agree, setAgree] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot
   const [errors, setErrors] = useState<Errors>({});
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error" | "wait">("idle");
+  const [token, setToken] = useState("");
+  const [resetKey, setResetKey] = useState(0);
   const [care, setCare] = useState(false);
 
   const length = [...message.trim()].length;
@@ -42,12 +45,16 @@ export default function ContactForm() {
       document.getElementById(`contact-${first}`)?.focus();
       return;
     }
+    if (!token) {
+      setState("wait");
+      return;
+    }
     setState("sending");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind, name, email, message, agree, website }),
+        body: JSON.stringify({ kind, name, email, message, agree, website, token }),
       });
       const r = (await res.json()) as ContactResponse;
       if (!r.ok) throw new Error(r.error);
@@ -56,6 +63,9 @@ export default function ContactForm() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
       setState("error");
+      // Each token works once: get a new one for the next try
+      setToken("");
+      setResetKey((k) => k + 1);
     }
   }
 
@@ -196,6 +206,8 @@ export default function ContactForm() {
         </p>
       </div>
 
+      <Turnstile siteKey={siteKey} onToken={setToken} resetKey={resetKey} />
+
       <div className="flex flex-col gap-2">
         <button
           type="submit"
@@ -206,6 +218,7 @@ export default function ContactForm() {
         </button>
         <p role="status" className="min-h-5 text-center text-sm text-primary-text">
           {state === "error" ? "送信できませんでした。時間をおいてもう一度お試しください。" : ""}
+          {state === "wait" ? "ロボットでないことの確認中です。少し待ってからもう一度お試しください。" : ""}
         </p>
       </div>
     </form>

@@ -10,7 +10,7 @@ import { fortuneDayStartMs } from "@/lib/time";
 import { BODY_MAX, POSTS_PER_DAY, TITLE_MAX, VOICE_CATEGORIES } from "@/lib/ugc";
 import { checkUgcText, needsCare } from "@/lib/ugc-check";
 import { deviceKey, json, maybeCleanupUgc, sameOrigin } from "@/lib/ugc-server";
-import { verifyTurnstile } from "@/lib/turnstile";
+import { checkTurnstile } from "@/lib/turnstile";
 
 const Input = z.object({
   category: z.enum(VOICE_CATEGORIES.map((c) => c.id) as [string, ...string[]]),
@@ -44,7 +44,7 @@ export async function POST(request: Request): Promise<Response> {
   // Someone in pain: don't publish, show help lines instead (browser shows them)
   if (needsCare(title) || needsCare(body)) return json({ ok: false, error: "care" }, 400);
 
-  if (!(await verifyTurnstile(p.data.token, env.TURNSTILE_SECRET, request.headers.get("CF-Connecting-IP")))) {
+  if (!(await checkTurnstile(request, p.data.token, env.TURNSTILE_SECRET))) {
     return json({ ok: false, error: "turnstile" }, 400);
   }
   const device = await deviceKey(request);

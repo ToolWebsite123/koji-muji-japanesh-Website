@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { gotoForm, stubTurnstile } from "./ugc-helpers";
 
 // Step 13: お問い合わせ form with bad and good input
 test("contact form: errors for bad input, success for good input, help lines for distress", async ({ page }) => {
-  await page.goto("/contact");
-  await page.waitForFunction(() => Object.keys(document.querySelector("form")!).some((k) => k.startsWith("__react")));
+  await stubTurnstile(page);
+  await gotoForm(page, "/contact");
 
   // empty -> message + agree errors, focus on the message box
   await page.getByRole("button", { name: "送信する" }).click();
@@ -25,8 +26,7 @@ test("contact form: errors for bad input, success for good input, help lines for
   await expect(page.getByText("送信しました。ありがとうございます。")).toBeVisible();
 
   // distress words -> gentle help lines after sending
-  await page.goto("/contact");
-  await page.waitForFunction(() => Object.keys(document.querySelector("form")!).some((k) => k.startsWith("__react")));
+  await gotoForm(page, "/contact");
   await page.locator("#contact-message").fill("もう死にたいと思ってしまう日があります。");
   await page.locator("#contact-agree").check();
   await page.getByRole("button", { name: "送信する" }).click();
