@@ -1,5 +1,6 @@
 // Who may open /admin (Step 2). There is no user login on this site.
-// - Development: only requests to localhost.
+// - Development: only requests to localhost, and only while Access is not set up and the
+//   request did not come through Cloudflare (no CF-Ray header). So it can never apply in production.
 // - Production: Cloudflare Access (free) sits in front of /admin and /api/admin.
 //   Access adds a signed JWT ("Cf-Access-Jwt-Assertion"). We verify it here too,
 //   so the admin stays closed even if a request reaches the Worker another way.
@@ -80,7 +81,8 @@ export async function adminAllowed(
   cfg: AccessConfig,
   fetcher: typeof fetch = fetch,
 ): Promise<boolean> {
-  if (isLocalRequest(request.url)) return true;
+  const accessOn = !!cfg.teamDomain || !!cfg.aud;
+  if (!accessOn && !request.headers.has("CF-Ray") && isLocalRequest(request.url)) return true;
   const token = request.headers.get("Cf-Access-Jwt-Assertion");
   if (!token) return false;
   return (await verifyAccessJwt(token, cfg, fetcher)) !== null;

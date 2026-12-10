@@ -1,3 +1,4 @@
+import http from "node:http";
 import { expect, test } from "@playwright/test";
 
 // Step 2: /admin is for the owner only. Locally (localhost) it opens; the API
@@ -33,4 +34,49 @@ test.describe("admin", () => {
     await page.goto("/");
     await expect(page.locator('a[href^="/admin"]')).toHaveCount(0);
   });
+});
+
+// Owner fix 7: the same built Worker, asked with the production host name
+function ask(baseURL: string, method: string, path: string, headers: Record<string, string>, body = "") {
+  const { port } = new URL(baseURL);
+  return new Promise<{ status: number; text: string }>((resolve, reject) => {
+    const req = http.request(
+      { host: "localhost", port, path, method, headers: { Host: "koimikujido.com", "Content-Length": Buffer.byteLength(body), ...headers } },
+      (res) => {
+        let text = "";
+        res.setEncoding("utf8");
+        res.on("data", (c: string) => (text += c));
+        res.on("end", () => resolve({ status: res.statusCode ?? 0, text }));
+      },
+    );
+    req.on("error", reject);
+    req.end(body);
+  });
+}
+
+test("production host: /admin and /api/admin are closed without a valid Access token", async ({ baseURL }) => {
+  // The host name really reaches the Worker: a normal page works
+  expect((await ask(baseURL!, "GET", "/faq", {})).status).toBe(200);
+
+  const tricks: Record<string, string>[] = [
+    {},
+    { "X-Forwarded-Host": "localhost" },
+    { "Cf-Access-Jwt-Assertion": "eyJhbGciOiJub25lIn0.eyJlbWFpbCI6Im1lQGV4YW1wbGUuY29tIn0.x" },
+    { "Cf-Access-Authenticated-User-Email": "me@example.com" },
+  ];
+  for (const extra of tricks) {
+    const page = await ask(baseURL!, "GET", "/admin?kind=voice&view=pending", extra);
+    expect(page.status, JSON.stringify(extra)).toBe(404);
+    expect(page.text).not.toContain("投稿一覧");
+    for (const proto of ["http", "https"]) {
+      const api = await ask(
+        baseURL!,
+        "POST",
+        "/api/admin/update",
+        { "Content-Type": "application/json", Origin: `${proto}://koimikujido.com`, ...extra },
+        JSON.stringify({ kind: "voice", id: 1, action: "approve" }),
+      );
+      expect(api.status, JSON.stringify(extra)).toBe(403);
+    }
+  }
 });

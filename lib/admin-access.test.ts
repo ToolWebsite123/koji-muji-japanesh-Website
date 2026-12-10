@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { adminAllowed, clearAccessCache, isLocalRequest, verifyAccessJwt } from "./admin-access";
 
@@ -60,5 +61,43 @@ describe("admin access", () => {
     const forged = `${h}.${b64url(JSON.stringify({ ...good(), email: "x@evil.example" }))}.${s}`;
     expect(await verifyAccessJwt(forged, cfg, fetcher)).toBeNull();
     expect(await verifyAccessJwt(t, {}, fetcher)).toBeNull();
+  });
+});
+
+// Owner fix 7: production is closed without a valid Cloudflare Access token
+describe("admin in production", () => {
+  beforeEach(() => clearAccessCache());
+  const cfg = { teamDomain: TEAM, aud: AUD };
+  const req = (url: string, headers: Record<string, string> = {}) => ({ url, headers: new Headers(headers) });
+
+  it("localhost opens only in development (no Access settings, not through Cloudflare)", async () => {
+    expect(await adminAllowed(req("http://localhost:5173/admin"), {})).toBe(true);
+    expect(await adminAllowed(req("http://localhost/admin"), cfg)).toBe(false);
+    expect(await adminAllowed(req("http://localhost/admin", { "CF-Ray": "abc-NRT" }), {})).toBe(false);
+  });
+
+  it("closed without a token, with a made-up token, and when Access is not set up yet", async () => {
+    const { fetcher, token } = await setup();
+    const url = "https://koimikujido.com/api/admin/update";
+    expect(await adminAllowed(req(url), cfg, fetcher)).toBe(false);
+    expect(await adminAllowed(req(url, { "Cf-Access-Jwt-Assertion": "a.b.c" }), cfg, fetcher)).toBe(false);
+    expect(await adminAllowed(req(url, { "Cf-Access-Authenticated-User-Email": "me@example.com" }), cfg, fetcher)).toBe(false);
+    expect(await adminAllowed(req(url, { "Cf-Access-Jwt-Assertion": await token(good()) }), {}, fetcher)).toBe(false);
+    expect(await adminAllowed(req(url, { "Cf-Access-Jwt-Assertion": await token(good()) }), cfg, fetcher)).toBe(true);
+  });
+
+  it("every /api/admin route and the /admin page check access first", () => {
+    const routes = readdirSync("app/api/admin", { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith("route.ts"));
+    expect(routes.length).toBeGreaterThan(0);
+    for (const r of routes) {
+      const src = readFileSync(`app/api/admin/${r}`, "utf8");
+      const handlers = src.split(/export (?:async )?(?:function|const) (?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\b/).slice(1);
+      expect(handlers.length, r).toBeGreaterThan(0);
+      for (const h of handlers) {
+        const firstLine = h.slice(h.indexOf("{") + 1).trim();
+        expect(firstLine.startsWith("if (!(await isAdminRequest(request)))"), r).toBe(true);
+      }
+    }
+    expect(readFileSync("app/admin/page.tsx", "utf8")).toContain("if (!(await isAdminPage())) notFound();");
   });
 });
