@@ -1,0 +1,22 @@
+[
+  { "id": "xmas01", "season": "christmas", "kikkyo": "daidaikichi", "text": ["きらめく夜に", "ふたりの気持ちが", "そっと重なる"], "next": "「メリークリスマス」を自分から送ってみる", "draft": true },
+  { "id": "xmas02", "season": "christmas", "kikkyo": "daikichi", "text": ["小さな贈りもの", "大きな気持ちが", "ちゃんと届く日"], "next": "高くなくていいから、相手の好きな色のものを選ぶ", "draft": true },
+  { "id": "xmas03", "season": "christmas", "kikkyo": "daikichi", "text": ["イルミネーションより", "あなたの笑顔が", "まぶしい夜"], "next": "今日はいつもより少しだけ長く話してみる", "draft": true },
+  { "id": "xmas04", "season": "christmas", "kikkyo": "chukichi", "text": ["白い息の向こうで", "同じ空を", "見上げているかも"], "next": "きれいな景色の写真を、ひとこと添えて送ってみる", "draft": true },
+  { "id": "xmas05", "season": "christmas", "kikkyo": "chukichi", "text": ["予定がなくても", "心があたたかければ", "それが特別な日"], "next": "自分にも小さなプレゼントを用意する", "draft": true },
+  { "id": "xmas06", "season": "christmas", "kikkyo": "shokichi", "text": ["ツリーの星のように", "ひとつの願いを", "高くかかげて"], "next": "来年の恋の願いを、ひとつだけ書いておく", "draft": true },
+  { "id": "xmas07", "season": "christmas", "kikkyo": "shokichi", "text": ["寒い日の", "「あったかくしてね」は", "最強の言葉"], "next": "相手の体調を気づかうメッセージを送る", "draft": true },
+  { "id": "xmas08", "season": "christmas", "kikkyo": "kichi", "text": ["ベルの音が", "あと一歩の", "勇気をくれる"], "next": "冬休みの予定を、さりげなく聞いてみる", "draft": true },
+  { "id": "xmas09", "season": "christmas", "kikkyo": "kichi", "text": ["友だちと過ごす", "にぎやかな夜にも", "恋のヒントがある"], "next": "みんなで楽しむ時間に、気になる人も誘ってみる", "draft": true },
+  { "id": "xmas10", "season": "christmas", "kikkyo": "suekichi", "text": ["ゆっくりでいい", "雪がとけるように", "距離は近づく"], "next": "あせらず、いつもの「おはよう」を大切にする", "draft": true },
+  { "id": "vday01", "season": "valentine", "kikkyo": "daidaikichi", "text": ["とけるほど甘い", "気持ちが", "まっすぐ届く日"], "next": "渡すときに、ひとことだけ自分の言葉を添える", "draft": true },
+  { "id": "vday02", "season": "valentine", "kikkyo": "daikichi", "text": ["手作りでも", "買ったものでも", "想いは同じ"], "next": "相手の好きな味を思い出して選ぶ", "draft": true },
+  { "id": "vday03", "season": "valentine", "kikkyo": "daikichi", "text": ["渡す瞬間の", "ドキドキも", "恋の宝物"], "next": "渡すタイミングを、ひとつだけ決めておく", "draft": true },
+  { "id": "vday04", "season": "valentine", "kikkyo": "chukichi", "text": ["友チョコの", "やさしさが", "恋の味方になる"], "next": "仲のいい友だちにも感謝を伝える", "draft": true },
+  { "id": "vday05", "season": "valentine", "kikkyo": "chukichi", "text": ["小さなメッセージカード", "それだけで", "気持ちは伝わる"], "next": "「いつもありがとう」をカードに書いてみる", "draft": true },
+  { "id": "vday06", "season": "valentine", "kikkyo": "shokichi", "text": ["渡せなくても", "用意した気持ちは", "ほんもの"], "next": "その気持ちを、まずは自分でほめてあげる", "draft": true },
+  { "id": "vday07", "season": "valentine", "kikkyo": "shokichi", "text": ["甘いものと", "あたたかい言葉は", "よく似ている"], "next": "今日は誰かを、ひとつほめてみる", "draft": true },
+  { "id": "vday08", "season": "valentine", "kikkyo": "kichi", "text": ["義理か本命か", "それより大事なのは", "あなたの笑顔"], "next": "渡すときは、にっこり笑顔で", "draft": true },
+  { "id": "vday09", "season": "valentine", "kikkyo": "kichi", "text": ["もらう側も", "ドキドキしている", "かもしれない"], "next": "もらったら「ありがとう」をすぐに伝える", "draft": true },
+  { "id": "vday10", "season": "valentine", "kikkyo": "suekichi", "text": ["今年は準備の年", "来年はきっと", "もっと近くに"], "next": "相手の好きなものを、少しずつ知っていく", "draft": true }
+]

@@ -53,7 +53,7 @@ test.describe("F5/F6 result page buttons, share links, images & reactions", () =
     await expect.poll(() => hasEvent(page, "draw_complete")).toBe(true);
 
     // 4. Verify result header, noindex meta, and OGP PNG image
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("ゆいちゃんへのメッセージ");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("To.ゆいちゃん");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 
     const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
@@ -208,7 +208,7 @@ test.describe("F5/F6 result page buttons, share links, images & reactions", () =
     const html = await page.content();
     expect(html).not.toContain("ひみつテスト");
     expect(html).not.toContain("片思い中");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("へのメッセージ");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("To.");
 
     await page.getByRole("button", { name: "ストーリー画像" }).click();
     const storyDialog = page.getByRole("dialog", { name: "ストーリー用の画像" });

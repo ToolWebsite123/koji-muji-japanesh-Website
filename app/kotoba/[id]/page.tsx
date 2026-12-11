@@ -1,0 +1,142 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import DrawStartLink from "@/components/DrawStartLink";
+import KikkyoIcon from "@/components/KikkyoIcon";
+import Kotori from "@/components/Kotori";
+import WaxSeal from "@/components/WaxSeal";
+import { KIKKYO_ACCENT, KIKKYO_BADGE, KIKKYO_LABEL } from "@/lib/kikkyo";
+import { getKotoba, kotobaDescription, kotobaHref, kotobaLine, kotobaStatuses, kotobaTitle, similarKotoba } from "@/lib/kotoba";
+import { withSeo } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/site";
+
+type Props = { params: Promise<{ id: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const f = getKotoba((await params).id);
+  if (!f) return { title: `ページが見つかりません｜${SITE_NAME}`, robots: { index: false, follow: false } };
+  return withSeo(`/kotoba/${f.id}`, { title: `${kotobaTitle(f)}｜${SITE_NAME}`, description: kotobaDescription(f) });
+}
+
+// One public page per fortune message (the same words anyone can draw). Personal results stay noindex.
+export default async function KotobaPage({ params }: Props) {
+  const f = getKotoba((await params).id);
+  if (!f) notFound();
+  const statuses = kotobaStatuses(f);
+  const similar = similarKotoba(f);
+  const level = KIKKYO_LABEL[f.kikkyo];
+
+  return (
+    <div className="mx-auto flex max-w-[640px] flex-col gap-6 px-4 py-6">
+      <nav aria-label="パンくずリスト" className="text-xs text-muted">
+        <ol className="flex flex-wrap items-center gap-1">
+          <li>
+            <Link href="/" className="underline-offset-4 hover:underline">ホーム</Link>
+          </li>
+          <li aria-hidden="true">›</li>
+          <li>
+            <Link href="/kotoba" className="underline-offset-4 hover:underline">恋みくじの言葉</Link>
+          </li>
+          <li aria-hidden="true">›</li>
+          <li>
+            <Link href={kotobaHref({ kikkyo: f.kikkyo })} className="underline-offset-4 hover:underline">{level}</Link>
+          </li>
+        </ol>
+      </nav>
+
+      <article
+        aria-labelledby="kotoba-title"
+        className={`letter-paper ${f.kikkyo === "daidaikichi" ? "letter-paper-gold" : ""} relative flex flex-col gap-5 overflow-hidden rounded-card-lg border border-line px-6 pt-7 pb-6 shadow-md`}
+        style={{ borderTop: `6px solid ${KIKKYO_ACCENT[f.kikkyo]}` }}
+      >
+        <div className="flex items-start justify-between gap-3">
+          <p className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-bold ${KIKKYO_BADGE[f.kikkyo]}`}>
+            <span className="rounded-full bg-white/85 p-1">
+              <KikkyoIcon kikkyo={f.kikkyo} className="h-4 w-4" />
+            </span>
+            {level}
+          </p>
+          <WaxSeal className="h-14 w-14 shrink-0" />
+        </div>
+        <h1 id="kotoba-title" className="sr-only">
+          {level}の恋みくじ「{kotobaLine(f)}」
+        </h1>
+        <p className="flex flex-col gap-1 font-display text-2xl font-extrabold leading-relaxed" aria-hidden="true">
+          {f.text.map((l) => (
+            <span key={l}>{l}</span>
+          ))}
+        </p>
+        <p className="flex items-center justify-end gap-1 font-display text-sm text-muted-2">
+          ことりより
+          <Kotori mood="happy" carry="none" className="h-9 w-11" />
+        </p>
+      </article>
+
+      {f.kaisetsu && f.kaisetsu.length > 0 && (
+        <section aria-labelledby="kaisetsu" className="flex flex-col gap-2 rounded-card border border-line bg-surface p-5">
+          <h2 id="kaisetsu" className="text-lg font-extrabold">解説</h2>
+          {f.kaisetsu.map((k) => (
+            <p key={k} className="text-sm">{k}</p>
+          ))}
+        </section>
+      )}
+
+      <section aria-labelledby="next-step" className="flex flex-col gap-2 rounded-card border border-line bg-soft p-5">
+        <h2 id="next-step" className="text-lg font-extrabold">次の一歩</h2>
+        <p className="text-sm">{f.next_step}</p>
+      </section>
+
+      <section aria-labelledby="status" className="flex flex-col gap-3">
+        <h2 id="status" className="text-lg font-extrabold">この言葉が届きやすい恋の状況</h2>
+        <ul className="flex flex-wrap gap-2">
+          {statuses.length === 0 ? (
+            <li className="rounded-full border border-line px-3 py-1 text-sm text-muted-2">どんな恋の状況にも</li>
+          ) : (
+            statuses.map((s) => (
+              <li key={s.id}>
+                <Link
+                  href={kotobaHref({ status: s.id })}
+                  className="tap inline-flex items-center rounded-full border border-line bg-surface px-4 text-sm text-primary-text hover:bg-soft"
+                >
+                  {s.label}
+                </Link>
+              </li>
+            ))
+          )}
+        </ul>
+      </section>
+
+      <section aria-labelledby="similar" className="flex flex-col gap-3">
+        <h2 id="similar" className="text-lg font-extrabold">似ている言葉</h2>
+        <ul className="flex flex-col gap-2">
+          {similar.map((s) => (
+            <li key={s.id}>
+              <Link
+                href={`/kotoba/${s.id}`}
+                className="tap flex items-center gap-3 rounded-card border border-line bg-surface px-4 py-3 hover:bg-soft"
+              >
+                <KikkyoIcon kikkyo={s.kikkyo} className="h-5 w-5 shrink-0" />
+                <span className="text-xs font-bold text-muted-2">{KIKKYO_LABEL[s.kikkyo]}</span>
+                <span className="text-sm">{kotobaLine(s)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="flex flex-col items-center gap-2 rounded-card-lg border border-line bg-soft p-6 text-center">
+        <p className="text-sm text-muted">今日のあなたには、どんな言葉が届くかな。</p>
+        <DrawStartLink
+          href="/draw"
+          source="kotoba"
+          className="tap flex w-full items-center justify-center rounded-full bg-primary px-8 text-base font-bold text-white hover:bg-primary-dark sm:w-auto"
+        >
+          恋みくじをひく
+        </DrawStartLink>
+        <Link href="/kotoba" className="tap flex items-center text-sm text-primary-text underline-offset-4 hover:underline">
+          ほかの言葉を見る
+        </Link>
+      </div>
+    </div>
+  );
+}

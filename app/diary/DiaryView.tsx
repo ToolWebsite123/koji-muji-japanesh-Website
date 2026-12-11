@@ -130,16 +130,20 @@ export default function DiaryView() {
             .map(([day, e]) => {
               const md = MOODS.find((x) => x.id === e.mood)!;
               return (
-                <li key={day} className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4">
-                  <div className="flex items-center gap-2">
+                <li key={day} className="letter-paper relative flex flex-col gap-2 rounded-card-sm border border-line p-4 shadow-sm" style={{ borderTop: "4px solid #E98AA6" }}>
+                  {/* A short letter to myself */}
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-display font-bold">
+                      <span className="mr-1 text-sm text-muted-2">To.</span>わたし
+                    </p>
                     <span className={`rounded-full px-2.5 text-xs font-bold ${MOOD_STYLE[e.mood]}`}>
                       {md.mark} {md.label}
                     </span>
-                    <time dateTime={day} className="text-sm text-muted">
-                      {formatJaDate(day)}
-                    </time>
                   </div>
-                  {e.note && <p className="break-words">{e.note}</p>}
+                  {e.note && <p className="break-words font-display text-[1.05rem] leading-[2.35rem]">{e.note}</p>}
+                  <p className="text-right text-sm text-muted-2">
+                    <time dateTime={day}>{formatJaDate(day)}</time>のわたしより
+                  </p>
                   <div className="flex gap-4 text-sm">
                     <Link href={`/result/${e.slug}`} prefetch={false} className="font-bold text-primary-text underline">
                       その日の恋みくじ

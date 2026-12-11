@@ -1,0 +1,17 @@
+// All free tools, for the /tools hub (no login, nothing locked, all love-related)
+
+export type ToolItem = { href: string; title: string; text: string; tag: string };
+
+export const TOOLS: ToolItem[] = [
+  { href: "/draw", title: "恋みくじ", text: "一日ひとつ。ことりが今日のあなたへの恋文を届けます。", tag: "毎日" },
+  { href: "/aisho", title: "ふたり相性みくじ", text: "ふたりの名前で、今日の相性をみる恋みくじ。", tag: "ふたりで" },
+  { href: "/signs", title: "脈ありサインチェック", text: "10の質問で、気になる人との恋の空気をチェック。", tag: "診断" },
+  { href: "/love-type", title: "恋愛タイプ診断", text: "12の質問で、8つのことりタイプからあなたの恋のかたちを。", tag: "診断" },
+  { href: "/soulmate", title: "ソウルメイト診断", text: "ニックネームと誕生日で、ふたりのソウルメイト度を楽しく。", tag: "ふたりで" },
+  { href: "/shinnen", title: "新年恋みくじ", text: "一年に一度。12か月の恋ごよみつきの特別な恋みくじ。", tag: "年に一度" },
+  { href: "/season", title: "季節の恋みくじ", text: "クリスマスとバレンタインだけの、特別なデザインの恋みくじ。", tag: "季節限定" },
+  { href: "/print", title: "印刷できる恋みくじ", text: "文化祭やイベントに。10〜100枚をA4で印刷できます。", tag: "印刷" },
+  { href: "/collection", title: "恋みくじ図鑑", text: "出会った恋みくじと、つづけて引いた日数を記録。", tag: "記録" },
+  { href: "/words", title: "恋の言葉辞典", text: "片思い・脈あり・既読スルーなど、恋の言葉をやさしく解説。", tag: "読む" },
+  { href: "/kotoba", title: "恋みくじの言葉", text: "すべての恋みくじの言葉を、運勢と恋の状況で探せます。", tag: "読む" },
+];

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import LikeButton from "@/components/ugc/LikeButton";
+import WaxSeal from "@/components/WaxSeal";
 import ReportButton from "@/components/ugc/ReportButton";
 import { getDb } from "@/lib/db";
 import { turnstileSiteKey } from "@/lib/turnstile";
@@ -150,7 +151,13 @@ export default async function VoicePage({ searchParams }: Props) {
         ) : (
           <ul aria-label="みんなの声一覧" className="flex flex-col gap-3">
             {voices.map((v) => (
-              <li key={v.id} id={`voice-${v.id}`} className="flex scroll-mt-20 flex-col gap-2 rounded-card border border-line bg-surface p-4">
+              <li
+                key={v.id}
+                id={`voice-${v.id}`}
+                className="letter-paper relative flex scroll-mt-20 flex-col gap-2 rounded-card-sm border border-line p-4 pr-14 shadow-sm"
+                style={{ borderTop: "4px solid #D6305A" }}
+              >
+                <WaxSeal className="absolute right-3 top-3 h-9 w-9 -rotate-12" />
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span className={`rounded-full px-2 py-0.5 font-bold ${STAGE_STYLE[v.stage] ?? STAGE_STYLE.open}`}>{stageLabel(v.stage)}</span>
                   <span className="rounded-full border border-line px-2 py-0.5">{categoryLabel(v.category)}</span>

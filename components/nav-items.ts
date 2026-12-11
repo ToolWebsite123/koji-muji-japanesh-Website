@@ -10,6 +10,7 @@ export const mainNav = [
 
 // Extra links in the header (wide screens) and first in the phone menu
 export const headerNav = [
+  { href: "/tools", label: "占い・診断" },
   { href: "/aisho", label: "相性みくじ" },
   { href: "/signs", label: "脈ありサイン" },
   { href: "/voice", label: "みんなの声" },
@@ -19,6 +20,7 @@ export const headerNav = [
 export const menuNav = [
   { href: "/post", label: "みんなの恋の声" },
   { href: "/words", label: "恋の言葉辞典" },
+  { href: "/kotoba", label: "恋みくじの言葉" },
   { href: "/collection", label: "恋みくじ図鑑" },
   { href: "/diary", label: "恋の日記" },
   { href: "/about-mikuji", label: "しくみ" },
@@ -34,6 +36,8 @@ export const featureNav = [
   { href: "/collection", label: "恋みくじ図鑑", text: "出会ったみくじと、つづけた日数" },
   { href: "/diary", label: "恋の日記", text: "気持ちを一行だけ、端末に残す" },
   { href: "/voice", label: "みんなの声ボード", text: "ほしい機能をリクエスト" },
+  { href: "/tools", label: "占い・診断いちらん", text: "恋愛タイプ、ソウルメイト、印刷できる恋みくじも" },
+  { href: "/kotoba", label: "恋みくじの言葉", text: "すべての恋みくじの言葉を、運勢と状況で探す" },
 ] as const;
 
 // Legal and help pages (PRD F8: every page reachable from the footer in 1 click)

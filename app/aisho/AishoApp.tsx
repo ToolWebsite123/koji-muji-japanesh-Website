@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { ImageIcon } from "@/components/icons";
 import ImagePreview from "@/components/ImagePreview";
-import { AISHO_RANK_LABEL, aishoFor, aishoNameError, type AishoResult } from "@/lib/aisho";
+import Kotori from "@/components/Kotori";
+import { AISHO_RANK_LABEL, aishoFor, aishoNameError, type AishoRank, type AishoResult } from "@/lib/aisho";
 import { makeAishoImage } from "@/lib/aisho-image";
 import { trackEvent } from "@/lib/analytics";
 import { checkNickname, NICKNAME_ERROR_TEXT } from "@/lib/ng-words";
@@ -15,6 +16,30 @@ const btn =
   "tap flex items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 py-3 text-sm font-bold text-ink hover:bg-soft disabled:opacity-60";
 
 type Shown = { result: AishoResult; me: string; partner: string; day: string };
+
+// Better compatibility = the two birds sit closer (px between them)
+const BIRD_GAP: Record<AishoRank, number> = { daikichi: 0, chukichi: 14, kichi: 30, shokichi: 46, suekichi: 62 };
+
+// Two birds fly toward each other; a heart appears between close ones
+function BirdPair({ rank, flying = false }: { rank: AishoRank | null; flying?: boolean }) {
+  const gap = rank ? BIRD_GAP[rank] : 90;
+  const close = rank === "daikichi" || rank === "chukichi";
+  return (
+    <div aria-hidden="true" className="relative flex h-24 items-end justify-center" style={{ gap }}>
+      <span className={flying ? "kotori-bob" : "bird-left"}>
+        <Kotori mood={flying ? "smile" : "happy"} flying={flying} className="h-auto w-24" />
+      </span>
+      {close && !flying && (
+        <svg viewBox="0 0 24 24" className="drift-in absolute left-1/2 top-0 h-6 w-6 -translate-x-1/2">
+          <path d="M12 21 C5 15.5 2 12 2 8.2 C2 5.3 4.3 3 7.1 3 C9.2 3 11 4.3 12 6 C13 4.3 14.8 3 16.9 3 C19.7 3 22 5.3 22 8.2 C22 12 19 15.5 12 21 Z" fill="#D6305A" />
+        </svg>
+      )}
+      <span className={flying ? "kotori-bob" : "bird-right"} style={flying ? { animationDelay: "-1.2s" } : undefined}>
+        <Kotori mood={flying ? "smile" : "happy"} flying={flying} flip className="h-auto w-24" />
+      </span>
+    </div>
+  );
+}
 
 function nameError(name: string): string {
   const e = aishoNameError(name);
@@ -106,9 +131,7 @@ export default function AishoApp() {
   if (phase === "drawing") {
     return (
       <div role="status" className="flex flex-col items-center gap-3 rounded-card border border-line bg-surface p-10 text-center">
-        <span aria-hidden="true" className="animate-mikuji-shake text-5xl">
-          ♡
-        </span>
+        <BirdPair rank={null} flying />
         <p className="font-bold">ふたりの相性をみています…</p>
       </div>
     );
@@ -124,6 +147,7 @@ export default function AishoApp() {
           aria-labelledby="aisho-rank"
           className="flex flex-col items-center gap-4 rounded-card-lg border border-line bg-surface p-6 text-center outline-none"
         >
+          <BirdPair rank={r.rank} />
           <p className="text-sm text-muted">
             {formatJaDate(shown.day)}の
             <span className="font-bold text-ink">

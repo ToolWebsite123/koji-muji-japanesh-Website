@@ -5,7 +5,7 @@ import { cache } from "react";
 import DrawStartLink from "@/components/DrawStartLink";
 import { OmikujiIcon } from "@/components/icons";
 import { getStatusGroup, STATUS_GROUP_LABEL } from "@/lib/fortunes";
-import { KIKKYO_BADGE, KIKKYO_LABEL } from "@/lib/kikkyo";
+import { KIKKYO_LABEL } from "@/lib/kikkyo";
 import { OG_DEFAULT, OG_IMAGES } from "@/lib/og-manifest";
 import { DRAW_COOKIE, displayName, getDraw, isDrawOwner, statusLabel } from "@/lib/results";
 import { SITE_NAME, siteOrigin } from "@/lib/site";
@@ -14,6 +14,8 @@ import { getViewerKey } from "@/lib/viewer";
 import DiaryNote from "./DiaryNote";
 import DaikyoCare from "./DaikyoCare";
 import KaisetsuBox from "./KaisetsuBox";
+import LetterCard, { inkTiming } from "./LetterCard";
+import LetterSkip from "./LetterSkip";
 import ReactionButtons from "./ReactionButtons";
 import ResultAnalytics from "./ResultAnalytics";
 import SaveHistory from "./SaveHistory";
@@ -24,10 +26,10 @@ const loadDraw = cache(getDraw);
 
 export const dynamic = "force-dynamic";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ letter?: string }> };
 
 // Result pages are personal and thin: never indexed (PRD Section 17)
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Pick<Props, "params">): Promise<Metadata> {
   const { slug } = await params;
   const draw = await loadDraw(slug);
   // Unknown result: same title as the 404 page (the page itself calls notFound())
@@ -63,8 +65,10 @@ function Hidden({ label }: { label: string }) {
   );
 }
 
-export default async function ResultPage({ params }: Props) {
+export default async function ResultPage({ params, searchParams }: Props) {
   const { slug } = await params;
+  // Right after the draw: the letter unfolds and is written in ink (DrawForm adds ?letter=1)
+  const write = (await searchParams).letter === "1";
   const draw = await loadDraw(slug);
   if (!draw) notFound();
 
@@ -80,48 +84,26 @@ export default async function ResultPage({ params }: Props) {
   const statusLine = statusGroup ? fortune.kaisetsu_by_status?.[statusGroup] ?? null : null;
   const statusGroupLabel = statusGroup ? STATUS_GROUP_LABEL[statusGroup] : null;
 
+  const inkEnd = inkTiming(fortune.text).end;
+
   return (
-    <div className="mx-auto flex max-w-[480px] flex-col gap-6 px-4 py-6">
-      <header className="flex flex-col items-center gap-2 text-center">
-        <p className="flex items-center gap-2 text-sm text-muted-2">
-          <span>
-            <time dateTime={draw.day}>{formatJaDate(draw.day)}</time>の恋みくじ
-          </span>
-          {draw.isTaian && (
-            <span className="rounded-full bg-soft px-2 text-xs font-bold text-primary-text">大安</span>
-          )}
-        </p>
-        <h1 className="text-xl font-bold">
-          {draw.blur ? <Hidden label="ひみつ" /> : displayName(draw.nickname, draw.honorific)}
-          へのメッセージ
-        </h1>
-        {status && (
-          <p className="rounded-full border border-line bg-surface px-3 py-0.5 text-sm text-muted-2">
-            {draw.blur ? <Hidden label="ひみつ" /> : status}
-          </p>
-        )}
-      </header>
+    <div
+      id="letter-flow"
+      className="mx-auto flex max-w-[480px] flex-col gap-6 px-4 py-6"
+      style={{ "--ink-end": `${inkEnd}ms` } as React.CSSProperties}
+    >
+      <LetterCard
+        kikkyo={draw.kikkyo}
+        lines={fortune.text}
+        to={draw.blur ? <Hidden label="ひみつ" /> : displayName(draw.nickname, draw.honorific)}
+        date={<><time dateTime={draw.day}>{formatJaDate(draw.day)}</time>の恋文</>}
+        taian={draw.isTaian}
+        status={status ? (draw.blur ? <Hidden label="ひみつ" /> : status) : null}
+        write={write}
+        skip={write ? <LetterSkip targetId="letter-flow" doneAt={inkEnd + 600} /> : null}
+      />
 
-      {/* The fortune slip */}
-      <article
-        aria-labelledby="kikkyo"
-        className="flex flex-col items-center gap-6 rounded-card-lg border border-line bg-surface px-6 py-8 shadow-sm"
-      >
-        <p
-          id="kikkyo"
-          className={`rounded-full px-8 py-2 font-display text-3xl font-extrabold tracking-widest ${KIKKYO_BADGE[draw.kikkyo]}`}
-        >
-          {KIKKYO_LABEL[draw.kikkyo]}
-        </p>
-        <p className="text-center font-display text-2xl font-semibold leading-loose">
-          {fortune.text.map((line, i) => (
-            <span key={i} className="block">
-              {line}
-            </span>
-          ))}
-        </p>
-      </article>
-
+      <div className={`flex flex-col gap-6 ${write ? "ink-later" : ""}`}>
       {draw.kikkyo === "daikyo" && <DaikyoCare slug={slug} />}
 
       {fortune.kaisetsu && fortune.kaisetsu.length > 0 && (
@@ -193,6 +175,7 @@ export default async function ResultPage({ params }: Props) {
       <p className="rounded-card-sm bg-soft/60 px-4 py-3 text-center text-xs text-muted">
         恋みくじは楽しむためのものです。結果は未来を約束するものではありません。
       </p>
+      </div>
     </div>
   );
 }

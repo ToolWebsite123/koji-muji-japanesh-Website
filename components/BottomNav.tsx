@@ -28,7 +28,8 @@ export default function BottomNav() {
                 }`}
               >
                 <Icon className="h-6 w-6" />
-                <span>{label}</span>
+                {/* Translated labels can be long: at most 2 short lines, never taller than the bar */}
+                <span className="line-clamp-2 max-w-full px-1 text-center leading-tight">{label}</span>
               </Link>
             </li>
           );

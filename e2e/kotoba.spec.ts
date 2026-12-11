@@ -1,0 +1,49 @@
+import { expect, test } from "@playwright/test";
+import { SITE_URL } from "../lib/site-url";
+
+// /kotoba: one public page per fortune message, filters, sitemap; personal results stay noindex
+test.describe("恋みくじの言葉", () => {
+  test("index filters by level and love situation, then opens a message page", async ({ page }) => {
+    await page.goto("/kotoba");
+    await expect(page.getByRole("heading", { level: 1, name: "恋みくじの言葉" })).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/kotoba`);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+
+    await page.getByRole("region", { name: "運勢でしぼりこむ" }).getByRole("link", { name: "大凶" }).click();
+    await expect(page).toHaveURL(/\/kotoba\?kikkyo=daikyo$/);
+    await page.getByRole("region", { name: "恋の状況でしぼりこむ" }).getByRole("link", { name: "復縁したい" }).click();
+    await expect(page).toHaveURL(/kikkyo=daikyo&status=fukuen/);
+    // filtered lists are for visitors only
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    const cards = page.locator('ul a[href^="/kotoba/f"]');
+    expect(await cards.count()).toBeGreaterThan(0);
+    for (const t of await cards.allTextContents()) expect(t).toContain("大凶");
+
+    await cards.first().click();
+    await expect(page).toHaveURL(/\/kotoba\/f\d+$/);
+    await expect(page.getByRole("heading", { name: "解説" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "次の一歩" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "似ている言葉" }).getByRole("link")).toHaveCount(3);
+    await expect(page.getByRole("link", { name: "恋みくじをひく" })).toHaveAttribute("href", "/draw");
+  });
+
+  test("message page: title, description, canonical; unknown id is 404", async ({ page, request }) => {
+    await page.goto("/kotoba/f001");
+    await expect(page).toHaveTitle(/^「目が合う回数は 偶然だけじゃない 今日は笑顔でいて」｜大吉の恋みくじの言葉｜恋ことみくじ$/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/kotoba/f001`);
+    expect((await page.locator('meta[name="description"]').getAttribute("content"))!.length).toBeGreaterThan(30);
+    await expect(page.locator("h1")).toHaveCount(1);
+    expect((await request.get("/kotoba/f9999")).status()).toBe(404);
+  });
+
+  test("sitemap lists every message page and never a personal result", async ({ request }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    expect(xml).toContain(`<loc>${SITE_URL}/kotoba</loc>`);
+    expect(xml).toContain(`<loc>${SITE_URL}/kotoba/f001</loc>`);
+    expect(xml).toContain(`<loc>${SITE_URL}/kotoba/f427</loc>`);
+    expect(xml).not.toContain(`${SITE_URL}/result`);
+    expect(xml).not.toContain(`${SITE_URL}/draw`);
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
+  });
+});

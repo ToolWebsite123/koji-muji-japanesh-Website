@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { DrawResponse } from "@/app/api/draw/route";
 import ChoiceGroup from "@/components/ChoiceGroup";
-import DrawAnimation from "@/components/DrawAnimation";
+import LetterArrival from "@/components/LetterArrival";
 import { trackEvent } from "@/lib/analytics";
+import type { Kikkyo } from "@/lib/kikkyo";
 import { loadSettings, saveSettings, systemPrefersReducedMotion } from "@/lib/settings";
 import { checkNickname, NICKNAME_ERROR_TEXT } from "@/lib/ng-words";
 import {
@@ -23,7 +24,7 @@ import {
 
 const STORAGE_KEY = "koikoto:profile:v1";
 
-// Ask the server for today's fortune (runs while the box is shaking)
+// Ask the server for today's fortune (runs while ことり is flying in)
 async function requestDraw(profile: Profile): Promise<DrawResponse> {
   try {
     const res = await fetch("/api/draw", {
@@ -82,26 +83,18 @@ export default function DrawForm() {
     saveSettings({ motionOff: off });
   }
 
-  const drawRequest = useRef<Promise<DrawResponse> | null>(null);
   const [serverNicknameError, setServerNicknameError] = useState(false);
+  // Server answer, and whether the user has opened (or skipped) the letter
+  const [drawn, setDrawn] = useState<{ slug: string; kikkyo: Kikkyo } | null>(null);
+  const [opened, setOpened] = useState<{ letter: boolean } | null>(null);
 
-  // Animation finished: wait for the server answer (usually already here)
-  const handleAnimationDone = useCallback(async () => {
-    const r = drawRequest.current ? await drawRequest.current : null;
-    drawRequest.current = null;
-    if (r && !r.ok && r.error === "nickname") {
-      setServerNicknameError(true);
-      setPhase("form");
-      document.getElementById("nickname")?.focus();
-      return;
-    }
-    if (r && r.ok) {
-      // Keep the overlay on screen while the result page loads (F5)
-      router.push(`/result/${r.slug}`);
-      return;
-    }
-    setPhase("error");
-  }, [router]);
+  const handleOpen = useCallback((letter: boolean) => setOpened({ letter }), []);
+
+  // Both ready: go to the result (the overlay stays on screen while it loads)
+  useEffect(() => {
+    if (phase !== "drawing" || !drawn || !opened) return;
+    router.push(`/result/${drawn.slug}${opened.letter ? "?letter=1" : ""}`);
+  }, [phase, drawn, opened, router]);
 
   const nicknameError = checkNickname(profile.nickname);
   const showNicknameError = nicknameError !== null && (nicknameTouched || charCount(profile.nickname) > NICKNAME_MAX);
@@ -117,14 +110,28 @@ export default function DrawForm() {
     saveProfile(clean);
     setServerNicknameError(false);
     trackEvent("form_submit", { status: clean.status, relation: clean.relation });
-    drawRequest.current = requestDraw(clean);
+    setDrawn(null);
+    setOpened(null);
     setPhase("drawing");
+    void requestDraw(clean).then((r) => {
+      if (r.ok) {
+        setDrawn({ slug: r.slug, kikkyo: r.kikkyo });
+        return;
+      }
+      if (r.error === "nickname") {
+        setServerNicknameError(true);
+        setPhase("form");
+        document.getElementById("nickname")?.focus();
+        return;
+      }
+      setPhase("error");
+    });
   }
 
   return (
     <>
     {phase === "drawing" && (
-      <DrawAnimation motionOff={motionOff || systemReduced} onDone={handleAnimationDone} />
+      <LetterArrival motionOff={motionOff || systemReduced} kikkyo={drawn?.kikkyo ?? null} onOpen={handleOpen} />
     )}
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-7">
       {/* Nickname */}
@@ -255,7 +262,7 @@ export default function DrawForm() {
             <span className="block text-sm text-muted">
               {systemReduced
                 ? "端末の「動きを減らす」設定がオンのため、演出はオフになっています。"
-                : "みくじ箱のアニメーションと振動をオフにします。"}
+                : "ことりと恋文のアニメーションをオフにして、すぐに結果を表示します。"}
             </span>
           </span>
         </label>

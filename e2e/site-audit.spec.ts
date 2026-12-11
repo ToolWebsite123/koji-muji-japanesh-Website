@@ -9,7 +9,7 @@ import { stubTurnstile } from "./ugc-helpers";
 const PAGES = [
   "/", "/draw", "/history", "/calendar", "/collection", "/diary", "/voice", "/post", "/aisho", "/signs",
   "/words", "/about-mikuji", "/faq", "/contact", "/about", "/terms", "/privacy", "/external", "/disclaimer",
-  "/offline", "/admin", "/kore-wa-nai",
+  "/offline", "/admin", "/kore-wa-nai", "/kotoba", "/kotoba/f001", "/kotoba?kikkyo=daikyo&status=fukuen", "/shinnen", "/print?n=10&s=7", "/love-type", "/soulmate", "/tools", "/season",
 ];
 
 const MODES = [
@@ -22,7 +22,9 @@ async function settle(page: Page) {
   await page.waitForLoadState("networkidle");
 }
 
-async function audit(page: Page, path: string) {
+async function audit(page: Page, path: string, theme: "light" | "dark") {
+  // The site opens in dark for everyone; the theme toggle choice is what picks light
+  await page.addInitScript((t) => localStorage.setItem("koikoto:theme:v1", t), theme);
   await stubTurnstile(page);
   const errors: string[] = [];
   page.on("console", (m) => {
@@ -50,7 +52,7 @@ for (const mode of MODES) {
     test.use({ viewport: { width: mode.width, height: mode.height }, colorScheme: mode.scheme });
 
     for (const path of PAGES) {
-      test(path, async ({ page }) => audit(page, path));
+      test(path, async ({ page }) => audit(page, path, mode.scheme));
     }
   });
 }
@@ -70,7 +72,7 @@ test("result pages of every level at 375px, light and dark", async ({ browser, b
   for (const colorScheme of ["light", "dark"] as const) {
     for (const slug of found.values()) {
       const ctx = await browser.newContext({ baseURL, viewport: { width: 375, height: 812 }, colorScheme });
-      await audit(await ctx.newPage(), `/result/${slug}`);
+      await audit(await ctx.newPage(), `/result/${slug}`, colorScheme);
       await ctx.close();
     }
   }

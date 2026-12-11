@@ -13,6 +13,7 @@ export default function DiaryPage() {
     <div className="mx-auto flex max-w-[480px] flex-col gap-6 px-4 py-6">
       <header className="flex flex-col gap-2 text-center">
         <h1 className="text-2xl font-extrabold">恋日記</h1>
+        <p className="-mt-1 font-display text-sm font-bold text-primary-text">わたしへの手紙</p>
         <p className="text-sm text-muted">恋みくじの結果ページで残した気持ちとメモです。この端末の中だけに保存され、運営者も見ることはできません。</p>
       </header>
       <DiaryView />

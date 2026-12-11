@@ -1,8 +1,10 @@
-// Theme preference helpers (PRD F10: system preference + manual toggle).
+// Theme preference helpers. Default is the dark (night) design for everyone (owner choice);
+// a visitor can still switch to light with the toggle.
 // Stored only in this browser under koikoto:theme:v1.
 
 export const THEME_KEY = "koikoto:theme:v1";
-export const THEME_COLOR = { light: "#FFF8F5", dark: "#1A0E1E" } as const;
+// Browser bar color = the header bar of each theme
+export const THEME_COLOR = { light: "#FBF7F0", dark: "#120709" } as const;
 
 export type Theme = "light" | "dark";
 
@@ -10,8 +12,10 @@ export function parseTheme(raw: string | null | undefined): Theme | null {
   return raw === "light" || raw === "dark" ? raw : null;
 }
 
-export function resolveTheme(stored: Theme | null, systemDark: boolean): Theme {
-  return stored ?? (systemDark ? "dark" : "light");
+export const DEFAULT_THEME: Theme = "dark";
+
+export function resolveTheme(stored: Theme | null): Theme {
+  return stored ?? DEFAULT_THEME;
 }
 
 export function readStoredTheme(): Theme | null {
@@ -28,10 +32,6 @@ export function saveTheme(theme: Theme) {
   } catch {
     // ignore: private mode / blocked storage
   }
-}
-
-export function systemPrefersDark(): boolean {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches;
 }
 
 export function applyTheme(theme: Theme) {

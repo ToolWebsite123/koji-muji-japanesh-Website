@@ -30,3 +30,14 @@ export const KIKKYO_BADGE: Record<Kikkyo, string> = {
 export function isKikkyo(v: unknown): v is Kikkyo {
   return (KIKKYO_ORDER as readonly unknown[]).includes(v);
 }
+
+// Accent color per level (letter ribbon, icon, letter box). Hex so SVG and canvas can use it.
+export const KIKKYO_ACCENT: Record<Kikkyo, string> = {
+  daidaikichi: "#C99545",
+  daikichi: "#D6305A",
+  chukichi: "#A91F44",
+  shokichi: "#E98AA6",
+  kichi: "#6E9E63",
+  suekichi: "#8C74B0",
+  daikyo: "#5B3F63",
+};

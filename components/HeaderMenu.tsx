@@ -66,7 +66,7 @@ export default function HeaderMenu() {
         className="absolute inset-x-0 top-full z-50 border-b border-line bg-bg shadow-lg"
       >
         <div className="mx-auto flex max-w-xl flex-col gap-2 p-4">
-          <ul className="grid grid-cols-3 gap-2">{headerNav.map((n) => link(n.href, n.label, true))}</ul>
+          <ul className="grid grid-cols-2 gap-2">{headerNav.map((n) => link(n.href, n.label, true))}</ul>
           <ul className="grid grid-cols-2 gap-2">{menuNav.map((n) => link(n.href, n.label, false))}</ul>
         </div>
       </nav>

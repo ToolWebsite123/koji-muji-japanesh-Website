@@ -10,10 +10,9 @@ describe("theme helpers (F10)", () => {
   });
 
   it("falls back to system preference when no manual choice is stored", () => {
-    expect(resolveTheme(null, true)).toBe("dark");
-    expect(resolveTheme(null, false)).toBe("light");
-    expect(resolveTheme("light", true)).toBe("light");
-    expect(resolveTheme("dark", false)).toBe("dark");
+    expect(resolveTheme(null)).toBe("dark");
+    expect(resolveTheme("light")).toBe("light");
+    expect(resolveTheme("dark")).toBe("dark");
   });
 });
 

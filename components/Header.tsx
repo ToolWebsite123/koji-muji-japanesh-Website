@@ -10,20 +10,23 @@ export default function Header() {
   const pathname = usePathname() ?? "/";
 
   return (
-    <header className="relative border-b border-line bg-bg">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+    <header className="night-tokens header-night relative z-30">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4">
+        {/* The site name is a brand: never machine-translated, always one line */}
         <Link
           href="/"
           prefetch={false}
-          className="tap flex items-center font-display text-xl font-extrabold tracking-wide text-ink"
+          translate="no"
+          className="tap notranslate flex shrink-0 items-center whitespace-nowrap font-display text-xl font-extrabold tracking-wide text-ink"
         >
           恋ことみくじ
         </Link>
 
-        <div className="flex items-center gap-2">
-          {/* Desktop / tablet navigation. On phones the BottomNav is used instead. */}
-          <nav aria-label="メインメニュー" className="hidden md:block">
-            <ul className="flex items-center gap-1">
+        <div className="flex min-w-0 items-center gap-2">
+          {/* Desktop / tablet navigation. On phones the BottomNav is used instead.
+              Longer labels (for example after browser translation) scroll sideways instead of overlapping. */}
+          <nav aria-label="メインメニュー" className="hidden min-w-0 md:block">
+            <ul className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none]">
               {[...mainNav, ...headerNav].map(({ href, label }, i) => {
                 const active = isActive(pathname, href);
                 return (

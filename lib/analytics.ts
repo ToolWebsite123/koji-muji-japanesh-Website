@@ -10,7 +10,7 @@ export const OPEN_CONSENT_EVENT = "koikoto:open-consent";
 export type ConsentChoice = "accepted" | "declined";
 
 export type AnalyticsEventMap = {
-  draw_start: { source: "home" | "calendar" | "history" | "collection" | "result" | "not_found" | "landing" | "blog" };
+  draw_start: { source: "home" | "calendar" | "history" | "collection" | "result" | "not_found" | "landing" | "blog" | "kotoba" | "tools" | "season" | "shinnen" };
   form_submit: { status: string; relation: string };
   draw_complete: { kikkyo: Kikkyo; is_taian: boolean; fortune_id: string };
   reaction: { fortune_id: string; value: "hit" | "miss" };

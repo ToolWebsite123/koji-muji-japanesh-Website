@@ -1,0 +1,98 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import KikkyoIcon from "@/components/KikkyoIcon";
+import Kotori from "@/components/Kotori";
+import { KIKKYO_LABEL } from "@/lib/kikkyo";
+import { pickSeasonMessage, SEASON_STORE, SEASONS, type SeasonId, type SeasonMessage } from "@/lib/season";
+import { fortuneDay } from "@/lib/time";
+
+type Saved = { seed: number; drawn: Partial<Record<SeasonId, string>> };
+
+function readSaved(): Saved | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(SEASON_STORE) ?? "null") as Saved | null;
+    return v && Number.isInteger(v.seed) ? { seed: v.seed, drawn: v.drawn ?? {} } : null;
+  } catch {
+    return null;
+  }
+}
+
+export function SeasonOrnament({ season }: { season: SeasonId }) {
+  return season === "christmas" ? (
+    <svg viewBox="0 0 40 40" className="h-10 w-10" aria-hidden="true">
+      <path d="M20 3 L24.5 15 L37 15.5 L27 23 L30.5 35.5 L20 28.5 L9.5 35.5 L13 23 L3 15.5 L15.5 15 Z" fill="#F3D58E" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 40 40" className="h-10 w-10" aria-hidden="true">
+      <path d="M20 35 C8 27 3 20 3 13 C3 7.5 7.5 4 12 4 C15.5 4 18.5 6 20 9 C21.5 6 24.5 4 28 4 C32.5 4 37 7.5 37 13 C37 20 32 27 20 35 Z" fill="#6B3A2A" />
+      <path d="M12 12 C14 9 17 9 18 11" stroke="#F3D58E" strokeWidth="2" fill="none" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+// One seasonal message per day per device (kept in localStorage; nothing is sent)
+export default function SeasonApp({ season, messages }: { season: SeasonId; messages: SeasonMessage[] }) {
+  const [msg, setMsg] = useState<SeasonMessage | null>(null);
+  const s = SEASONS[season];
+
+  useEffect(() => {
+    const saved = readSaved();
+    if (saved?.drawn[season] === fortuneDay()) setMsg(pickSeasonMessage(messages, saved.seed, fortuneDay()));
+  }, [season, messages]);
+
+  function draw() {
+    const saved = readSaved() ?? { seed: (crypto.getRandomValues(new Uint32Array(1))[0] & 0x7ffffffe) + 1, drawn: {} };
+    const day = fortuneDay();
+    saved.drawn[season] = day;
+    try {
+      localStorage.setItem(SEASON_STORE, JSON.stringify(saved));
+    } catch {
+      // not saved
+    }
+    setMsg(pickSeasonMessage(messages, saved.seed, day));
+  }
+
+  return (
+    <div className={`season-card season-${season} relative flex flex-col items-center gap-5 overflow-hidden rounded-card-lg px-6 py-10 text-center`}>
+      <SeasonOrnament season={season} />
+      <p className="font-display text-sm tracking-[0.3em] text-[#f3d58e]">{season === "christmas" ? "MERRY CHRISTMAS" : "HAPPY VALENTINE"}</p>
+      <h2 className="font-display text-2xl font-extrabold">{s.name}</h2>
+      {!msg ? (
+        <>
+          <Kotori mood="happy" carry={season === "christmas" ? "gold-letter" : "letter"} className="kotori-bob h-24 w-28" />
+          <p className="text-sm">{s.lead}</p>
+          <button
+            type="button"
+            onClick={draw}
+            className="tap rounded-full bg-[#e2b86b] px-10 py-3 font-display text-lg font-extrabold text-[#2a0710] hover:bg-[#f3d58e]"
+          >
+            {s.name}をひく
+          </button>
+          <p className="text-xs opacity-90">一日にひとつ。この期間だけの特別な言葉です。</p>
+        </>
+      ) : (
+        <div className="letter-unfold flex w-full flex-col items-center gap-4">
+          <p id="season-level" className="inline-flex items-center gap-2 rounded-full bg-[#e2b86b] px-5 py-1.5 text-xl font-extrabold text-[#2a0710]">
+            <span className="rounded-full bg-white/85 p-1">
+              <KikkyoIcon kikkyo={msg.kikkyo} className="h-4 w-4" />
+            </span>
+            {KIKKYO_LABEL[msg.kikkyo]}
+          </p>
+          <div className="letter-paper w-full rounded-card border border-line px-5 py-6">
+            <p className="flex flex-col gap-1 font-display text-xl font-extrabold leading-relaxed">
+              {msg.text.map((l) => (
+                <span key={l}>{l}</span>
+              ))}
+            </p>
+            <p className="mt-4 text-sm">
+              <span className="font-bold text-primary-text">次の一歩：</span>
+              {msg.next}
+            </p>
+          </div>
+          <p className="text-xs opacity-90">また明日、ちがう言葉が届きます。</p>
+        </div>
+      )}
+    </div>
+  );
+}

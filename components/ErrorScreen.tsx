@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Kotori from "./Kotori";
 
 // Shared look for the 404 and error pages: big mark, heading, kind text, actions, helpful links
 const HELP_LINKS = [
@@ -21,6 +22,8 @@ export default function ErrorScreen({
 }) {
   return (
     <div className="mx-auto flex max-w-[480px] flex-col items-center gap-4 px-4 py-14 text-center">
+      {/* ことり looks a little lost, too */}
+      <Kotori mood="worried" className="h-auto w-28" />
       <p
         aria-hidden="true"
         className="font-display text-5xl font-extrabold text-primary-text"

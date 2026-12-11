@@ -4,7 +4,10 @@ import ConsentAndAnalytics from "@/components/ConsentAndAnalytics";
 import FontLoader from "@/components/FontLoader";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import NightSky from "@/components/NightSky";
 import ServiceWorker from "@/components/ServiceWorker";
+import { OG_IMAGE } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site-url";
 import { THEME_COLOR, THEME_KEY } from "@/lib/theme";
 import "./globals.css";
 
@@ -14,6 +17,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "恋ことみくじ",
   description: "一日ひとつ、あなたの恋にそっと寄りそう恋みくじ。",
+  // Canonical, Open Graph and sitemap URLs are made absolute with SITE_URL (one config value)
+  metadataBase: new URL(SITE_URL),
+  openGraph: { type: "website", siteName: "恋ことみくじ", locale: "ja_JP", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image" },
   // PWA (G7): installable, with its own icon and name on the home screen
   manifest: "/manifest.webmanifest",
   icons: {
@@ -31,14 +38,12 @@ export const viewport: Viewport = {
   initialScale: 1,
   // Lets the page use the iPhone safe area (home bar) for the BottomNav
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: THEME_COLOR.light },
-    { media: "(prefers-color-scheme: dark)", color: THEME_COLOR.dark },
-  ],
+  themeColor: THEME_COLOR.dark,
 };
 
 // Runs before paint so a manually saved theme never flashes light mode first (F10)
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem(${JSON.stringify(THEME_KEY)});if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}}catch(e){}})();`;
+// Also picks the sky colors for the time of day in Japan (JST = UTC+9)
+const THEME_INIT_SCRIPT = `(function(){var d=document.documentElement;try{var t=localStorage.getItem(${JSON.stringify(THEME_KEY)});d.dataset.theme=t==="light"?"light":"dark";}catch(e){d.dataset.theme="dark";}var h=new Date(Date.now()+324e5).getUTCHours();d.dataset.sky=h>=5&&h<10?"morning":h<16&&h>=10?"day":h>=16&&h<19?"evening":"night";})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -47,8 +52,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Static snippet only (no user input): prevents theme flash before hydration */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      {/* Bottom padding keeps the footer visible above the fixed BottomNav on phones */}
-      <body className="flex min-h-dvh flex-col bg-bg pb-[calc(4rem+env(safe-area-inset-bottom))] font-sans text-ink md:pb-0">
+      {/* The footer has the bottom padding that keeps it visible above the fixed BottomNav on phones */}
+      <body className="flex min-h-dvh flex-col bg-bg font-sans text-ink">
         {/* Keyboard users can jump straight to the content */}
         <a
           href="#main"
@@ -56,6 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           本文へスキップ
         </a>
+        <NightSky />
         <Header />
         <main id="main" className="flex-1">
           {children}

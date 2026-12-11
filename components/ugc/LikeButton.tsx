@@ -10,12 +10,15 @@ export default function LikeButton({
   label,
   initialLiked,
   initialCount,
+  stamp = false,
 }: {
   endpoint: string;
   id: number;
   label: string;
   initialLiked: boolean;
   initialCount: number;
+  // Postcards (恋の声): pressing also puts a 「わかる」 postmark in the card's stamp box
+  stamp?: boolean;
 }) {
   const [liked, setLiked] = useState(initialLiked);
   const [count, setCount] = useState(initialCount);
@@ -61,6 +64,15 @@ export default function LikeButton({
       <span aria-hidden="true">{liked ? "♥" : "♡"}</span>
       {label}
       <span className="tabular-nums">{count}</span>
+      {stamp && liked && (
+        // Positioned on the postcard (the nearest positioned parent), over its stamp box
+        <span
+          aria-hidden="true"
+          className="stamp-pop pointer-events-none absolute right-4 top-4 flex h-14 w-14 items-center justify-center rounded-full border-[3px] border-double border-[var(--stamp-ink)] font-display text-xs font-extrabold text-[var(--stamp-ink)]"
+        >
+          わかる
+        </span>
+      )}
     </button>
   );
 }

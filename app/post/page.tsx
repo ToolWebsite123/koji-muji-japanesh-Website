@@ -45,6 +45,7 @@ export default async function PostPage({ searchParams }: Props) {
     <div className="mx-auto flex max-w-[640px] flex-col gap-8 px-4 py-6">
       <header className="flex flex-col gap-2 text-center">
         <h1 className="text-2xl font-extrabold">みんなの恋の声</h1>
+        <p className="-mt-1 font-display text-sm font-bold text-primary-text">恋のポストカード</p>
         <p className="text-sm text-muted">
           名前を出さずに、恋のうれしかったこと・せつなかったことを書ける場所です。
           <br />
@@ -91,8 +92,17 @@ export default async function PostPage({ searchParams }: Props) {
         ) : (
           <ul aria-label="恋の声一覧" className="flex flex-col gap-3">
             {posts.map((p) => (
-              <li key={p.id} id={`post-${p.id}`} className="flex scroll-mt-20 flex-col gap-2 rounded-card border border-line bg-surface p-4">
-                <p className="whitespace-pre-wrap break-words">{p.body}</p>
+              <li key={p.id} id={`post-${p.id}`} className="postcard relative flex scroll-mt-20 flex-col gap-2 rounded-card-sm border border-line p-4 shadow-sm">
+                {/* Postcard: label and an empty stamp box; 「わかる」 puts a postmark on it */}
+                <div aria-hidden="true" className="flex items-start justify-between">
+                  <span className="font-display text-[11px] font-bold tracking-[0.3em] text-muted-2">POST CARD</span>
+                  <span className="flex h-14 w-14 items-center justify-center rounded-sm border-2 border-dashed border-line">
+                    <svg viewBox="0 0 24 24" className="h-5 w-5 opacity-40">
+                      <path d="M12 21 C5 15.5 2 12 2 8.2 C2 5.3 4.3 3 7.1 3 C9.2 3 11 4.3 12 6 C13 4.3 14.8 3 16.9 3 C19.7 3 22 5.3 22 8.2 C22 12 19 15.5 12 21 Z" fill="#E98AA6" />
+                    </svg>
+                  </span>
+                </div>
+                <p className="whitespace-pre-wrap break-words font-display text-[1.05rem] leading-[2.1rem]">{p.body}</p>
                 <p className="text-xs text-muted">
                   {p.nickname || "ひみつ"}・{new Date(p.created_at).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" })}
                 </p>
@@ -103,7 +113,7 @@ export default async function PostPage({ searchParams }: Props) {
                   </p>
                 )}
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <LikeButton endpoint="/api/post/like" id={p.id} label="わかる" initialLiked={likedSet.has(p.id)} initialCount={p.likes} />
+                  <LikeButton endpoint="/api/post/like" id={p.id} label="わかる" initialLiked={likedSet.has(p.id)} initialCount={p.likes} stamp />
                   <ReportButton kind="post" id={p.id} />
                 </div>
               </li>

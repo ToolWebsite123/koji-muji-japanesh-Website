@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import DrawStartLink from "@/components/DrawStartLink";
 import { OmikujiIcon } from "@/components/icons";
+import KikkyoIcon from "@/components/KikkyoIcon";
 import { loadHistory } from "@/lib/history";
-import { KIKKYO_BADGE, KIKKYO_LABEL, KIKKYO_ORDER, type Kikkyo } from "@/lib/kikkyo";
+import { KIKKYO_ACCENT, KIKKYO_BADGE, KIKKYO_LABEL, KIKKYO_ORDER, type Kikkyo } from "@/lib/kikkyo";
 import {
   type CatalogItem,
   collectionStats,
@@ -52,7 +53,7 @@ export default function CollectionGrid({ catalog }: { catalog: CatalogItem[] }) 
     <>
       <StreakCard progress={progress} today={today} />
 
-      <h2 className="-mb-3 text-center font-bold">集めた恋みくじ</h2>
+      <h2 className="-mb-3 text-center font-bold">届いた恋文</h2>
       <section aria-label="集めた数" className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4">
         <p className="text-center">
           <span className="font-display text-3xl font-bold text-primary-text">{stats.got}</span>
@@ -109,12 +110,9 @@ export default function CollectionGrid({ catalog }: { catalog: CatalogItem[] }) 
               return (
                 <li
                   key={c.id}
-                  className="flex min-h-36 flex-col items-center justify-center gap-2 rounded-card border border-dashed border-line bg-soft/50 p-3 text-muted"
+                  className="envelope-sealed flex min-h-36 flex-col items-center justify-end gap-0.5 rounded-card-sm p-3 pt-16 text-muted"
                 >
-                  {/* Not locked: just not drawn yet. Nothing here needs login, payment or ads. */}
-                  <span aria-hidden="true" className="font-display text-2xl">
-                    ？
-                  </span>
+                  {/* A sealed letter, not a lock: it simply has not arrived yet. Nothing needs login, payment or ads. */}
                   <span className="text-xs font-bold">{KIKKYO_LABEL[c.k]}</span>
                   <span className="text-[11px]">まだ出会っていない</span>
                   {c.seasonal && <span className="text-[11px]">季節限定</span>}
@@ -126,9 +124,11 @@ export default function CollectionGrid({ catalog }: { catalog: CatalogItem[] }) 
                 <Link
                   href={`/result/${got.s}`}
                   prefetch={false}
-                  className="flex min-h-36 h-full flex-col gap-2 rounded-card border border-line bg-surface p-3 transition-colors hover:bg-soft"
+                  className="letter-paper flex min-h-36 h-full flex-col gap-2 rounded-card-sm border border-line p-3 shadow-sm transition-transform hover:-translate-y-0.5"
+                  style={{ borderTop: `4px solid ${KIKKYO_ACCENT[c.k]}` }}
                 >
-                  <span className={`self-start rounded-full px-2.5 font-display text-xs font-bold ${KIKKYO_BADGE[c.k]}`}>
+                  <span className={`flex items-center gap-1 self-start rounded-full px-2.5 font-display text-xs font-bold ${KIKKYO_BADGE[c.k]}`}>
+                    <KikkyoIcon kikkyo={c.k} className="h-3.5 w-3.5 rounded-full bg-white/85 p-px" />
                     {KIKKYO_LABEL[c.k]}
                   </span>
                   <span className="flex-1 font-display text-sm leading-relaxed">
