@@ -16,7 +16,7 @@ function Corner({ x, y, r }: { x: number; y: number; r: number }) {
 
 export default function HeroSlip() {
   return (
-    <div className="hero-slip relative mx-auto w-32 md:w-56">
+    <div className="hero-slip relative mx-auto w-24 md:w-44">
       {/* a second, folded slip behind for depth */}
       <div className="hero-slip-back absolute inset-0" aria-hidden="true" />
       {/* cord tied through the top, with a tassel */}
@@ -68,7 +68,7 @@ export default function HeroSlip() {
         </text>
       </svg>
       <span className="hero-slip-shine" aria-hidden="true" />
-      <div className="absolute -right-9 -top-10 w-20 md:-right-14 md:-top-16 md:w-32">
+      <div className="absolute -right-8 -top-8 w-16 md:-right-12 md:-top-12 md:w-24">
         <div className="kotori-bob">
           <Kotori mood="happy" carry="letter" className="hero-bird h-auto w-full" />
         </div>

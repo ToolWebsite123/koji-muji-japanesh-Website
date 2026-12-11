@@ -1180,10 +1180,10 @@
   filter: brightness(1.12);
 }
 .hero-slip-wrap .hero-halo {
-  width: clamp(15rem, 85%, 25rem);
+  width: clamp(12rem, 75%, 20rem);
 }
 .hero-slip-wrap .hero-halo-dash {
-  width: clamp(17rem, 98%, 29rem);
+  width: clamp(14rem, 88%, 23rem);
 }
 .hero-slip {
   rotate: 9deg;
@@ -1257,7 +1257,7 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: clamp(20rem, 120%, 38rem);
+  width: clamp(16rem, 105%, 30rem);
   aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 9999px;

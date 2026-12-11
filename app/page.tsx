@@ -43,7 +43,7 @@ export default async function Home() {
       {/* Hero: aurora light + 青海波 pattern (light/dark theme) with ことり (original, no photo) */}
       <section aria-labelledby="hero-title" className="night-tokens relative overflow-hidden">
         <HeroScene />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 pb-20 pt-8 md:min-h-[560px] md:grid-cols-[1.25fr_1fr] md:gap-6 md:pb-24 md:pl-10 md:pr-24 md:pt-10">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-4 px-5 pb-14 pt-6 md:min-h-[440px] md:grid-cols-[1.25fr_1fr] md:gap-6 md:pb-16 md:pl-10 md:pr-24 md:pt-8">
           <div className="flex flex-col items-center gap-5 text-center md:items-start md:text-left">
             <p className="rounded-full border border-line bg-surface/70 px-4 py-1 text-sm text-muted-2 backdrop-blur">
               <time dateTime={today}>{formatJaDate(today)}</time>
@@ -101,7 +101,7 @@ export default async function Home() {
             </ul>
           </div>
 
-          <div className="hero-slip-wrap relative flex justify-center py-6 md:py-0">
+          <div className="hero-slip-wrap relative flex justify-center pt-8 md:py-0">
             <span className="hero-rays" aria-hidden="true" />
             <span className="hero-halo" aria-hidden="true" />
             <span className="hero-halo-dash" aria-hidden="true" />
@@ -109,7 +109,7 @@ export default async function Home() {
           </div>
 
           {/* vertical line of text on the right edge (wide screens) */}
-          <p className="hero-vertical absolute right-6 top-12 hidden md:flex" aria-hidden="true">
+          <p className="hero-vertical absolute right-6 top-10 hidden md:flex" aria-hidden="true">
             ことりが、今日の恋文を運びます。
           </p>
         </div>
