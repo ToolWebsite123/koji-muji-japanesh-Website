@@ -14,10 +14,10 @@ export default defineConfig({
     env: {
       ASSETS: bindings.assets(),
       IMAGES: bindings.images(),
-      // Cloudflare D1 (free). The id pins the existing production database
-      // (koikoto-db) so deploys match the remote binding instead of
-      // provisioning/conflicting with a new one. The id is not a secret.
-      DB: bindings.d1({ name: "koikoto-db", id: "b6dd2982-4c58-42c4-888a-21ef8b28378c" }),
+      // Cloudflare D1 (free). Id only: the remote binding carries just the
+      // database_id, and adding database_name here makes cf deploy abort
+      // on a local/remote config conflict. The id is not a secret.
+      DB: bindings.d1({ id: "b6dd2982-4c58-42c4-888a-21ef8b28378c" }),
       // Key for signing the daily-draw cookie. Local: .dev.vars file.
       // Cloudflare: set once with the secret command (never commit it).
       COOKIE_SECRET: bindings.secret(),
