@@ -1,7 +1,7 @@
 # PROGRESS — 恋ことみくじ autonomous build
 
 If context is lost, continue from the first unchecked task below.
-Rules: no deploy, no push, no paid services, no secrets in git, SEO skipped (done later).
+Rules: no push/deploy without the owner's clear "go" (push to main = live deploy via Cloudflare Workers Builds; live test address https://koji-muji-japanesh-website.counternumber139.workers.dev), no paid services, no secrets in git, no login work, domain koimikujido.com is connected LAST, SEO later (owner, 2026-12-17).
 Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, dev server at 375px + dark mode.
 
 ## Owner decision (2026-12-08): NO login, NO locked content
@@ -36,8 +36,8 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 - [x] 11. Japanese 404 + error pages
 - [x] 12. Nav, privacy policy, terms updated for new features
 - [x] 13. Full final check (pages, links, a11y, Lighthouse >= 90 mobile, forms, 4:00 reset, free limits)
-- [ ] 14. SEO (titles, OG, sitemap, robots, canonical with SITE_URL, JSON-LD, lang)
-- [ ] 15. DEPLOY.md only (no deploy until owner says "go")
+- [ ] 14. SEO — mostly built (titles, OG, sitemap, robots, canonical with SITE_URL, JSON-LD, lang="ja") but owner said SEO later (2026-12-17): still open are canonical/OG on /aisho /signs /words /post /voice, workers.dev indexing until the domain connects, and the draft-kotoba indexing decision
+- [x] 15. DEPLOY.md (rewritten 2026-12-17 to match reality: live on workers.dev, push = deploy, domain last)
 
 ## Step 0 — Setup
 - [x] Git repo exists (commits since initial baseline)
@@ -49,7 +49,7 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 - [x] Relation tag in `selectFortune` + unit test (`lib/draw.ts`, `lib/draw.test.ts`)
 - [x] Playwright E2E: reactions, LINE/X share links, story + wallpaper download (`e2e/result-actions.spec.ts`, 2 passed)
 - [x] GA4 events (Section 16): draw_start, form_submit, draw_complete, reaction, share_click, wallpaper_download, kaisetsu_open, ad_consent
-- [ ] GA4 `ugc_submit` (wired in G3). `login` event removed (no login).
+- [x] GA4 `ugc_submit` (wired in /voice and /post forms). `login` event removed (no login).
 
 ## Step 2 — Phase 2
 - [x] G1 user_key cookie + unique (user_key, draw_date) in D1 + live counter cache
@@ -58,7 +58,7 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 - [x] G6 恋日記 `/diary` (note + mood, monthly graph)
 - [x] G7 PWA manifest + service worker + `/offline`
 - [x] ~~G2 login~~ — DROPPED by owner decision (no login). Code removed, see Log.
-- [ ] G3 UGC: `/post`, auto moderation, report button, `/admin` approval (Cloudflare Access), creator dashboard per device (anonymous key, no account), `/words`
+- [x] G3 UGC: `/post`, auto moderation, report button, `/admin` approval (Cloudflare Access), `/words` (creator dashboard dropped with the no-login decision; own pending posts are shown on the device instead)
 - [ ] G8 ふたりみくじ (24 h link)
 - [ ] G9 wallpaper editor (5 backgrounds, 3 fonts, colors, iPhone/Android sizes)
 - [ ] G11 seasonal events `/event/[name]`
@@ -66,13 +66,13 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 ## Step 3 — Phase 3
 - [ ] A2 次の一歩 cards (random + 他のヒント)
 - [ ] A4 Web Push opt-in (no pushes after 22:00 JST)
-- [ ] A5 print kit `/print` with QR
+- [x] A5 print kit `/print` (10–100 slips, cut/fold lines; no QR)
 - [ ] A6 admin analytics (per-fortune draws, ❤️ rate) + simple A/B
 - [ ] A7 personalization from ❤️ tags
 
 ## Step 4 — Content
-- [ ] kaisetsu for every fortune
-- [ ] new fortunes in batches of 50 up to 300 (all `draft: true`)
+- [x] kaisetsu for every fortune
+- [x] new fortunes up to 427 (all still `draft: true` until the owner approves them)
 
 ## Log
 - Step 0/1: lint set up (some a11y rules off as false positives: `prefer-tag-over-role`, `label-has-associated-control` with nested text, `autocomplete-valid` for `nickname`). Fixed refs-in-render in ShareButtons/DrawAnimation, removed unused imports. typecheck OK, lint 0, unit 33/33, E2E 2/2.
@@ -157,3 +157,4 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
   - Tests: unit lib/kotoba, shinnen, print, love-type, soulmate, season (incl. in-season render); E2E kotoba, shinnen, print, love-type, soulmate, tools, season; every new page in the site audit (375 light/dark + 1280 dark: overflow, one h1, axe, console). site-audit now sets the theme in localStorage (the site opens dark for everyone).
 - Owner hero layout (2026-12-11): the owner showed another site's hero as a structure example; we kept only the general layout and drew everything ourselves. Left: big heading 「いまの恋に、やさしい一言を。」 (恋 in gold, 一言 with the moving shine), a gold cord with a small heart knot that draws itself, subtitle, wide wine button with a gold double frame. Right: our own omikuji slip in SVG (components/HeroSlip.tsx: cream paper, wine/gold double frame, our wax seal, 恋みくじ top to bottom, 恋ことみくじ) tilted and floating, ことり perched on it with a letter. Wide screens: a vertical line 「ことりが、今日の恋文を運びます。」 at the right edge. Polish: a second slip behind for depth, a cord with a tassel that sways, a light sweep across the paper, soft light rays, falling petals, trust line 無料・登録なし・一日ひとつ under the button. No photos. Stops with reduce motion.
 - Design audit fixes (2026-12-17, owner: SEO later, fix design/issues first; local commit only, no push/deploy): one page-width system (form/tool 560px, content 640px, list/legal 720px, hub/print 860px, header/footer/hero 72rem); /collection filter chips wrap (were cut off) + cards 48 at a time with もっと見る, arrived letters first; /kotoba keyword search (kana-insensitive, like /words) + compact pagination, chips wrap; home install card waits for the cookie choice + 6s (never two prompts), feature cards equal height 3-col on desktop with arrows, 新年 banner no orphan character; /aisho + /soulmate results scroll to their top (focus was too early / missing), /signs headings scroll-margin; /print Japanese inline error (was the browser's English bubble) + form aligned to the A4 sheet; /post empty state with ことり, Turnstile framed with Japanese helper text on all forms; distinct error color + ⚠ marker site-wide (was wine like headings); calendar month change no longer selects the 1st; /tools cards get → affordance; /season 近日公開 in Japanese; diary month grid compact; /offline gets the 404 mascot; /kotoba message lines sit on the paper ruling (2.35rem) and ruling lightened; omikuji icon redrawn (read as a kanji); Japanese line-break: strict; header nav slightly tighter; `npm run check` now generates Cloudflare types first (fresh clone failed typecheck). Not touched: SEO, domain, legal operator, secrets, security headers / API rate limits (separate round). Tested: unit 140/140, targeted E2E 11/11 (collection, kotoba, aisho, soulmate, signs, tools, season, diary; first run 3 failed because a fresh clone has no .dev.vars COOKIE_SECRET and the collection spec expected all 427 cards — spec updated to pagination, dummy local secret used for the rerun and deleted). Screenshots 21 pages × 375/1280 × light/dark before+after, no horizontal overflow; interaction checks (chips, pagination 48→96, kotoba search 笑顔 = 30件, print error text, result tops at 80px, calendar selection unchanged) all verified locally.
+- Completion batch step 1, docs (2026-12-17, owner: step by step complete everything; SEO later, no login work, domain last; local commit only, no push): DEPLOY.md rewritten to match reality (live on workers.dev, GitHub main push = auto deploy, domain last, secrets/Turnstile/Access to verify after Cloudflare connect, production D1 decision), README.md is now the real project README (npm commands, structure, rules), stale unchecked steps above corrected (15, G3, A5, kaisetsu, 427 fortunes, ugc_submit done; 14 SEO noted as mostly built, remainder deferred by owner).

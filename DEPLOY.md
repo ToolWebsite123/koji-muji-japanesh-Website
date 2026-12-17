@@ -1,81 +1,99 @@
 # Deploy guide — 恋ことみくじ (Cloudflare free plan, $0)
 
-**Nothing has been deployed. Do not start step 8 before the owner says "go".**
-The commands were checked against the `--help` of the installed tools, but never run against a real account.
-Run them in this folder. `DB_ID` means the database id from step 3.
+## Current state (2026-12-17)
 
-## 1. Before anything
-- [ ] Read the fortunes: `npm run fortunes:review` writes `fortunes-review.md`. Approve with
-      `npm run fortunes:approve -- f001 f002` (or `-- all`). While any fortune is still a draft, the site does not
-      claim that the operator checked every message.
-- [ ] Fill in the operator name and contact details on the legal pages.
-- [ ] `npm run check` and `npx playwright test` pass.
+- The site is **already live** at the test address
+  https://koji-muji-japanesh-website.counternumber139.workers.dev
+- GitHub `main` is connected to Cloudflare Workers Builds:
+  **every push to `main` deploys the live site automatically.**
+  Never push without the owner's clear "go".
+- The real domain `koimikujido.com` is **not connected yet** — the owner
+  connects it last, at launch. Until then `SITE_URL` in `lib/site-url.ts`
+  already points at `https://koimikujido.com`, so canonical/sitemap URLs
+  name the future domain while the site answers on workers.dev.
+- No user login is ever added. `/admin` is owner-only, behind
+  Cloudflare Access.
+- Still to verify once the owner connects Cloudflare access for checking:
+  Worker secrets (`COOKIE_SECRET`, `TURNSTILE_SECRET`, `ACCESS_TEAM_DOMAIN`,
+  `ACCESS_AUD`), real Turnstile keys (not test keys), the Access policy on
+  `/admin` + `/api/admin`, and what data the production D1 already holds.
+  The code fails closed without them (draws/admin/posts refuse), and the
+  live site works, but none of this has been confirmed in the dashboard yet.
 
-## 2. Domain
+## Before launch (owner decisions, in order)
+
+- [ ] Read the fortunes: `npm run fortunes:review` writes `fortunes-review.md`.
+      Approve with `npm run fortunes:approve -- f001 f002` (or `-- all`).
+      All 427 fortunes (+ 20 season fortunes) are still `draft: true`.
+      While any fortune is a draft, the site does not claim that the
+      operator checked every message.
+- [ ] Fill in the operator name and contact details on the legal pages
+      (`lib/site.ts`), and bring the legal text up to date with new pages.
+- [ ] `npm run check` passes; full E2E (`npx playwright test`) passes
+      (ask the owner first — it takes ~25 minutes).
+- [ ] Decide about the production D1: because the site is already live,
+      check what the live database holds first. If it holds only test data,
+      clear it; if it holds real draws/posts, keep it as production.
+      Never upload anything from `.cloudflare/` (local/test databases).
+
+## Domain (LAST step, only on the owner's "go")
+
 - [ ] Cloudflare dashboard → Add a domain → `koimikujido.com` → **Free** plan.
-- [ ] At the domain registrar, replace the nameservers with the two that Cloudflare shows. Wait for "Active".
-- [ ] `SITE_URL` in `lib/site-url.ts` is the only place with the address. Check that it is right.
+- [ ] At the domain registrar, replace the nameservers with the two that
+      Cloudflare shows. Wait for "Active".
+- [ ] `SITE_URL` in `lib/site-url.ts` is the only place with the address.
+      Check that it is right.
 - [ ] Add to `defineWorker({ ... })` in `cloudflare.config.ts`:
       `domains: ["koimikujido.com"], workersDev: false, previewUrls: false`
       (the last two close the extra `*.workers.dev` addresses).
+- [ ] Push only after the owner's clear "go" — the push is the deploy.
 
-## 3. Database (D1)
-```powershell
-npx cf auth login
-```
-```powershell
-npx cf d1 create --name koikoto-db --primary-location-hint apac
-```
-- [ ] Copy the id into `cloudflare.config.ts`: `bindings.d1({ name: "koikoto-db", id: "DB_ID" })`.
-```powershell
-npx cf d1 migrations apply DB_ID
-```
-- [ ] Never upload anything from `.cloudflare/` (local and test databases) to this database.
+## Turnstile (bot check on /voice, /post and /contact)
 
-## 4. CHECK: the production database starts EMPTY
-Run this after the migrations and again **right before** step 8:
-```powershell
-npx cf d1 query DB_ID --sql "SELECT (SELECT COUNT(*) FROM voices) AS voices, (SELECT COUNT(*) FROM voice_likes) AS voice_likes, (SELECT COUNT(*) FROM posts) AS posts, (SELECT COUNT(*) FROM post_likes) AS post_likes, (SELECT COUNT(*) FROM reports) AS reports, (SELECT COUNT(*) FROM contacts) AS contacts, (SELECT COUNT(*) FROM draws) AS draws, (SELECT COUNT(*) FROM backups) AS backups, (SELECT COUNT(*) FROM daily_stats) AS daily_stats"
-```
-- [ ] **Every number is 0.** If not, stop: it is the wrong database, or test data got in. Create a new one.
-- [ ] After the deploy, `/voice` and `/post` show no posts.
+- [ ] Dashboard → Turnstile → Add widget → hostnames `koimikujido.com` and
+      the workers.dev address while it is in use, mode Managed.
+- [ ] Site key (public): set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` in
+      `.env.production.local` before the build. Without it the public test
+      site key is used and the forms quietly stop working in production.
+- [ ] Secret key: `TURNSTILE_SECRET` Worker secret (below).
+      Never use the test keys (`1x000…`) in production — the server refuses
+      the test secret outside localhost, so posts fail closed.
 
-## 5. Turnstile (bot check on /voice, /post and /contact)
-- [ ] Dashboard → Turnstile → Add widget → hostname `koimikujido.com`, mode Managed.
-- [ ] Site key (public): set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` in `.env.production.local` before the build.
-- [ ] Secret key: `TURNSTILE_SECRET` in step 7. Never use the test keys (`1x000…`) in production.
+## Cloudflare Access (only the owner can open /admin)
 
-## 6. Cloudflare Access (only you can open /admin)
 - [ ] Zero Trust → Access → Applications → Self-hosted. Add both paths:
-      `koimikujido.com/admin*` and `koimikujido.com/api/admin*`.
-- [ ] Policy: Allow → Emails → only your own address.
-- [ ] Note the team domain (`xxx.cloudflareaccess.com`) and the application's AUD tag for step 7.
+      `koimikujido.com/admin*` and `koimikujido.com/api/admin*`
+      (and the workers.dev equivalents while that address is in use).
+- [ ] Policy: Allow → Emails → only the owner's own address.
+- [ ] Note the team domain (`xxx.cloudflareaccess.com`) and the
+      application's AUD tag for the Worker secrets below.
+      The Worker also verifies the Access JWT itself; without the secrets
+      `/admin` stays closed.
 
-## 7. Secrets (never in git)
-Create them in the dashboard (Worker → Settings → Variables and Secrets), or put them in a file outside this
-folder and use `--secrets-file` with `cf deploy`.
+## Secrets (never in git, never in chat)
+
+Create them in the dashboard (Worker → Settings → Variables and Secrets).
+The owner enters the values there directly.
 
 | Name | Value |
 | --- | --- |
-| `COOKIE_SECRET` | a new long random string (not the local one) |
-| `TURNSTILE_SECRET` | the real secret key from step 5 |
+| `COOKIE_SECRET` | a long random string |
+| `TURNSTILE_SECRET` | the real secret key from the Turnstile widget |
 | `ACCESS_TEAM_DOMAIN` | `xxx.cloudflareaccess.com` |
-| `ACCESS_AUD` | the AUD tag from step 6 |
+| `ACCESS_AUD` | the AUD tag from the Access application |
 
-Optional: `NEXT_PUBLIC_GA_ID` in `.env.production.local` (Google Analytics, loads only after consent).
+Optional: `NEXT_PUBLIC_GA_ID` in `.env.production.local` (Google Analytics,
+loads only after consent; empty is fine).
 
-## 8. Deploy — ONLY after the owner's "go"
-- [ ] Step 4 was repeated and every number is 0.
-```powershell
-npm run build
-```
-```powershell
-npm run deploy -- --skip-build
-```
+## After the domain is connected
 
-## 9. After the deploy
-- [ ] `/`, `/draw`, a result page, `/voice`, `/post`, `/contact` open without errors.
+- [ ] `/`, `/draw`, a result page, `/voice`, `/post`, `/contact` open
+      without errors on `koimikujido.com`.
 - [ ] `/admin` in a private window shows the Access login, not the admin page.
-- [ ] Send one real message through each form; then approve or delete it in `/admin`.
-- [ ] https://pagespeed.web.dev (mobile) for `/`, `/draw`, a result page and `/voice`: this is the real
-      performance score. The development PC is too slow to measure it.
+- [ ] Send one real message through each form; then approve or delete it
+      in `/admin` (contact messages are in the お問い合わせ tab).
+- [ ] https://pagespeed.web.dev (mobile) for `/`, `/draw`, a result page
+      and `/voice`: this is the real performance score. Local measurement
+      was not reliable.
+- [ ] Confirm the workers.dev address no longer answers
+      (`workersDev: false` above) so only the real domain is indexed.
