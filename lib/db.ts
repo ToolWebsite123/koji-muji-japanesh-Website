@@ -120,6 +120,13 @@ const SCHEMA = [
   window_start INTEGER NOT NULL
 )`,
   `CREATE INDEX IF NOT EXISTS idx_rate_limits_window ON rate_limits(window_start)`,
+  // 0010: anonymous aggregate reactions per fortune (totals only)
+  `CREATE TABLE IF NOT EXISTS fortune_reactions (
+  fortune_id TEXT PRIMARY KEY,
+  hit_count INTEGER NOT NULL DEFAULT 0,
+  miss_count INTEGER NOT NULL DEFAULT 0
+)`,
+  `CREATE INDEX IF NOT EXISTS idx_draws_fortune_reaction ON draws(fortune_id, reaction)`,
   `CREATE TABLE IF NOT EXISTS reports (
   kind TEXT NOT NULL,
   item_id INTEGER NOT NULL,
@@ -143,6 +150,20 @@ const AFTER_COLUMNS = [
 
 async function ensureSchema(db: D1Database): Promise<void> {
   await db.batch(SCHEMA.map((sql) => db.prepare(sql)));
+  // 0010 backfill, once: carry reactions already saved on draws into the
+  // aggregate table (only while it is still empty, so counts never reset).
+  const agg = await db.prepare("SELECT COUNT(*) AS n FROM fortune_reactions").first<{ n: number }>();
+  if (!agg || agg.n === 0) {
+    await db
+      .prepare(
+        `INSERT OR IGNORE INTO fortune_reactions (fortune_id, hit_count, miss_count)
+         SELECT fortune_id,
+                SUM(CASE WHEN reaction = 'hit' THEN 1 ELSE 0 END),
+                SUM(CASE WHEN reaction = 'miss' THEN 1 ELSE 0 END)
+         FROM draws WHERE reaction IN ('hit', 'miss') GROUP BY fortune_id`,
+      )
+      .run();
+  }
   for (const { table, column, type } of ADDED_COLUMNS) {
     const has = await db
       .prepare("SELECT 1 AS ok FROM pragma_table_info(?) WHERE name = ?")

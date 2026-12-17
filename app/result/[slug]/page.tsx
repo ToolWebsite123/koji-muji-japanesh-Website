@@ -11,6 +11,8 @@ import { OG_DEFAULT, OG_IMAGES } from "@/lib/og-manifest";
 import { DRAW_COOKIE, displayName, getDraw, isDrawOwner, statusLabel } from "@/lib/results";
 import { SITE_NAME, siteOrigin } from "@/lib/site";
 import { formatJaDate } from "@/lib/time";
+import { getDb } from "@/lib/db";
+import { getReactionCounts } from "@/lib/reactions";
 import { getViewerKey } from "@/lib/viewer";
 import DiaryNote from "./DiaryNote";
 import DaikyoCare from "./DaikyoCare";
@@ -86,6 +88,8 @@ export default async function ResultPage({ params, searchParams }: Props) {
   const statusGroupLabel = statusGroup ? STATUS_GROUP_LABEL[statusGroup] : null;
 
   const inkEnd = inkTiming(fortune.text).end;
+  // Anonymous totals for this message (0 until someone really presses)
+  const reactionCounts = await getReactionCounts(await getDb(), fortune.id).catch(() => ({ hit: 0, miss: 0 }));
 
   return (
     <div
@@ -145,7 +149,7 @@ export default async function ResultPage({ params, searchParams }: Props) {
           <SaveHistory
             entry={{ slug, day: draw.day, kikkyo: draw.kikkyo, lines: fortune.text, taian: draw.isTaian, fid: fortune.id }}
           />
-          <ReactionButtons slug={slug} fortuneId={fortune.id} initial={draw.reaction} />
+          <ReactionButtons slug={slug} fortuneId={fortune.id} initial={draw.reaction} initialCounts={reactionCounts} />
           <DiaryNote day={draw.day} slug={slug} />
           <ShareButtons
             slug={slug}
@@ -162,6 +166,10 @@ export default async function ResultPage({ params, searchParams }: Props) {
           <NextDrawCountdown withLinks />
         </>
       ) : (
+        <>
+        {reactionCounts.hit > 0 && (
+          <p className="text-center text-sm text-muted">この言葉に「刺さった」は{reactionCounts.hit}人</p>
+        )}
         <DrawStartLink
           href="/"
           prefetch={false}
@@ -171,6 +179,7 @@ export default async function ResultPage({ params, searchParams }: Props) {
           <OmikujiIcon className="h-6 w-6" />
           自分もひいてみる
         </DrawStartLink>
+        </>
       )}
 
       <p className="rounded-card-sm bg-soft/60 px-4 py-3 text-center text-xs text-muted">

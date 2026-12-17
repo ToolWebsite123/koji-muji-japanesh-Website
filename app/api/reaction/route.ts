@@ -1,11 +1,14 @@
 // POST /api/reaction — saves 刺さった (hit) / ピンとこない (miss) for a result (PRD F5).
-// Only the person who drew the fortune (signed cookie) can react.
+// Only the person who drew the fortune (signed cookie) can react, so one
+// device can move the anonymous aggregate (lib/reactions.ts) at most once
+// per draw; pressing again or changing your mind never inflates it.
 
 import * as z from "zod/mini";
 import { DRAW_COOKIE, readCookie } from "@/lib/cookies";
 import { getDb } from "@/lib/db";
 import { isDrawOwner, isValidSlug } from "@/lib/results";
 import { checkRateLimit, rateLimitedResponse } from "@/lib/rate-limit";
+import { applyReaction, type ReactionValue } from "@/lib/reactions";
 import { sameOrigin } from "@/lib/ugc-server";
 import { getViewerKey } from "@/lib/viewer";
 
@@ -39,9 +42,9 @@ export async function POST(request: Request): Promise<Response> {
     // Users can react only to their own fortune (draw cookie or user key)
     const cookieHeader = request.headers.get("Cookie");
     const row = await db
-      .prepare("SELECT user_key FROM draws WHERE slug = ?")
+      .prepare("SELECT user_key, fortune_id, reaction FROM draws WHERE slug = ?")
       .bind(parsed.data.slug)
-      .first<{ user_key: string | null }>();
+      .first<{ user_key: string | null; fortune_id: string; reaction: string | null }>();
     const owner =
       row &&
       (await isDrawOwner(
@@ -51,11 +54,10 @@ export async function POST(request: Request): Promise<Response> {
       ));
     if (!owner) return json({ ok: false, error: "forbidden" }, 403);
 
-    await db
-      .prepare("UPDATE draws SET reaction = ? WHERE slug = ?")
-      .bind(parsed.data.value, parsed.data.slug)
-      .run();
-    return json({ ok: true });
+    const prev: ReactionValue | null =
+      row.reaction === "hit" || row.reaction === "miss" ? row.reaction : null;
+    const counts = await applyReaction(db, parsed.data.slug, row.fortune_id, prev, parsed.data.value);
+    return json({ ok: true, counts });
   } catch (err) {
     console.error("reaction failed", err);
     return json({ ok: false, error: "server" }, 500);

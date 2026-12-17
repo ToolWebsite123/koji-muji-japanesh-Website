@@ -15,12 +15,15 @@ export default function ReactionButtons({
   slug,
   fortuneId,
   initial,
+  initialCounts,
 }: {
   slug: string;
   fortuneId: string;
   initial: Value | null;
+  initialCounts: { hit: number; miss: number };
 }) {
   const [value, setValue] = useState<Value | null>(initial);
+  const [counts, setCounts] = useState(initialCounts);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
 
@@ -37,6 +40,8 @@ export default function ReactionButtons({
         body: JSON.stringify({ slug, value: next }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      const body = (await res.json().catch(() => null)) as { counts?: { hit: number; miss: number } } | null;
+      if (body?.counts) setCounts(body.counts);
       trackEvent("reaction", { fortune_id: fortuneId, value: next });
     } catch {
       setValue(before);
@@ -73,6 +78,10 @@ export default function ReactionButtons({
           );
         })}
       </div>
+      <p className="text-center text-sm text-muted">
+        この言葉に「刺さった」は{counts.hit}人
+        {counts.hit === 0 && value !== "hit" ? "。最初のひとりになってね" : ""}
+      </p>
       <p role="status" className="min-h-5 text-center text-sm text-muted">
         {error
           ? "送信できませんでした。もう一度お試しください。"

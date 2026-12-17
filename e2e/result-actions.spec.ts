@@ -85,6 +85,8 @@ test.describe("F5/F6 result page buttons, share links, images & reactions", () =
     expect(hitRes.status()).toBe(200);
     await expect(hitBtn).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByText("届いてよかった。明日もまた会いにきてね。")).toBeVisible();
+    // Aggregate count is real: this fresh fortune starts at 0, one press = 1
+    await expect(page.getByText("この言葉に「刺さった」は1人")).toBeVisible();
     expect(await hasEvent(page, "reaction", { value: "hit" })).toBe(true);
 
     await page.reload();
@@ -97,6 +99,8 @@ test.describe("F5/F6 result page buttons, share links, images & reactions", () =
     expect(missRes.status()).toBe(200);
     await expect(missBtn).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByText("教えてくれてありがとう。もっと届く言葉を考えます。")).toBeVisible();
+    // Changing your mind moves the total back instead of inflating it
+    await expect(page.getByText("この言葉に「刺さった」は0人")).toBeVisible();
 
     await page.reload();
     await expect(page.getByRole("button", { name: "ピンとこない" })).toHaveAttribute("aria-pressed", "true");
