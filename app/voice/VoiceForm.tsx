@@ -202,7 +202,7 @@ export default function VoiceForm({ siteKey }: { siteKey: string }) {
           className={field}
           aria-invalid={!!nickErr}
         />
-        {nickErr && <p className="text-sm text-primary-text">{NICKNAME_ERROR_TEXT[nickErr]}</p>}
+        {nickErr && <p className="text-sm error-text">{NICKNAME_ERROR_TEXT[nickErr]}</p>}
       </div>
 
       <ul className="list-disc pl-5 text-xs text-muted">
@@ -214,7 +214,7 @@ export default function VoiceForm({ siteKey }: { siteKey: string }) {
       <Turnstile siteKey={siteKey} onToken={setToken} resetKey={resetKey} />
 
       {error && (
-        <p role="alert" className="text-sm font-bold text-primary-text">
+        <p role="alert" className="text-sm error-text">
           {error}
         </p>
       )}

@@ -119,7 +119,7 @@ export default async function Home() {
         </svg>
       </section>
 
-    <div className="mx-auto flex max-w-[480px] flex-col gap-10 px-4 pb-6 pt-6">
+    <div className="mx-auto flex max-w-[720px] flex-col gap-10 px-4 pb-6 pt-6">
       <ShinnenBanner />
       <section className="flex flex-col items-center gap-5 text-center" aria-label="今日のようす">
         {/* Today info: fixed sizes so nothing shifts while loading (CLS) */}
@@ -177,15 +177,18 @@ export default async function Home() {
         <h2 id="more-title" className="text-center text-xl font-semibold">
           ほかにも、こんな楽しみかた
         </h2>
-        <ul className="grid grid-cols-2 gap-3">
+        <ul className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">
           {featureNav.map(({ href, label, text }) => (
-            <li key={href} className="last:odd:col-span-2">
+            <li key={href} className="last:col-span-2 sm:last:col-span-1">
               <Link
                 href={href}
                 prefetch={false}
                 className="flex h-full min-h-24 flex-col gap-1 rounded-card border border-line bg-surface p-3 transition-colors hover:bg-soft"
               >
-                <span className="text-sm font-bold text-primary-text">{label}</span>
+                <span className="flex items-start justify-between gap-2 text-sm font-bold text-primary-text">
+                  {label}
+                  <span aria-hidden="true" className="shrink-0 text-muted">→</span>
+                </span>
                 <span className="text-xs text-muted">{text}</span>
               </Link>
             </li>

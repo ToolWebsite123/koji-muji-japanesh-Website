@@ -26,7 +26,7 @@ export function SeasonOrnament({ season }: { season: SeasonId }) {
   ) : (
     <svg viewBox="0 0 40 40" className="h-10 w-10" aria-hidden="true">
       <path d="M20 35 C8 27 3 20 3 13 C3 7.5 7.5 4 12 4 C15.5 4 18.5 6 20 9 C21.5 6 24.5 4 28 4 C32.5 4 37 7.5 37 13 C37 20 32 27 20 35 Z" fill="#6B3A2A" />
-      <path d="M12 12 C14 9 17 9 18 11" stroke="#F3D58E" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <path d="M11 13 C12.5 10.5 15 10 16.5 11.5" stroke="#F3D58E" strokeWidth="1.6" fill="none" strokeLinecap="round" opacity="0.85" />
     </svg>
   );
 }

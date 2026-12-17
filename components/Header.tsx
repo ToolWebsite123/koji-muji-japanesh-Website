@@ -11,7 +11,7 @@ export default function Header() {
 
   return (
     <header className="night-tokens header-night relative z-30">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4">
         {/* The site name is a brand: never machine-translated, always one line */}
         <Link
           href="/"
@@ -37,7 +37,7 @@ export default function Header() {
                       // No prefetch: each prefetch is a Worker request (free plan: 100k/day)
                       prefetch={false}
                       aria-current={active ? "page" : undefined}
-                      className={`tap flex items-center rounded-full px-3 text-sm whitespace-nowrap font-medium transition-colors hover:bg-soft ${
+                      className={`tap flex items-center rounded-full px-2.5 text-[13px] whitespace-nowrap xl:px-3 xl:text-sm font-medium transition-colors hover:bg-soft ${
                         active ? "bg-soft text-primary-text" : "text-muted"
                       }`}
                     >

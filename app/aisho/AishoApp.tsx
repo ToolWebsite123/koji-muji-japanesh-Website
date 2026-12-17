@@ -91,11 +91,16 @@ export default function AishoApp() {
     setShown({ result, me: a, partner: b, day });
     setPhase("drawing");
     trackEvent("aisho_complete", { rank: result.rank });
-    setTimeout(() => {
-      setPhase("result");
-      document.getElementById("aisho-result")?.focus();
-    }, 900);
+    setTimeout(() => setPhase("result"), 900);
   }
+
+  // Bring the result to the top once it is on screen (focus alone was too early)
+  useEffect(() => {
+    if (phase !== "result") return;
+    const el = document.getElementById("aisho-result");
+    el?.scrollIntoView({ block: "start" });
+    el?.focus({ preventScroll: true });
+  }, [phase]);
 
   function forget() {
     try {
@@ -145,7 +150,7 @@ export default function AishoApp() {
           id="aisho-result"
           tabIndex={-1}
           aria-labelledby="aisho-rank"
-          className="flex flex-col items-center gap-4 rounded-card-lg border border-line bg-surface p-6 text-center outline-none"
+          className="flex scroll-mt-20 flex-col items-center gap-4 rounded-card-lg border border-line bg-surface p-6 text-center outline-none"
         >
           <BirdPair rank={r.rank} />
           <p className="text-sm text-muted">
@@ -235,7 +240,7 @@ export default function AishoApp() {
           あなたのニックネーム
         </label>
         <input id="aisho-me" value={me} onChange={(e) => setMe(e.target.value)} placeholder="例：さくら" autoComplete="nickname" className={field} aria-invalid={!!errors.me} />
-        {errors.me && <p className="text-sm text-primary-text">{errors.me}</p>}
+        {errors.me && <p role="alert" className="text-sm error-text">{errors.me}</p>}
       </div>
       <p aria-hidden="true" className="text-center text-2xl text-primary">
         ♡
@@ -245,7 +250,7 @@ export default function AishoApp() {
           相手のニックネーム
         </label>
         <input id="aisho-partner" value={partner} onChange={(e) => setPartner(e.target.value)} placeholder="例：はると" autoComplete="off" className={field} aria-invalid={!!errors.partner} />
-        {errors.partner && <p className="text-sm text-primary-text">{errors.partner}</p>}
+        {errors.partner && <p role="alert" className="text-sm error-text">{errors.partner}</p>}
       </div>
       <button type="submit" className="tap rounded-full bg-primary px-6 py-3 font-bold text-white hover:bg-primary-dark">
         相性みくじをひく

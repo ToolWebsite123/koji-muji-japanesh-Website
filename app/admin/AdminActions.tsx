@@ -99,7 +99,7 @@ export default function AdminActions({ kind, item }: { kind: "voice" | "post"; i
         </button>
       </form>
       {error && (
-        <p role="alert" className="text-sm text-primary-text">
+        <p role="alert" className="text-sm error-text">
           {error}
         </p>
       )}

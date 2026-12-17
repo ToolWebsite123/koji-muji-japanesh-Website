@@ -21,7 +21,9 @@ test.describe("G4 図鑑", () => {
     await page.goto("/collection");
     await expect(page.getByRole("heading", { name: "恋みくじ図鑑" })).toBeVisible();
     await expect(page.getByText(`/ ${FORTUNES.length}`, { exact: true })).toBeVisible();
-    await expect(page.getByText("まだ出会っていない", { exact: true })).toHaveCount(FORTUNES.length);
+    // Cards come a page at a time (48), with a button for the rest
+    await expect(page.getByText("まだ出会っていない", { exact: true })).toHaveCount(48);
+    await expect(page.getByRole("button", { name: /もっと見る/ })).toBeVisible();
     await expect(page.getByRole("link", { name: "恋みくじをひいて集める" })).toBeVisible();
   });
 
@@ -47,10 +49,8 @@ test.describe("G4 図鑑", () => {
     await page.goto("/collection");
     const progress = page.getByRole("progressbar", { name: "図鑑の達成率" });
     await expect(progress).toBeVisible();
-    const lockedCount = await page.getByText("まだ出会っていない", { exact: true }).count();
-    // Today's fortune + the old one (unless they are the same fortune)
-    expect(FORTUNES.length - lockedCount).toBeGreaterThanOrEqual(1);
-    expect(FORTUNES.length - lockedCount).toBeLessThanOrEqual(2);
+    // The progress card counts today's fortune + the old one (unless the same)
+    await expect(page.locator('section[aria-label="集めた数"] p').first()).toContainText(/^[12] \/ 427/);
 
     // The old entry was matched by its text
     await expect(page.getByRole("link", { name: new RegExp(old.text[0]) })).toBeVisible();
@@ -61,6 +61,7 @@ test.describe("G4 図鑑", () => {
     await page.getByRole("button", { name: "大凶" }).click();
     await expect(page.getByRole("button", { name: "大凶" })).toHaveAttribute("aria-pressed", "true");
     const daikyoTotal = FORTUNES.filter((f) => f.kikkyo === "daikyo").length;
+    await page.getByRole("button", { name: /もっと見る/ }).click();
     await expect(page.getByRole("list", { name: "恋みくじ一覧" }).getByRole("listitem")).toHaveCount(daikyoTotal);
 
     // History page links to the collection

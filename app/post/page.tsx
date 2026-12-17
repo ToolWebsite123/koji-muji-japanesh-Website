@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
+import Kotori from "@/components/Kotori";
 import LikeButton from "@/components/ugc/LikeButton";
 import ReportButton from "@/components/ugc/ReportButton";
 import { getDb } from "@/lib/db";
@@ -86,9 +87,14 @@ export default async function PostPage({ searchParams }: Props) {
           </Link>
         </nav>
         {posts.length === 0 ? (
-          <p className="rounded-card border border-line bg-surface p-6 text-center text-sm text-muted">
-            まだ公開された恋の声はありません。最初のひとつを書いてみませんか？
-          </p>
+          <div className="flex flex-col items-center gap-2 rounded-card border border-line bg-surface p-8 text-center">
+            <Kotori mood="sleepy" carry="letter" className="h-16 w-20" />
+            <p className="text-sm text-muted">
+              まだ公開された恋の声はありません。
+              <br />
+              ことりが最初のポストカードを待っています。書いてみませんか？
+            </p>
+          </div>
         ) : (
           <ul aria-label="恋の声一覧" className="flex flex-col gap-3">
             {posts.map((p) => (

@@ -32,7 +32,7 @@ export default function CalendarPage() {
   const upcoming = getUpcomingTaian(today, 5);
 
   return (
-    <div className="mx-auto flex max-w-[480px] flex-col gap-8 px-4 py-6">
+    <div className="mx-auto flex max-w-[560px] flex-col gap-8 px-4 py-6">
       <header className="flex flex-col gap-3 text-center">
         <p className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-1 text-sm text-muted-2">
           <CalendarIcon className="h-4 w-4 text-primary" />

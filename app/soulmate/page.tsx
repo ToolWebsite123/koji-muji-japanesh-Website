@@ -10,7 +10,7 @@ export const metadata: Metadata = withSeo("/soulmate", {
 
 export default function SoulmatePage() {
   return (
-    <div className="mx-auto flex max-w-[560px] flex-col gap-6 px-4 py-6">
+    <div className="mx-auto flex max-w-[640px] flex-col gap-6 px-4 py-6">
       <header className="flex flex-col gap-2 text-center">
         <h1 className="text-2xl font-extrabold">ソウルメイト診断</h1>
         <p className="text-sm text-muted">ふたりのニックネームと誕生日から、ソウルメイト度を楽しく診断します。</p>

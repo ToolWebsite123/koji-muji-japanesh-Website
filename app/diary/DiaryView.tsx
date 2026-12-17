@@ -94,7 +94,7 @@ export default function DiaryView() {
           ))}
         </dl>
 
-        <div className="grid grid-cols-7 gap-1 text-center text-xs" aria-hidden="true">
+        <div className="mx-auto grid w-full max-w-[320px] grid-cols-7 gap-1 text-center text-xs" aria-hidden="true">
           {WEEK.map((w) => (
             <span key={w} className="text-muted">
               {w}

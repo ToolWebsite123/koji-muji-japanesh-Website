@@ -6,6 +6,8 @@ import type { Kikkyo } from "./kikkyo";
 export const CONSENT_KEY = "koikoto:consent:v1";
 export const TRACKED_DRAW_KEY = "koikoto:last-draw-tracked:v1";
 export const OPEN_CONSENT_EVENT = "koikoto:open-consent";
+// Fired after the visitor chooses, so other prompts (install card) can wait their turn
+export const CONSENT_CHOSEN_EVENT = "koikoto:consent-chosen";
 
 export type ConsentChoice = "accepted" | "declined";
 

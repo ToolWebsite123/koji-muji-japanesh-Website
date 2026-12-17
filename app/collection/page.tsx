@@ -22,7 +22,7 @@ const CATALOG: CatalogItem[] = FORTUNES.map((f) => ({
 
 export default function CollectionPage() {
   return (
-    <div className="mx-auto flex max-w-[480px] flex-col gap-6 px-4 py-6">
+    <div className="mx-auto flex max-w-[640px] flex-col gap-6 px-4 py-6">
       <header className="flex flex-col items-center gap-2 text-center">
         <LetterBox />
         <h1 className="text-2xl font-extrabold">恋みくじ図鑑</h1>

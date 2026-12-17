@@ -30,7 +30,10 @@ export default function ToolsPage() {
               prefetch={false}
               className="group flex h-full flex-col gap-2 rounded-card-lg border border-line bg-surface p-5 transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-md"
             >
-              <span className="self-start rounded-full border border-line px-3 py-0.5 text-xs font-bold text-muted-2">{t.tag}</span>
+              <span className="flex items-center justify-between gap-2">
+                <span className="rounded-full border border-line px-3 py-0.5 text-xs font-bold text-muted-2">{t.tag}</span>
+                <span aria-hidden="true" className="text-muted transition-transform group-hover:translate-x-0.5">→</span>
+              </span>
               <span className="font-display text-lg font-extrabold group-hover:text-primary-text">{t.title}</span>
               <span className="text-sm text-muted">{t.text}</span>
             </Link>

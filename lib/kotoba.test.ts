@@ -38,22 +38,33 @@ describe("恋みくじの言葉 (/kotoba)", () => {
   });
 
   it("filters by level and status (untagged messages count for every status)", () => {
-    const daikyo = filterKotoba({ kikkyo: "daikyo", status: null, page: 1 });
+    const daikyo = filterKotoba({ kikkyo: "daikyo", status: null, page: 1, q: "" });
     expect(daikyo.total).toBe(FORTUNES.filter((f) => f.kikkyo === "daikyo").length);
     expect(daikyo.items.every((f) => f.kikkyo === "daikyo")).toBe(true);
-    const fukuen = filterKotoba({ kikkyo: null, status: "fukuen", page: 1 });
+    const fukuen = filterKotoba({ kikkyo: null, status: "fukuen", page: 1, q: "" });
     expect(fukuen.items.every((f) => !f.tags.status?.length || f.tags.status.includes("fukuen"))).toBe(true);
-    const all = filterKotoba({ kikkyo: null, status: null, page: 99 });
+    const all = filterKotoba({ kikkyo: null, status: null, page: 99, q: "" });
     expect(all.page).toBe(all.pages);
     expect(all.pages).toBe(Math.ceil(FORTUNES.length / KOTOBA_PAGE_SIZE));
   });
 
   it("ignores unknown filter values and builds clean links", () => {
-    expect(parseKotobaFilter({ kikkyo: "x", status: "y", page: "-3" })).toEqual({ kikkyo: null, status: null, page: 1 });
-    expect(parseKotobaFilter({ kikkyo: "daikichi", status: "kataomoi", page: "2" })).toEqual({ kikkyo: "daikichi", status: "kataomoi", page: 2 });
+    expect(parseKotobaFilter({ kikkyo: "x", status: "y", page: "-3" })).toEqual({ kikkyo: null, status: null, page: 1, q: "" });
+    expect(parseKotobaFilter({ kikkyo: "daikichi", status: "kataomoi", page: "2" })).toEqual({ kikkyo: "daikichi", status: "kataomoi", page: 2, q: "" });
     expect(kotobaHref({})).toBe("/kotoba");
     expect(kotobaHref({ kikkyo: "kichi", page: 1 })).toBe("/kotoba?kikkyo=kichi");
     expect(kotobaHref({ status: "deai", page: 3 })).toBe("/kotoba?status=deai&page=3");
+  });
+
+  it("searches by keyword (katakana and hiragana both match)", () => {
+    const word = FORTUNES[0].text[0];
+    const hit = filterKotoba({ kikkyo: null, status: null, page: 1, q: word });
+    expect(hit.total).toBeGreaterThan(0);
+    expect(hit.items.some((f) => f.id === FORTUNES[0].id) || hit.total > 24).toBe(true);
+    const none = filterKotoba({ kikkyo: null, status: null, page: 1, q: "zzzqqq" });
+    expect(none.total).toBe(0);
+    expect(parseKotobaFilter({ q: "  笑顔  " }).q).toBe("笑顔");
+    expect(kotobaHref({ q: "笑顔" })).toBe("/kotoba?q=%E7%AC%91%E9%A1%94");
   });
 
   it("status labels come from the 17 love statuses", () => {

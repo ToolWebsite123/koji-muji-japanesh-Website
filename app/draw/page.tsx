@@ -22,7 +22,7 @@ export default async function DrawPage() {
   if (todaySlug) redirect(`/result/${todaySlug}`);
 
   return (
-    <div className="mx-auto flex max-w-[480px] flex-col gap-6 px-4 py-6">
+    <div className="mx-auto flex max-w-[560px] flex-col gap-6 px-4 py-6">
       <header className="flex flex-col gap-2 text-center">
         <h1 className="text-2xl font-extrabold">ひく前に、少しだけ教えてね</h1>
         <p className="text-sm text-muted">

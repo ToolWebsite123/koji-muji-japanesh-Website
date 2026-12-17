@@ -165,7 +165,7 @@ export default function DrawForm() {
             {charCount(profile.nickname)}/{NICKNAME_MAX}
           </p>
         </div>
-        <p id="nickname-error" role="alert" className="min-h-5 text-sm font-medium text-primary-text">
+        <p id="nickname-error" role="alert" className="min-h-5 text-sm error-text">
           {showNicknameError && nicknameError
             ? NICKNAME_ERROR_TEXT[nicknameError]
             : serverNicknameError

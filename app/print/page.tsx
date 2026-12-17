@@ -3,10 +3,11 @@ import Link from "next/link";
 import Kotori from "@/components/Kotori";
 import { FORTUNES } from "@/lib/fortunes";
 import { KIKKYO_LABEL } from "@/lib/kikkyo";
-import { clampCount, parseSeed, pickPrintSlips, PRINT_MAX, PRINT_MIN, type PrintSlip, toPages } from "@/lib/print";
+import { clampCount, parseSeed, pickPrintSlips, type PrintSlip, toPages } from "@/lib/print";
 import { withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 import PrintButton from "./PrintButton";
+import PrintForm from "./PrintForm";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -56,7 +57,7 @@ export default async function PrintPage({ searchParams }: Props) {
 
   return (
     <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-6 print:block print:max-w-none print:p-0">
-      <header className="flex flex-col gap-2 text-center print:hidden">
+      <header className="flex w-full max-w-[210mm] flex-col gap-2 self-center text-center print:hidden">
         <h1 className="text-2xl font-extrabold">印刷できる恋みくじ</h1>
         <p className="text-sm text-muted">
           文化祭やイベントで使える恋みくじです。無料・登録なしで、何回でも印刷できます。
@@ -65,27 +66,7 @@ export default async function PrintPage({ searchParams }: Props) {
         </p>
       </header>
 
-      <form method="get" action="/print" className="flex flex-col gap-3 rounded-card border border-line bg-surface p-5 print:hidden">
-        <label htmlFor="print-n" className="font-bold">
-          枚数（{PRINT_MIN}〜{PRINT_MAX}枚）
-        </label>
-        <div className="flex flex-wrap items-center gap-2">
-          <input
-            id="print-n"
-            name="n"
-            type="number"
-            inputMode="numeric"
-            min={PRINT_MIN}
-            max={PRINT_MAX}
-            defaultValue={n}
-            className="tap w-28 rounded-card-sm border border-line bg-bg px-3 text-lg"
-          />
-          <button type="submit" className="tap rounded-full border border-line bg-soft px-5 text-sm font-bold text-primary-text hover:bg-surface">
-            この枚数でつくる
-          </button>
-        </div>
-        <p className="text-xs text-muted">言葉は恋ことみくじの恋みくじからランダムに選ばれます。「別の言葉にする」で入れかえられます。</p>
-      </form>
+      <PrintForm count={n} />
 
       <div className="flex flex-wrap items-center justify-center gap-3 print:hidden">
         <PrintButton />

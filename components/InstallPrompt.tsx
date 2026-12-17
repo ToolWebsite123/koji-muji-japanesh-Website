@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CONSENT_CHOSEN_EVENT, readConsent } from "@/lib/analytics";
 
 // "ホーム画面に追加" card (PRD G7 / A4).
 // Android Chrome: uses the browser's install prompt. iPhone Safari has no prompt,
@@ -29,6 +30,29 @@ function recentlyDismissed(): boolean {
 export default function InstallPrompt() {
   const [mode, setMode] = useState<"none" | "android" | "ios">("none");
   const [deferred, setDeferred] = useState<InstallEvent | null>(null);
+  // One prompt at a time: on a first visit the cookie banner comes first.
+  // The install card only appears after that choice, plus a few seconds.
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (isStandalone() || recentlyDismissed()) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const start = () => {
+      timer = setTimeout(() => setReady(true), 6000);
+    };
+    if (readConsent() === null) {
+      const onChosen = () => start();
+      window.addEventListener(CONSENT_CHOSEN_EVENT, onChosen, { once: true });
+      return () => {
+        window.removeEventListener(CONSENT_CHOSEN_EVENT, onChosen);
+        if (timer) clearTimeout(timer);
+      };
+    }
+    start();
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
+  }, []);
 
   useEffect(() => {
     if (isStandalone() || recentlyDismissed()) return;
@@ -52,7 +76,7 @@ export default function InstallPrompt() {
     };
   }, []);
 
-  if (mode === "none") return null;
+  if (mode === "none" || !ready) return null;
 
   function close() {
     try {

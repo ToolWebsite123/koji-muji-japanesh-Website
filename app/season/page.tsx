@@ -46,7 +46,7 @@ export default function SeasonPage() {
                 <SeasonOrnament season={id} />
                 <p className="font-display text-lg font-extrabold">{SEASONS[id].name}</p>
                 <p className="text-sm">{seasonDateLabel(id)}</p>
-                <p className="rounded-full border border-[#f3d58e]/60 px-3 py-0.5 text-xs">coming soon</p>
+                <p className="rounded-full border border-[#f3d58e]/60 px-3 py-0.5 text-xs">近日公開</p>
               </li>
             ))}
           </ul>

@@ -217,7 +217,7 @@ function Backup({ entries, onRestored }: { entries: HistoryEntry[]; onRestored: 
             </button>
           )}
           {makeState === "error" && (
-            <p role="alert" className="text-sm text-primary-text">
+            <p role="alert" className="text-sm error-text">
               コードを作れませんでした。時間をおいてお試しください。
             </p>
           )}
@@ -248,7 +248,7 @@ function Backup({ entries, onRestored }: { entries: HistoryEntry[]; onRestored: 
         <p
           id="restore-msg"
           role="status"
-          className={`min-h-5 text-sm ${restoreMsg?.error ? "text-primary-text" : "text-muted"}`}
+          className={`min-h-5 text-sm ${restoreMsg?.error ? "error-text" : "text-muted"}`}
         >
           {restoreMsg?.text ?? ""}
         </p>

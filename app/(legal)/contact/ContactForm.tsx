@@ -141,7 +141,7 @@ export default function ContactForm({ siteKey }: { siteKey: string }) {
           placeholder="例：name@example.com"
           className={`${field} ${errors.email ? "border-primary-text" : "border-line"}`}
         />
-        <p id="contact-email-error" className="min-h-5 text-sm text-primary-text">
+        <p id="contact-email-error" className="min-h-5 text-sm error-text">
           {errors.email ?? ""}
         </p>
       </div>
@@ -167,7 +167,7 @@ export default function ContactForm({ siteKey }: { siteKey: string }) {
             {length}/{L.messageMax}
           </p>
         </div>
-        <p id="contact-message-error" className="min-h-5 text-sm text-primary-text">
+        <p id="contact-message-error" className="min-h-5 text-sm error-text">
           {errors.message ?? ""}
         </p>
       </div>
@@ -201,7 +201,7 @@ export default function ContactForm({ siteKey }: { siteKey: string }) {
             に同意して送信します
           </span>
         </label>
-        <p id="contact-agree-error" className="min-h-5 text-sm text-primary-text">
+        <p id="contact-agree-error" className="min-h-5 text-sm error-text">
           {errors.agree ?? ""}
         </p>
       </div>
@@ -216,7 +216,7 @@ export default function ContactForm({ siteKey }: { siteKey: string }) {
         >
           {state === "sending" ? "送信中…" : "送信する"}
         </button>
-        <p role="status" className="min-h-5 text-center text-sm text-primary-text">
+        <p role="status" className="min-h-5 text-center text-sm error-text">
           {state === "error" ? "送信できませんでした。時間をおいてもう一度お試しください。" : ""}
           {state === "wait" ? "ロボットでないことの確認中です。少し待ってからもう一度お試しください。" : ""}
         </p>

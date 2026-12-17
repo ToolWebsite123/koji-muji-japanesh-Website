@@ -27,6 +27,7 @@
   --color-line: #e3d4c3; /* Card borders */
   --color-surface: #ffffff; /* Card surface on top of bg */
   --color-focus: #590d22; /* Keyboard focus ring */
+  --color-error: #a4133c; /* Form errors: distinct from wine headings, >= 4.5:1 on surface */
 
   /* Fonts: self-hosted in public/fonts (scripts/copy-fonts.mjs), then the phone's own fonts */
   --font-sans:
@@ -75,6 +76,7 @@
       --color-ink: #f7eef0;
       --color-primary: #7a1530;
       --color-focus: #f0c873;
+      --color-error: #ffa4b8;
       --color-primary-dark: #590d22;
       --color-primary-text: #f0c873;
       --color-soft: #24121a;
@@ -92,6 +94,7 @@
     --color-ink: #f7eef0;
     --color-primary: #7a1530;
     --color-focus: #f0c873;
+    --color-error: #ffa4b8;
     --color-primary-dark: #590d22;
     --color-primary-text: #f0c873;
     --color-soft: #24121a;
@@ -104,6 +107,9 @@
 
   body {
     margin: 0;
+    /* Japanese phrases break at natural points, not mid-word */
+    line-break: strict;
+    overflow-wrap: break-word;
     background-color: var(--color-bg);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -203,6 +209,8 @@
   }
   .legal th {
     width: 32%;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
     background: var(--color-soft);
     font-weight: 700;
   }
@@ -567,7 +575,7 @@
 :root {
   --paper-bg: #fffdf8;
   --paper-gold-bg: #fbf3df;
-  --paper-rule: rgb(89 13 34 / 0.12);
+  --paper-rule: rgb(89 13 34 / 0.08);
   --gold-ink: #7d5210;
   --stamp-ink: #b3264a;
 }
@@ -575,7 +583,7 @@
   :root:not([data-theme="light"]) {
     --paper-bg: #1f1016;
     --paper-gold-bg: #2b1d17;
-    --paper-rule: rgb(240 200 115 / 0.12);
+    --paper-rule: rgb(240 200 115 / 0.08);
     --gold-ink: #f0c873;
     --stamp-ink: #ff8fab;
   }
@@ -583,7 +591,7 @@
 :root[data-theme="dark"] {
   --paper-bg: #1f1016;
   --paper-gold-bg: #2b1d17;
-  --paper-rule: rgb(240 200 115 / 0.12);
+  --paper-rule: rgb(240 200 115 / 0.08);
   --gold-ink: #f0c873;
   --stamp-ink: #ff8fab;
 }
@@ -1327,4 +1335,18 @@
   .hero-petal {
     display: none;
   }
+}
+
+/* Shared page-width system (design format, 2026-12 audit):
+   form/tool pages 560px, content pages 640px, list/legal 720px,
+   wide hub/print 860px, header/footer/hero 72rem. Mobile is always
+   full width with px-4, so only desktop margins change. */
+
+/* Error text with a marker, so it never looks like a wine heading */
+@utility error-text {
+  color: var(--color-error);
+  font-weight: 700;
+}
+.error-text::before {
+  content: "⚠ ";
 }

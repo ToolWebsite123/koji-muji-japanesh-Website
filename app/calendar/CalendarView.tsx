@@ -36,11 +36,9 @@ export default function CalendarView({ today }: { today: string }) {
   const selectedGuide = selectedRokuyo ? ROKUYO_GUIDE[selectedRokuyo] : null;
 
   function moveMonth(delta: number) {
-    const next = clampCalendarMonth(shiftMonth(month, delta));
-    setMonth(next);
-    // Keep selection inside the month being viewed (or return to today if returning to current month)
-    if (next === today.slice(0, 7)) setSelected(today);
-    else setSelected(`${next}-01`);
+    // Only the month changes. The selected day stays where the user put it,
+    // so the 1st is never highlighted by surprise.
+    setMonth(clampCalendarMonth(shiftMonth(month, delta)));
   }
 
   return (

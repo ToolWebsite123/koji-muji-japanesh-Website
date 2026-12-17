@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Kotori from "@/components/Kotori";
 import { checkNickname, NICKNAME_ERROR_TEXT } from "@/lib/ng-words";
 import { ELEMENT_LABEL, isValidBirthday, SOULMATE_NAME_MAX, SOULMATE_STORE, soulmateOf, type SoulmateResult } from "@/lib/soulmate";
@@ -54,7 +54,7 @@ function PersonFields({ id, label, value, onChange, error }: { id: string; label
         </label>
       </div>
       {error && (
-        <p id={`${id}-err`} className="text-sm font-bold text-primary-text">
+        <p id={`${id}-err`} className="text-sm error-text">
           {error}
         </p>
       )}
@@ -93,6 +93,14 @@ export default function SoulmateApp() {
   const [b, setB] = useState<Person>(EMPTY);
   const [errors, setErrors] = useState<[string | null, string | null]>([null, null]);
   const [result, setResult] = useState<{ r: SoulmateResult; names: [string, string] } | null>(null);
+  const resultRef = useRef<HTMLElement>(null);
+
+  // Show the result from its top, not wherever the form was scrolled to
+  useEffect(() => {
+    if (!result) return;
+    resultRef.current?.scrollIntoView({ block: "start" });
+    resultRef.current?.focus({ preventScroll: true });
+  }, [result]);
 
   useEffect(() => {
     try {
@@ -136,7 +144,7 @@ export default function SoulmateApp() {
     const { r, names } = result;
     return (
       <div className="flex flex-col gap-5">
-        <article aria-labelledby="sm-title" className="letter-paper flex flex-col items-center gap-4 rounded-card-lg border border-line px-6 py-8 text-center">
+        <article ref={resultRef} tabIndex={-1} aria-labelledby="sm-title" className="letter-paper flex scroll-mt-20 flex-col items-center gap-4 rounded-card-lg border border-line px-6 py-8 text-center outline-none">
           <p className="text-sm text-muted-2">
             {names[0]} と {names[1]} のソウルメイト度
           </p>
@@ -182,6 +190,9 @@ export default function SoulmateApp() {
       <p className="text-xs text-muted">
         入力した名前と誕生日は、この端末の中だけに保存されます（送信されません）。「入力を消す」でいつでも消せます。生まれた年は使いません。
       </p>
+      <button type="button" onClick={erase} className={`${btn} self-center`}>
+        入力を消す
+      </button>
     </form>
   );
 }

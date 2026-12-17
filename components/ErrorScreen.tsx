@@ -21,7 +21,7 @@ export default function ErrorScreen({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto flex max-w-[480px] flex-col items-center gap-4 px-4 py-14 text-center">
+    <div className="mx-auto flex max-w-[560px] flex-col items-center gap-4 px-4 py-14 text-center">
       {/* ことり looks a little lost, too */}
       <Kotori mood="worried" className="h-auto w-28" />
       <p

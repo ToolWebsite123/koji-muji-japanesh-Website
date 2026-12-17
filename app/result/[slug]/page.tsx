@@ -89,7 +89,7 @@ export default async function ResultPage({ params, searchParams }: Props) {
   return (
     <div
       id="letter-flow"
-      className="mx-auto flex max-w-[480px] flex-col gap-6 px-4 py-6"
+      className="mx-auto flex max-w-[560px] flex-col gap-6 px-4 py-6"
       style={{ "--ink-end": `${inkEnd}ms` } as React.CSSProperties}
     >
       <LetterCard

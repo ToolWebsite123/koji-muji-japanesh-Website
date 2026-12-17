@@ -36,9 +36,10 @@ export function HomeIcon({ className }: IconProps) {
 export function OmikujiIcon({ className }: IconProps) {
   return (
     <Svg className={className}>
-      <rect x="6" y="9" width="12" height="12" rx="2" />
-      <path d="M13 9 15.5 2.5" />
-      <path d="M9.5 13h5" />
+      <path d="M5 10h14l-1.6 10.5a1.5 1.5 0 0 1-1.5 1.3H8.1a1.5 1.5 0 0 1-1.5-1.3L5 10Z" />
+      <path d="M5 10h14" />
+      <path d="M14.5 10 17 3" />
+      <path d="M12 18.2s-3-1.9-3-4a1.7 1.7 0 0 1 3-1.1 1.7 1.7 0 0 1 3 1.1c0 2.1-3 4-3 4Z" />
     </Svg>
   );
 }

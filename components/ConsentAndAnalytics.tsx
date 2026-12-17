@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
   type ConsentChoice,
+  CONSENT_CHOSEN_EVENT,
   consentPayload,
   ensureGtag,
   isValidGaId,
@@ -74,6 +75,7 @@ export default function ConsentAndAnalytics({ gaId }: { gaId: string }) {
     const gtag = ensureGtag();
     gtag("consent", "update", consentPayload(next));
     trackEvent("ad_consent", { choice: next });
+    window.dispatchEvent(new CustomEvent(CONSENT_CHOSEN_EVENT));
   }
 
   if (!open || choice === undefined) return null;
@@ -84,7 +86,7 @@ export default function ConsentAndAnalytics({ gaId }: { gaId: string }) {
       aria-label="アクセス解析とCookieの設定"
       className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 px-3 md:bottom-4"
     >
-      <div className="mx-auto flex max-w-[480px] flex-col gap-3 rounded-card-lg border border-line bg-surface p-4 shadow-lg">
+      <div className="mx-auto flex max-w-[480px] flex-col gap-2.5 rounded-card-lg border border-line bg-surface p-3.5 shadow-lg">
         <div className="flex flex-col gap-1">
           <p className="text-sm font-bold text-ink">アクセス解析・Cookieのご利用について</p>
           <p className="text-xs leading-relaxed text-muted">

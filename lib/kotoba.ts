@@ -3,6 +3,7 @@
 
 import { FORTUNES, type Fortune } from "./fortunes";
 import { KIKKYO_LABEL, KIKKYO_ORDER, type Kikkyo, isKikkyo } from "./kikkyo";
+import { normalizeForCheck } from "./ng-words";
 import { LOVE_STATUSES } from "./profile";
 
 export const KOTOBA_PAGE_SIZE = 24;
@@ -55,7 +56,7 @@ export function similarKotoba(f: Fortune, max = 3): Fortune[] {
     .map((x) => x.o);
 }
 
-export type KotobaFilter = { kikkyo: Kikkyo | null; status: string | null; page: number };
+export type KotobaFilter = { kikkyo: Kikkyo | null; status: string | null; page: number; q: string };
 
 // Reads ?kikkyo=…&status=…&page=… ; unknown values are ignored (never an error page)
 export function parseKotobaFilter(params: Record<string, string | string[] | undefined>): KotobaFilter {
@@ -63,13 +64,22 @@ export function parseKotobaFilter(params: Record<string, string | string[] | und
   const k = one(params.kikkyo);
   const s = one(params.status);
   const p = Number.parseInt(one(params.page) ?? "1", 10);
-  return { kikkyo: isKikkyo(k) ? k : null, status: isKotobaStatus(s) ? s : null, page: Number.isFinite(p) && p > 0 ? p : 1 };
+  const q = (one(params.q) ?? "").trim().slice(0, 40);
+  return { kikkyo: isKikkyo(k) ? k : null, status: isKotobaStatus(s) ? s : null, page: Number.isFinite(p) && p > 0 ? p : 1, q };
 }
 
 export function filterKotoba(filter: KotobaFilter): { items: Fortune[]; total: number; pages: number; page: number } {
   // A message without status tags is for every situation, so it matches every status filter
+  // Keyword search like /words: katakana and hiragana both match, spaces ignored
+  const needle = normalizeForCheck(filter.q ?? "");
+  const matches = (f: Fortune) =>
+    !needle ||
+    normalizeForCheck(
+      [kotobaLine(f), ...(f.kaisetsu ?? []), f.next_step ?? "", f.action_tip ?? "", KIKKYO_LABEL[f.kikkyo]].join(" "),
+    ).includes(needle);
   const all = FORTUNES.filter(
     (f) =>
+      matches(f) &&
       (!filter.kikkyo || f.kikkyo === filter.kikkyo) &&
       (!filter.status || !f.tags.status?.length || f.tags.status.includes(filter.status)),
   );
@@ -82,6 +92,7 @@ export function kotobaHref(filter: Partial<KotobaFilter>): string {
   const q = new URLSearchParams();
   if (filter.kikkyo) q.set("kikkyo", filter.kikkyo);
   if (filter.status) q.set("status", filter.status);
+  if (filter.q) q.set("q", filter.q);
   if (filter.page && filter.page > 1) q.set("page", String(filter.page));
   const s = q.toString();
   return s ? `/kotoba?${s}` : "/kotoba";

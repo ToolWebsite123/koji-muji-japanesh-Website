@@ -58,7 +58,7 @@ export default function ReportButton({ kind, id }: { kind: "voice" | "post"; id:
         </button>
       </div>
       {state === "error" && (
-        <p role="alert" className="text-xs text-primary-text">
+        <p role="alert" className="text-xs error-text">
           送れませんでした。時間をおいてもう一度お試しください。
         </p>
       )}

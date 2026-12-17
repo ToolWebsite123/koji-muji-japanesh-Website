@@ -71,5 +71,10 @@ export default function Turnstile({ siteKey, onToken, resetKey = 0 }: { siteKey:
     };
   }, [siteKey, resetKey]);
 
-  return <div ref={box} className="min-h-[65px]" />;
+  return (
+    <div className="flex flex-col gap-1.5 rounded-card-sm border border-line bg-soft p-3">
+      <p className="text-xs font-bold text-muted-2">ロボットではないことの確認です。チェックが終わると送れるようになります。</p>
+      <div ref={box} className="min-h-[65px]" />
+    </div>
+  );
 }

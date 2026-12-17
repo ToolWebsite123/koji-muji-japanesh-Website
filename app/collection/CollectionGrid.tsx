@@ -31,6 +31,8 @@ export default function CollectionGrid({ catalog }: { catalog: CatalogItem[] }) 
   // null = not loaded yet (localStorage is only readable in the browser)
   const [progress, setProgress] = useState<Progress | null>(null);
   const [filter, setFilter] = useState<Filter>("all");
+  // Show the letters a page at a time (427 cards at once is a very long scroll)
+  const [visible, setVisible] = useState(48);
 
   useEffect(() => {
     // Older history entries (before the 図鑑 existed) are added here once
@@ -46,6 +48,9 @@ export default function CollectionGrid({ catalog }: { catalog: CatalogItem[] }) 
   const shown = catalog.filter((c) =>
     filter === "all" ? true : filter === "seasonal" ? c.seasonal : c.k === filter,
   );
+  // Letters that already arrived come first, sealed ones after
+  const ordered = [...shown].sort((a, b) => Number(Boolean(progress.got[b.id])) - Number(Boolean(progress.got[a.id])));
+  const page = ordered.slice(0, visible);
 
   const today = fortuneDay();
 
@@ -82,13 +87,13 @@ export default function CollectionGrid({ catalog }: { catalog: CatalogItem[] }) 
         </dl>
       </section>
 
-      <div role="group" aria-label="しぼりこみ" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+      <div role="group" aria-label="しぼりこみ" className="flex flex-wrap justify-center gap-2">
         {FILTERS.map((f) => (
           <button
             key={f.id}
             type="button"
             aria-pressed={filter === f.id}
-            onClick={() => setFilter(f.id)}
+            onClick={() => { setFilter(f.id); setVisible(48); }}
             className={`tap shrink-0 rounded-full border px-4 py-2 text-sm font-bold transition-colors ${
               filter === f.id
                 ? "border-primary bg-primary text-white"
@@ -103,8 +108,8 @@ export default function CollectionGrid({ catalog }: { catalog: CatalogItem[] }) 
       {shown.length === 0 ? (
         <p className="py-6 text-center text-sm text-muted">この条件の恋みくじはまだありません。</p>
       ) : (
-        <ul aria-label="恋みくじ一覧" className="grid grid-cols-2 gap-3">
-          {shown.map((c) => {
+        <ul aria-label="恋みくじ一覧" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {page.map((c) => {
             const got = progress.got[c.id];
             if (!got) {
               return (
@@ -147,6 +152,21 @@ export default function CollectionGrid({ catalog }: { catalog: CatalogItem[] }) 
             );
           })}
         </ul>
+      )}
+
+      {visible < shown.length && (
+        <div className="flex flex-col items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setVisible((v) => v + 48)}
+            className="tap rounded-full border border-line bg-surface px-8 py-3 text-sm font-bold text-primary-text hover:bg-soft"
+          >
+            もっと見る（あと{shown.length - visible}枚）
+          </button>
+          <p className="text-xs text-muted" aria-live="polite">
+            {page.length} / {shown.length}枚を表示中
+          </p>
+        </div>
       )}
 
       {stats.got === 0 && (
