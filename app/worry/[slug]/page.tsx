@@ -1,0 +1,92 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Kotori from "@/components/Kotori";
+import { OmikujiIcon } from "@/components/icons";
+import { getWorryTheme, WORRY_THEMES } from "@/lib/worry";
+
+// One guidance page per love situation. Internal links only for now:
+// no metadata/sitemap entry yet (owner deferred SEO work).
+export function generateStaticParams() {
+  return WORRY_THEMES.map((t) => ({ slug: t.slug }));
+}
+
+export default async function WorryThemePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const theme = getWorryTheme(slug);
+  if (!theme) notFound();
+
+  return (
+    <div className="mx-auto flex max-w-[640px] flex-col gap-6 px-4 py-6">
+      <header className="flex flex-col items-center gap-2 text-center">
+        <Kotori mood="smile" carry="letter" className="h-16 w-20" />
+        <h1 className="text-2xl font-extrabold">{theme.title}</h1>
+        <p className="text-left text-sm leading-relaxed text-muted sm:text-center">{theme.lead}</p>
+      </header>
+
+      <section aria-labelledby="feelings-title" className="rounded-card-lg border border-line bg-surface p-5">
+        <h2 id="feelings-title" className="font-display text-lg font-extrabold">
+          こんな気持ち、ありませんか
+        </h2>
+        <ul className="mt-3 flex flex-col gap-2 text-sm leading-relaxed">
+          {theme.feelings.map((f) => (
+            <li key={f} className="flex gap-2">
+              <span aria-hidden="true" className="text-primary-text">
+                ・
+              </span>
+              {f}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="steps-title" className="rounded-card-lg bg-soft p-5">
+        <h2 id="steps-title" className="font-display text-lg font-extrabold">
+          やさしい小さな一歩
+        </h2>
+        <ol className="mt-3 flex flex-col gap-3 text-sm leading-relaxed">
+          {theme.steps.map((s, i) => (
+            <li key={s} className="flex items-start gap-3">
+              <span
+                aria-hidden="true"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface font-display font-extrabold text-primary-text"
+              >
+                {i + 1}
+              </span>
+              {s}
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4 text-sm leading-relaxed text-muted">{theme.note}</p>
+      </section>
+
+      <Link
+        href={`/draw?status=${theme.statusId}`}
+        prefetch={false}
+        className="tap flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-4 text-lg font-bold text-white shadow-sm transition-colors hover:bg-primary-dark"
+      >
+        <OmikujiIcon className="h-6 w-6" />
+        この気持ちで恋みくじをひく
+      </Link>
+
+      <nav aria-label="関連ページ" className="flex flex-wrap justify-center gap-2">
+        {theme.links.map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            prefetch={false}
+            className="tap rounded-full border border-line bg-surface px-4 py-2 text-sm font-bold transition-colors hover:bg-soft"
+          >
+            {l.label} →
+          </Link>
+        ))}
+        <Link
+          href="/worry"
+          prefetch={false}
+          className="tap rounded-full border border-line bg-surface px-4 py-2 text-sm font-bold transition-colors hover:bg-soft"
+        >
+          ほかの気持ちも見る →
+        </Link>
+      </nav>
+    </div>
+  );
+}

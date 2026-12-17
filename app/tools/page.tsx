@@ -40,6 +40,11 @@ export default function ToolsPage() {
           </li>
         ))}
       </ul>
+      <p className="text-center text-sm">
+        <Link href="/worry" prefetch={false} className="font-bold text-primary-text underline underline-offset-4">
+          いまの気持ちに寄りそう言葉（片思い・返信待ち・交際中…）
+        </Link>
+      </p>
       <p className="text-center text-xs text-muted">占い・診断はエンターテインメントです。結果は未来を約束するものではありません。</p>
     </div>
   );

@@ -56,7 +56,7 @@ function saveProfile(p: Profile) {
   }
 }
 
-export default function DrawForm() {
+export default function DrawForm({ initialStatus }: { initialStatus?: string }) {
   const [profile, setProfile] = useState<Profile>(DEFAULT_PROFILE);
   const [nicknameTouched, setNicknameTouched] = useState(false);
   const [phase, setPhase] = useState<"form" | "drawing" | "error">("form");
@@ -69,8 +69,13 @@ export default function DrawForm() {
   useEffect(() => {
     const stored = loadProfile();
     if (stored) setProfile(stored);
+    // From a worry-theme page: that situation is already chosen
+    if (initialStatus && LOVE_STATUSES.some((o) => o.id === initialStatus)) {
+      setProfile((p) => ({ ...p, status: initialStatus }));
+    }
     setMotionOff(loadSettings().motionOff);
     setSystemReduced(systemPrefersReducedMotion());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const set = <K extends keyof Profile>(key: K, value: Profile[K]) => {

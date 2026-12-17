@@ -14,13 +14,14 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default async function DrawPage() {
+export default async function DrawPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   // One draw per day (PRD F4): already drew today → show today's result instead
   const cookieStore = await cookies();
   const viewerKey = await getViewerKey((await headers()).get("cookie"));
   const todaySlug = await getTodaySlug(cookieStore.get(DRAW_COOKIE)?.value, viewerKey);
   if (todaySlug) redirect(`/result/${todaySlug}`);
 
+  const { status } = await searchParams;
   return (
     <div className="mx-auto flex max-w-[560px] flex-col gap-6 px-4 py-6">
       <header className="flex flex-col gap-2 text-center">
@@ -31,7 +32,7 @@ export default async function DrawPage() {
           えらぶほど、あなたに合った言葉が届きます。
         </p>
       </header>
-      <DrawForm />
+      <DrawForm initialStatus={status} />
     </div>
   );
 }

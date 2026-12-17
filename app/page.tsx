@@ -11,6 +11,7 @@ import Link from "next/link";
 import { daysUntilTaian, getRokuyo } from "@/lib/calendar";
 import { getTodayDrawCount } from "@/lib/stats";
 import { formatJaDate, fortuneDay } from "@/lib/time";
+import { WORRY_THEMES } from "@/lib/worry";
 
 // Date, 大安 countdown and counter change every day, so render on each request
 export const dynamic = "force-dynamic";
@@ -169,6 +170,26 @@ export default async function Home() {
           ))}
         </ol>
         <NextDrawCountdown />
+      </section>
+
+      {/* Worry-theme guidance, by current love situation */}
+      <section className="flex flex-col gap-4" aria-labelledby="worry-title">
+        <h2 id="worry-title" className="text-center text-xl font-semibold">
+          いまの気持ちから読む
+        </h2>
+        <ul className="flex flex-wrap justify-center gap-2">
+          {WORRY_THEMES.map((t) => (
+            <li key={t.slug}>
+              <Link
+                href={`/worry/${t.slug}`}
+                prefetch={false}
+                className="tap flex items-center rounded-full border border-line bg-surface px-4 py-2 text-sm font-bold transition-colors hover:bg-soft"
+              >
+                {t.title.replace("のあなたへ", "")}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Other free things to enjoy (no login, nothing locked) */}
