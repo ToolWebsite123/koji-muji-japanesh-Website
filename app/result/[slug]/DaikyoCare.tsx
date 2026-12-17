@@ -1,10 +1,13 @@
+import Link from "next/link";
 import Kotori from "@/components/Kotori";
-import { DAIKYO_CARE, omamoriFor } from "@/lib/omamori";
+import { CARE_ACTIONS, DAIKYO_CARE, HELP_LINK, SUEKICHI_CARE, omamoriFor } from "@/lib/omamori";
 
-// Shown under a 大凶 letter: ことり gives a feather, a kind note and one おまもりの言葉
-export default function DaikyoCare({ slug }: { slug: string }) {
+// Shown under a 大凶 / 末吉 letter: a soft landing, never a scare. ことり gives a
+// feather, a kind note, a breathing reset and one おまもりの言葉.
+export default function DaikyoCare({ slug, kikkyo }: { slug: string; kikkyo: "daikyo" | "suekichi" }) {
+  const care = kikkyo === "daikyo" ? DAIKYO_CARE : SUEKICHI_CARE;
   return (
-    <section aria-labelledby="daikyo-care" className="flex flex-col gap-4 rounded-card border border-line bg-surface p-5">
+    <section aria-labelledby="low-care" className="flex flex-col gap-4 rounded-card border border-line bg-surface p-5">
       {/* ことり hands over a feather that protects you */}
       <div className="flex items-center justify-center gap-3">
         <Kotori mood="smile" carry="feather" className="h-20 w-24 shrink-0 kotori-bob" />
@@ -20,14 +23,34 @@ export default function DaikyoCare({ slug }: { slug: string }) {
           <path d="M8 52 C40 38 74 22 112 8" fill="none" stroke="#E2B86B" strokeWidth="2" strokeLinecap="round" />
         </svg>
       </div>
-      <h2 id="daikyo-care" className="text-center text-lg font-extrabold">
-        {DAIKYO_CARE.title}
+      <h2 id="low-care" className="text-center text-lg font-extrabold">
+        {care.title}
       </h2>
-      {DAIKYO_CARE.body.map((p) => (
+      {care.body.map((p) => (
         <p key={p} className="text-sm leading-relaxed">
           {p}
         </p>
       ))}
+
+      {/* Breathing reset: the circle grows/shrinks slowly; still under reduced-motion */}
+      <div className="flex items-center gap-4 rounded-card-sm bg-soft px-4 py-3">
+        <span aria-hidden="true" className="breathe h-12 w-12 shrink-0 rounded-full border-2 border-gold bg-surface" />
+        <p className="text-sm leading-relaxed">
+          <span className="font-bold">ことりと深呼吸</span>
+          <br />
+          円がふくらむあいだ吸って、しぼむあいだゆっくり吐いてみてね。3回で十分だよ。
+        </p>
+      </div>
+
+      <div>
+        <h3 className="text-sm font-bold text-primary-text">今日の小さなリセット</h3>
+        <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-sm leading-relaxed">
+          {CARE_ACTIONS.map((a) => (
+            <li key={a}>{a}</li>
+          ))}
+        </ul>
+      </div>
+
       <figure
         aria-labelledby="omamori-label"
         className="mx-auto flex w-full max-w-[280px] flex-col items-center gap-3 rounded-t-[48px] rounded-b-card border-2 border-gold bg-soft px-5 pt-6 pb-5 text-center"
@@ -38,6 +61,18 @@ export default function DaikyoCare({ slug }: { slug: string }) {
         </figcaption>
         <blockquote className="font-display text-xl font-bold leading-relaxed">{omamoriFor(slug)}</blockquote>
       </figure>
+
+      <p className="text-center text-xs leading-relaxed text-muted">
+        つらい気持ちが続くときは、ひとりで抱えこまないでね。
+        <br />
+        <a href={HELP_LINK.href} target="_blank" rel="noopener noreferrer" className="font-bold text-primary-text underline">
+          {HELP_LINK.label}
+        </a>
+        の相談窓口や、身近な人を頼ってください。
+        <Link href="/disclaimer" prefetch={false} className="font-bold text-primary-text underline">
+          くわしくはこちら
+        </Link>
+      </p>
     </section>
   );
 }

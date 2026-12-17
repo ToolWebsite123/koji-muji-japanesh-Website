@@ -104,7 +104,7 @@ export default async function ResultPage({ params, searchParams }: Props) {
       />
 
       <div className={`flex flex-col gap-6 ${write ? "ink-later" : ""}`}>
-      {draw.kikkyo === "daikyo" && <DaikyoCare slug={slug} />}
+      {(draw.kikkyo === "daikyo" || draw.kikkyo === "suekichi") && <DaikyoCare slug={slug} kikkyo={draw.kikkyo} />}
 
       {fortune.kaisetsu && fortune.kaisetsu.length > 0 && (
         <KaisetsuBox

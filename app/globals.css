@@ -556,11 +556,23 @@
   }
 }
 
+/* Slow breathing circle in the low-result care section (transform/opacity only) */
+.breathe {
+  animation: breathe 6s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(0.82); opacity: 0.65; }
+  50% { transform: scale(1); opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-delay: 0s !important;
+  }
+  .breathe {
+    animation: none !important;
   }
   .sky::after,
   .sky-heart,
