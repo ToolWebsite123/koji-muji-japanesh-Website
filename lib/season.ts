@@ -1,15 +1,23 @@
-// 季節の恋みくじ: クリスマス (Dec 20–25) and バレンタイン (Feb 1–14), JST.
-// Messages are original and tagged for their season (data/season-fortunes.json).
+// 季節の恋みくじ: さくら (Mar 20–Apr 10), 七夕 (Jul 1–7), ハロウィン
+// (Oct 25–31), クリスマス (Dec 20–25) and バレンタイン (Feb 1–14), JST.
+// Messages are original and tagged for their season (data/season-fortunes.json,
+// all draft until the owner approves them, like the main fortunes).
 // Browser-safe: the page passes only the current season's messages to the client.
 
 import type { Kikkyo } from "./kikkyo";
 
-export type SeasonId = "christmas" | "valentine";
+export type SeasonId = "sakura" | "tanabata" | "halloween" | "christmas" | "valentine";
 export type SeasonMessage = { id: string; season: SeasonId; kikkyo: Kikkyo; text: string[]; next: string };
 
-export const SEASONS: Record<SeasonId, { name: string; start: [number, number]; end: [number, number]; lead: string }> = {
-  christmas: { name: "クリスマス恋みくじ", start: [12, 20], end: [12, 25], lead: "聖なる夜に、ことりが特別な恋文を届けます。" },
-  valentine: { name: "バレンタイン恋みくじ", start: [2, 1], end: [2, 14], lead: "甘い季節の恋を、ことりがそっと応援します。" },
+export const SEASONS: Record<
+  SeasonId,
+  { name: string; start: [number, number]; end: [number, number]; lead: string; eyebrow: string }
+> = {
+  sakura: { name: "さくら恋みくじ", start: [3, 20], end: [4, 10], lead: "桜の季節に、ことりが春の恋文を届けます。", eyebrow: "SAKURA" },
+  tanabata: { name: "七夕恋みくじ", start: [7, 1], end: [7, 7], lead: "星空に願いをこめて、ことりが恋文を届けます。", eyebrow: "TANABATA" },
+  halloween: { name: "ハロウィン恋みくじ", start: [10, 25], end: [10, 31], lead: "いたずらな夜に、ことりが特別な恋文を届けます。", eyebrow: "HALLOWEEN" },
+  christmas: { name: "クリスマス恋みくじ", start: [12, 20], end: [12, 25], lead: "聖なる夜に、ことりが特別な恋文を届けます。", eyebrow: "MERRY CHRISTMAS" },
+  valentine: { name: "バレンタイン恋みくじ", start: [2, 1], end: [2, 14], lead: "甘い季節の恋を、ことりがそっと応援します。", eyebrow: "HAPPY VALENTINE" },
 };
 
 export const SEASON_STORE = "koikoto:season:v1";

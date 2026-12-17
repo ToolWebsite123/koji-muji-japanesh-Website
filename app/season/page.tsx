@@ -20,7 +20,7 @@ export default function SeasonPage() {
     <div className="mx-auto flex max-w-[640px] flex-col gap-6 px-4 py-6">
       <header className="flex flex-col gap-2 text-center">
         <h1 className="text-2xl font-extrabold">季節の恋みくじ</h1>
-        <p className="text-sm text-muted">クリスマスとバレンタインの期間だけ引ける、特別な恋みくじです。</p>
+        <p className="text-sm text-muted">さくら・七夕・ハロウィン・クリスマス・バレンタインの期間だけ引ける、特別な恋みくじです。</p>
       </header>
 
       {season ? (

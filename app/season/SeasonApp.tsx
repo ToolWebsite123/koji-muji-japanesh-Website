@@ -19,11 +19,44 @@ function readSaved(): Saved | null {
 }
 
 export function SeasonOrnament({ season }: { season: SeasonId }) {
-  return season === "christmas" ? (
-    <svg viewBox="0 0 40 40" className="h-10 w-10" aria-hidden="true">
-      <path d="M20 3 L24.5 15 L37 15.5 L27 23 L30.5 35.5 L20 28.5 L9.5 35.5 L13 23 L3 15.5 L15.5 15 Z" fill="#F3D58E" />
-    </svg>
-  ) : (
+  if (season === "christmas" || season === "tanabata") {
+    return (
+      <svg viewBox="0 0 40 40" className="h-10 w-10" aria-hidden="true">
+        <path d="M20 3 L24.5 15 L37 15.5 L27 23 L30.5 35.5 L20 28.5 L9.5 35.5 L13 23 L3 15.5 L15.5 15 Z" fill="#F3D58E" />
+        {season === "tanabata" && <path d="M8 34 C14 30 26 30 32 34" stroke="#F3D58E" strokeWidth="1.6" fill="none" strokeLinecap="round" opacity="0.8" />}
+      </svg>
+    );
+  }
+  if (season === "sakura") {
+    // Five soft petals around a gold center (original drawing)
+    return (
+      <svg viewBox="0 0 40 40" className="h-10 w-10" aria-hidden="true">
+        {[0, 72, 144, 216, 288].map((deg) => (
+          <path
+            key={deg}
+            d="M20 20 C16 14 16 7 20 3 C24 7 24 14 20 20 Z"
+            fill="#F2B8C6"
+            transform={`rotate(${deg} 20 20)`}
+          />
+        ))}
+        <circle cx="20" cy="20" r="3" fill="#F3D58E" />
+      </svg>
+    );
+  }
+  if (season === "halloween") {
+    // A round pumpkin with a kind face (original drawing)
+    return (
+      <svg viewBox="0 0 40 40" className="h-10 w-10" aria-hidden="true">
+        <path d="M20 8 C19 5 20 3 23 2 C22 5 22 7 23 9 Z" fill="#7A8B4F" />
+        <ellipse cx="20" cy="23" rx="15" ry="12" fill="#D97B36" />
+        <path d="M20 11 C16 16 16 30 20 35 M20 11 C24 16 24 30 20 35" stroke="#B55E24" strokeWidth="1.4" fill="none" opacity="0.7" />
+        <circle cx="14.5" cy="21" r="1.8" fill="#2A0710" />
+        <circle cx="25.5" cy="21" r="1.8" fill="#2A0710" />
+        <path d="M14 27 C17 30 23 30 26 27" stroke="#2A0710" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  return (
     <svg viewBox="0 0 40 40" className="h-10 w-10" aria-hidden="true">
       <path d="M20 35 C8 27 3 20 3 13 C3 7.5 7.5 4 12 4 C15.5 4 18.5 6 20 9 C21.5 6 24.5 4 28 4 C32.5 4 37 7.5 37 13 C37 20 32 27 20 35 Z" fill="#6B3A2A" />
       <path d="M11 13 C12.5 10.5 15 10 16.5 11.5" stroke="#F3D58E" strokeWidth="1.6" fill="none" strokeLinecap="round" opacity="0.85" />
@@ -56,7 +89,7 @@ export default function SeasonApp({ season, messages }: { season: SeasonId; mess
   return (
     <div className={`season-card season-${season} relative flex flex-col items-center gap-5 overflow-hidden rounded-card-lg px-6 py-10 text-center`}>
       <SeasonOrnament season={season} />
-      <p className="font-display text-sm tracking-[0.3em] text-[#f3d58e]">{season === "christmas" ? "MERRY CHRISTMAS" : "HAPPY VALENTINE"}</p>
+      <p className="font-display text-sm tracking-[0.3em] text-[#f3d58e]">{s.eyebrow}</p>
       <h2 className="font-display text-2xl font-extrabold">{s.name}</h2>
       {!msg ? (
         <>

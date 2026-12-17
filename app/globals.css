@@ -1141,6 +1141,38 @@
   --loop: 320px; /* both snow tiles (64px, 40px) repeat every 320px */
   animation: snow 30s linear infinite;
 }
+.season-sakura {
+  background: linear-gradient(165deg, #590d22, #7a2440 55%, #a34a63);
+}
+.season-sakura::before {
+  background-image:
+    radial-gradient(ellipse 7px 4px at center, rgb(242 184 198 / 0.55) 60%, transparent 61%),
+    radial-gradient(ellipse 5px 3px at center, rgb(251 243 230 / 0.4) 60%, transparent 61%);
+  background-size: 72px 72px, 48px 48px;
+  background-position: 0 0, 24px 18px;
+  --loop: 288px; /* both petal tiles (72px, 48px) repeat every 288px */
+  animation: snow 36s linear infinite;
+}
+.season-tanabata {
+  background: linear-gradient(165deg, #1d1033, #3a1c4d 55%, #590d22);
+}
+.season-tanabata::before {
+  background-image:
+    radial-gradient(circle, rgb(243 213 142 / 0.9) 1.5px, transparent 2px),
+    radial-gradient(circle, rgb(255 255 255 / 0.55) 1px, transparent 1.5px);
+  background-size: 56px 56px, 36px 36px;
+  background-position: 0 0, 18px 10px;
+  --loop: 504px; /* both star tiles (56px, 36px) repeat every 504px */
+  animation: snow 44s linear infinite;
+}
+.season-halloween {
+  background: linear-gradient(165deg, #241016, #4a1e2e 55%, #590d22);
+}
+.season-halloween::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Ccircle cx='32' cy='34' r='11' fill='%23d97b36' fill-opacity='0.18'/%3E%3Cpath d='M32 23 C31 20 32 18 35 17 C34 20 34 22 35 24 Z' fill='%237a8b4f' fill-opacity='0.25'/%3E%3C/svg%3E");
+  --loop: 64px;
+  animation: snow 18s linear infinite;
+}
 .season-valentine {
   background: linear-gradient(165deg, #3b1d14, #6b2a2a 55%, #b0284c);
 }

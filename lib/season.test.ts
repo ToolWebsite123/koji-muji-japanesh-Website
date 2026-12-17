@@ -14,16 +14,31 @@ describe("季節の恋みくじ", () => {
     expect(currentSeason(jst("2027-02-01"))).toBe("valentine");
     expect(currentSeason(jst("2027-02-14"))).toBe("valentine");
     expect(currentSeason(jst("2027-02-15"))).toBeNull();
+    expect(currentSeason(jst("2027-03-19"))).toBeNull();
+    expect(currentSeason(jst("2027-03-20"))).toBe("sakura");
+    expect(currentSeason(jst("2027-04-10"))).toBe("sakura");
+    expect(currentSeason(jst("2027-04-11"))).toBeNull();
+    expect(currentSeason(jst("2027-06-30"))).toBeNull();
+    expect(currentSeason(jst("2027-07-01"))).toBe("tanabata");
+    expect(currentSeason(jst("2027-07-07"))).toBe("tanabata");
+    expect(currentSeason(jst("2027-07-08"))).toBeNull();
+    expect(currentSeason(jst("2027-10-24"))).toBeNull();
+    expect(currentSeason(jst("2027-10-25"))).toBe("halloween");
+    expect(currentSeason(jst("2027-10-31"))).toBe("halloween");
+    expect(currentSeason(jst("2027-11-01"))).toBeNull();
   });
 
   it("coming soon: the next season and days left", () => {
     expect(nextSeason(jst("2026-12-11"))).toEqual({ id: "christmas", date: "2026-12-20", daysLeft: 9 });
     expect(nextSeason(jst("2026-12-26"))).toEqual({ id: "valentine", date: "2027-02-01", daysLeft: 37 });
-    expect(nextSeason(jst("2027-03-01")).id).toBe("christmas");
+    expect(nextSeason(jst("2027-03-01"))).toEqual({ id: "sakura", date: "2027-03-20", daysLeft: 19 });
+    expect(nextSeason(jst("2027-04-11")).id).toBe("tanabata");
+    expect(nextSeason(jst("2027-07-08")).id).toBe("halloween");
+    expect(nextSeason(jst("2027-11-01")).id).toBe("christmas");
   });
 
   it("10 original messages per season, unique ids, every message tagged", () => {
-    for (const s of ["christmas", "valentine"]) expect(MESSAGES.filter((m) => m.season === s)).toHaveLength(10);
+    for (const s of ["sakura", "tanabata", "halloween", "christmas", "valentine"]) expect(MESSAGES.filter((m) => m.season === s)).toHaveLength(10);
     expect(new Set(MESSAGES.map((m) => m.id)).size).toBe(MESSAGES.length);
     for (const m of MESSAGES) {
       expect(m.text.length).toBeGreaterThanOrEqual(2);
@@ -45,10 +60,17 @@ describe("in-season page design", () => {
     const { renderToStaticMarkup } = await import("react-dom/server");
     const { createElement } = await import("react");
     const { default: SeasonApp } = await import("../app/season/SeasonApp");
-    for (const season of ["christmas", "valentine"] as const) {
+    const names = {
+      sakura: "さくら恋みくじをひく",
+      tanabata: "七夕恋みくじをひく",
+      halloween: "ハロウィン恋みくじをひく",
+      christmas: "クリスマス恋みくじをひく",
+      valentine: "バレンタイン恋みくじをひく",
+    } as const;
+    for (const season of ["sakura", "tanabata", "halloween", "christmas", "valentine"] as const) {
       const html = renderToStaticMarkup(createElement(SeasonApp, { season, messages: MESSAGES.filter((m) => m.season === season) }));
       expect(html).toContain(`season-card season-${season}`);
-      expect(html).toContain(season === "christmas" ? "クリスマス恋みくじをひく" : "バレンタイン恋みくじをひく");
+      expect(html).toContain(names[season]);
     }
   });
 });

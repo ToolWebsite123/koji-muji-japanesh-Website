@@ -9,7 +9,7 @@ export const TOOLS: ToolItem[] = [
   { href: "/love-type", title: "恋愛タイプ診断", text: "12の質問で、8つのことりタイプからあなたの恋のかたちを。", tag: "診断" },
   { href: "/soulmate", title: "ソウルメイト診断", text: "ニックネームと誕生日で、ふたりのソウルメイト度を楽しく。", tag: "ふたりで" },
   { href: "/shinnen", title: "新年恋みくじ", text: "一年に一度。12か月の恋ごよみつきの特別な恋みくじ。", tag: "年に一度" },
-  { href: "/season", title: "季節の恋みくじ", text: "クリスマスとバレンタインだけの、特別なデザインの恋みくじ。", tag: "季節限定" },
+  { href: "/season", title: "季節の恋みくじ", text: "さくら・七夕・ハロウィン・クリスマス・バレンタインだけの、特別なデザインの恋みくじ。", tag: "季節限定" },
   { href: "/print", title: "印刷できる恋みくじ", text: "文化祭やイベントに。10〜100枚をA4で印刷できます。", tag: "印刷" },
   { href: "/collection", title: "恋みくじ図鑑", text: "出会った恋みくじと、つづけて引いた日数を記録。", tag: "記録" },
   { href: "/words", title: "恋の言葉辞典", text: "片思い・脈あり・既読スルーなど、恋の言葉をやさしく解説。", tag: "読む" },
