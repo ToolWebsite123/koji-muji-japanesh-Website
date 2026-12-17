@@ -8,9 +8,9 @@ import { isVoiceStage, REPLY_MAX } from "@/lib/ugc";
 import { clearSimilarCache } from "@/lib/ugc-server";
 
 const Input = z.object({
-  kind: z.enum(["voice", "post"]),
+  kind: z.enum(["voice", "post", "contact"]),
   id: z.number().check(z.int(), z.positive()),
-  action: z.enum(["approve", "reject", "pending", "hide", "unhide", "clear_reports", "stage", "reply"]),
+  action: z.enum(["approve", "reject", "pending", "hide", "unhide", "clear_reports", "stage", "reply", "read", "unread", "delete"]),
   stage: z.optional(z.string()),
   reply: z.optional(z.string().check(z.maxLength(REPLY_MAX))),
 });
@@ -36,6 +36,9 @@ export async function POST(request: Request): Promise<Response> {
   const p = Input.safeParse(raw);
   if (!p.success) return json({ ok: false, error: "bad_request" }, 400);
   const { kind, id, action } = p.data;
+  // Contact messages have their own small action set (read / unread / delete)
+  const contactAction = action === "read" || action === "unread" || action === "delete";
+  if ((kind === "contact") !== contactAction) return json({ ok: false, error: "bad_request" }, 400);
   const table = kind === "voice" ? "voices" : "posts";
   const now = Date.now();
 
@@ -67,6 +70,15 @@ export async function POST(request: Request): Promise<Response> {
     case "reply":
       sql = `UPDATE ${table} SET reply = ? WHERE id = ?`;
       args = [(p.data.reply ?? "").trim(), id];
+      break;
+    case "read":
+    case "unread":
+      sql = "UPDATE contacts SET status = ? WHERE id = ?";
+      args = [action === "read" ? "read" : "new", id];
+      break;
+    case "delete":
+      sql = "DELETE FROM contacts WHERE id = ?";
+      args = [id];
       break;
   }
 

@@ -1,5 +1,6 @@
 import http from "node:http";
 import { expect, test } from "@playwright/test";
+import { gotoAdmin, gotoForm, stubTurnstile } from "./ugc-helpers";
 
 // Step 2: /admin is for the owner only. Locally (localhost) it opens; the API
 // refuses requests from other sites. In production Cloudflare Access protects it.
@@ -28,6 +29,32 @@ test.describe("admin", () => {
       data: { kind: "voice", id: 999999, action: "approve" },
     });
     expect(missing.status()).toBe(404);
+  });
+
+  test("contact messages appear in the admin tab and can be read and deleted", async ({ page }) => {
+    const marker = `管理画面テスト${Date.now()}`;
+    await stubTurnstile(page);
+    await gotoForm(page, "/contact");
+    await page.locator("#contact-message").fill(`${marker}、使いかたを教えてください。`);
+    await page.locator("#contact-email").fill("owner-test@example.com");
+    await page.locator("#contact-agree").check();
+    await page.getByRole("button", { name: "送信する" }).click();
+    await expect(page.getByText("送信しました。ありがとうございます。")).toBeVisible();
+
+    await gotoAdmin(page, "/admin?kind=contact&view=new");
+    const item = page.locator("li", { hasText: marker });
+    await expect(item).toBeVisible();
+    await expect(item.getByRole("link", { name: "owner-test@example.com" })).toBeVisible();
+
+    await item.getByRole("button", { name: "既読にする" }).click();
+    await expect(page.locator("li", { hasText: marker })).toHaveCount(0);
+    await gotoAdmin(page, "/admin?kind=contact&view=read");
+    const readItem = page.locator("li", { hasText: marker });
+    await expect(readItem).toBeVisible();
+
+    page.once("dialog", (d) => d.accept());
+    await readItem.getByRole("button", { name: "削除する" }).click();
+    await expect(page.locator("li", { hasText: marker })).toHaveCount(0);
   });
 
   test("admin is not linked from the site", async ({ page }) => {
