@@ -381,19 +381,19 @@ function drawWallpaper(ctx: CanvasRenderingContext2D, d: ShareImageData) {
   text(ctx, `ラッキータイム　${d.luckyTime}`, cx, y + 175, `700 40px ${MARU}`, pal.sub);
 
   // ことり with the letter, and our wax seal (same original art as the site)
-  drawKotori(ctx, cx - 330, 1470, 190);
-  drawSeal(ctx, cx + 190, 1500, 120);
-  text(ctx, "ことりより", cx + 40, 1620, `700 40px ${MINCHO}`, pal.sub);
+  drawKotori(ctx, cx - 320, 1555, 160);
+  drawSeal(ctx, cx + 205, 1575, 105);
+  text(ctx, "ことりより", cx + 30, 1655, `700 40px ${MINCHO}`, pal.sub);
 
   // Privacy options, same as the story image: nickname hidden unless the
   // user unticked it, date only when the date toggle is on
   const foot: string[] = [];
   if (!d.hideName && d.name) foot.push(`To. ${d.name}`);
   if (d.showDate !== false) foot.push(d.dateLabel);
-  if (foot.length > 0) text(ctx, foot.join("　｜　"), cx, H - 270, `700 36px ${MARU}`, pal.sub);
+  if (foot.length > 0) text(ctx, foot.join("　｜　"), cx, H - 215, `700 36px ${MARU}`, pal.sub);
 
   // Bottom brand, above the phone's home bar
-  text(ctx, "恋ことみくじ", cx, H - 185, `800 52px ${MINCHO}`, pal.brand);
+  text(ctx, "恋ことみくじ", cx, H - 130, `800 52px ${MINCHO}`, pal.brand);
 }
 
 export async function makeShareImage(kind: ShareImageKind, d: ShareImageData): Promise<Blob> {
