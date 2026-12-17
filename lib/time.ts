@@ -37,3 +37,19 @@ export function formatJaDate(date: string): string {
 export function fortuneDayStartMs(nowMs: number = Date.now()): number {
   return Date.parse(`${fortuneDay(nowMs)}T04:00:00+09:00`);
 }
+
+// Epoch ms of the next 04:00 JST reset (when the next draw opens)
+export function nextResetMs(nowMs: number = Date.now()): number {
+  return fortuneDayStartMs(nowMs) + 86_400_000;
+}
+
+// "あと7時間23分" / "あと45分" / "あと1分未満" until the next reset
+export function formatUntilReset(nowMs: number = Date.now()): string {
+  const ms = Math.max(0, nextResetMs(nowMs) - nowMs);
+  const totalMin = Math.floor(ms / 60_000);
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  if (h > 0) return `あと${h}時間${m}分`;
+  if (m > 0) return `あと${m}分`;
+  return "あと1分未満";
+}

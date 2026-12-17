@@ -3,6 +3,7 @@ import { cookies, headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import DrawStartLink from "@/components/DrawStartLink";
+import NextDrawCountdown from "@/components/NextDrawCountdown";
 import { OmikujiIcon } from "@/components/icons";
 import { getStatusGroup, STATUS_GROUP_LABEL } from "@/lib/fortunes";
 import { KIKKYO_LABEL } from "@/lib/kikkyo";
@@ -158,7 +159,7 @@ export default async function ResultPage({ params, searchParams }: Props) {
               luckyTime: fortune.lucky_time,
             }}
           />
-          <p className="text-center text-sm text-muted">次の恋みくじは、明日の朝4時からひけます。</p>
+          <NextDrawCountdown withLinks />
         </>
       ) : (
         <DrawStartLink

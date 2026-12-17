@@ -4,6 +4,7 @@ import HeroScene from "@/components/HeroScene";
 import HeroSlip from "@/components/HeroSlip";
 import ShinnenBanner from "@/components/ShinnenBanner";
 import InstallPrompt from "@/components/InstallPrompt";
+import NextDrawCountdown from "@/components/NextDrawCountdown";
 import { CalendarIcon, OmikujiIcon } from "@/components/icons";
 import { featureNav } from "@/components/nav-items";
 import Link from "next/link";
@@ -167,9 +168,7 @@ export default async function Home() {
             </li>
           ))}
         </ol>
-        <p className="text-center text-sm text-muted">
-          恋みくじは一日一回。毎朝4時に新しいみくじに変わります。
-        </p>
+        <NextDrawCountdown />
       </section>
 
       {/* Other free things to enjoy (no login, nothing locked) */}
