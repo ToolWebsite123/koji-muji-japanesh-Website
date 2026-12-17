@@ -91,7 +91,7 @@ export default function ShareButtons({ slug, image }: Props) {
         {WALLPAPER_THEMES.map((t) => (
           <label
             key={t.id}
-            className={`tap flex cursor-pointer items-center rounded-full border px-4 py-2 font-bold transition-colors ${
+            className={`tap relative flex cursor-pointer items-center rounded-full border px-4 py-2 font-bold transition-colors ${
               wallpaperTheme === t.id
                 ? "border-primary bg-soft text-primary-text"
                 : "border-line bg-surface text-ink hover:bg-soft"
@@ -103,7 +103,7 @@ export default function ShareButtons({ slug, image }: Props) {
               value={t.id}
               checked={wallpaperTheme === t.id}
               onChange={() => setWallpaperTheme(t.id)}
-              className="sr-only"
+              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
             />
             {t.label}
           </label>
