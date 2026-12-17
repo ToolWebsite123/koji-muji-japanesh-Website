@@ -15,7 +15,7 @@ The real domain `koimikujido.com` is connected last, at launch (see DEPLOY.md).
   on Cloudflare Workers, TypeScript, Tailwind CSS v4
 - Cloudflare D1 (free tier) for draws, backups, contacts and moderated posts
 - Cloudflare Turnstile (bot check on /voice, /post, /contact) and
-  Cloudflare Access (owner-only /admin) — both free tier
+  code-protected owner-only /admin (ADMIN_SECRET) — free tier, no card
 - `SITE_URL` lives in exactly one place: `lib/site-url.ts`
 - Worker and bindings are configured in `cloudflare.config.ts`
 
@@ -57,7 +57,7 @@ See `DEPLOY.md` for the launch checklist and `PROGRESS.md` for the build log.
 ## Rules this project follows
 
 1. No login, no user accounts, nothing locked or paid — everything is free.
-2. $0 budget: Cloudflare free tier only (Workers, D1, Turnstile, Access).
+2. $0 budget: Cloudflare free tier only (Workers, D1, Turnstile). No Zero Trust.
    No AI APIs, no paid services.
 3. Never push or deploy without the owner's clear "go" (push = live deploy).
    Secrets never go in git and are never asked for in chat.

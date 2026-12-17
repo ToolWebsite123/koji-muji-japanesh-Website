@@ -11,14 +11,15 @@
   connects it last, at launch. Until then `SITE_URL` in `lib/site-url.ts`
   already points at `https://koimikujido.com`, so canonical/sitemap URLs
   name the future domain while the site answers on workers.dev.
-- No user login is ever added. `/admin` is owner-only, behind
-  Cloudflare Access.
-- Still to verify once the owner connects Cloudflare access for checking:
-  Worker secrets (`COOKIE_SECRET`, `TURNSTILE_SECRET`, `ACCESS_TEAM_DOMAIN`,
-  `ACCESS_AUD`), real Turnstile keys (not test keys), the Access policy on
-  `/admin` + `/api/admin`, and what data the production D1 already holds.
-  The code fails closed without them (draws/admin/posts refuse), and the
-  live site works, but none of this has been confirmed in the dashboard yet.
+- No user login is ever added. `/admin` is the owner's single door,
+  protected in code by the `ADMIN_SECRET` Worker secret (no Cloudflare
+  Access / Zero Trust — its free plan asks for a card).
+- Dashboard-verified 2026-12-17: Worker live from GitHub `main`,
+  `COOKIE_SECRET` / `TURNSTILE_SECRET` present, Turnstile widget on the
+  workers.dev hostname, D1 `koikoto-db` present, domain not in the account.
+  `ADMIN_SECRET` still has to be set by the owner (below); until then
+  `/admin` fails closed with a setup message. The old `ACCESS_*` secrets
+  are no longer used and can be deleted.
 
 ## Before launch (owner decisions, in order)
 
@@ -59,16 +60,19 @@
       Never use the test keys (`1x000…`) in production — the server refuses
       the test secret outside localhost, so posts fail closed.
 
-## Cloudflare Access (only the owner can open /admin)
+## Admin door (`/admin`, owner only, no card, no Zero Trust)
 
-- [ ] Zero Trust → Access → Applications → Self-hosted. Add both paths:
-      `koimikujido.com/admin*` and `koimikujido.com/api/admin*`
-      (and the workers.dev equivalents while that address is in use).
-- [ ] Policy: Allow → Emails → only the owner's own address.
-- [ ] Note the team domain (`xxx.cloudflareaccess.com`) and the
-      application's AUD tag for the Worker secrets below.
-      The Worker also verifies the Access JWT itself; without the secrets
-      `/admin` stays closed.
+- [ ] Set `ADMIN_SECRET` as a Worker secret (below): one long random
+      string the owner chooses and enters in the dashboard directly.
+      Never put the value in git or chat.
+- [ ] Open `/admin`, enter the secret once; a signed HttpOnly session
+      cookie (12 hours) keeps the door open. ログアウト closes it.
+      Wrong guesses are rate-limited per IP (10 per 15 minutes).
+- [ ] `/api/admin/update` needs the same session plus same-origin.
+- [ ] Delete the old `ACCESS_TEAM_DOMAIN` / `ACCESS_AUD` secrets if they
+      are still on the Worker — the code no longer reads them.
+- Local E2E: `.dev.vars` needs `COOKIE_SECRET` and
+  `ADMIN_SECRET=local-e2e-admin-secret` (dummy values only).
 
 ## Secrets (never in git, never in chat)
 
@@ -79,8 +83,7 @@ The owner enters the values there directly.
 | --- | --- |
 | `COOKIE_SECRET` | a long random string |
 | `TURNSTILE_SECRET` | the real secret key from the Turnstile widget |
-| `ACCESS_TEAM_DOMAIN` | `xxx.cloudflareaccess.com` |
-| `ACCESS_AUD` | the AUD tag from the Access application |
+| `ADMIN_SECRET` | one long random string (the owner types it on /admin) |
 
 Optional: `NEXT_PUBLIC_GA_ID` in `.env.production.local` (Google Analytics,
 loads only after consent; empty is fine).
@@ -89,7 +92,7 @@ loads only after consent; empty is fine).
 
 - [ ] `/`, `/draw`, a result page, `/voice`, `/post`, `/contact` open
       without errors on `koimikujido.com`.
-- [ ] `/admin` in a private window shows the Access login, not the admin page.
+- [ ] `/admin` in a private window shows only the secret door, not the admin page.
 - [ ] Send one real message through each form; then approve or delete it
       in `/admin` (contact messages are in the お問い合わせ tab).
 - [ ] https://pagespeed.web.dev (mobile) for `/`, `/draw`, a result page

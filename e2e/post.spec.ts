@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { gotoForm, stubTurnstile, uniq } from "./ugc-helpers";
+import { gotoAdmin, gotoForm, loginAdmin, stubTurnstile, uniq } from "./ugc-helpers";
 
 // Step 4: みんなの恋の声
 test.describe("みんなの恋の声", () => {
@@ -20,6 +20,7 @@ test.describe("みんなの恋の声", () => {
     await expect(page.getByText("あなたが書いた声")).toBeVisible();
     await expect(page.locator(`#post-${id}`)).toHaveCount(0);
 
+    await loginAdmin(page);
     const r = await page.request.post("/api/admin/update", { headers: { Origin: baseURL! }, data: { kind: "post", id, action: "approve" } });
     expect(r.ok()).toBe(true);
     await gotoForm(page, "/post");
@@ -54,7 +55,7 @@ test.describe("みんなの恋の声", () => {
     await expect(page.getByText("みんなには公開せず")).toBeVisible();
 
     // The owner sees it as 要配慮 and cannot publish it
-    await page.goto("/admin?kind=post&view=hidden");
+    await gotoAdmin(page, "/admin?kind=post&view=hidden");
     const card = page.getByRole("listitem").filter({ hasText: "もう消えたい" }).first();
     await expect(card).toContainText("要配慮");
     await expect(card.getByRole("button", { name: "承認して公開" })).toHaveCount(0);

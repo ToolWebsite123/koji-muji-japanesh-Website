@@ -23,8 +23,25 @@ export async function gotoForm(page: Page, url: string) {
   await ready;
 }
 
-// Open /admin and wait until React runs: a click before that does nothing
+// The admin door needs the local dummy ADMIN_SECRET from .dev.vars
+// (never a real secret; see DEPLOY.md). Override with E2E_ADMIN_SECRET.
+export const ADMIN_TEST_SECRET = process.env.E2E_ADMIN_SECRET ?? "local-e2e-admin-secret";
+
+// Log in to /admin once per browser context (session cookie), if needed
+export async function loginAdmin(page: Page) {
+  await page.goto("/admin");
+  const secretBox = page.getByLabel("秘密鍵");
+  if ((await secretBox.count()) > 0) {
+    await secretBox.fill(ADMIN_TEST_SECRET);
+    await page.getByRole("button", { name: "開く" }).click();
+    await page.getByRole("heading", { name: "管理画面" }).waitFor();
+    await page.getByRole("button", { name: "ログアウト" }).waitFor();
+  }
+}
+
+// Open /admin (logged in) and wait until React runs
 export async function gotoAdmin(page: Page, url: string) {
+  await loginAdmin(page);
   await page.goto(url);
   await hydrated(page, "main li button");
 }

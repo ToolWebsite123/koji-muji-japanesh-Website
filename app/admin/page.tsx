@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { isAdminPage } from "@/lib/admin";
+import { isAdminConfigured, isAdminPage } from "@/lib/admin";
 import { getDb } from "@/lib/db";
 import { CONTACT_KINDS } from "@/lib/contact";
 import { categoryLabel, MODERATION_LABEL, type Moderation, stageLabel } from "@/lib/ugc";
 import AdminActions from "./AdminActions";
+import AdminLogin from "./AdminLogin";
+import LogoutButton from "./LogoutButton";
 import ContactActions from "./ContactActions";
 
 // Owner only (Step 2). Not linked anywhere, never indexed.
@@ -57,8 +58,9 @@ const contactKindLabel = (id: string) => CONTACT_KINDS.find((k) => k.id === id)?
 type Props = { searchParams: Promise<{ kind?: string; view?: string }> };
 
 export default async function AdminPage({ searchParams }: Props) {
-  // Not allowed: behave as if the page did not exist
-  if (!(await isAdminPage())) notFound();
+  // Owner's door: secret login (lib/admin-access.ts). Fail closed when
+  // ADMIN_SECRET is not set yet, with a clear setup message.
+  if (!(await isAdminPage())) return <AdminLogin configured={isAdminConfigured()} />;
   const sp = await searchParams;
   const kind = sp.kind === "post" ? "post" : sp.kind === "contact" ? "contact" : "voice";
   const view = VIEWS.find((v) => v.id === sp.view) ?? VIEWS[0];
@@ -92,8 +94,11 @@ export default async function AdminPage({ searchParams }: Props) {
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-5 px-4 py-6">
-      <h1 className="text-2xl font-extrabold">管理画面</h1>
-      <p className="text-sm text-muted">あなた専用のページです。本番では Cloudflare Access で守られます。</p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-extrabold">管理画面</h1>
+        <LogoutButton />
+      </div>
+      <p className="text-sm text-muted">あなた専用のページです。管理用の秘密鍵で守られています。</p>
 
       <nav aria-label="種類" className="flex flex-wrap gap-2">
         <Link href={`/admin?kind=voice&view=${view.id}`} className={tab(kind === "voice")} prefetch={false}>

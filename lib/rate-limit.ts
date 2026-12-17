@@ -18,6 +18,8 @@ export const RATE_LIMITS = {
   backup: { limit: 20, windowMs: 60 * 60 * 1000 },
   // Backup codes are the brute-force target: much tighter
   restore: { limit: 10, windowMs: 10 * 60 * 1000 },
+  // Admin secret guesses: 10 tries per 15 minutes per IP
+  "admin-login": { limit: 10, windowMs: 15 * 60 * 1000 },
 } as const;
 
 export type RateBucket = keyof typeof RATE_LIMITS;

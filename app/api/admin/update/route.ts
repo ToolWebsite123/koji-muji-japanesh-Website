@@ -1,5 +1,5 @@
 // POST /api/admin/update — owner moderation actions (Step 2).
-// Allowed only for localhost (dev) or a valid Cloudflare Access token (production).
+// Allowed only with a valid admin session cookie (ADMIN_SECRET login).
 
 import * as z from "zod/mini";
 import { isAdminRequest } from "@/lib/admin";
