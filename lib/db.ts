@@ -127,6 +127,14 @@ const SCHEMA = [
   miss_count INTEGER NOT NULL DEFAULT 0
 )`,
   `CREATE INDEX IF NOT EXISTS idx_draws_fortune_reaction ON draws(fortune_id, reaction)`,
+  // 0011: ふたりみくじ 24-hour share links (token hash only, see lib/pair.ts)
+  `CREATE TABLE IF NOT EXISTS pair_links (
+  token_hash TEXT PRIMARY KEY,
+  draw_slug TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
+)`,
+  `CREATE INDEX IF NOT EXISTS idx_pair_links_expires ON pair_links(expires_at)`,
   `CREATE TABLE IF NOT EXISTS reports (
   kind TEXT NOT NULL,
   item_id INTEGER NOT NULL,

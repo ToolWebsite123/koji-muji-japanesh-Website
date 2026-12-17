@@ -15,6 +15,8 @@ export const RATE_LIMITS = {
   // One draw per day per device; 60/hour per IP leaves room for shared IPs
   draw: { limit: 60, windowMs: 60 * 60 * 1000 },
   reaction: { limit: 60, windowMs: 60 * 60 * 1000 },
+  // ふたりみくじ link creation: a few links a day is plenty
+  pair: { limit: 20, windowMs: 60 * 60 * 1000 },
   backup: { limit: 20, windowMs: 60 * 60 * 1000 },
   // Backup codes are the brute-force target: much tighter
   restore: { limit: 10, windowMs: 10 * 60 * 1000 },

@@ -19,6 +19,7 @@ import DaikyoCare from "./DaikyoCare";
 import KaisetsuBox from "./KaisetsuBox";
 import LetterCard, { inkTiming } from "./LetterCard";
 import LetterSkip from "./LetterSkip";
+import PairLink from "./PairLink";
 import ReactionButtons from "./ReactionButtons";
 import ResultAnalytics from "./ResultAnalytics";
 import SaveHistory from "./SaveHistory";
@@ -163,6 +164,7 @@ export default async function ResultPage({ params, searchParams }: Props) {
               luckyTime: fortune.lucky_time,
             }}
           />
+          <PairLink slug={slug} />
           <NextDrawCountdown withLinks />
         </>
       ) : (
