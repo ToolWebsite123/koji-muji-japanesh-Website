@@ -29,6 +29,9 @@ export default function ShareButtons({ slug, image }: Props) {
   const [busy, setBusy] = useState<ShareImageKind | null>(null);
   const [preview, setPreview] = useState<{ kind: ShareImageKind; url: string; file: File } | null>(null);
   const [error, setError] = useState(false);
+  // Privacy-safe defaults: nickname hidden, date shown; user can change both
+  const [hideName, setHideName] = useState(true);
+  const [showDate, setShowDate] = useState(true);
 
   useEffect(() => setOrigin(window.location.origin), []);
 
@@ -41,7 +44,7 @@ export default function ShareButtons({ slug, image }: Props) {
     setBusy(kind);
     setError(false);
     try {
-      const blob = await makeShareImage(kind, { ...image, host: window.location.host });
+      const blob = await makeShareImage(kind, { ...image, hideName, showDate, host: window.location.host });
       const file = new File([blob], FILE_NAME[kind], { type: "image/png" });
       setPreview({ kind, url: URL.createObjectURL(blob), file });
       if (kind === "story") trackEvent("share_click", { channel: "insta" });
@@ -62,6 +65,19 @@ export default function ShareButtons({ slug, image }: Props) {
       <h2 id="share-title" className="text-center text-base font-bold">
         結果をシェアする
       </h2>
+      <fieldset className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+        <legend className="sr-only">画像に入れるもの</legend>
+        {image.name && (
+          <label className="flex cursor-pointer items-center gap-2">
+            <input type="checkbox" checked={hideName} onChange={(e) => setHideName(e.target.checked)} className="h-5 w-5 accent-[#590d22]" />
+            ニックネームを隠す
+          </label>
+        )}
+        <label className="flex cursor-pointer items-center gap-2">
+          <input type="checkbox" checked={showDate} onChange={(e) => setShowDate(e.target.checked)} className="h-5 w-5 accent-[#590d22]" />
+          日付を入れる
+        </label>
+      </fieldset>
       <div className="grid grid-cols-2 gap-3">
         <a
           href={lineHref}

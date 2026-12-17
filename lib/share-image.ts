@@ -13,6 +13,8 @@ export type ShareImageData = {
   lines: string[];
   dateLabel: string; // "12月7日（月）"
   name: string | null; // null = blur mode
+  hideName?: boolean; // privacy option: show あなた instead of the nickname
+  showDate?: boolean; // privacy option: false = no date on the letter
   actionTip: string;
   luckyColor: string;
   luckyTime: string;
@@ -185,7 +187,7 @@ function drawStory(ctx: CanvasRenderingContext2D, d: ShareImageData) {
 
   // 1) Measure the content first, so the letter grows to fit it
   ctx.font = `800 58px ${MINCHO}`;
-  const nameLines = wrap(ctx, d.name ?? "あなた", inner - 260);
+  const nameLines = wrap(ctx, d.hideName ? "あなた" : (d.name ?? "あなた"), inner - 260);
   ctx.font = `700 40px ${MARU}`;
   const tipLines = wrap(ctx, d.actionTip, inner - 80);
 
@@ -226,7 +228,7 @@ function drawStory(ctx: CanvasRenderingContext2D, d: ShareImageData) {
 
   // 3) Content: date, To. name, level, the words, signature, lucky box
   ctx.textAlign = "left";
-  text(ctx, `${d.dateLabel}の恋文`, cardX + 64, cardY + 120, `700 38px ${MARU}`, C.muted2);
+  text(ctx, d.showDate === false ? "今日の恋文" : `${d.dateLabel}の恋文`, cardX + 64, cardY + 120, `700 38px ${MARU}`, C.muted2);
   text(ctx, "To.", cardX + 64, nameTop + 40, `700 44px ${MINCHO}`, C.muted2);
   nameLines.forEach((l, i) => text(ctx, l, cardX + 150, nameTop + 40 + i * 80, `800 58px ${MINCHO}`, C.ink));
   ctx.textAlign = "center";

@@ -121,6 +121,11 @@ test.describe("F5/F6 result page buttons, share links, images & reactions", () =
     expect(await hasEvent(page, "share_click", { channel: "line" })).toBe(true);
     expect(await hasEvent(page, "share_click", { channel: "x" })).toBe(true);
 
+    // Privacy options: nickname hidden by default, date shown by default
+    await expect(page.getByLabel("日付を入れる")).toBeChecked();
+    const hideNameBox = page.getByLabel("ニックネームを隠す");
+    if ((await hideNameBox.count()) > 0) await expect(hideNameBox).toBeChecked();
+
     // 8. Verify F6 Story image (1080x1920 PNG) + download
     await page.getByRole("button", { name: "ストーリー画像" }).click();
     const storyDialog = page.getByRole("dialog", { name: "ストーリー用の画像" });
