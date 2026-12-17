@@ -5,7 +5,13 @@ import { ChatIcon, ImageIcon, PhoneIcon, SendIcon } from "@/components/icons";
 import ImagePreview from "@/components/ImagePreview";
 import { trackEvent } from "@/lib/analytics";
 import { KIKKYO_LABEL } from "@/lib/kikkyo";
-import { makeShareImage, type ShareImageData, type ShareImageKind } from "@/lib/share-image";
+import {
+  makeShareImage,
+  WALLPAPER_THEMES,
+  type ShareImageData,
+  type ShareImageKind,
+  type WallpaperTheme,
+} from "@/lib/share-image";
 
 type Props = { slug: string; image: Omit<ShareImageData, "host"> };
 
@@ -27,11 +33,12 @@ const btn =
 export default function ShareButtons({ slug, image }: Props) {
   const [origin, setOrigin] = useState("");
   const [busy, setBusy] = useState<ShareImageKind | null>(null);
-  const [preview, setPreview] = useState<{ kind: ShareImageKind; url: string; file: File } | null>(null);
+  const [preview, setPreview] = useState<{ kind: ShareImageKind; url: string; file: File; theme: WallpaperTheme } | null>(null);
   const [error, setError] = useState(false);
   // Privacy-safe defaults: nickname hidden, date shown; user can change both
   const [hideName, setHideName] = useState(true);
   const [showDate, setShowDate] = useState(true);
+  const [wallpaperTheme, setWallpaperTheme] = useState<WallpaperTheme>("night");
 
   useEffect(() => setOrigin(window.location.origin), []);
 
@@ -44,9 +51,9 @@ export default function ShareButtons({ slug, image }: Props) {
     setBusy(kind);
     setError(false);
     try {
-      const blob = await makeShareImage(kind, { ...image, hideName, showDate, host: window.location.host });
+      const blob = await makeShareImage(kind, { ...image, hideName, showDate, wallpaperTheme, host: window.location.host });
       const file = new File([blob], FILE_NAME[kind], { type: "image/png" });
-      setPreview({ kind, url: URL.createObjectURL(blob), file });
+      setPreview({ kind, url: URL.createObjectURL(blob), file, theme: wallpaperTheme });
       if (kind === "story") trackEvent("share_click", { channel: "insta" });
     } catch {
       setError(true);
@@ -77,6 +84,30 @@ export default function ShareButtons({ slug, image }: Props) {
           <input type="checkbox" checked={showDate} onChange={(e) => setShowDate(e.target.checked)} className="h-5 w-5 accent-[#590d22]" />
           日付を入れる
         </label>
+      </fieldset>
+      <fieldset className="flex flex-wrap items-center justify-center gap-2 text-sm">
+        <legend className="sr-only">待ち受け画像のデザイン</legend>
+        <span aria-hidden="true" className="text-muted">待ち受けのデザイン</span>
+        {WALLPAPER_THEMES.map((t) => (
+          <label
+            key={t.id}
+            className={`tap flex cursor-pointer items-center rounded-full border px-4 py-2 font-bold transition-colors ${
+              wallpaperTheme === t.id
+                ? "border-primary bg-soft text-primary-text"
+                : "border-line bg-surface text-ink hover:bg-soft"
+            }`}
+          >
+            <input
+              type="radio"
+              name="wallpaper-theme"
+              value={t.id}
+              checked={wallpaperTheme === t.id}
+              onChange={() => setWallpaperTheme(t.id)}
+              className="sr-only"
+            />
+            {t.label}
+          </label>
+        ))}
       </fieldset>
       <div className="grid grid-cols-2 gap-3">
         <a
@@ -120,7 +151,7 @@ export default function ShareButtons({ slug, image }: Props) {
           file={preview.file}
           onClose={closePreview}
           onSaved={() => {
-            if (preview.kind === "wallpaper") trackEvent("wallpaper_download", { template: "default" });
+            if (preview.kind === "wallpaper") trackEvent("wallpaper_download", { template: preview.theme });
             else trackEvent("share_click", { channel: "download" });
           }}
         />

@@ -8,6 +8,15 @@ import { KIKKYO_ACCENT, KIKKYO_LABEL } from "./kikkyo";
 
 export type ShareImageKind = "story" | "wallpaper";
 
+// Wallpaper designs (all drawn in the browser, no ad gate, no server cost).
+// "night" is the default wine night sky; the clock area at the top stays empty.
+export const WALLPAPER_THEMES = [
+  { id: "night", label: "夜空" },
+  { id: "letter", label: "恋文" },
+  { id: "sakura", label: "さくら" },
+] as const;
+export type WallpaperTheme = (typeof WALLPAPER_THEMES)[number]["id"];
+
 export type ShareImageData = {
   kikkyo: Kikkyo;
   lines: string[];
@@ -15,6 +24,7 @@ export type ShareImageData = {
   name: string | null; // null = blur mode
   hideName?: boolean; // privacy option: show あなた instead of the nickname
   showDate?: boolean; // privacy option: false = no date on the letter
+  wallpaperTheme?: WallpaperTheme; // wallpaper only
   actionTip: string;
   luckyColor: string;
   luckyTime: string;
@@ -262,45 +272,133 @@ function drawStory(ctx: CanvasRenderingContext2D, d: ShareImageData) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
 }
 
+type WallpaperPalette = {
+  stops: [string, string, string];
+  ink: string;
+  sub: string;
+  frame: string;
+  accent: string;
+  brand: string;
+  decor: "stars" | "ruled" | "petals";
+};
+
+const WALLPAPER_PALETTES: Record<WallpaperTheme, WallpaperPalette> = {
+  night: {
+    stops: ["#160B2A", "#590d22", "#2a1019"],
+    ink: "#FFF8F5",
+    sub: "#F9C9D6",
+    frame: "rgba(240,200,115,0.55)",
+    accent: "#f0c873",
+    brand: "#f0c873",
+    decor: "stars",
+  },
+  letter: {
+    stops: ["#FFFAF3", "#FFF3E8", "#FDE6EC"],
+    ink: C.ink,
+    sub: C.muted2,
+    frame: "rgba(89,13,34,0.35)",
+    accent: "#590d22",
+    brand: "#590d22",
+    decor: "ruled",
+  },
+  sakura: {
+    stops: ["#FFF0F3", "#FDE6EC", "#FFF8F5"],
+    ink: C.ink,
+    sub: C.muted2,
+    frame: "rgba(214,48,90,0.35)",
+    accent: C.primary,
+    brand: C.primaryDark,
+    decor: "petals",
+  },
+};
+
 function drawWallpaper(ctx: CanvasRenderingContext2D, d: ShareImageData) {
   const cx = W / 2;
+  const pal = WALLPAPER_PALETTES[d.wallpaperTheme ?? "night"];
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, C.soft);
-  g.addColorStop(0.55, C.bg);
-  g.addColorStop(1, C.soft);
+  g.addColorStop(0, pal.stops[0]);
+  g.addColorStop(0.55, pal.stops[1]);
+  g.addColorStop(1, pal.stops[2]);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
 
+  // Decoration stays out of the words' way (fixed pattern, same every time)
+  if (pal.decor === "stars") {
+    ctx.fillStyle = "rgba(255,240,200,0.75)";
+    for (let i = 0; i < 80; i++) {
+      ctx.beginPath();
+      ctx.arc((i * 397) % W, (i * 619) % H, i % 3 === 0 ? 3 : 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (pal.decor === "petals") {
+    ctx.fillStyle = "rgba(242,163,186,0.45)";
+    for (let i = 0; i < 36; i++) {
+      ctx.save();
+      ctx.translate((i * 311) % W, (i * 523) % H);
+      ctx.rotate((i % 8) * 0.4);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 16, 9, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  } else {
+    // Letter paper: ruled lines only behind the words, like the result card
+    ctx.strokeStyle = "rgba(214,48,90,0.13)";
+    ctx.lineWidth = 2;
+    for (let y = 840; y < 1560; y += 76) {
+      ctx.beginPath();
+      ctx.moveTo(110, y);
+      ctx.lineTo(W - 110, y);
+      ctx.stroke();
+    }
+    ctx.fillStyle = KIKKYO_ACCENT[d.kikkyo];
+    ctx.fillRect(48, 48, W - 96, 18);
+  }
+
   // Thin frame
   ctx.lineWidth = 3;
-  ctx.strokeStyle = C.line;
+  ctx.strokeStyle = pal.frame;
   roundRect(ctx, 48, 48, W - 96, H - 96, 56);
   ctx.stroke();
 
   ctx.textAlign = "center";
-  // Top ~38% stays empty for the lock-screen clock
-  let y = pill(ctx, d.kikkyo, cx, 760, 96) + 170;
+  // Top ~30% stays empty for the lock-screen clock
+  let y = pill(ctx, d.kikkyo, cx, 600, 96) + 180;
   for (const line of d.lines) {
-    text(ctx, line, cx, y, `600 80px ${MINCHO}`, C.ink);
+    text(ctx, line, cx, y, `600 80px ${MINCHO}`, pal.ink);
     y += 140;
   }
 
   // Small dots as a divider
-  ctx.fillStyle = C.primary;
+  ctx.fillStyle = pal.accent;
   for (const dx of [-36, 0, 36]) {
     ctx.beginPath();
     ctx.arc(cx + dx, y + 10, 6, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  text(ctx, `ラッキーカラー　${d.luckyColor}`, cx, y + 110, `700 40px ${MARU}`, C.muted2);
+  text(ctx, `ラッキーカラー　${d.luckyColor}`, cx, y + 110, `700 40px ${MARU}`, pal.sub);
+  text(ctx, `ラッキータイム　${d.luckyTime}`, cx, y + 175, `700 40px ${MARU}`, pal.sub);
+
+  // ことり with the letter, and our wax seal (same original art as the site)
+  drawKotori(ctx, cx - 330, 1470, 190);
+  drawSeal(ctx, cx + 190, 1500, 120);
+  text(ctx, "ことりより", cx + 40, 1620, `700 40px ${MINCHO}`, pal.sub);
+
+  // Privacy options, same as the story image: nickname hidden unless the
+  // user unticked it, date only when the date toggle is on
+  const foot: string[] = [];
+  if (!d.hideName && d.name) foot.push(`To. ${d.name}`);
+  if (d.showDate !== false) foot.push(d.dateLabel);
+  if (foot.length > 0) text(ctx, foot.join("　｜　"), cx, H - 270, `700 36px ${MARU}`, pal.sub);
+
   // Bottom brand, above the phone's home bar
-  text(ctx, "恋ことみくじ", cx, H - 200, `800 48px ${MINCHO}`, C.primaryDark);
+  text(ctx, "恋ことみくじ", cx, H - 185, `800 52px ${MINCHO}`, pal.brand);
 }
 
 export async function makeShareImage(kind: ShareImageKind, d: ShareImageData): Promise<Blob> {
   const all = d.lines.join("") + (d.name ?? "") + d.actionTip + d.luckyColor + d.luckyTime + d.dateLabel +
-    "恋ことみくじ#今日のラッキーアクションカラータイム｜へTo.ことりより恋文あなた" + KIKKYO_LABEL[d.kikkyo];
+    "恋ことみくじ#今日のラッキーアクションカラータイム｜へTo.ことりより恋文あなた夜空さくら" + KIKKYO_LABEL[d.kikkyo];
   await loadFonts(all);
 
   const canvas = document.createElement("canvas");

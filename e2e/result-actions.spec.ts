@@ -155,7 +155,11 @@ test.describe("F5/F6 result page buttons, share links, images & reactions", () =
     await storyDialog.getByRole("button", { name: "閉じる" }).click();
     await expect(storyDialog).toBeHidden();
 
-    // 9. Verify F6 Wallpaper image (1080x1920 PNG) + download
+    // 9. Verify F6 Wallpaper image (1080x1920 PNG) + download.
+    // Pick the 恋文 design first (夜空 is the default), nickname stays hidden.
+    await expect(page.getByLabel("夜空")).toBeChecked();
+    await page.getByLabel("恋文", { exact: true }).click();
+    await expect(page.getByLabel("恋文", { exact: true })).toBeChecked();
     await page.getByRole("button", { name: "待ち受け画像" }).click();
     const wallDialog = page.getByRole("dialog", { name: "待ち受け画像" });
     await expect(wallDialog).toBeVisible();
@@ -178,7 +182,7 @@ test.describe("F5/F6 result page buttons, share links, images & reactions", () =
     const wallBytes = readFileSync(wallPath!);
     expect(wallBytes.length).toBeGreaterThan(10_000);
     expect(wallBytes.subarray(0, 4).toString("hex")).toBe("89504e47");
-    expect(await hasEvent(page, "wallpaper_download", { template: "default" })).toBe(true);
+    expect(await hasEvent(page, "wallpaper_download", { template: "letter" })).toBe(true);
 
     await wallDialog.getByRole("button", { name: "閉じる" }).click();
     await expect(wallDialog).toBeHidden();
