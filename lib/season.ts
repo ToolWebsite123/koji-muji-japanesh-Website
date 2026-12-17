@@ -1,7 +1,7 @@
 // 季節の恋みくじ: さくら (Mar 20–Apr 10), 七夕 (Jul 1–7), ハロウィン
 // (Oct 25–31), クリスマス (Dec 20–25) and バレンタイン (Feb 1–14), JST.
 // Messages are original and tagged for their season (data/season-fortunes.json,
-// all draft until the owner approves them, like the main fortunes).
+// owner-approved 2026-12-17, like the main fortunes).
 // Browser-safe: the page passes only the current season's messages to the client.
 
 import type { Kikkyo } from "./kikkyo";
