@@ -39,7 +39,7 @@ test.describe("G4 図鑑", () => {
     }, old);
 
     // Draw today and open the result (the owner's result page records it)
-    const res = await page.request.post("/api/draw", { data: PROFILE });
+    const res = await page.request.post("/api/draw", { data: PROFILE, headers: { Origin: "http://localhost:5180" } });
     const { slug } = await res.json();
     await page.goto(`/result/${slug}`);
     await expect(page.getByRole("button", { name: "刺さった" })).toBeVisible();

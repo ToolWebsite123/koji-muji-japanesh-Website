@@ -5,6 +5,8 @@ import * as z from "zod/mini";
 import { getDb } from "@/lib/db";
 import { getFortune } from "@/lib/fortunes";
 import { type HistoryEntry, isHistoryEntry, normalizeBackupCode } from "@/lib/history";
+import { checkRateLimit, rateLimitedResponse } from "@/lib/rate-limit";
+import { sameOrigin } from "@/lib/ugc-server";
 
 const RestoreInput = z.object({ code: z.string().check(z.maxLength(20)) });
 
@@ -22,6 +24,7 @@ function json(body: RestoreResponse, status = 200): Response {
 type Saved = { s: string; d: string; k: string; f: string; t: number };
 
 export async function POST(request: Request): Promise<Response> {
+  if (!sameOrigin(request)) return json({ ok: false, error: "bad_request" }, 403);
   let raw: unknown;
   try {
     raw = await request.json();
@@ -34,6 +37,9 @@ export async function POST(request: Request): Promise<Response> {
 
   try {
     const db = await getDb();
+    // Tight limit: backup codes must not be brute-forced
+    const rate = await checkRateLimit(db, "restore", request);
+    if (!rate.ok) return rateLimitedResponse(rate.retryAfterSec);
     const row = await db
       .prepare("SELECT entries FROM backups WHERE code = ? AND expires_at > ?")
       .bind(code, Date.now())

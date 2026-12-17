@@ -17,7 +17,7 @@ test.describe("G1 daily limit with user key", () => {
     await page.goto("/");
 
     // First draw: gets an anonymous id cookie (kk_uid) and a draw cookie (kk_draw)
-    const first = await page.request.post("/api/draw", { data: PROFILE });
+    const first = await page.request.post("/api/draw", { data: PROFILE, headers: { Origin: "http://localhost:5180" } });
     expect(first.ok()).toBe(true);
     const a = await first.json();
     expect(a.already).toBe(false);
@@ -29,7 +29,7 @@ test.describe("G1 daily limit with user key", () => {
 
     // Lose only the draw cookie: the server still knows this user drew today
     await page.context().clearCookies({ name: "kk_draw" });
-    const second = await page.request.post("/api/draw", { data: PROFILE });
+    const second = await page.request.post("/api/draw", { data: PROFILE, headers: { Origin: "http://localhost:5180" } });
     const b = await second.json();
     expect(b).toMatchObject({ ok: true, already: true, slug: a.slug });
 
@@ -42,15 +42,15 @@ test.describe("G1 daily limit with user key", () => {
 
     // Two requests at the same time from one user give one result
     const [r1, r2] = await Promise.all([
-      page.request.post("/api/draw", { data: PROFILE }),
-      page.request.post("/api/draw", { data: PROFILE }),
+      page.request.post("/api/draw", { data: PROFILE, headers: { Origin: "http://localhost:5180" } }),
+      page.request.post("/api/draw", { data: PROFILE, headers: { Origin: "http://localhost:5180" } }),
     ]);
     expect((await r1.json()).slug).toBe(a.slug);
     expect((await r2.json()).slug).toBe(a.slug);
 
     // A different person (fresh browser context) gets a separate draw
     const other = await browser.newContext();
-    const res = await other.request.post(`${test.info().project.use.baseURL}/api/draw`, { data: PROFILE });
+    const res = await other.request.post(`${test.info().project.use.baseURL}/api/draw`, { data: PROFILE, headers: { Origin: "http://localhost:5180" } });
     const c = await res.json();
     expect(c.already).toBe(false);
     expect(c.slug).not.toBe(a.slug);

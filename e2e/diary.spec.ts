@@ -16,7 +16,7 @@ const PROFILE = {
 test.describe("G6 恋日記", () => {
   test("save a mood and note on the result page and see it in /diary", async ({ page }) => {
     await page.goto("/");
-    const { slug } = await (await page.request.post("/api/draw", { data: PROFILE })).json();
+    const { slug } = await (await page.request.post("/api/draw", { data: PROFILE, headers: { Origin: "http://localhost:5180" } })).json();
     await page.goto(`/result/${slug}`);
 
     await hydrated(page, "main form button");

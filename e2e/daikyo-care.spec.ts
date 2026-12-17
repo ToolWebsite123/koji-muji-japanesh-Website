@@ -18,7 +18,7 @@ test("大凶 care: kind message + おまもりの言葉, stable on reload, not o
   const found: Record<string, string> = {};
   for (let i = 0; i < 500 && !(found.daikyo && found.other); i++) {
     const ctx = await pwRequest.newContext({ baseURL });
-    const res = await ctx.post("/api/draw", { data: PROFILE });
+    const res = await ctx.post("/api/draw", { data: PROFILE, headers: { Origin: "http://localhost:5180" } });
     const d = (await res.json()) as { slug: string; kikkyo: string };
     found[d.kikkyo === "daikyo" ? "daikyo" : "other"] ??= d.slug;
     await ctx.dispose();

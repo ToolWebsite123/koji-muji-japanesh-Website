@@ -26,7 +26,9 @@ import { FORTUNES } from "@/lib/fortunes";
 import type { Kikkyo } from "@/lib/kikkyo";
 import { checkNickname } from "@/lib/ng-words";
 import { normalizeProfile } from "@/lib/profile";
+import { checkRateLimit, rateLimitedResponse } from "@/lib/rate-limit";
 import { addDays, fortuneDay } from "@/lib/time";
+import { sameOrigin } from "@/lib/ugc-server";
 import { ANON_KEEP_DAYS, anonKeyCookie, newAnonKey, readAnonKey } from "@/lib/user-key";
 
 // Privacy policy (/privacy): results are deleted after 1 year
@@ -59,6 +61,7 @@ function isUniqueError(err: unknown): boolean {
 }
 
 export async function POST(request: Request): Promise<Response> {
+  if (!sameOrigin(request)) return json({ ok: false, error: "bad_request" }, 403);
   const secret = env.COOKIE_SECRET;
   if (!secret) {
     console.error("COOKIE_SECRET is not set");
@@ -80,6 +83,8 @@ export async function POST(request: Request): Promise<Response> {
 
   try {
     const db = await getDb();
+    const rate = await checkRateLimit(db, "draw", request);
+    if (!rate.ok) return rateLimitedResponse(rate.retryAfterSec);
     const day = fortuneDay(); // resets at 04:00 JST
     const secure = new URL(request.url).protocol === "https:";
     const cookieHeader = request.headers.get("Cookie");

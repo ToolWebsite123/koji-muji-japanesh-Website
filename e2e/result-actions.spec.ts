@@ -188,6 +188,7 @@ test.describe("F5/F6 result page buttons, share links, images & reactions", () =
 
     const forbidRes = await visitorPage.request.post("/api/reaction", {
       data: { slug, value: "hit" },
+      headers: { Origin: new URL(visitorPage.url()).origin },
     });
     expect(forbidRes.status()).toBe(403);
     await visitor.close();

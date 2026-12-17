@@ -5,7 +5,9 @@
 import * as z from "zod/mini";
 import { getDb } from "@/lib/db";
 import { BACKUP_ALPHABET, HISTORY_MAX } from "@/lib/history";
+import { checkRateLimit, rateLimitedResponse } from "@/lib/rate-limit";
 import { isValidSlug } from "@/lib/results";
+import { sameOrigin } from "@/lib/ugc-server";
 import { jstDate } from "@/lib/time";
 
 const BACKUP_DAYS = 30;
@@ -34,6 +36,7 @@ function randomCode(): string {
 type Row = { slug: string; draw_date: string; kikkyo: string; fortune_id: string; is_taian: number };
 
 export async function POST(request: Request): Promise<Response> {
+  if (!sameOrigin(request)) return json({ ok: false, error: "bad_request" }, 403);
   let raw: unknown;
   try {
     raw = await request.json();
@@ -47,6 +50,8 @@ export async function POST(request: Request): Promise<Response> {
 
   try {
     const db = await getDb();
+    const rate = await checkRateLimit(db, "backup", request);
+    if (!rate.ok) return rateLimitedResponse(rate.retryAfterSec);
     // One bound parameter for the whole list (D1 allows max 100 per query)
     const { results } = await db
       .prepare(

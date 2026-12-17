@@ -113,6 +113,13 @@ const SCHEMA = [
 )`,
   `CREATE INDEX IF NOT EXISTS idx_voice_likes_device ON voice_likes(device_key)`, // 0008
   `CREATE INDEX IF NOT EXISTS idx_post_likes_device ON post_likes(device_key)`, // 0008
+  // 0009: per-IP rate limits (key is a hashed IP, see lib/rate-limit.ts)
+  `CREATE TABLE IF NOT EXISTS rate_limits (
+  key TEXT PRIMARY KEY,
+  count INTEGER NOT NULL DEFAULT 0,
+  window_start INTEGER NOT NULL
+)`,
+  `CREATE INDEX IF NOT EXISTS idx_rate_limits_window ON rate_limits(window_start)`,
   `CREATE TABLE IF NOT EXISTS reports (
   kind TEXT NOT NULL,
   item_id INTEGER NOT NULL,

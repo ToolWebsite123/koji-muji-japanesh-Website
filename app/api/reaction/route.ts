@@ -5,6 +5,8 @@ import * as z from "zod/mini";
 import { DRAW_COOKIE, readCookie } from "@/lib/cookies";
 import { getDb } from "@/lib/db";
 import { isDrawOwner, isValidSlug } from "@/lib/results";
+import { checkRateLimit, rateLimitedResponse } from "@/lib/rate-limit";
+import { sameOrigin } from "@/lib/ugc-server";
 import { getViewerKey } from "@/lib/viewer";
 
 const ReactionInput = z.object({
@@ -20,6 +22,7 @@ function json(body: unknown, status = 200): Response {
 }
 
 export async function POST(request: Request): Promise<Response> {
+  if (!sameOrigin(request)) return json({ ok: false, error: "bad_request" }, 403);
   let raw: unknown;
   try {
     raw = await request.json();
@@ -31,6 +34,8 @@ export async function POST(request: Request): Promise<Response> {
 
   try {
     const db = await getDb();
+    const rate = await checkRateLimit(db, "reaction", request);
+    if (!rate.ok) return rateLimitedResponse(rate.retryAfterSec);
     // Users can react only to their own fortune (draw cookie or user key)
     const cookieHeader = request.headers.get("Cookie");
     const row = await db

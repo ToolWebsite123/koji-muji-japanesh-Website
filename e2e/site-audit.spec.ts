@@ -64,7 +64,7 @@ test("result pages of every level at 375px, light and dark", async ({ browser, b
   const found = new Map<string, string>();
   for (let i = 0; i < 600 && [...found.keys()].filter((k) => k !== "daidaikichi").length < 6; i++) {
     const device = await pwRequest.newContext({ baseURL });
-    const { slug, kikkyo } = (await (await device.post("/api/draw", { data })).json()) as { slug: string; kikkyo: string };
+    const { slug, kikkyo } = (await (await device.post("/api/draw", { data, headers: { Origin: baseURL! } })).json()) as { slug: string; kikkyo: string };
     found.set(kikkyo, slug);
     await device.dispose();
   }

@@ -33,7 +33,7 @@ test.describe("G5 streak and badges", () => {
       [fortuneDay(-3), fortuneDay(-2)],
     );
 
-    const { slug } = await (await page.request.post("/api/draw", { data: PROFILE })).json();
+    const { slug } = await (await page.request.post("/api/draw", { data: PROFILE, headers: { Origin: "http://localhost:5180" } })).json();
     await page.goto(`/result/${slug}`);
 
     const record = page.getByRole("region", { name: "記録" });
