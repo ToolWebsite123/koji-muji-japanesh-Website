@@ -19,7 +19,8 @@ export type AnalyticsEventMap = {
   share_click: { channel: "line" | "x" | "insta" | "download" };
   wallpaper_download: { template: string };
   kaisetsu_open: { fortune_id: string };
-  aisho_complete: { rank: string };
+  // birthday is only "yes"/"no" (whether the optional birthdays were used) — never the dates
+  aisho_complete: { rank: string; birthday: "yes" | "no" };
   ugc_submit: { kind: "voice" | "post" };
   ad_consent: { choice: ConsentChoice };
 };

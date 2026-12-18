@@ -242,8 +242,119 @@ function hash(s: string): number {
   return h >>> 0;
 }
 
-export function aishoFor(a: string, b: string, day: string): AishoResult {
-  const key = `${day}|${pairKey(a, b)}`;
+// Optional birthdays ("YYYY-MM-DD"). They only ever live on the device
+// (localStorage); nothing here sends them anywhere. Empty = not given.
+export type AishoBirthdays = { me?: string; partner?: string };
+
+export type BirthdayError = "invalid" | "future" | "too_old";
+
+// Empty is fine (birthdays are optional). `today` is "YYYY-MM-DD" (fortune day, JST).
+export function birthdayError(value: string, today: string): BirthdayError | null {
+  if (!value) return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!m) return "invalid";
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const date = new Date(Date.UTC(y, mo - 1, d));
+  if (date.getUTCFullYear() !== y || date.getUTCMonth() !== mo - 1 || date.getUTCDate() !== d) return "invalid";
+  if (value > today) return "future";
+  // More than 120 years ago is almost surely a typo
+  const cutoff = `${Number(today.slice(0, 4)) - 120}${today.slice(4)}`;
+  if (value < cutoff) return "too_old";
+  return null;
+}
+
+// The season someone was born in — our own gentle grouping, not astrology
+export type Season = "spring" | "summer" | "autumn" | "winter";
+export const SEASON_LABEL: Record<Season, string> = { spring: "春", summer: "夏", autumn: "秋", winter: "冬" };
+
+export function seasonOf(birthday: string): Season {
+  const month = Number(birthday.slice(5, 7));
+  if (month >= 3 && month <= 5) return "spring";
+  if (month >= 6 && month <= 8) return "summer";
+  if (month >= 9 && month <= 11) return "autumn";
+  return "winter";
+}
+
+// One soft line per season pair (order-free). Playful, never a promise.
+const SEASON_PAIR_TEXT: Record<string, string> = {
+  "spring-spring": "春生まれ同士。新しいことを一緒に始めるのが似合うふたりかもしれません。",
+  "spring-summer": "春と夏のふたり。明るい空気を、おたがいに分け合えそうです。",
+  "autumn-spring": "春と秋のふたり。ちがう季節の景色を、見せ合いっこできる関係です。",
+  "spring-winter": "春と冬のふたり。静かな時間と、芽吹くような楽しさ、どちらも大切にできます。",
+  "summer-summer": "夏生まれ同士。元気な日は思いきり、つかれた日は涼しい場所でひと休みを。",
+  "autumn-summer": "夏と秋のふたり。にぎやかさと落ち着きのバランスが取りやすいかもしれません。",
+  "summer-winter": "夏と冬のふたり。正反対だからこそ、おたがいの世界が広がっていきます。",
+  "autumn-autumn": "秋生まれ同士。ゆっくり味わう時間が、ふたりの宝物になりそうです。",
+  "autumn-winter": "秋と冬のふたり。あたたかい飲みものみたいに、ほっとする空気が似合います。",
+  "winter-winter": "冬生まれ同士。寒い日ほど、そばにいるあたたかさが伝わるふたりです。",
+};
+
+export function seasonPairText(a: Season, b: Season): string {
+  return SEASON_PAIR_TEXT[[a, b].sort().join("-")];
+}
+
+// "2008-04-03" -> "4月3日" (shown only on the owner's own screen, never shared)
+export function formatBirthdayJa(birthday: string): string {
+  return `${Number(birthday.slice(5, 7))}月${Number(birthday.slice(8, 10))}日`;
+}
+
+// Three gentle "rhythm" axes from the birthdays. Levels are a playful guide
+// for today, not a verdict on the pair.
+export type AishoAxis = { id: string; label: string; level: 1 | 2 | 3; levelLabel: string; text: string };
+
+const AXES: { id: string; label: string; levels: { levelLabel: string; text: string }[] }[] = [
+  {
+    id: "tempo",
+    label: "会話のテンポ",
+    levels: [
+      { levelLabel: "ゆっくり", text: "今日は言葉少なめでも大丈夫。沈黙も、ふたりの会話のうちです。" },
+      { levelLabel: "ちょうどいい", text: "話す・聞くのバランスが取りやすい日。なんでもない話が弾みそうです。" },
+      { levelLabel: "よく弾む", text: "話題が次々に浮かぶ日。笑いすぎて話が脱線しても、それも楽しさです。" },
+    ],
+  },
+  {
+    id: "feelings",
+    label: "気持ちの伝え方",
+    levels: [
+      { levelLabel: "そっと", text: "気持ちは行動で伝わりやすい日。小さな気づかいが効きます。" },
+      { levelLabel: "まっすぐ", text: "思ったことを素直に言いやすい日。「ありがとう」から始めてみて。" },
+      { levelLabel: "たっぷり", text: "うれしい気持ちがあふれやすい日。照れずに伝えるほど、相手も喜びそうです。" },
+    ],
+  },
+  {
+    id: "time",
+    label: "一緒にいる時間",
+    levels: [
+      { levelLabel: "短く濃く", text: "短い時間でも満足できる日。あいさつひとつでも、ちゃんとつながれます。" },
+      { levelLabel: "ほどよく", text: "一緒にいる時間と、ひとりの時間。どちらも大切にできるバランスの日です。" },
+      { levelLabel: "ゆったり", text: "のんびり長く過ごすのが似合う日。急がない予定が、ふたりに合っています。" },
+    ],
+  },
+];
+
+// The seed for a pair. Without birthdays this is exactly the original key, so
+// nickname-only results never change. With birthdays, each birthday stays
+// attached to its person, so swapping the two people changes nothing.
+function resultKey(a: string, b: string, day: string, birthdays?: AishoBirthdays): string {
+  const meBd = birthdays?.me || "";
+  const partnerBd = birthdays?.partner || "";
+  if (!meBd && !partnerBd) return `${day}|${pairKey(a, b)}`;
+  const entries = [`${normalizeName(a)}@${meBd}`, `${normalizeName(b)}@${partnerBd}`].sort();
+  return `${day}|bd|${entries.join("\u0001")}`;
+}
+
+export function aishoAxes(a: string, b: string, day: string, birthdays?: AishoBirthdays): AishoAxis[] | null {
+  if (!birthdays?.me && !birthdays?.partner) return null;
+  const key = resultKey(a, b, day, birthdays);
+  return AXES.map((axis) => {
+    const level = ((hash(`axis:${axis.id}:${key}`) % 3) + 1) as 1 | 2 | 3;
+    const picked = axis.levels[level - 1];
+    return { id: axis.id, label: axis.label, level, levelLabel: picked.levelLabel, text: picked.text };
+  });
+}
+
+export function aishoFor(a: string, b: string, day: string, birthdays?: AishoBirthdays): AishoResult {
+  const key = resultKey(a, b, day, birthdays);
   const total = RANK_WEIGHTS.reduce((s, [, w]) => s + w, 0);
   let roll = hash(`rank:${key}`) % total;
   let rank: AishoRank = "kichi";

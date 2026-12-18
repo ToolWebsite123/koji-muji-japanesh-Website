@@ -19,7 +19,7 @@ export default function AishoPage() {
       </header>
       <AishoApp />
       <p className="text-center text-xs text-muted">
-        名前はこの端末の中だけに保存され、サーバーには送られません。
+        名前と生年月日はこの端末の中だけに保存され、サーバーには送られません。
         <br />
         占いはエンターテインメントです。結果は未来を約束するものではありません。
       </p>
