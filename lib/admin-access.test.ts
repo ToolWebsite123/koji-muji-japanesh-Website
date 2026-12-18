@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   ADMIN_COOKIE,
+  ADMIN_SESSION_MAX_AGE,
+  adminNotFoundResponse,
   adminAllowed,
   adminConfigured,
   checkAdminSecret,
@@ -32,10 +34,21 @@ describe("admin secret door", () => {
   it("session cookie verifies until expiry and not after", async () => {
     const now = 1_700_000_000_000;
     const session = await createAdminSession(SECRET, now);
+    expect(ADMIN_SESSION_MAX_AGE).toBe(7 * 24 * 60 * 60); // 7 days
     expect(await verifyAdminSession(session, SECRET, now + 1000)).toBe(true);
-    expect(await verifyAdminSession(session, SECRET, now + 13 * 60 * 60 * 1000)).toBe(false);
+    expect(await verifyAdminSession(session, SECRET, now + 6 * 24 * 60 * 60 * 1000)).toBe(true);
+    expect(await verifyAdminSession(session, SECRET, now + 7 * 24 * 60 * 60 * 1000 + 1000)).toBe(false);
     expect(await verifyAdminSession(session, "another-long-secret-value", now)).toBe(false);
     expect(await verifyAdminSession(`${session}x`, SECRET, now)).toBe(false);
+  });
+
+  it("the unauthenticated answer is a plain 404 with no hint", async () => {
+    const res = adminNotFoundResponse();
+    expect(res.status).toBe(404);
+    const text = await res.text();
+    expect(text).toBe("Not Found");
+    expect(text).not.toContain("admin");
+    expect(res.headers.get("cache-control")).toBe("no-store");
   });
 
   it("adminAllowed reads only the signed session cookie", async () => {

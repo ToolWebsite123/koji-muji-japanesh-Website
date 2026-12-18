@@ -1,6 +1,18 @@
 import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
-import { checkRateLimit, clientIp, nextCount, RATE_LIMITS, rateLimitKey } from "./rate-limit";
+import {
+  ADMIN_LOGIN_MAX_FAILURES,
+  ADMIN_LOGIN_WINDOW_MS,
+  adminLoginIp,
+  checkAdminLoginBlock,
+  checkRateLimit,
+  clearAdminLoginFailures,
+  clientIp,
+  nextCount,
+  RATE_LIMITS,
+  rateLimitKey,
+  recordAdminLoginFailure,
+} from "./rate-limit";
 
 // Minimal D1-shaped adapter over node:sqlite so the real SQL runs in tests.
 function fakeDb() {
@@ -27,7 +39,7 @@ function fakeDb() {
       return stmt;
     },
   };
-  return db as unknown as D1Database;
+  return Object.assign(db, { sqlite }) as unknown as D1Database & { sqlite: DatabaseSync };
 }
 
 const req = (ip: string) =>
@@ -87,5 +99,67 @@ describe("rate limit", () => {
       },
     } as unknown as D1Database;
     expect(await checkRateLimit(broken, "draw", req("203.0.113.3"), Date.now(), () => 1)).toEqual({ ok: true });
+  });
+});
+
+describe("admin login block", () => {
+  const loginReq = (ip: string) =>
+    new Request("https://koimikujido.com/api/admin/login", {
+      method: "POST",
+      headers: { "cf-connecting-ip": ip, Origin: "https://koimikujido.com" },
+    });
+
+  it("five wrong tries block the IP for 15 minutes; the block does not extend", async () => {
+    const db = fakeDb();
+    const now = 1_700_000_000_000;
+    const req = loginReq("203.0.113.10");
+    for (let i = 0; i < ADMIN_LOGIN_MAX_FAILURES - 1; i++) {
+      await recordAdminLoginFailure(db, req, now + i * 1000);
+      expect(await checkAdminLoginBlock(db, req, now + i * 1000)).toEqual({ ok: true });
+    }
+    // The fifth wrong try starts the block
+    const fifth = now + 60_000;
+    await recordAdminLoginFailure(db, req, fifth);
+    const blocked = await checkAdminLoginBlock(db, req, fifth);
+    expect(blocked.ok).toBe(false);
+    if (!blocked.ok) expect(blocked.retryAfterSec).toBe(ADMIN_LOGIN_WINDOW_MS / 1000);
+    // More tries during the block do not push the end back
+    await recordAdminLoginFailure(db, req, fifth + 10 * 60 * 1000);
+    const still = await checkAdminLoginBlock(db, req, fifth + 10 * 60 * 1000);
+    expect(still.ok).toBe(false);
+    if (!still.ok) expect(still.retryAfterSec).toBe(5 * 60);
+    // After 15 minutes from the fifth failure the IP may try again
+    expect(await checkAdminLoginBlock(db, req, fifth + ADMIN_LOGIN_WINDOW_MS + 1000)).toEqual({ ok: true });
+    // A different IP was never affected
+    expect(await checkAdminLoginBlock(db, loginReq("203.0.113.11"), fifth)).toEqual({ ok: true });
+  });
+
+  it("a successful login clears the failure counter", async () => {
+    const db = fakeDb();
+    const now = 1_700_000_000_000;
+    const req = loginReq("203.0.113.12");
+    for (let i = 0; i < ADMIN_LOGIN_MAX_FAILURES - 1; i++) await recordAdminLoginFailure(db, req, now + i);
+    await clearAdminLoginFailures(db, req);
+    for (let i = 0; i < ADMIN_LOGIN_MAX_FAILURES - 1; i++) await recordAdminLoginFailure(db, req, now + 100 + i);
+    expect(await checkAdminLoginBlock(db, req, now + 200)).toEqual({ ok: true });
+  });
+
+  it("stores only a hashed IP, never the raw address", async () => {
+    const db = fakeDb();
+    await recordAdminLoginFailure(db, loginReq("203.0.113.13"), 1_700_000_000_000);
+    const rows = db.sqlite.prepare("SELECT key FROM rate_limits").all() as { key: string }[];
+    expect(rows).toHaveLength(1);
+    expect(rows[0].key).toMatch(/^admin-login-fail:[0-9a-f]{32}$/);
+    expect(rows[0].key).not.toContain("203");
+  });
+
+  it("trusts only the Cloudflare IP; localhost is exempt, other headerless requests share one bucket", () => {
+    const spoofed = new Request("https://koimikujido.com/api/admin/login", {
+      method: "POST",
+      headers: { "x-forwarded-for": "198.51.100.1" },
+    });
+    expect(adminLoginIp(spoofed)).toBe("unknown");
+    expect(adminLoginIp(new Request("http://localhost:5180/api/admin/login", { method: "POST" }))).toBeNull();
+    expect(adminLoginIp(loginReq("203.0.113.14"))).toBe("203.0.113.14");
   });
 });

@@ -58,7 +58,7 @@ test.describe("みんなの恋の声", () => {
     await gotoAdmin(page, "/admin?kind=post&view=hidden");
     const card = page.getByRole("listitem").filter({ hasText: "もう消えたい" }).first();
     await expect(card).toContainText("要配慮");
-    await expect(card.getByRole("button", { name: "承認して公開" })).toHaveCount(0);
+    await expect(card.getByRole("button", { name: "公開", exact: true })).toHaveCount(0);
     const idText = (await card.locator("span").first().textContent()) ?? "";
     const id = Number(idText.replace("#", ""));
     const r = await page.request.post("/api/admin/update", { headers: { Origin: baseURL! }, data: { kind: "post", id, action: "approve" } });

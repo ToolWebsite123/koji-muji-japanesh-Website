@@ -14,8 +14,13 @@ type Item = {
   care: boolean;
 };
 
-const btn = "tap rounded-full border border-line bg-bg px-3 py-1.5 text-sm font-bold disabled:opacity-50";
+const btn = "tap rounded-full border border-line bg-bg px-4 py-2 text-sm font-bold disabled:opacity-50";
 
+// Owner actions for one 恋の声 / みんなの声 item. The three main buttons
+// are 公開 (approve + unhide), 非公開 (hide) and 削除 (delete); 見送り,
+// 確認待ちに戻す and 報告を解除 stay as smaller secondary actions.
+// みんなの声 also gets a 状況 (status) select and every item a short
+// reply. IPs and device keys are never shown here.
 export default function AdminActions({ kind, item }: { kind: "voice" | "post"; item: Item }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -23,6 +28,7 @@ export default function AdminActions({ kind, item }: { kind: "voice" | "post"; i
   const [error, setError] = useState("");
 
   async function act(action: string, extra: Record<string, string> = {}) {
+    if (action === "delete" && !window.confirm("この投稿を削除しますか？")) return;
     setBusy(true);
     setError("");
     const res = await fetch("/api/admin/update", {
@@ -35,14 +41,26 @@ export default function AdminActions({ kind, item }: { kind: "voice" | "post"; i
     else setError("保存できませんでした");
   }
 
+  const isPublic = item.moderation === "approved" && !item.hidden;
+
   return (
     <div className="flex flex-col gap-2 border-t border-line pt-2">
       <div className="flex flex-wrap gap-2">
-        {item.moderation !== "approved" && !item.care && (
-          <button type="button" disabled={busy} onClick={() => act("approve")} className={`${btn} border-primary text-primary-text`}>
-            承認して公開
+        {!isPublic && !item.care && (
+          <button type="button" disabled={busy} onClick={() => act("approve")} className={`${btn} border-primary bg-primary text-white`}>
+            公開
           </button>
         )}
+        {!item.hidden && (
+          <button type="button" disabled={busy} onClick={() => act("hide")} className={btn}>
+            非公開
+          </button>
+        )}
+        <button type="button" disabled={busy} onClick={() => act("delete")} className={btn}>
+          削除
+        </button>
+      </div>
+      <div className="flex flex-wrap gap-2">
         {item.moderation !== "rejected" && (
           <button type="button" disabled={busy} onClick={() => act("reject")} className={btn}>
             見送り
@@ -53,9 +71,6 @@ export default function AdminActions({ kind, item }: { kind: "voice" | "post"; i
             確認待ちに戻す
           </button>
         )}
-        <button type="button" disabled={busy} onClick={() => act(item.hidden ? "unhide" : "hide")} className={btn}>
-          {item.hidden ? "表示に戻す" : "非表示にする"}
-        </button>
         {item.reports > 0 && (
           <button type="button" disabled={busy} onClick={() => act("clear_reports")} className={btn}>
             報告を解除
@@ -69,7 +84,7 @@ export default function AdminActions({ kind, item }: { kind: "voice" | "post"; i
             value={item.stage ?? "open"}
             disabled={busy}
             onChange={(e) => act("stage", { stage: e.target.value })}
-            className="rounded-card-sm border border-line bg-bg px-2 py-1"
+            className="tap rounded-card-sm border border-line bg-bg px-2 py-1"
           >
             {VOICE_STAGES.map((s) => (
               <option key={s.id} value={s.id}>
@@ -92,7 +107,7 @@ export default function AdminActions({ kind, item }: { kind: "voice" | "post"; i
           maxLength={REPLY_MAX}
           onChange={(e) => setReply(e.target.value)}
           placeholder="ひとこと返信（公開されます）"
-          className="min-w-0 flex-1 rounded-card-sm border border-line bg-bg px-3 py-1.5 text-sm"
+          className="tap min-w-0 flex-1 rounded-card-sm border border-line bg-bg px-3 py-1.5 text-sm"
         />
         <button type="submit" disabled={busy} className={btn}>
           返信を保存

@@ -1,7 +1,11 @@
-// POST /api/admin/update — owner moderation actions (Step 2).
-// Allowed only with a valid admin session cookie (ADMIN_SECRET login).
+// POST /api/admin/update — owner moderation actions.
+// Allowed only with a valid admin session cookie (ADMIN_SECRET login)
+// from the same origin; anything else gets a plain 404, no hint.
+// Button mapping: 公開 = approve (also unhides), 非公開 = hide,
+// 削除 = delete (voices/posts also drop their likes and reports).
 
 import * as z from "zod/mini";
+import { adminNotFoundResponse } from "@/lib/admin-access";
 import { isAdminRequest } from "@/lib/admin";
 import { getDb } from "@/lib/db";
 import { isVoiceStage, REPLY_MAX } from "@/lib/ugc";
@@ -23,9 +27,9 @@ function json(body: unknown, status = 200) {
 }
 
 export async function POST(request: Request): Promise<Response> {
-  if (!(await isAdminRequest(request))) return json({ ok: false, error: "forbidden" }, 403);
+  if (!(await isAdminRequest(request))) return adminNotFoundResponse();
   const origin = request.headers.get("Origin");
-  if (origin !== new URL(request.url).origin) return json({ ok: false, error: "forbidden" }, 403);
+  if (origin !== new URL(request.url).origin) return adminNotFoundResponse();
 
   let raw: unknown;
   try {
@@ -36,9 +40,13 @@ export async function POST(request: Request): Promise<Response> {
   const p = Input.safeParse(raw);
   if (!p.success) return json({ ok: false, error: "bad_request" }, 400);
   const { kind, id, action } = p.data;
-  // Contact messages have their own small action set (read / unread / delete)
-  const contactAction = action === "read" || action === "unread" || action === "delete";
-  if ((kind === "contact") !== contactAction) return json({ ok: false, error: "bad_request" }, 400);
+  // Contact messages have their own small action set (read / unread / delete);
+  // delete is the one action every kind shares.
+  const contactOnly = action === "read" || action === "unread";
+  const ugcOnly = !contactOnly && action !== "delete";
+  if ((kind === "contact" && ugcOnly) || (kind !== "contact" && contactOnly)) {
+    return json({ ok: false, error: "bad_request" }, 400);
+  }
   const table = kind === "voice" ? "voices" : "posts";
   const now = Date.now();
 
@@ -48,8 +56,9 @@ export async function POST(request: Request): Promise<Response> {
     case "approve":
     case "reject":
     case "pending":
-      // Posts with words of serious distress can never be made public
-      sql = `UPDATE ${table} SET moderation = ?, reviewed_at = ? WHERE id = ?${kind === "post" && action === "approve" ? " AND care = 0" : ""}`;
+      // 公開 also unhides, so one tap always makes the item public.
+      // Posts with words of serious distress can never be made public.
+      sql = `UPDATE ${table} SET moderation = ?, reviewed_at = ?${action === "approve" ? ", hidden = 0" : ""} WHERE id = ?${kind === "post" && action === "approve" ? " AND care = 0" : ""}`;
       args = [action === "approve" ? "approved" : action === "reject" ? "rejected" : "pending", now, id];
       break;
     case "hide":
@@ -77,15 +86,28 @@ export async function POST(request: Request): Promise<Response> {
       args = [action === "read" ? "read" : "new", id];
       break;
     case "delete":
-      sql = "DELETE FROM contacts WHERE id = ?";
+      sql = kind === "contact" ? "DELETE FROM contacts WHERE id = ?" : `DELETE FROM ${table} WHERE id = ?`;
       args = [id];
       break;
   }
 
   try {
     const db = await getDb();
-    const r = await db.prepare(sql).bind(...args).run();
-    if (r.meta.changes !== 1) return json({ ok: false, error: "not_found" }, 404);
+    let changes: number;
+    if (action === "delete" && kind !== "contact") {
+      // Remove the item with its likes and reports, so nothing is orphaned
+      const likeTable = kind === "voice" ? "voice_likes" : "post_likes";
+      const idColumn = kind === "voice" ? "voice_id" : "post_id";
+      const results = await db.batch([
+        db.prepare(sql).bind(...args),
+        db.prepare(`DELETE FROM ${likeTable} WHERE ${idColumn} = ?`).bind(id),
+        db.prepare("DELETE FROM reports WHERE kind = ? AND item_id = ?").bind(kind, id),
+      ]);
+      changes = results[0].meta.changes;
+    } else {
+      changes = (await db.prepare(sql).bind(...args).run()).meta.changes;
+    }
+    if (changes !== 1) return json({ ok: false, error: "not_found" }, 404);
     if (kind === "voice") clearSimilarCache();
     return json({ ok: true });
   } catch (err) {

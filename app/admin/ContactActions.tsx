@@ -37,7 +37,7 @@ export default function ContactActions({ id, status }: { id: number; status: str
         </button>
       )}
       <button type="button" disabled={busy} onClick={() => act("delete")} className={btn}>
-        削除する
+        削除
       </button>
       {error && (
         <p role="alert" className="text-sm error-text">

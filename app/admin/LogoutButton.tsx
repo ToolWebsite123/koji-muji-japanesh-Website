@@ -10,7 +10,7 @@ export default function LogoutButton() {
     try {
       await fetch("/api/admin/logout", { method: "POST" });
     } finally {
-      window.location.reload();
+      window.location.assign("/admin/login");
     }
   }
   return (

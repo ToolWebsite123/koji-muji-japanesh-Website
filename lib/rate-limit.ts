@@ -20,8 +20,6 @@ export const RATE_LIMITS = {
   backup: { limit: 20, windowMs: 60 * 60 * 1000 },
   // Backup codes are the brute-force target: much tighter
   restore: { limit: 10, windowMs: 10 * 60 * 1000 },
-  // Admin secret guesses: 10 tries per 15 minutes per IP
-  "admin-login": { limit: 10, windowMs: 15 * 60 * 1000 },
 } as const;
 
 export type RateBucket = keyof typeof RATE_LIMITS;
@@ -35,7 +33,7 @@ export function clientIp(request: Request): string {
   return "unknown";
 }
 
-export async function rateLimitKey(bucket: RateBucket, ip: string): Promise<string> {
+export async function rateLimitKey(bucket: string, ip: string): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
   const hex = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
   return `${bucket}:${hex.slice(0, 32)}`;
@@ -103,4 +101,92 @@ export function rateLimitedResponse(retryAfterSec: number): Response {
       "Retry-After": String(retryAfterSec),
     },
   });
+}
+
+// --- Admin login block ---------------------------------------------------
+// Five wrong passwords per IP within 15 minutes block that IP for the
+// next 15 minutes; during the block even the right password is refused.
+// Only wrong tries count, a successful login clears the counter, and
+// tries during the block do not extend it. Same rate_limits table and
+// hashed-IP key as above; the raw IP is never stored.
+//
+// Only the Cloudflare IP is trusted here (x-forwarded-for can be faked
+// by rotating it). Local development without a Cloudflare IP is exempt,
+// as above; production requests always carry cf-connecting-ip. Any
+// other request without it shares one "unknown" bucket rather than
+// getting unlimited tries.
+export const ADMIN_LOGIN_MAX_FAILURES = 5;
+export const ADMIN_LOGIN_WINDOW_MS = 15 * 60 * 1000;
+
+export function adminLoginIp(request: Request): string | null {
+  const cf = request.headers.get("cf-connecting-ip");
+  if (cf) return cf.trim();
+  const host = new URL(request.url).hostname;
+  if (host === "localhost" || host === "127.0.0.1") return null; // local dev / E2E
+  return "unknown";
+}
+
+async function adminLoginKey(request: Request): Promise<string | null> {
+  const ip = adminLoginIp(request);
+  return ip === null ? null : rateLimitKey("admin-login-fail", ip);
+}
+
+// Is this IP currently blocked? Throws on a database error: the login
+// route fails closed instead of allowing unlimited guesses.
+export async function checkAdminLoginBlock(
+  db: D1Database,
+  request: Request,
+  now = Date.now(),
+): Promise<RateResult> {
+  const key = await adminLoginKey(request);
+  if (key === null) return { ok: true };
+  const row = await db
+    .prepare("SELECT count, window_start FROM rate_limits WHERE key = ?")
+    .bind(key)
+    .first<{ count: number; window_start: number }>();
+  if (!row || row.count < ADMIN_LOGIN_MAX_FAILURES) return { ok: true };
+  const retryAfterSec = Math.ceil((row.window_start + ADMIN_LOGIN_WINDOW_MS - now) / 1000);
+  if (retryAfterSec <= 0) return { ok: true };
+  return { ok: false, retryAfterSec };
+}
+
+// Count one wrong password. The fifth failure starts the 15-minute
+// block (window_start moves to that moment); failures inside an
+// existing block keep the original start, so the block never extends.
+export async function recordAdminLoginFailure(
+  db: D1Database,
+  request: Request,
+  now = Date.now(),
+): Promise<void> {
+  const key = await adminLoginKey(request);
+  if (key === null) return;
+  await db
+    .prepare(
+      `INSERT INTO rate_limits (key, count, window_start) VALUES (?, 1, ?)
+       ON CONFLICT(key) DO UPDATE SET
+         count = CASE WHEN window_start <= ? THEN 1 ELSE count + 1 END,
+         window_start = CASE
+           WHEN window_start <= ? THEN ?
+           WHEN count >= ? THEN window_start
+           WHEN count + 1 >= ? THEN ?
+           ELSE window_start END`,
+    )
+    .bind(
+      key,
+      now,
+      now - ADMIN_LOGIN_WINDOW_MS,
+      now - ADMIN_LOGIN_WINDOW_MS,
+      now,
+      ADMIN_LOGIN_MAX_FAILURES,
+      ADMIN_LOGIN_MAX_FAILURES,
+      now,
+    )
+    .run();
+}
+
+// A successful login forgets earlier wrong tries from this IP.
+export async function clearAdminLoginFailures(db: D1Database, request: Request): Promise<void> {
+  const key = await adminLoginKey(request);
+  if (key === null) return;
+  await db.prepare("DELETE FROM rate_limits WHERE key = ?").bind(key).run();
 }

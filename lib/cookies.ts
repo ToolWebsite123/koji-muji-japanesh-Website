@@ -78,13 +78,17 @@ export function readCookie(header: string | null, name: string): string | undefi
   return undefined;
 }
 
-export function serializeCookie(name: string, value: string, opts: { maxAge: number; secure: boolean }): string {
+export function serializeCookie(
+  name: string,
+  value: string,
+  opts: { maxAge: number; secure: boolean; sameSite?: "Lax" | "Strict" },
+): string {
   return [
     `${name}=${value}`,
     "Path=/",
     `Max-Age=${opts.maxAge}`,
     "HttpOnly",
-    "SameSite=Lax",
+    `SameSite=${opts.sameSite ?? "Lax"}`,
     opts.secure ? "Secure" : "",
   ]
     .filter(Boolean)

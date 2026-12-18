@@ -36,7 +36,7 @@ test.describe("みんなの声ボード", () => {
     // Owner approves in /admin (localhost)
     await gotoAdmin(page, "/admin?kind=voice&view=pending");
     const card = page.getByRole("listitem").filter({ hasText: title });
-    await card.getByRole("button", { name: "承認して公開" }).click();
+    await card.getByRole("button", { name: "公開", exact: true }).click();
     await expect(page.getByRole("listitem").filter({ hasText: title })).toHaveCount(0);
 
     // Public now; like and undo (one per device)

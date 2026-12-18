@@ -3,10 +3,9 @@
 
 import { env } from "cloudflare:workers";
 import { headers } from "next/headers";
-import { adminAllowed, adminConfigured } from "./admin-access";
+import { adminAllowed } from "./admin-access";
 
 export const adminSecret = (): string | undefined => env.ADMIN_SECRET || undefined;
-export const isAdminConfigured = (): boolean => adminConfigured(adminSecret());
 
 export function isAdminRequest(request: Request): Promise<boolean> {
   return adminAllowed(request, adminSecret());

@@ -18,8 +18,8 @@
   `COOKIE_SECRET` / `TURNSTILE_SECRET` present, Turnstile widget on the
   workers.dev hostname, D1 `koikoto-db` present, domain not in the account.
   `ADMIN_SECRET` still has to be set by the owner (below); until then
-  `/admin` fails closed with a setup message. The old `ACCESS_*` secrets
-  are no longer used and can be deleted.
+  login never succeeds and the admin fails closed. The old `ACCESS_*`
+  secrets are no longer used and can be deleted. See ADMIN.md.
 
 ## Before launch (owner decisions, in order)
 
@@ -65,9 +65,11 @@
 - [ ] Set `ADMIN_SECRET` as a Worker secret (below): one long random
       string the owner chooses and enters in the dashboard directly.
       Never put the value in git or chat.
-- [ ] Open `/admin`, enter the secret once; a signed HttpOnly session
-      cookie (12 hours) keeps the door open. ログアウト closes it.
-      Wrong guesses are rate-limited per IP (10 per 15 minutes).
+- [ ] Open `/admin/login`, enter the password once; a signed session
+      cookie (HttpOnly, Secure, SameSite=Strict, 7 days) keeps the door
+      open. ログアウト closes it. Without a session `/admin` and
+      `/api/admin/*` answer a plain 404. Five wrong tries per IP within
+      15 minutes block that IP for 15 minutes (ADMIN.md).
 - [ ] `/api/admin/update` needs the same session plus same-origin.
 - [ ] Delete the old `ACCESS_TEAM_DOMAIN` / `ACCESS_AUD` secrets if they
       are still on the Worker — the code no longer reads them.
@@ -83,7 +85,7 @@ The owner enters the values there directly.
 | --- | --- |
 | `COOKIE_SECRET` | a long random string |
 | `TURNSTILE_SECRET` | the real secret key from the Turnstile widget |
-| `ADMIN_SECRET` | one long random string (the owner types it on /admin) |
+| `ADMIN_SECRET` | one long random string (the owner types it on /admin/login) |
 
 Optional: `NEXT_PUBLIC_GA_ID` in `.env.production.local` (Google Analytics,
 loads only after consent; empty is fine).
@@ -92,7 +94,7 @@ loads only after consent; empty is fine).
 
 - [ ] `/`, `/draw`, a result page, `/voice`, `/post`, `/contact` open
       without errors on `koimikujido.com`.
-- [ ] `/admin` in a private window shows only the secret door, not the admin page.
+- [ ] `/admin` in a private window is a plain 404; `/admin/login` shows only the password box.
 - [ ] Send one real message through each form; then approve or delete it
       in `/admin` (contact messages are in the お問い合わせ tab).
 - [ ] https://pagespeed.web.dev (mobile) for `/`, `/draw`, a result page

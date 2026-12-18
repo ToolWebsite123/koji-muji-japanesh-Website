@@ -4,16 +4,19 @@
 //
 // - The owner sets one long random ADMIN_SECRET as a Worker secret. The
 //   value never lives in code, git or chat.
-// - Entering it on /admin sets a signed, HttpOnly session cookie
-//   (HMAC-SHA256 with the same secret, 12-hour expiry). Login attempts are
-//   rate-limited per IP (lib/rate-limit.ts "admin-login").
-// - Without ADMIN_SECRET (or a too-short one) the admin fails closed:
-//   the login page only says the secret still needs to be set.
+// - Entering it on /admin/login sets a signed session cookie
+//   (HMAC-SHA256 with the same secret, 7-day expiry, HttpOnly, Secure,
+//   SameSite=Strict). Five wrong tries per IP within 15 minutes block
+//   that IP for 15 minutes (lib/rate-limit.ts, hashed IP in D1).
+// - Without a session, /admin and /api/admin/* answer a plain 404 with
+//   no hint that an admin exists. /admin/login (one password box) is the
+//   only exception. Without ADMIN_SECRET (or a too-short one) login
+//   simply never succeeds: the admin fails closed.
 
 import { readCookie, signText, verifyText } from "./cookies";
 
 export const ADMIN_COOKIE = "kk_admin";
-export const ADMIN_SESSION_MAX_AGE = 60 * 60 * 12; // 12 hours
+export const ADMIN_SESSION_MAX_AGE = 60 * 60 * 24 * 7; // 7 days
 export const ADMIN_SECRET_MIN_LENGTH = 12;
 
 export function isLocalRequest(url: string): boolean {
@@ -70,4 +73,13 @@ export async function adminAllowed(
   secret: string | undefined,
 ): Promise<boolean> {
   return verifyAdminSession(readCookie(request.headers.get("cookie"), ADMIN_COOKIE), secret);
+}
+
+// The answer for every admin page/API without a valid session: a plain
+// 404, exactly like a page that does not exist. No login form, no hint.
+export function adminNotFoundResponse(): Response {
+  return new Response("Not Found", {
+    status: 404,
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+  });
 }

@@ -27,16 +27,18 @@ export async function gotoForm(page: Page, url: string) {
 // (never a real secret; see DEPLOY.md). Override with E2E_ADMIN_SECRET.
 export const ADMIN_TEST_SECRET = process.env.E2E_ADMIN_SECRET ?? "local-e2e-admin-secret";
 
-// Log in to /admin once per browser context (session cookie), if needed
+// Log in once per browser context (session cookie), if needed.
+// /admin itself is a plain 404 without a session; the password box
+// lives at /admin/login and redirects to /admin when already logged in.
 export async function loginAdmin(page: Page) {
-  await page.goto("/admin");
-  const secretBox = page.getByLabel("秘密鍵");
+  await page.goto("/admin/login");
+  const secretBox = page.getByLabel("パスワード");
   if ((await secretBox.count()) > 0) {
     await secretBox.fill(ADMIN_TEST_SECRET);
-    await page.getByRole("button", { name: "開く" }).click();
-    await page.getByRole("heading", { name: "管理画面" }).waitFor();
-    await page.getByRole("button", { name: "ログアウト" }).waitFor();
+    await page.getByRole("button", { name: "ログイン" }).click();
   }
+  await page.getByRole("heading", { name: "管理画面" }).waitFor();
+  await page.getByRole("button", { name: "ログアウト" }).waitFor();
 }
 
 // Open /admin (logged in) and wait until React runs
