@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FORTUNES } from "./fortunes";
-import { clampCount, parseSeed, pickPrintSlips, PRINT_DEFAULT, PRINT_MAX, PRINT_MIN, toPages } from "./print";
+import { clampCount, newPrintSeed, parseSeed, pickPrintSlips, PRINT_DEFAULT, PRINT_MAX, PRINT_MIN, printSlipsPath, toPages } from "./print";
 
 describe("印刷できる恋みくじ", () => {
   it("count is kept between 10 and 100", () => {
@@ -25,6 +25,11 @@ describe("印刷できる恋みくじ", () => {
     expect(new Set(a.map((s) => s.id)).size).toBe(100);
     expect(new Set(a.map((s) => s.kikkyo)).size).toBeGreaterThanOrEqual(5);
     expect(pickPrintSlips(10, 778, FORTUNES)).not.toEqual(a.slice(0, 10));
+  });
+
+  it("lazy fetch: fresh seeds always parse, and the slips URL carries count + seed", () => {
+    for (let i = 0; i < 50; i++) expect(parseSeed(String(newPrintSeed()))).not.toBeNull();
+    expect(printSlipsPath(30, 99)).toBe("/api/print?n=30&s=99");
   });
 
   it("9 slips per A4 page", () => {

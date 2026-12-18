@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const FEATURES = ["/aisho", "/signs", "/words", "/post", "/collection", "/diary", "/voice"];
 
-// Step 12: every feature is reachable from home and footer; legal pages cover UGC, likes, reports, Turnstile, Access
+// Step 12: every feature is reachable from home and footer; legal pages cover UGC, likes, reports, Turnstile, admin
 test("home cards and footer link to every feature", async ({ page }) => {
   await page.goto("/");
   const more = page.getByRole("region", { name: "ほかにも、こんな楽しみかた" });
@@ -18,11 +18,12 @@ test("home cards and footer link to every feature", async ({ page }) => {
   }
 });
 
-test("privacy, terms, external and FAQ describe posts, likes, reports, Turnstile and Access", async ({ page }) => {
+test("privacy, terms, external and FAQ describe posts, likes, reports, Turnstile and admin", async ({ page }) => {
   await page.goto("/privacy");
   await expect(page.getByRole("heading", { name: "(4) みんなの声・みんなの恋の声への投稿" })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Cloudflare Turnstile/ })).toBeVisible();
-  await expect(page.getByText("Cloudflare Access", { exact: false })).toBeVisible();
+  // Cloudflare Access was dropped for a code-protected admin door (batch 3)
+  await expect(page.getByText("管理用の秘密鍵", { exact: false })).toBeVisible();
   await expect(page.getByRole("rowheader", { name: "見送った投稿・公開しない投稿" })).toBeVisible();
 
   await page.goto("/terms");

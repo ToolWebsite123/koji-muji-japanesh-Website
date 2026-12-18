@@ -123,7 +123,7 @@ export default async function Home() {
 
     <div className="mx-auto flex max-w-[720px] flex-col gap-10 px-4 pb-6 pt-6">
       <ShinnenBanner />
-      <section className="flex flex-col items-center gap-5 text-center" aria-label="今日のようす">
+      <section className="below-fold flex flex-col items-center gap-5 text-center" aria-label="今日のようす">
         {/* Today info: fixed sizes so nothing shifts while loading (CLS) */}
         <dl className="grid w-full grid-cols-2 gap-3">
           <div className="flex min-h-24 flex-col items-center justify-center rounded-card border border-line bg-soft px-2 py-3">
@@ -146,7 +146,7 @@ export default async function Home() {
       </section>
 
       {/* How it works (also gives Google real text about the page) */}
-      <section className="flex flex-col gap-4" aria-labelledby="how-title">
+      <section className="below-fold flex flex-col gap-4" aria-labelledby="how-title">
         <h2 id="how-title" className="text-center text-xl font-semibold">
           恋ことみくじの引き方
         </h2>
@@ -173,7 +173,7 @@ export default async function Home() {
       </section>
 
       {/* Worry-theme guidance, by current love situation */}
-      <section className="flex flex-col gap-4" aria-labelledby="worry-title">
+      <section className="below-fold flex flex-col gap-4" aria-labelledby="worry-title">
         <h2 id="worry-title" className="text-center text-xl font-semibold">
           いまの気持ちから読む
         </h2>
@@ -193,7 +193,7 @@ export default async function Home() {
       </section>
 
       {/* Other free things to enjoy (no login, nothing locked) */}
-      <section className="flex flex-col gap-4" aria-labelledby="more-title">
+      <section className="below-fold flex flex-col gap-4" aria-labelledby="more-title">
         <h2 id="more-title" className="text-center text-xl font-semibold">
           ほかにも、こんな楽しみかた
         </h2>

@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Kotori from "@/components/Kotori";
-import { FORTUNES } from "@/lib/fortunes";
-import { KIKKYO_LABEL } from "@/lib/kikkyo";
-import { clampCount, parseSeed, pickPrintSlips, type PrintSlip, toPages } from "@/lib/print";
+import { clampCount, parseSeed } from "@/lib/print";
 import { withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
-import PrintButton from "./PrintButton";
-import PrintForm from "./PrintForm";
+import PrintStudio from "./PrintStudio";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -22,38 +17,14 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   return one(q.n) || one(q.s) ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
 
-const newSeed = () => (crypto.getRandomValues(new Uint32Array(1))[0] & 0x7ffffffe) + 1;
-
-function Slip({ s }: { s: PrintSlip }) {
-  return (
-    <div className="print-slip">
-      <div className="print-slip-top">
-        <Kotori mood="happy" carry="letter" className="print-slip-bird" />
-        <p className="print-slip-title">恋みくじ</p>
-        <p className="print-slip-brand">恋ことみくじ</p>
-      </div>
-      <p className="print-fold" aria-hidden="true">
-        <span>折り線</span>
-      </p>
-      <div className="print-slip-body">
-        <p className="print-slip-level">{KIKKYO_LABEL[s.kikkyo]}</p>
-        <p className="print-slip-text">
-          {s.text.map((l) => (
-            <span key={l}>{l}</span>
-          ))}
-        </p>
-        <p className="print-slip-next">次の一歩：{s.next}</p>
-      </div>
-    </div>
-  );
-}
-
+// The page ships only the shell: slips are fetched from /api/print when a
+// sheet is made (PrintStudio), so this HTML stays light. A link with ?n= or
+// ?s= still opens with its sheets ready, exactly as before.
 export default async function PrintPage({ searchParams }: Props) {
   const q = await searchParams;
   const n = clampCount(one(q.n));
-  const seed = parseSeed(one(q.s)) ?? newSeed();
-  const slips = pickPrintSlips(n, seed, FORTUNES);
-  const pages = toPages(slips);
+  const seed = parseSeed(one(q.s));
+  const autoLoad = one(q.n) !== undefined || one(q.s) !== undefined;
 
   return (
     <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-6 print:block print:max-w-none print:p-0">
@@ -66,30 +37,15 @@ export default async function PrintPage({ searchParams }: Props) {
         </p>
       </header>
 
-      <PrintForm count={n} />
+      <noscript>
+        <p className="mx-auto w-full max-w-[210mm] rounded-card border border-line bg-surface p-5 text-center text-sm text-muted print:hidden">
+          印刷用シートをつくるには、ブラウザのJavaScriptをオンにしてください。
+          <br />
+          オンにしたら、枚数を選んで「この枚数でつくる」を押すだけです。
+        </p>
+      </noscript>
 
-      <div className="flex flex-wrap items-center justify-center gap-3 print:hidden">
-        <PrintButton />
-        <Link
-          href={`/print?n=${n}&s=${newSeed()}`}
-          className="tap flex items-center rounded-full border border-line bg-surface px-5 text-sm font-bold text-primary-text hover:bg-soft"
-        >
-          別の言葉にする
-        </Link>
-      </div>
-      <p className="text-center text-sm text-muted print:hidden" aria-live="polite">
-        {n}枚・A4 {pages.length}ページ
-      </p>
-
-      <div className="flex flex-col items-center gap-6 print:block" aria-label="印刷プレビュー">
-        {pages.map((page, i) => (
-          <section key={i} className="print-sheet" aria-label={`${i + 1}ページ目`}>
-            {page.map((s, j) => (
-              <Slip key={`${s.id}-${j}`} s={s} />
-            ))}
-          </section>
-        ))}
-      </div>
+      <PrintStudio initialCount={n} initialSeed={seed} autoLoad={autoLoad} />
 
       <p className="text-center text-xs text-muted print:hidden">
         恋みくじはエンターテインメントです。印刷したものは、学校やイベントで自由に使ってください（販売はご遠慮ください）。

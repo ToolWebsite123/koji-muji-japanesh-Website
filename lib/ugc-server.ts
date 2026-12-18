@@ -2,6 +2,7 @@
 
 import { env } from "cloudflare:workers";
 import { getDb } from "./db";
+import { invalidatePostListCache } from "./post-list";
 import { ugcCleanupSql } from "./ugc";
 import { anonKeyCookie, newAnonKey, readAnonKey } from "./user-key";
 
@@ -96,6 +97,9 @@ export async function toggleLike(request: Request, kind: "voice" | "post"): Prom
       .prepare(`UPDATE ${t.items} SET likes = (SELECT COUNT(*) FROM ${t.likes} WHERE ${t.col} = ?) WHERE id = ? RETURNING likes`)
       .bind(id, id)
       .first<{ likes: number }>();
+    // The public /post list is cached for 60 s; a fresh 「わかる」 count
+    // (and the popular order) should not wait for it
+    if (kind === "post") invalidatePostListCache();
     return json({ ok: true, liked, likes: row?.likes ?? 0 }, 200, device.setCookie);
   } catch (err) {
     console.error(`${kind} like failed`, err);

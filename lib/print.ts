@@ -1,5 +1,7 @@
 // 印刷できる恋みくじ: random slips from data/fortunes.json for school festivals and events.
 // The server picks them (seeded, so the same link prints the same slips), the browser prints.
+// Slips are fetched from /api/print only when the visitor makes a sheet, so the
+// first /print HTML stays light (it used to carry every slip twice: markup + RSC).
 
 import type { Fortune } from "./fortunes";
 import type { Kikkyo } from "./kikkyo";
@@ -59,6 +61,18 @@ export function pickPrintSlips(n: number, seed: number, fortunes: readonly Fortu
     out.push({ id: f.id, kikkyo: f.kikkyo, text: f.text, next: f.next_step });
   }
   return out;
+}
+
+// A fresh seed for a new set of words (same range parseSeed accepts)
+export function newPrintSeed(): number {
+  return (crypto.getRandomValues(new Uint32Array(1))[0] & 0x7ffffffe) + 1;
+}
+
+// Where the browser asks for slips. The seed is in the URL, so the answer is
+// the same for everyone and can be cached; the page URL carries it too, so a
+// reload or a shared link prints the same sheets.
+export function printSlipsPath(n: number, seed: number): string {
+  return `/api/print?n=${n}&s=${seed}`;
 }
 
 export function toPages<T>(items: T[], size = SLIPS_PER_PAGE): T[][] {

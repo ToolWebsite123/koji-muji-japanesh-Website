@@ -43,6 +43,63 @@ test.describe("みんなの恋の声", () => {
     await expect(item.getByText("報告しました。")).toBeVisible();
   });
 
+  test("pagination: 20 per page, pager keeps the sort, moderation purges the 60s cache", async ({ page, baseURL, browser }) => {
+    // Seed 21 approved posts through the real API (3 per device per day,
+    // so 7 devices), then approve them as the owner. Together with the
+    // post approved above, the list spans two pages.
+    const ids: number[] = [];
+    for (let device = 0; device < 7; device++) {
+      const ctx = await browser.newContext({ baseURL });
+      for (let i = 0; i < 3; i++) {
+        const res = await ctx.request.post("/api/post", {
+          headers: { Origin: baseURL! },
+          data: { body: `ページ送りのテスト投稿です。今日も小さな勇気を出せました ${uniq()}`, nickname: "", token: "XXXX.DUMMY.TOKEN.XXXX" },
+        });
+        expect(res.ok()).toBe(true);
+        ids.push(((await res.json()) as { id: number }).id);
+      }
+      await ctx.close();
+    }
+    await loginAdmin(page);
+    for (const id of ids) {
+      const r = await page.request.post("/api/admin/update", { headers: { Origin: baseURL! }, data: { kind: "post", id, action: "approve" } });
+      expect(r.ok()).toBe(true);
+    }
+
+    await page.goto("/post");
+    const items = page.locator("ul[aria-label='恋の声一覧'] > li");
+    await expect(items).toHaveCount(20);
+    await expect(page.getByText("1ページ目")).toBeVisible();
+    const page1Ids = await items.evaluateAll((els) => els.map((el) => el.id));
+    await page.getByRole("link", { name: /次のページ/ }).click();
+    await expect(page).toHaveURL(/\/post\?page=2$/);
+    await expect(page.getByText("2ページ目")).toBeVisible();
+    const page2Count = await items.count();
+    expect(page2Count).toBeGreaterThanOrEqual(1);
+    expect(page2Count).toBeLessThanOrEqual(20);
+    const page2Ids = await items.evaluateAll((els) => els.map((el) => el.id));
+    expect(page1Ids.filter((id) => page2Ids.includes(id))).toEqual([]);
+    await page.getByRole("link", { name: /前のページ/ }).click();
+    await expect(items).toHaveCount(20);
+
+    // The popular sort pages too, and its pager keeps the sort
+    await page.goto("/post?sort=popular");
+    await expect(items).toHaveCount(20);
+    await expect(page.getByRole("link", { name: /次のページ/ })).toHaveAttribute("href", "/post?sort=popular&page=2");
+
+    // Hiding a post purges the cached list at once (no 60 s wait)
+    await page.goto("/post");
+    const firstId = Number((await items.first().getAttribute("id"))!.replace("post-", ""));
+    const hide = await page.request.post("/api/admin/update", {
+      headers: { Origin: baseURL! },
+      data: { kind: "post", id: firstId, action: "hide" },
+    });
+    expect(hide.ok()).toBe(true);
+    await page.reload();
+    await expect(page.locator(`#post-${firstId}`)).toHaveCount(0);
+    await expect(items).toHaveCount(20);
+  });
+
   test("serious distress: never published, gentle support with help lines", async ({ page, baseURL }) => {
     await stubTurnstile(page);
     await gotoForm(page, "/post");

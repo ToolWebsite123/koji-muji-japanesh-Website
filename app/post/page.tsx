@@ -5,6 +5,7 @@ import Kotori from "@/components/Kotori";
 import LikeButton from "@/components/ugc/LikeButton";
 import ReportButton from "@/components/ugc/ReportButton";
 import { getDb } from "@/lib/db";
+import { getPublicPostPage, parsePostPage, parsePostSort, POST_PAGE_SIZE, type PostSort } from "@/lib/post-list";
 import { turnstileSiteKey } from "@/lib/turnstile";
 import { getViewerKey } from "@/lib/viewer";
 import PostForm from "./PostForm";
@@ -15,20 +16,38 @@ export const metadata: Metadata = {
 };
 export const dynamic = "force-dynamic";
 
-type Post = { id: number; body: string; nickname: string; reply: string; likes: number; created_at: number };
+type Props = { searchParams: Promise<{ sort?: string; page?: string }> };
 
-type Props = { searchParams: Promise<{ sort?: string }> };
+const postHref = (sort: PostSort, page: number) => {
+  const q = new URLSearchParams();
+  if (sort === "popular") q.set("sort", "popular");
+  if (page > 1) q.set("page", String(page));
+  const s = q.toString();
+  return s ? `/post?${s}` : "/post";
+};
 
 export default async function PostPage({ searchParams }: Props) {
-  const sort = (await searchParams).sort === "popular" ? "popular" : "new";
+  const params = await searchParams;
+  const sort = parsePostSort(params.sort);
+  const page = parsePostPage(params.page);
   const viewer = await getViewerKey((await headers()).get("cookie"));
   const db = await getDb();
-  const order = sort === "popular" ? "likes DESC, created_at DESC" : "created_at DESC";
-  const [{ results: posts }, liked, mine] = await Promise.all([
-    db.prepare(`SELECT * FROM posts WHERE moderation = 'approved' AND hidden = 0 AND care = 0 ORDER BY ${order} LIMIT 100`).all<Post>(),
-    viewer
-      ? db.prepare("SELECT post_id FROM post_likes WHERE device_key = ?").bind(viewer).all<{ post_id: number }>()
-      : Promise.resolve({ results: [] as { post_id: number }[] }),
+  const order = sort === "popular" ? "likes DESC, created_at DESC, id DESC" : "created_at DESC, id DESC";
+  // The public list is cached for 60 s (lib/post-list.ts): approved posts
+  // only, nothing personal. Your own pending posts and your 「わかる」
+  // marks are read fresh below and are never cached.
+  const [{ posts, hasNext }, mine] = await Promise.all([
+    getPublicPostPage(sort, page, async () => {
+      const { results } = await db
+        .prepare(
+          `SELECT id, body, nickname, reply, likes, created_at FROM posts
+           WHERE moderation = 'approved' AND hidden = 0 AND care = 0
+           ORDER BY ${order} LIMIT ? OFFSET ?`,
+        )
+        .bind(POST_PAGE_SIZE + 1, (page - 1) * POST_PAGE_SIZE)
+        .all<{ id: number; body: string; nickname: string; reply: string; likes: number; created_at: number }>();
+      return results;
+    }),
     viewer
       ? db
           .prepare(
@@ -38,9 +57,20 @@ export default async function PostPage({ searchParams }: Props) {
           .all<{ id: number; body: string; moderation: string }>()
       : Promise.resolve({ results: [] as { id: number; body: string; moderation: string }[] }),
   ]);
-  const likedSet = new Set(liked.results.map((r) => r.post_id));
+  // Which of this page's posts this device already marked 「わかる」
+  const likedSet = new Set<number>();
+  if (viewer && posts.length > 0) {
+    const marks = posts.map(() => "?").join(",");
+    const { results } = await db
+      .prepare(`SELECT post_id FROM post_likes WHERE device_key = ? AND post_id IN (${marks})`)
+      .bind(viewer, ...posts.map((p) => p.id))
+      .all<{ post_id: number }>();
+    for (const r of results) likedSet.add(r.post_id);
+  }
   const chip = (active: boolean) =>
     `tap rounded-full border px-3 py-1.5 text-sm font-bold no-underline ${active ? "border-primary bg-primary text-white" : "border-line bg-surface text-ink"}`;
+  const pager =
+    "tap flex items-center rounded-full border border-line bg-surface px-4 py-1.5 text-sm font-bold text-primary-text no-underline hover:bg-soft";
 
   return (
     <div className="mx-auto flex max-w-[640px] flex-col gap-8 px-4 py-6">
@@ -79,21 +109,35 @@ export default async function PostPage({ searchParams }: Props) {
           みんなの声
         </h2>
         <nav aria-label="並びかえ" className="flex gap-2">
-          <Link href="/post" className={chip(sort === "new")} aria-current={sort === "new" ? "page" : undefined} prefetch={false}>
+          <Link href={postHref("new", 1)} className={chip(sort === "new")} aria-current={sort === "new" ? "page" : undefined} prefetch={false}>
             新着順
           </Link>
-          <Link href="/post?sort=popular" className={chip(sort === "popular")} aria-current={sort === "popular" ? "page" : undefined} prefetch={false}>
+          <Link
+            href={postHref("popular", 1)}
+            className={chip(sort === "popular")}
+            aria-current={sort === "popular" ? "page" : undefined}
+            prefetch={false}
+          >
             「わかる」が多い順
           </Link>
         </nav>
         {posts.length === 0 ? (
           <div className="flex flex-col items-center gap-2 rounded-card border border-line bg-surface p-8 text-center">
             <Kotori mood="sleepy" carry="letter" className="h-16 w-20" />
-            <p className="text-sm text-muted">
-              まだ公開された恋の声はありません。
-              <br />
-              ことりが最初のポストカードを待っています。書いてみませんか？
-            </p>
+            {page > 1 ? (
+              <>
+                <p className="text-sm text-muted">このページには、もう恋の声がありません。</p>
+                <Link href={postHref(sort, 1)} className={pager} prefetch={false}>
+                  最初のページへ
+                </Link>
+              </>
+            ) : (
+              <p className="text-sm text-muted">
+                まだ公開された恋の声はありません。
+                <br />
+                ことりが最初のポストカードを待っています。書いてみませんか？
+              </p>
+            )}
           </div>
         ) : (
           <ul aria-label="恋の声一覧" className="flex flex-col gap-3">
@@ -125,6 +169,27 @@ export default async function PostPage({ searchParams }: Props) {
               </li>
             ))}
           </ul>
+        )}
+        {(page > 1 || hasNext) && (
+          <nav aria-label="ページ送り" className="flex items-center justify-between gap-2">
+            {page > 1 ? (
+              <Link href={postHref(sort, page - 1)} className={pager} rel="prev" prefetch={false}>
+                ← 前のページ
+              </Link>
+            ) : (
+              <span />
+            )}
+            <span className="text-sm text-muted" aria-current="page">
+              {page}ページ目
+            </span>
+            {hasNext ? (
+              <Link href={postHref(sort, page + 1)} className={pager} rel="next" prefetch={false}>
+                次のページ →
+              </Link>
+            ) : (
+              <span />
+            )}
+          </nav>
         )}
       </section>
     </div>

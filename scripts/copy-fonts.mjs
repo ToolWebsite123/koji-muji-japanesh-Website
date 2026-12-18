@@ -3,8 +3,11 @@
 //
 // @fontsource splits each weight into ~120 small files; the browser downloads only
 // the pieces whose characters are on the page. We keep only the pieces that the site's
-// own text uses (about 4 in 10), so the stylesheet stays small and layout is quick on phones.
-// A rare kanji typed by a visitor that is in no kept piece uses the phone's own font.
+// own text uses (about 4 in 10), and each unicode-range is trimmed to the characters
+// the site actually uses, so the stylesheet stays small and style/layout is quick on
+// phones (the full ranges made fonts.css 112 KB of mostly range lists).
+// A kanji typed by a visitor that the site's own text never uses falls back to the
+// phone's own font for that character, as rare kanji already did.
 //
 // Runs automatically before `npm run dev` and `npm run build` (see package.json).
 
@@ -29,12 +32,30 @@ for (const file of globSync(["app/**/*.{ts,tsx}", "components/**/*.{ts,tsx}", "l
 }
 const usedList = [...used].filter((c) => c > 0x20);
 
-function isUsed(unicodeRange) {
+// The part of a piece's unicode-range that the site's own text uses,
+// as a compact range list (consecutive codepoints merged), or null when
+// the piece holds nothing the site uses.
+function trimmedRange(unicodeRange) {
   const ranges = unicodeRange.split(",").map((r) => {
     const [a, b] = r.trim().replace(/^U\+/i, "").split("-");
     return [parseInt(a, 16), parseInt(b ?? a, 16)];
   });
-  return usedList.some((c) => ranges.some(([a, b]) => c >= a && c <= b));
+  const hits = usedList.filter((c) => ranges.some(([a, b]) => c >= a && c <= b)).sort((x, y) => x - y);
+  if (hits.length === 0) return null;
+  const hex = (c) => c.toString(16);
+  const parts = [];
+  let start = hits[0];
+  let prev = hits[0];
+  for (const c of hits.slice(1)) {
+    if (c === prev + 1) {
+      prev = c;
+      continue;
+    }
+    parts.push(start === prev ? `U+${hex(start)}` : `U+${hex(start)}-${hex(prev)}`);
+    start = prev = c;
+  }
+  parts.push(start === prev ? `U+${hex(start)}` : `U+${hex(start)}-${hex(prev)}`);
+  return parts.join(",");
 }
 
 mkdirSync(outDir, { recursive: true });
@@ -48,11 +69,12 @@ for (const { pkg, weights } of FONTS) {
       const family = /font-family: ([^;]+);/.exec(rule)[1];
       const range = /unicode-range: ([^;]+);/.exec(rule)[1];
       const file = /url\(\.\/files\/([^)]+\.woff2)\)/.exec(rule)[1]; // woff2: every modern browser
-      if (!isUsed(range)) continue;
+      const trimmed = trimmedRange(range);
+      if (!trimmed) continue;
       const target = join(outDir, file);
       if (!existsSync(target)) copyFileSync(join(pkgDir, "files", file), target);
       keep.add(file);
-      css += `@font-face{font-family:${family};font-display:swap;font-weight:${w};src:url(/fonts/${file}) format("woff2");unicode-range:${range}}\n`;
+      css += `@font-face{font-family:${family};font-display:swap;font-weight:${w};src:url(/fonts/${file}) format("woff2");unicode-range:${trimmed}}\n`;
     }
   }
 }

@@ -154,6 +154,14 @@
   min-width: 44px;
 }
 
+/* Below-the-fold blocks: the browser skips their layout until they near the
+   screen, so the web-font swap does not relayout the whole page on phones.
+   The intrinsic size keeps the scrollbar honest before first render. */
+@utility below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}
+
 /* Long-form text on legal and help pages (PRD F8) */
 @layer components {
   .legal {

@@ -8,7 +8,7 @@ const linkClass =
 
 export default function Footer() {
   return (
-    <footer className="site-footer relative mt-16 pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+    <footer className="site-footer below-fold relative mt-16 pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
       {/* Gold wave line on top */}
       <svg viewBox="0 0 1200 24" preserveAspectRatio="none" className="absolute inset-x-0 -top-px h-4 w-full" aria-hidden="true">
         <path d="M0 12 C 150 0, 300 24, 450 12 S 750 0, 900 12 S 1100 24, 1200 12" fill="none" className="footer-wave" strokeWidth="1.5" />
