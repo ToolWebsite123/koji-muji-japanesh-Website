@@ -135,6 +135,10 @@ const SCHEMA = [
   expires_at INTEGER NOT NULL
 )`,
   `CREATE INDEX IF NOT EXISTS idx_pair_links_expires ON pair_links(expires_at)`,
+  // 0012: /voice public list (popular sort, category filter, born strip)
+  `CREATE INDEX IF NOT EXISTS idx_voices_popular ON voices(moderation, hidden, likes DESC, created_at DESC)`,
+  `CREATE INDEX IF NOT EXISTS idx_voices_category ON voices(moderation, hidden, category, likes DESC, created_at DESC)`,
+  `CREATE INDEX IF NOT EXISTS idx_voices_born ON voices(moderation, hidden, stage, reviewed_at DESC)`,
   `CREATE TABLE IF NOT EXISTS reports (
   kind TEXT NOT NULL,
   item_id INTEGER NOT NULL,

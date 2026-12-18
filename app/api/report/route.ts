@@ -4,6 +4,7 @@
 import * as z from "zod/mini";
 import { getDb } from "@/lib/db";
 import { invalidatePostListCache } from "@/lib/post-list";
+import { invalidateVoiceListCache } from "@/lib/voice-list";
 import { REPORT_REASONS, REPORTS_TO_HIDE } from "@/lib/ugc";
 import { deviceKey, json, sameOrigin } from "@/lib/ugc-server";
 
@@ -41,8 +42,9 @@ export async function POST(request: Request): Promise<Response> {
         .prepare(`UPDATE ${table} SET reports = reports + 1, hidden = CASE WHEN reports + 1 >= ? THEN 1 ELSE hidden END WHERE id = ?`)
         .bind(REPORTS_TO_HIDE, id)
         .run();
-      // A report can auto-hide the post; drop it from the cached /post list too
+      // A report can auto-hide the item; drop it from the cached list too
       if (kind === "post") invalidatePostListCache();
+      if (kind === "voice") invalidateVoiceListCache();
     }
     return json({ ok: true }, 200, device.setCookie);
   } catch (err) {

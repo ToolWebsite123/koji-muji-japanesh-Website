@@ -9,6 +9,7 @@ import { adminNotFoundResponse } from "@/lib/admin-access";
 import { isAdminRequest } from "@/lib/admin";
 import { getDb } from "@/lib/db";
 import { invalidatePostListCache } from "@/lib/post-list";
+import { invalidateVoiceListCache } from "@/lib/voice-list";
 import { isVoiceStage, REPLY_MAX } from "@/lib/ugc";
 import { clearSimilarCache } from "@/lib/ugc-server";
 
@@ -110,9 +111,10 @@ export async function POST(request: Request): Promise<Response> {
     }
     if (changes !== 1) return json({ ok: false, error: "not_found" }, 404);
     if (kind === "voice") clearSimilarCache();
-    // 公開 / 非公開 / 削除 / 返信: the public /post list follows at once
-    // instead of waiting out its 60 s cache (lib/post-list.ts)
+    // 公開 / 非公開 / 削除 / 返信 / 段階: the public lists follow at once
+    // instead of waiting out their 60 s cache (lib/post-list.ts, lib/voice-list.ts)
     if (kind === "post") invalidatePostListCache();
+    if (kind === "voice") invalidateVoiceListCache();
     return json({ ok: true });
   } catch (err) {
     console.error("admin update failed", err);

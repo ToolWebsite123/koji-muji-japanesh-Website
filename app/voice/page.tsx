@@ -5,6 +5,15 @@ import LikeButton from "@/components/ugc/LikeButton";
 import WaxSeal from "@/components/WaxSeal";
 import ReportButton from "@/components/ugc/ReportButton";
 import { getDb } from "@/lib/db";
+import {
+  getPublicVoicePage,
+  parseVoicePage,
+  parseVoiceSort,
+  VOICE_PAGE_SIZE,
+  type BornVoice,
+  type PublicVoice,
+  type VoiceSort,
+} from "@/lib/voice-list";
 import { turnstileSiteKey } from "@/lib/turnstile";
 import { categoryLabel, isVoiceCategory, stageLabel, VOICE_CATEGORIES } from "@/lib/ugc";
 import { getViewerKey } from "@/lib/viewer";
@@ -16,17 +25,6 @@ export const metadata: Metadata = {
 };
 export const dynamic = "force-dynamic";
 
-type Voice = {
-  id: number;
-  category: string;
-  title: string;
-  body: string;
-  nickname: string;
-  stage: string;
-  reply: string;
-  likes: number;
-  created_at: number;
-};
 
 const STAGE_STYLE: Record<string, string> = {
   open: "bg-soft text-ink",
@@ -35,38 +33,74 @@ const STAGE_STYLE: Record<string, string> = {
   done: "bg-gold text-on-gold",
 };
 
-type Props = { searchParams: Promise<{ sort?: string; cat?: string }> };
+type Props = { searchParams: Promise<{ sort?: string; cat?: string; page?: string }> };
 
 export default async function VoicePage({ searchParams }: Props) {
   const sp = await searchParams;
-  const sort = sp.sort === "new" ? "new" : "popular";
+  const sort = parseVoiceSort(sp.sort);
   const cat = sp.cat && isVoiceCategory(sp.cat) ? sp.cat : null;
+  const page = parseVoicePage(sp.page);
   const viewer = await getViewerKey((await headers()).get("cookie"));
 
-  const db = await getDb();
-  const order = sort === "new" ? "created_at DESC" : "likes DESC, created_at DESC";
-  const where = `moderation = 'approved' AND hidden = 0${cat ? " AND category = ?" : ""}`;
-  const listStmt = db.prepare(`SELECT * FROM voices WHERE ${where} ORDER BY ${order} LIMIT 100`);
-  const [{ results: voices }, { results: born }, liked, mine] = await Promise.all([
-    (cat ? listStmt.bind(cat) : listStmt).all<Voice>(),
-    db
-      .prepare("SELECT * FROM voices WHERE moderation = 'approved' AND hidden = 0 AND stage = 'done' ORDER BY reviewed_at DESC LIMIT 6")
-      .all<Voice>(),
+  // The public list + born strip are cached for 60 s (lib/voice-list.ts):
+  // approved voices only, nothing personal, and D1 is touched only on a
+  // cache miss. Your own pending voices and your 「わたしも欲しい」 marks
+  // are read fresh below and are never cached.
+  const order = sort === "new" ? "created_at DESC, id DESC" : "likes DESC, created_at DESC, id DESC";
+  const [{ voices, hasNext, born }, mine] = await Promise.all([
+    getPublicVoicePage(sort, cat, page, async () => {
+      const db = await getDb();
+      const where = `moderation = 'approved' AND hidden = 0${cat ? " AND category = ?" : ""}`;
+      const listStmt = db.prepare(
+        `SELECT id, category, title, body, nickname, stage, reply, likes, created_at FROM voices
+         WHERE ${where} ORDER BY ${order} LIMIT ? OFFSET ?`,
+      );
+      const [{ results: rows }, { results: bornRows }] = await Promise.all([
+        (cat
+          ? listStmt.bind(cat, VOICE_PAGE_SIZE + 1, (page - 1) * VOICE_PAGE_SIZE)
+          : listStmt.bind(VOICE_PAGE_SIZE + 1, (page - 1) * VOICE_PAGE_SIZE)
+        ).all<PublicVoice>(),
+        db
+          .prepare(
+            "SELECT id, title, reply, likes FROM voices WHERE moderation = 'approved' AND hidden = 0 AND stage = 'done' ORDER BY reviewed_at DESC LIMIT 6",
+          )
+          .all<BornVoice>(),
+      ]);
+      return { rows, born: bornRows };
+    }),
     viewer
-      ? db.prepare("SELECT voice_id FROM voice_likes WHERE device_key = ?").bind(viewer).all<{ voice_id: number }>()
-      : Promise.resolve({ results: [] as { voice_id: number }[] }),
-    viewer
-      ? db
-          .prepare("SELECT id, title, moderation FROM voices WHERE device_key = ? AND moderation != 'approved' AND created_at > ? ORDER BY created_at DESC LIMIT 5")
-          .bind(viewer, Date.now() - 30 * 86_400_000)
-          .all<{ id: number; title: string; moderation: string }>()
+      ? getDb().then((db) =>
+          db
+            .prepare("SELECT id, title, moderation FROM voices WHERE device_key = ? AND moderation != 'approved' AND created_at > ? ORDER BY created_at DESC LIMIT 5")
+            .bind(viewer, Date.now() - 30 * 86_400_000)
+            .all<{ id: number; title: string; moderation: string }>(),
+        )
       : Promise.resolve({ results: [] as { id: number; title: string; moderation: string }[] }),
   ]);
-  const likedSet = new Set(liked.results.map((r) => r.voice_id));
+  // Which of this page's voices this device already marked 「わたしも欲しい」
+  const likedSet = new Set<number>();
+  if (viewer && voices.length > 0) {
+    const db = await getDb();
+    const marks = voices.map(() => "?").join(",");
+    const { results } = await db
+      .prepare(`SELECT voice_id FROM voice_likes WHERE device_key = ? AND voice_id IN (${marks})`)
+      .bind(viewer, ...voices.map((v) => v.id))
+      .all<{ voice_id: number }>();
+    for (const r of results) likedSet.add(r.voice_id);
+  }
 
   const chip = (active: boolean) =>
     `tap rounded-full border px-3 py-1.5 text-sm font-bold no-underline ${active ? "border-primary bg-primary text-white" : "border-line bg-surface text-ink"}`;
-  const href = (s: string, c: string | null) => `/voice?sort=${s}${c ? `&cat=${c}` : ""}`;
+  const href = (s: VoiceSort, c: string | null, pg = 1) => {
+    const q = new URLSearchParams();
+    if (s === "new") q.set("sort", "new");
+    if (c) q.set("cat", c);
+    if (pg > 1) q.set("page", String(pg));
+    const qs = q.toString();
+    return qs ? `/voice?${qs}` : "/voice";
+  };
+  const pager =
+    "tap flex items-center rounded-full border border-line bg-surface px-4 py-1.5 text-sm font-bold text-primary-text no-underline hover:bg-soft";
 
   return (
     <div className="mx-auto flex max-w-[640px] flex-col gap-8 px-4 py-6">
@@ -145,9 +179,18 @@ export default async function VoicePage({ searchParams }: Props) {
         </nav>
 
         {voices.length === 0 ? (
-          <p className="rounded-card border border-line bg-surface p-6 text-center text-sm text-muted">
-            {cat ? "このカテゴリの声はまだありません。" : "まだ公開された声はありません。最初の声を送ってみませんか？"}
-          </p>
+          page > 1 ? (
+            <div className="flex flex-col items-center gap-2 rounded-card border border-line bg-surface p-6 text-center">
+              <p className="text-sm text-muted">このページには、もう声がありません。</p>
+              <Link href={href(sort, cat)} className={pager} prefetch={false}>
+                最初のページへ
+              </Link>
+            </div>
+          ) : (
+            <p className="rounded-card border border-line bg-surface p-6 text-center text-sm text-muted">
+              {cat ? "このカテゴリの声はまだありません。" : "まだ公開された声はありません。最初の声を送ってみませんか？"}
+            </p>
+          )
         ) : (
           <ul aria-label="みんなの声一覧" className="flex flex-col gap-3">
             {voices.map((v) => (
@@ -180,6 +223,27 @@ export default async function VoicePage({ searchParams }: Props) {
               </li>
             ))}
           </ul>
+        )}
+        {(page > 1 || hasNext) && (
+          <nav aria-label="ページ送り" className="flex items-center justify-between gap-2">
+            {page > 1 ? (
+              <Link href={href(sort, cat, page - 1)} className={pager} rel="prev" prefetch={false}>
+                ← 前のページ
+              </Link>
+            ) : (
+              <span />
+            )}
+            <span className="text-sm text-muted" aria-current="page">
+              {page}ページ目
+            </span>
+            {hasNext ? (
+              <Link href={href(sort, cat, page + 1)} className={pager} rel="next" prefetch={false}>
+                次のページ →
+              </Link>
+            ) : (
+              <span />
+            )}
+          </nav>
         )}
       </section>
     </div>
