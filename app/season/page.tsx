@@ -8,10 +8,12 @@ import SeasonApp, { SeasonOrnament } from "./SeasonApp";
 
 const MESSAGES = data as SeasonMessage[];
 
-export const metadata: Metadata = withSeo("/season", {
-  title: `季節の恋みくじ｜クリスマス・バレンタイン限定｜${SITE_NAME}`,
-  description: "クリスマス（12月20日〜25日）とバレンタイン（2月1日〜14日）だけ引ける、特別なデザインの恋みくじ。無料・登録なし。",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/season", {
+    title: `季節の恋みくじ｜クリスマス・バレンタイン限定｜${SITE_NAME}`,
+    description: "クリスマス（12月20日〜25日）とバレンタイン（2月1日〜14日）だけ引ける、特別なデザインの恋みくじ。無料・登録なし。",
+  });
+}
 
 export default function SeasonPage() {
   const season = currentSeason();

@@ -5,10 +5,12 @@ import { withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 import { TOOLS } from "@/lib/tools";
 
-export const metadata: Metadata = withSeo("/tools", {
-  title: `占い・診断いちらん｜恋みくじ・恋愛タイプ・ソウルメイト｜${SITE_NAME}`,
-  description: `恋ことみくじの${TOOLS.length}の占い・診断とツールをまとめました。恋みくじ、相性みくじ、恋愛タイプ診断、ソウルメイト診断、印刷できる恋みくじなど。すべて無料・登録なし。`,
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/tools", {
+    title: `占い・診断いちらん｜恋みくじ・恋愛タイプ・ソウルメイト｜${SITE_NAME}`,
+    description: `恋ことみくじの${TOOLS.length}の占い・診断とツールをまとめました。恋みくじ、相性みくじ、恋愛タイプ診断、ソウルメイト診断、印刷できる恋みくじなど。すべて無料・登録なし。`,
+  });
+}
 
 export default function ToolsPage() {
   return (

@@ -5,10 +5,12 @@ import { withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 import LoveTypeApp from "./LoveTypeApp";
 
-export const metadata: Metadata = withSeo("/love-type", {
-  title: `恋愛タイプ診断｜8タイプのことりで見る、あなたの恋のかたち｜${SITE_NAME}`,
-  description: `${LOVE_QUESTIONS.length}の質問に答えるだけで、8つの恋愛タイプからあなたのタイプがわかります。結果はこの端末の中だけで計算。無料・登録なし。`,
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/love-type", {
+    title: `恋愛タイプ診断｜8タイプのことりで見る、あなたの恋のかたち｜${SITE_NAME}`,
+    description: `${LOVE_QUESTIONS.length}の質問に答えるだけで、8つの恋愛タイプからあなたのタイプがわかります。結果はこの端末の中だけで計算。無料・登録なし。`,
+  });
+}
 
 export default function LoveTypePage() {
   return (

@@ -15,7 +15,7 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const q = await searchParams;
-  const meta = withSeo("/print", {
+  const meta = await withSeo("/print", {
     title: `印刷できる恋みくじ｜文化祭・イベントに無料で｜${SITE_NAME}`,
     description: "文化祭やイベントで使える、印刷できる恋みくじ。10〜100枚をA4に並べて、切り取り線と折り線つきで印刷できます。無料・登録なし。",
   });

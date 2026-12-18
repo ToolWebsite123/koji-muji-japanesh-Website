@@ -7,6 +7,7 @@ import Kotori from "@/components/Kotori";
 import WaxSeal from "@/components/WaxSeal";
 import { KIKKYO_ACCENT, KIKKYO_BADGE, KIKKYO_LABEL } from "@/lib/kikkyo";
 import { getKotoba, kotobaDescription, kotobaHref, kotobaLine, kotobaStatuses, kotobaTitle, similarKotoba } from "@/lib/kotoba";
+import { OG_DEFAULT, OG_IMAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 
@@ -15,7 +16,12 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const f = getKotoba((await params).id);
   if (!f) return { title: `ページが見つかりません｜${SITE_NAME}`, robots: { index: false, follow: false } };
-  return withSeo(`/kotoba/${f.id}`, { title: `${kotobaTitle(f)}｜${SITE_NAME}`, description: kotobaDescription(f) });
+  // Same pre-made share image as the result page for this fortune, on the current host
+  return withSeo(
+    `/kotoba/${f.id}`,
+    { title: `${kotobaTitle(f)}｜${SITE_NAME}`, description: kotobaDescription(f) },
+    OG_IMAGES[f.id] ?? OG_DEFAULT,
+  );
 }
 
 // One public page per fortune message (the same words anyone can draw). Personal results stay noindex.

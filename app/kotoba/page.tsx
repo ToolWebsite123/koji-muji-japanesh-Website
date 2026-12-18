@@ -14,7 +14,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const parts = [f.kikkyo && KIKKYO_LABEL[f.kikkyo], f.status && statusLabel(f.status)].filter(Boolean).join("・");
   const title = parts ? `${parts}の恋みくじの言葉一覧` : "恋みくじの言葉一覧";
   const page = f.page > 1 ? `（${f.page}ページ目）` : "";
-  const meta = withSeo(kotobaHref(f), {
+  const meta = await withSeo(kotobaHref(f), {
     title: `${title}${page}｜${SITE_NAME}`,
     description: `恋ことみくじに入っている${FORTUNES.length}の恋みくじの言葉を、運勢と恋の状況で探せます。それぞれの言葉に、解説と次の一歩つき。`,
   });

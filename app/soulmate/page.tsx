@@ -3,10 +3,12 @@ import { withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 import SoulmateApp from "./SoulmateApp";
 
-export const metadata: Metadata = withSeo("/soulmate", {
-  title: `ソウルメイト診断｜ふたりのニックネームと誕生日で｜${SITE_NAME}`,
-  description: "ふたりのニックネームと誕生日（月・日）で、ソウルメイト度を楽しく診断。入力はこの端末の中だけに保存され、送信されません。無料・登録なし。",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/soulmate", {
+    title: `ソウルメイト診断｜ふたりのニックネームと誕生日で｜${SITE_NAME}`,
+    description: "ふたりのニックネームと誕生日（月・日）で、ソウルメイト度を楽しく診断。入力はこの端末の中だけに保存され、送信されません。無料・登録なし。",
+  });
+}
 
 export default function SoulmatePage() {
   return (

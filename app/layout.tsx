@@ -6,7 +6,8 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import NightSky from "@/components/NightSky";
 import ServiceWorker from "@/components/ServiceWorker";
-import { OG_IMAGE } from "@/lib/seo";
+import { ogImage } from "@/lib/seo";
+import { siteOrigin } from "@/lib/site";
 import { SITE_URL } from "@/lib/site-url";
 import { THEME_COLOR, THEME_KEY } from "@/lib/theme";
 import "./globals.css";
@@ -14,24 +15,30 @@ import "./globals.css";
 // Fonts: Zen Maru Gothic (body) and Shippori Mincho (display) are self-hosted
 // from public/fonts/ and loaded by <FontLoader /> (see scripts/copy-fonts.mjs).
 
-export const metadata: Metadata = {
-  title: "恋ことみくじ",
-  description: "一日ひとつ、あなたの恋にそっと寄りそう恋みくじ。",
-  // Canonical, Open Graph and sitemap URLs are made absolute with SITE_URL (one config value)
-  metadataBase: new URL(SITE_URL),
-  openGraph: { type: "website", siteName: "恋ことみくじ", locale: "ja_JP", images: [OG_IMAGE] },
-  twitter: { card: "summary_large_image" },
-  // PWA (G7): installable, with its own icon and name on the home screen
-  manifest: "/manifest.webmanifest",
-  icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-    ],
-    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
-  },
-  appleWebApp: { capable: true, title: "恋ことみくじ", statusBarStyle: "default" },
-};
+// Per-request only so og:image / twitter:image can be absolute URLs on the
+// host serving the page (workers.dev today, koimikujido.com later). Titles,
+// descriptions and canonicals are unchanged: metadataBase stays SITE_URL.
+export async function generateMetadata(): Promise<Metadata> {
+  const image = ogImage(await siteOrigin());
+  return {
+    title: "恋ことみくじ",
+    description: "一日ひとつ、あなたの恋にそっと寄りそう恋みくじ。",
+    // Canonical, og:url and sitemap URLs are made absolute with SITE_URL (one config value)
+    metadataBase: new URL(SITE_URL),
+    openGraph: { type: "website", siteName: "恋ことみくじ", locale: "ja_JP", images: [image] },
+    twitter: { card: "summary_large_image", images: [image.url] },
+    // PWA (G7): installable, with its own icon and name on the home screen
+    manifest: "/manifest.webmanifest",
+    icons: {
+      icon: [
+        { url: "/favicon.svg", type: "image/svg+xml" },
+        { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      ],
+      apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+    },
+    appleWebApp: { capable: true, title: "恋ことみくじ", statusBarStyle: "default" },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",

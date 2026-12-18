@@ -1,6 +1,7 @@
 // Site-wide constants and the site's own address (server only).
 
 import { headers } from "next/headers";
+import { ogOrigin } from "./site-url";
 
 export const SITE_NAME = "恋ことみくじ";
 export { SITE_URL } from "./site-url";
@@ -18,12 +19,12 @@ export const OPERATOR = {
 // Last update of the legal pages (change when their text changes)
 export const LEGAL_UPDATED = "2026年12月8日";
 
-// "https://example.com" for the current request. OGP images need full URLs.
-// (Step 4.8 SEO can replace this with a fixed production URL.)
+// Origin of the host serving THIS request, for share images (og:image /
+// twitter:image) only: workers.dev today, koimikujido.com after the domain
+// connects, localhost in dev — no code change when the domain moves.
+// Only the Host header is read, never x-forwarded-host (a client can send
+// that itself), and ogOrigin() allowlists our own hosts with a SITE_URL
+// fallback, so a spoofed Host cannot point previews at another site.
 export async function siteOrigin(): Promise<string> {
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:5173";
-  const local = /^(localhost|127\.0\.0\.1|\[::1\]|\d+\.\d+\.\d+\.\d+)(:\d+)?$/.test(host);
-  const proto = h.get("x-forwarded-proto") ?? (local ? "http" : "https");
-  return `${proto}://${host}`;
+  return ogOrigin((await headers()).get("host"));
 }
