@@ -10,8 +10,12 @@ import LogoutButton from "./LogoutButton";
 import ContactActions from "./ContactActions";
 
 // Owner only. Not linked anywhere, never indexed. Without a valid
-// session this is a plain 404 (the login box lives at /admin/login).
-export const metadata: Metadata = { title: "管理画面｜恋ことみくじ", robots: { index: false, follow: false } };
+// session this is a plain 404 (the login box lives at /admin/login) —
+// including the tab title, so metadata checks the session too.
+export async function generateMetadata(): Promise<Metadata> {
+  const title = (await isAdminPage()) ? "管理画面｜恋ことみくじ" : "ページが見つかりません｜恋ことみくじ";
+  return { title, robots: { index: false, follow: false } };
+}
 export const dynamic = "force-dynamic";
 
 // Tabs map to the real tables: 恋の声 = posts (みんなの恋の声),

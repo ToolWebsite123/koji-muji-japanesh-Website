@@ -28,7 +28,9 @@ async function audit(page: Page, path: string, theme: "light" | "dark") {
   await stubTurnstile(page);
   const errors: string[] = [];
   page.on("console", (m) => {
-    if (m.type() === "error" && !(path === "/kore-wa-nai" && /404/.test(m.text()))) errors.push(m.text());
+    // /kore-wa-nai and /admin (no session) are plain 404s on purpose; the
+    // browser logs that 404 as a console error, which is not a page bug.
+    if (m.type() === "error" && !((path === "/kore-wa-nai" || path === "/admin") && /404/.test(m.text()))) errors.push(m.text());
   });
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(path);
