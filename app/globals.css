@@ -222,6 +222,71 @@
     background: var(--color-soft);
     font-weight: 700;
   }
+
+  /* Home content tables: real <table> on desktop, stacked label-value cards
+     on phones so nothing scrolls sideways. */
+  .content-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card, 1rem);
+    background: var(--color-surface);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+  .content-table th,
+  .content-table td {
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content-table thead th {
+    background: var(--color-soft);
+    font-weight: 800;
+  }
+  .content-table tbody th {
+    font-weight: 800;
+    color: var(--color-primary-text);
+    white-space: nowrap;
+  }
+  .content-table tbody tr:last-child th,
+  .content-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  @media (max-width: 639px) {
+    .content-table,
+    .content-table tbody,
+    .content-table tr,
+    .content-table th,
+    .content-table td {
+      display: block;
+      width: 100%;
+    }
+    .content-table thead {
+      display: none;
+    }
+    .content-table tbody tr {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--color-line);
+    }
+    .content-table tbody tr:last-child {
+      border-bottom: 0;
+    }
+    .content-table tbody th,
+    .content-table td {
+      border-bottom: 0;
+      padding: 0.25rem 1rem;
+    }
+    .content-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-muted);
+    }
+  }
 }
 
 /*

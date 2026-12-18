@@ -3,12 +3,28 @@ import { expect, test } from "@playwright/test";
 
 const FEATURES = ["/aisho", "/signs", "/words", "/post", "/collection", "/diary", "/voice"];
 
-// Step 12: every feature is reachable from home and footer; legal pages cover UGC, likes, reports, Turnstile, admin
-test("home cards and footer link to every feature", async ({ page }) => {
+// Home carries the owner's long-form content; every feature stays reachable from the footer
+test("home content, tool cards and footer links", async ({ page }) => {
   await page.goto("/");
-  const more = page.getByRole("region", { name: "ほかにも、こんな楽しみかた" });
-  for (const href of FEATURES) await expect(more.locator(`a[href="${href}"]`)).toHaveCount(1);
-  await expect(more.locator('a[href="/about-mikuji"]')).toHaveCount(1);
+  await expect(page).toHaveTitle("恋みくじ｜無料で当たる恋愛おみくじ診断｜恋ことみくじ");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("恋みくじ");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("いまの恋に、やさしい一言を");
+  await expect(page.getByRole("heading", { name: "恋みくじとは？" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "よくある質問" })).toBeVisible();
+  // old home sections are gone
+  await expect(page.getByRole("heading", { name: "ほかにも、こんな楽しみかた" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "いまの気持ちから読む" })).toHaveCount(0);
+  const tools = page.getByRole("region", { name: "一緒に使える無料の占い・診断" });
+  for (const href of ["/aisho", "/signs", "/love-type", "/shinnen", "/print"]) {
+    await expect(tools.locator(`a[href="${href}"]`)).toHaveCount(1);
+  }
+  // FAQ accordion + JSON-LD match the visible questions
+  const faq = page.getByRole("region", { name: "よくある質問" });
+  await expect(faq.locator("details")).toHaveCount(12);
+  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
+  const faqLd = ld["@graph"].find((e: { "@type": string }) => e["@type"] === "FAQPage");
+  expect(faqLd.mainEntity).toHaveLength(12);
+  expect(faqLd.mainEntity[0].name).toBe("無料で使えますか？");
   const fun = page.getByRole("navigation", { name: "楽しむ" });
   for (const href of FEATURES) await expect(fun.locator(`a[href="${href}"]`)).toHaveCount(1);
   // every linked page opens (no 404)
