@@ -116,16 +116,16 @@ function Section({
         <span aria-hidden="true" className="h-6 w-1 shrink-0 rounded-full bg-gold" />
         {title}
       </h2>
-      <div className="flex flex-col gap-4 leading-8 text-ink/90">{children}</div>
+      <div className="flex flex-col gap-4 leading-8 text-ink/90 [&>p]:max-w-[880px]">{children}</div>
     </section>
   );
 }
 
 function Bullets({ items }: { items: React.ReactNode[] }) {
   return (
-    <ul className="flex flex-col gap-3">
+    <ul className="grid gap-3 md:grid-cols-2">
       {items.map((item, i) => (
-        <li key={i} className="flex items-start gap-3 rounded-card border border-line bg-surface p-4 leading-7">
+        <li key={i} className={`flex items-start gap-3 rounded-card border border-line bg-surface p-4 leading-7 ${items.length % 2 === 1 && i === items.length - 1 ? "md:col-span-2" : ""}`}>
           <span aria-hidden="true" className="mt-2.5 h-2 w-2 shrink-0 rotate-45 bg-gold" />
           <span>{item}</span>
         </li>
@@ -161,7 +161,7 @@ export default function HomeContent() {
   };
 
   return (
-    <div className="mx-auto flex max-w-[760px] flex-col gap-12 px-4 pb-10 pt-8">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 pb-10 pt-8 md:px-8">
       <script
         type="application/ld+json"
         // Static content from this file only (no user input)
@@ -228,7 +228,7 @@ export default function HomeContent() {
 
       <Section id="hikikata" title="引き方（3ステップ）">
         <p>引くのにかかる時間は30秒ほどです。</p>
-        <ol className="flex flex-col gap-3">
+        <ol className="grid gap-3 md:grid-cols-3">
           {STEPS.map((s, i) => (
             <li key={s.name} className="flex items-start gap-4 rounded-card border border-line bg-surface p-4 leading-7">
               <span
@@ -379,9 +379,9 @@ export default function HomeContent() {
 
       <Section id="tools" title="一緒に使える無料の占い・診断">
         <p>恋ことみくじでは、ほかにも無料の占いと診断を用意しています。どれも会員登録なしで使えます。</p>
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {TOOLS.map((t) => (
-            <li key={t.href} className="last:sm:col-span-2">
+            <li key={t.href} className="last:sm:col-span-2 last:lg:col-span-1">
               <Link
                 href={t.href}
                 prefetch={false}
@@ -412,7 +412,7 @@ export default function HomeContent() {
       </Section>
 
       <Section id="faq" title="よくある質問">
-        <div className="flex flex-col gap-3">
+        <div className="grid items-start gap-3 lg:grid-cols-2">
           {FAQ.map(({ q, a }) => (
             <details key={q} className="group rounded-card border border-line bg-surface">
               <summary className="tap flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-bold leading-7 [&::-webkit-details-marker]:hidden">
