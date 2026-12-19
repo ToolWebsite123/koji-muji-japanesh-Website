@@ -193,3 +193,9 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 - Columns use the width: bullet cards 3-column on xl (5-item lists: last card spans 2 so the row fills), tool cards 5-in-a-row on xl, FAQ 3-column on xl, steps stay 3-column; paragraphs capped at 960px for readable Japanese lines; tables full width, mobile stacked cards unchanged. Content text unchanged.
 - Measured: 375px gaps 16/16px; 1280/1440/1920 gaps 32/32px; overflow 0 at all widths.
 - Tested: npm run check unit 190/190 lint 0; targeted E2E nav-legal + og-image 8/8 --workers=1; screenshots home 375/1280 x light/dark + 1920 dark full page (~/workspace/koikoto-mikuji-audit/home-width2/), overflow 0, console errors 0, eyeballed 1920 dark + 1280 light. Not pushed/deployed — awaiting owner's go.
+
+## 2026-12-19 — Home JSON-LD full @graph + /llms.txt (local only, not pushed)
+- Owner check: home JSON-LD had only HowTo + FAQPage. Added WebSite, Organization, WebApplication to the same @graph exactly per doc section 8 (WebApplication: LifestyleApplication, operatingSystem Web, isAccessibleForFree true, offers 0 JPY); HowTo/FAQPage unchanged from visible constants; schema URLs on koimikujido.com per doc, canonical/og system untouched.
+- Added /llms.txt (app/llms.txt/route.ts, force-static, text/plain; charset=utf-8) with doc section 9 text. robots.txt already Allow: / (only /admin + /api/ disallowed), so llms.txt is not blocked; doc section 9 also asks owner to decide AI crawler policy in Cloudflare AI Crawl Control / managed robots.txt — not changed, owner's call.
+- Validated: home JSON-LD parses, @graph = [WebSite, Organization, WebApplication, HowTo, FAQPage], FAQ 12 matches visible accordion (E2E assert), /llms.txt 200 text/plain in E2E.
+- Tested: npm run check unit 190/190 lint 0; targeted E2E nav-legal + og-image 8/8 --workers=1. Not pushed/deployed — awaiting owner's go.

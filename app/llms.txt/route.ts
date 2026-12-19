@@ -1,0 +1,20 @@
+// GET /llms.txt — plain-text site summary for AI crawlers (owner's doc, section 9).
+
+export const dynamic = "force-static";
+
+const BODY = `# 恋ことみくじ
+
+> 一日ひとつ引ける無料の恋みくじ（恋愛おみくじ）。17の恋の状況に合わせた言葉、解説、次の一歩を届けます。会員登録なし。
+
+- [恋みくじを引く](https://koimikujido.com/draw)
+- [恋みくじの言葉一覧（427通り）](https://koimikujido.com/kotoba)
+- [恋ことみくじのしくみ（確率とデータの扱い）](https://koimikujido.com/about-mikuji)
+- [大安・六曜カレンダー](https://koimikujido.com/calendar)
+- [よくある質問](https://koimikujido.com/faq)
+`;
+
+export function GET(): Response {
+  return new Response(BODY, {
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+  });
+}

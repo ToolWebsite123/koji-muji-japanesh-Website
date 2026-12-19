@@ -139,6 +139,34 @@ export default function HomeContent() {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": "https://koimikujido.com/#website",
+        url: "https://koimikujido.com/",
+        name: "恋ことみくじ",
+        inLanguage: "ja",
+        publisher: { "@id": "https://koimikujido.com/#org" },
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://koimikujido.com/#org",
+        name: "恋ことみくじ",
+        url: "https://koimikujido.com/",
+        logo: "https://koimikujido.com/icon-512.png",
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://koimikujido.com/#app",
+        name: "恋ことみくじ",
+        url: "https://koimikujido.com/",
+        applicationCategory: "LifestyleApplication",
+        operatingSystem: "Web",
+        inLanguage: "ja",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
+        description:
+          "恋みくじ｜無料で一日ひとつ引ける恋愛おみくじ診断。いまの恋の状況に合わせた言葉と解説、次の一歩が届きます。大安の日は大吉が出やすく、会員登録なしでスマホから今日の恋みくじを引けます。",
+      },
+      {
         "@type": "HowTo",
         name: "恋みくじの引き方",
         totalTime: "PT30S",

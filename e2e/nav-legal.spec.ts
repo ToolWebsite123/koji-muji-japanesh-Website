@@ -25,6 +25,24 @@ test("home content, tool cards and footer links", async ({ page }) => {
   const faqLd = ld["@graph"].find((e: { "@type": string }) => e["@type"] === "FAQPage");
   expect(faqLd.mainEntity).toHaveLength(12);
   expect(faqLd.mainEntity[0].name).toBe("無料で使えますか？");
+  // full @graph from the owner's doc section 8
+  expect(ld["@graph"].map((e: { "@type": string }) => e["@type"])).toEqual([
+    "WebSite",
+    "Organization",
+    "WebApplication",
+    "HowTo",
+    "FAQPage",
+  ]);
+  const app = ld["@graph"].find((e: { "@type": string }) => e["@type"] === "WebApplication");
+  expect(app.applicationCategory).toBe("LifestyleApplication");
+  expect(app.operatingSystem).toBe("Web");
+  expect(app.isAccessibleForFree).toBe(true);
+  expect(app.offers).toEqual({ "@type": "Offer", price: "0", priceCurrency: "JPY" });
+  // llms.txt (doc section 9) served as plain text
+  const llms = await page.request.get("/llms.txt");
+  expect(llms.status()).toBe(200);
+  expect(llms.headers()["content-type"]).toContain("text/plain");
+  expect(await llms.text()).toContain("# 恋ことみくじ");
   const fun = page.getByRole("navigation", { name: "楽しむ" });
   for (const href of FEATURES) await expect(fun.locator(`a[href="${href}"]`)).toHaveCount(1);
   // every linked page opens (no 404)
