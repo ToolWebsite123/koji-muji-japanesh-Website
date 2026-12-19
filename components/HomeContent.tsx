@@ -116,16 +116,16 @@ function Section({
         <span aria-hidden="true" className="h-6 w-1 shrink-0 rounded-full bg-gold" />
         {title}
       </h2>
-      <div className="flex flex-col gap-4 leading-8 text-ink/90 [&>p]:max-w-[880px]">{children}</div>
+      <div className="flex flex-col gap-4 leading-8 text-ink/90 [&>p]:max-w-[960px]">{children}</div>
     </section>
   );
 }
 
 function Bullets({ items }: { items: React.ReactNode[] }) {
   return (
-    <ul className="grid gap-3 md:grid-cols-2">
+    <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
       {items.map((item, i) => (
-        <li key={i} className={`flex items-start gap-3 rounded-card border border-line bg-surface p-4 leading-7 ${items.length % 2 === 1 && i === items.length - 1 ? "md:col-span-2" : ""}`}>
+        <li key={i} className={`flex items-start gap-3 rounded-card border border-line bg-surface p-4 leading-7 ${items.length % 2 === 1 && i === items.length - 1 ? "md:col-span-2" : ""} ${items.length % 3 === 2 && i === items.length - 1 ? "xl:col-span-2" : items.length % 3 === 1 && i === items.length - 1 ? "xl:col-span-3" : "xl:col-span-1"}`}>
           <span aria-hidden="true" className="mt-2.5 h-2 w-2 shrink-0 rotate-45 bg-gold" />
           <span>{item}</span>
         </li>
@@ -161,7 +161,7 @@ export default function HomeContent() {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 pb-10 pt-8 md:px-8">
+    <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-12 px-4 pb-10 pt-8 md:px-8">
       <script
         type="application/ld+json"
         // Static content from this file only (no user input)
@@ -379,9 +379,9 @@ export default function HomeContent() {
 
       <Section id="tools" title="一緒に使える無料の占い・診断">
         <p>恋ことみくじでは、ほかにも無料の占いと診断を用意しています。どれも会員登録なしで使えます。</p>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {TOOLS.map((t) => (
-            <li key={t.href} className="last:sm:col-span-2 last:lg:col-span-1">
+            <li key={t.href} className="last:sm:col-span-2 last:lg:col-span-1 last:xl:col-span-1">
               <Link
                 href={t.href}
                 prefetch={false}
@@ -412,7 +412,7 @@ export default function HomeContent() {
       </Section>
 
       <Section id="faq" title="よくある質問">
-        <div className="grid items-start gap-3 lg:grid-cols-2">
+        <div className="grid items-start gap-3 lg:grid-cols-2 xl:grid-cols-3">
           {FAQ.map(({ q, a }) => (
             <details key={q} className="group rounded-card border border-line bg-surface">
               <summary className="tap flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-bold leading-7 [&::-webkit-details-marker]:hidden">

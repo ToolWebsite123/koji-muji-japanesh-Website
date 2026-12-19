@@ -11,7 +11,7 @@ export default function Header() {
 
   return (
     <header className="night-tokens header-night relative z-30">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4">
+      <div className="mx-auto flex h-14 max-w-[1920px] items-center justify-between gap-3 px-4 md:px-8">
         {/* The site name is a brand: never machine-translated, always one line */}
         <Link
           href="/"

@@ -30,7 +30,7 @@ export default function Home() {
       {/* Hero: aurora light + 青海波 pattern (light/dark theme) with ことり (original, no photo) */}
       <section aria-labelledby="hero-title" className="night-tokens relative overflow-hidden">
         <HeroScene />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-4 px-4 pb-14 pt-6 md:min-h-[440px] md:grid-cols-[1.25fr_1fr] md:gap-6 md:px-8 md:pb-16 md:pt-8">
+        <div className="relative mx-auto grid max-w-[1920px] items-center gap-4 px-4 pb-14 pt-6 md:min-h-[440px] md:grid-cols-[1.25fr_1fr] md:gap-6 md:px-8 xl:gap-12 md:pb-16 md:pt-8">
           <div className="flex flex-col items-center gap-5 text-center md:items-start md:text-left">
             <p className="rounded-full border border-line bg-surface/70 px-4 py-1 text-sm text-muted-2 backdrop-blur">
               <time dateTime={today}>{formatJaDate(today)}</time>

@@ -14,7 +14,7 @@ export default function Footer() {
         <path d="M0 12 C 150 0, 300 24, 450 12 S 750 0, 900 12 S 1100 24, 1200 12" fill="none" className="footer-wave" strokeWidth="1.5" />
       </svg>
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 pb-8 pt-12 md:grid-cols-[1.3fr_1fr_1fr] md:gap-8">
+      <div className="mx-auto grid max-w-[1920px] gap-10 px-4 md:px-8 pb-8 pt-12 md:grid-cols-[1.3fr_1fr_1fr] md:gap-8">
         {/* Brand */}
         <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
           <div className="flex items-center gap-3">
@@ -82,7 +82,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-1 px-4 py-5 text-center text-xs text-muted md:flex-row md:justify-between md:text-left">
+        <div className="mx-auto flex max-w-[1920px] flex-col items-center gap-1 px-4 md:px-8 py-5 text-center text-xs text-muted md:flex-row md:justify-between md:text-left">
           <p>恋みくじはエンターテインメントです。結果は未来を約束するものではありません。</p>
           <p className="whitespace-nowrap">© 2026 恋ことみくじ</p>
         </div>
