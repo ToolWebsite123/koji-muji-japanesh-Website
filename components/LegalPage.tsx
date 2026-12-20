@@ -13,13 +13,13 @@ export default function LegalPage({
   children: React.ReactNode;
 }) {
   return (
-    <article className="mx-auto flex max-w-[720px] flex-col px-4 py-8">
-      <header className="flex flex-col gap-2 border-b border-line pb-5">
+    <article className="mx-auto flex w-full max-w-[1920px] flex-col px-4 py-8 md:px-8">
+      <header className="flex max-w-[880px] flex-col gap-2 border-b border-line pb-5">
         <h1 className="text-2xl font-extrabold">{title}</h1>
         {lead && <p className="text-sm text-muted">{lead}</p>}
         {showUpdated && <p className="text-xs text-muted">最終更新日：{LEGAL_UPDATED}</p>}
       </header>
-      <div className="legal">{children}</div>
+      <div className="legal max-w-[880px]">{children}</div>
     </article>
   );
 }

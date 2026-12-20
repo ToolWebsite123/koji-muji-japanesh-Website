@@ -43,8 +43,20 @@ test("home content, tool cards and footer links", async ({ page }) => {
   expect(llms.status()).toBe(200);
   expect(llms.headers()["content-type"]).toContain("text/plain");
   expect(await llms.text()).toContain("# 恋ことみくじ");
-  const fun = page.getByRole("navigation", { name: "楽しむ" });
-  for (const href of FEATURES) await expect(fun.locator(`a[href="${href}"]`)).toHaveCount(1);
+  // footer: three clear groups, every content page one click away
+  const footer = page.locator("footer");
+  for (const name of ["占い・診断ツール", "ガイド・楽しむ", "サイト情報・法務"]) {
+    await expect(footer.getByRole("navigation", { name })).toBeVisible();
+  }
+  for (const href of [
+    "/draw", "/aisho", "/signs", "/love-type", "/soulmate", "/kataomoi", "/fukuen", "/calendar",
+    "/shinnen", "/season", "/print", "/words", "/kotoba", "/worry", "/collection", "/diary",
+    "/history", "/post", "/voice", "/tools",
+    "/about-mikuji", "/faq", "/contact", "/about", "/terms", "/privacy", "/external", "/disclaimer",
+  ]) {
+    await expect(footer.locator(`a[href="${href}"]`).first()).toBeVisible();
+  }
+  await expect(footer.getByText("© 2026 恋ことみくじ")).toBeVisible();
   // every linked page opens (no 404)
   for (const href of [...FEATURES, "/about-mikuji"]) {
     const res = await page.request.get(href);
@@ -59,6 +71,8 @@ test("privacy, terms, external and FAQ describe posts, likes, reports, Turnstile
   // Cloudflare Access was dropped for a code-protected admin door (batch 3)
   await expect(page.getByText("管理用の秘密鍵", { exact: false })).toBeVisible();
   await expect(page.getByRole("rowheader", { name: "見送った投稿・公開しない投稿" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "(9) ふたりみくじの共有リンク" })).toBeVisible();
+  await expect(page.getByText("広告は掲載していません", { exact: false })).toBeVisible();
 
   await page.goto("/terms");
   await expect(page.getByRole("heading", { name: "第4条（投稿について）" })).toBeVisible();

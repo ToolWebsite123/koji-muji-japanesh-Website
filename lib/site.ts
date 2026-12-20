@@ -17,7 +17,7 @@ export const OPERATOR = {
 };
 
 // Last update of the legal pages (change when their text changes)
-export const LEGAL_UPDATED = "2026年12月8日";
+export const LEGAL_UPDATED = "2026年12月20日";
 
 // Origin of the host serving THIS request, for share images (og:image /
 // twitter:image) only: workers.dev today, koimikujido.com after the domain
