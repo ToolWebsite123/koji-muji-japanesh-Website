@@ -47,10 +47,41 @@ function svg({ size = 512, rounded, scale }) {
 await initWasm(readFileSync(require.resolve("@resvg/resvg-wasm/index_bg.wasm")));
 mkdirSync(out, { recursive: true });
 
-function png(name, size, opts) {
+function renderPng(size, opts) {
   const r = new Resvg(svg({ ...opts, size: 512 }), { fitTo: { mode: "width", value: size } });
-  writeFileSync(join(out, name), r.render().asPng());
+  return Buffer.from(r.render().asPng());
+}
+
+function png(name, size, opts) {
+  writeFileSync(join(out, name), renderPng(size, opts));
   console.log(`icons: ${name}`);
+}
+
+// favicon.ico: the same rounded design as favicon.svg, as PNG images inside
+// an ICO container (16/32/48 px, the sizes browsers and Windows ask for).
+// Browsers request /favicon.ico by default even when an SVG icon is declared,
+// so this file keeps that request from 404ing.
+function ico(sizes, opts) {
+  const images = sizes.map((size) => ({ size, data: renderPng(size, opts) }));
+  const header = Buffer.alloc(6);
+  header.writeUInt16LE(0, 0); // reserved
+  header.writeUInt16LE(1, 2); // type: icon
+  header.writeUInt16LE(images.length, 4);
+  let offset = 6 + images.length * 16;
+  const entries = images.map(({ size, data }) => {
+    const e = Buffer.alloc(16);
+    e.writeUInt8(size >= 256 ? 0 : size, 0); // width (0 means 256)
+    e.writeUInt8(size >= 256 ? 0 : size, 1); // height
+    e.writeUInt8(0, 2); // palette colors
+    e.writeUInt8(0, 3); // reserved
+    e.writeUInt16LE(1, 4); // color planes
+    e.writeUInt16LE(32, 6); // bits per pixel
+    e.writeUInt32LE(data.length, 8);
+    e.writeUInt32LE(offset, 12);
+    offset += data.length;
+    return e;
+  });
+  return Buffer.concat([header, ...entries, ...images.map((i) => i.data)]);
 }
 
 png("icon-192.png", 192, { rounded: true, scale: 1 });
@@ -61,3 +92,5 @@ png("maskable-512.png", 512, { rounded: false, scale: 0.72 });
 png("apple-touch-icon.png", 180, { rounded: false, scale: 0.86 });
 writeFileSync(join(root, "public", "favicon.svg"), svg({ rounded: true, scale: 1 }));
 console.log("icons: favicon.svg");
+writeFileSync(join(root, "public", "favicon.ico"), ico([16, 32, 48], { rounded: true, scale: 1 }));
+console.log("icons: favicon.ico");

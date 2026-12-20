@@ -21,6 +21,14 @@ test.describe("G7 PWA", () => {
       expect(res.headers()["content-type"]).toContain("image/png");
     }
     await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute("href", "/icons/apple-touch-icon.png");
+    // /favicon.ico (same design as favicon.svg) for browsers that ask for it by default
+    await expect(page.locator('link[rel="icon"][href="/favicon.ico"]')).toHaveCount(1);
+    const ico = await request.get("/favicon.ico");
+    expect(ico.status()).toBe(200);
+    const icoBody = await ico.body();
+    expect(icoBody.readUInt16LE(0)).toBe(0); // reserved
+    expect(icoBody.readUInt16LE(2)).toBe(1); // type: icon
+    expect(icoBody.readUInt16LE(4)).toBe(3); // 16/32/48 px images
   });
 
   test("offline: visited pages still open, others show /offline", async ({ page, context }) => {
