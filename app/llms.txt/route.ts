@@ -14,6 +14,7 @@ const BODY = `# 恋ことみくじ
 - [運命の人占い（ソウルメイト診断）](https://koimikujido.com/soulmate): ニックネームと誕生日（月・日）だけでソウルメイト度がわかる無料診断。入力は送信されない
 - [新年のおみくじ（新年恋みくじ）](https://koimikujido.com/shinnen): 一年に一度だけ引ける無料の新年恋みくじ。12か月の恋ごよみと恋の追い風月つき。結果は送信されない
 - [クリスマス占い（季節の恋みくじ）](https://koimikujido.com/season): バレンタイン・さくら・七夕・ハロウィン・クリスマスの期間だけ引ける無料の季節恋みくじ。言葉は50通、結果は送信されない
+- [おみくじ手作り（印刷できる恋みくじ）](https://koimikujido.com/print): 文化祭・イベント用の恋みくじを10〜100枚、A4に9枚ずつ無料で印刷できるテンプレート。切り取り線と折り線つき、登録不要
 - [恋みくじの言葉一覧（427通り）](https://koimikujido.com/kotoba)
 - [恋ことみくじのしくみ（確率とデータの扱い）](https://koimikujido.com/about-mikuji)
 - [大安・六曜カレンダー](https://koimikujido.com/calendar)

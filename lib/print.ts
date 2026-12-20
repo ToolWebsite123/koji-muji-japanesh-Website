@@ -14,8 +14,9 @@ export const SLIPS_PER_PAGE = 9; // 3 × 3 on A4 portrait
 
 export type PrintSlip = { id: string; kikkyo: Kikkyo; text: string[]; next: string };
 
-// Events are fun: mostly good luck, some 大凶 for excitement (its message is still kind)
-const WEIGHTS: [Kikkyo, number][] = [
+// Events are fun: mostly good luck, some 大凶 for excitement (its message is still kind).
+// Exported so the /print body table renders the same mix the picker uses.
+export const PRINT_WEIGHTS: [Kikkyo, number][] = [
   ["daidaikichi", 4],
   ["daikichi", 22],
   ["chukichi", 22],
@@ -42,12 +43,12 @@ export function pickPrintSlips(n: number, seed: number, fortunes: readonly Fortu
   const byLevel = new Map<Kikkyo, Fortune[]>();
   for (const f of fortunes) byLevel.set(f.kikkyo, [...(byLevel.get(f.kikkyo) ?? []), f]);
   const used = new Set<string>();
-  const total = WEIGHTS.reduce((s, [, w]) => s + w, 0);
+  const total = PRINT_WEIGHTS.reduce((s, [, w]) => s + w, 0);
   const out: PrintSlip[] = [];
   for (let i = 0; i < n; i++) {
     let r = rand() * total;
     let level: Kikkyo = "kichi";
-    for (const [k, w] of WEIGHTS) {
+    for (const [k, w] of PRINT_WEIGHTS) {
       if ((r -= w) < 0) {
         level = k;
         break;
