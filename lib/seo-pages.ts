@@ -13,6 +13,7 @@ export const INDEXED_PAGES: { path: string; priority: number; changeFrequency: "
   { path: "/print", priority: 0.6, changeFrequency: "yearly" },
   { path: "/love-type", priority: 0.7, changeFrequency: "yearly" },
   { path: "/soulmate", priority: 0.7, changeFrequency: "yearly" },
+  { path: "/kataomoi", priority: 0.7, changeFrequency: "monthly" },
   { path: "/tools", priority: 0.8, changeFrequency: "monthly" },
   { path: "/season", priority: 0.6, changeFrequency: "monthly" },
   { path: "/post", priority: 0.6, changeFrequency: "daily" },

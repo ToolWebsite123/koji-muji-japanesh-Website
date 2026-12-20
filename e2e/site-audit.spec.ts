@@ -9,7 +9,7 @@ import { stubTurnstile } from "./ugc-helpers";
 const PAGES = [
   "/", "/draw", "/history", "/calendar", "/collection", "/diary", "/voice", "/post", "/aisho", "/signs",
   "/words", "/about-mikuji", "/faq", "/contact", "/about", "/terms", "/privacy", "/external", "/disclaimer",
-  "/offline", "/admin", "/kore-wa-nai", "/kotoba", "/kotoba/f001", "/kotoba?kikkyo=daikyo&status=fukuen", "/shinnen", "/print?n=10&s=7", "/love-type", "/soulmate", "/tools", "/season",
+  "/offline", "/admin", "/kore-wa-nai", "/kotoba", "/kotoba/f001", "/kotoba?kikkyo=daikyo&status=fukuen", "/shinnen", "/print?n=10&s=7", "/love-type", "/soulmate", "/tools", "/season", "/kataomoi",
 ];
 
 const MODES = [

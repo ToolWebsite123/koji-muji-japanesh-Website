@@ -32,6 +32,7 @@ export const WORRY_THEMES: WorryTheme[] = [
     ],
     note: "片思いは、相手を好きでいるあなたの気持ちそのものが素敵なものです。結果を急がなくて大丈夫。",
     links: [
+      { href: "/kataomoi", label: "片思い占い" },
       { href: "/signs", label: "脈ありサインチェック" },
       { href: "/words", label: "恋の言葉辞典" },
     ],
