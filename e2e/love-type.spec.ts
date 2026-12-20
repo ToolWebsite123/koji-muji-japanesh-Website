@@ -8,8 +8,26 @@ test("恋愛タイプ診断: answer 12 questions, see a type, reload keeps it, r
     if (r.url().includes("/api/")) api.push(r.url());
   });
   await page.goto("/love-type");
-  await expect(page.getByRole("heading", { level: 1, name: "恋愛タイプ診断" })).toBeVisible();
-  await expect(page.getByRole("region", { name: "8つの恋愛タイプ" }).getByRole("listitem")).toHaveCount(8);
+  // SEO doc content (2026-12-20): meta, sections, JSON-LD @graph, llms.txt
+  await expect(page).toHaveTitle("恋愛タイプ診断｜12問でわかる8つの恋愛タイプ（無料）｜恋ことみくじ");
+  await expect(page.getByRole("heading", { level: 1, name: "恋愛タイプ診断 12問でわかる、あなたの恋のかたち" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "結果の8つの恋愛タイプ" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "中学生・高校生の恋愛診断" })).toBeVisible();
+  const ld = await page.evaluate(() => {
+    const el = document.querySelector('script[type="application/ld+json"]');
+    return el ? JSON.parse(el.textContent ?? "{}") : null;
+  });
+  expect(ld["@graph"].map((n: { "@type": string }) => n["@type"])).toEqual([
+    "WebApplication",
+    "BreadcrumbList",
+    "HowTo",
+    "ItemList",
+    "FAQPage",
+  ]);
+  expect(ld["@graph"][3].itemListElement).toHaveLength(8);
+  expect(ld["@graph"][4].mainEntity).toHaveLength(8);
+  const llms = await page.request.get("/llms.txt");
+  expect(await llms.text()).toContain("[恋愛タイプ診断](https://koimikujido.com/love-type)");
 
   const quiz = page.getByRole("region", { name: "気になる人ができたら？" });
   await expect(quiz.getByText("質問 1 / 12")).toBeVisible();
