@@ -52,7 +52,10 @@ test.describe("fukuen page", () => {
     await expect(page.locator('main a[href="/worry/shitsuren"]:visible').first()).toBeVisible();
     await expect(page.locator('main a[href="/aisho"]:visible').first()).toBeVisible();
     await page.goto("/tools");
-    await expect(page.getByRole("link", { name: /復縁占い/ })).toBeVisible();
+    // Scope to main: the footer also has a 復縁占い link with the same name.
+    const toolsCard = page.locator("main").getByRole("link", { name: /復縁占い/ });
+    await expect(toolsCard).toBeVisible();
+    await expect(toolsCard).toHaveAttribute("href", "/fukuen");
     await page.goto("/worry/fukuen");
     await expect(page.getByRole("link", { name: "復縁占い →" })).toBeVisible();
     await page.goto("/worry/shitsuren");

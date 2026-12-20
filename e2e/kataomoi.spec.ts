@@ -50,7 +50,10 @@ test.describe("kataomoi page", () => {
     await expect(page.locator('main a[href="/aisho"]:visible').first()).toBeVisible();
     await expect(page.locator('main a[href="/worry/kataomoi"]:visible').first()).toBeVisible();
     await page.goto("/tools");
-    await expect(page.getByRole("link", { name: /片思い占い/ })).toBeVisible();
+    // Scope to main: the footer also has a 片思い占い link with the same name.
+    const toolsCard = page.locator("main").getByRole("link", { name: /片思い占い/ });
+    await expect(toolsCard).toBeVisible();
+    await expect(toolsCard).toHaveAttribute("href", "/kataomoi");
     await page.goto("/worry/kataomoi");
     await expect(page.getByRole("link", { name: "片思い占い →" })).toBeVisible();
   });
