@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ELEMENT_LABEL, SOULMATE_BANDS, SOULMATE_NAME_MAX, SOULMATE_PAIRS } from "@/lib/soulmate";
 import { Bullets, Section } from "./HomeContent";
+import FaqList from "./FaqList";
 
 // /soulmate page body written 2026-12-20 following the owner's SEO process
 // (seo-content-writer zip), checked against the code: the band and element
@@ -319,19 +320,7 @@ export default function SoulmateContent() {
       </Section>
 
       <Section id="faq" title="よくある質問">
-        <div className="grid items-start gap-3 lg:grid-cols-2 xl:grid-cols-3">
-          {FAQ.map(({ q, a }) => (
-            <details key={q} className="group rounded-card border border-line bg-surface p-4">
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-3 font-bold leading-7 [&::-webkit-details-marker]:hidden">
-                <span>Q. {q}</span>
-                <span aria-hidden="true" className="shrink-0 text-primary-text transition-transform group-open:rotate-45">
-                  ＋
-                </span>
-              </summary>
-              <p className="mt-2 leading-7 text-ink/90">{a}</p>
-            </details>
-          ))}
-        </div>
+        <FaqList items={FAQ} />
       </Section>
     </div>
   );

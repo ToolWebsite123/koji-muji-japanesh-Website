@@ -244,6 +244,49 @@
     rotate: 45deg;
     background-color: var(--color-gold);
   }
+
+  /* FAQ accordion (components/FaqList.tsx, the one pattern on all content pages) */
+  .faq-card {
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    padding: 1rem;
+  }
+  .faq-summary {
+    /* 44px tap target without growing the card: the summary box stretches
+       8px into the card padding above and below (negative margins), so the
+       question text sits exactly where it did with a plain 28px summary */
+    min-height: 44px;
+    min-width: 44px;
+    display: flex;
+    cursor: pointer;
+    list-style: none;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-weight: 700;
+    line-height: 1.75rem;
+    margin-block: -0.5rem;
+    padding-block: 0.5rem;
+  }
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-plus {
+    flex-shrink: 0;
+    color: var(--color-primary-text);
+    transition-property: transform, rotate;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+  .faq-card[open] .faq-plus {
+    rotate: 45deg;
+  }
+  .faq-answer {
+    margin-top: 0.5rem;
+    line-height: 1.75rem;
+    color: color-mix(in oklab, var(--color-ink) 90%, transparent);
+  }
 }
 
 /* Long-form text on legal and help pages (PRD F8) */

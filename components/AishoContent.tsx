@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Bullets, Section } from "./HomeContent";
+import FaqList from "./FaqList";
 
 // /aisho page body supplied by the owner (2026-12-20), checked against the code:
 // birthdays are optional and device-only (localStorage in AishoApp, never sent),
@@ -279,24 +280,7 @@ export default function AishoContent() {
       </Section>
 
       <Section id="faq" title="よくある質問">
-        <div className="grid items-start gap-3 lg:grid-cols-2 xl:grid-cols-3">
-          {FAQ.map(({ q, a }) => (
-            <details key={q} className="group rounded-card border border-line bg-surface">
-              <summary className="tap flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-bold leading-7 [&::-webkit-details-marker]:hidden">
-                <h3 className="text-base font-bold">
-                  <span className="mr-2 font-display text-primary-text">Q.</span>
-                  {q}
-                </h3>
-                <span aria-hidden="true" className="shrink-0 text-primary-text transition-transform group-open:rotate-45">
-                  ＋
-                </span>
-              </summary>
-              <div className="border-t border-line px-4 py-4 leading-8">
-                <p>{a}</p>
-              </div>
-            </details>
-          ))}
-        </div>
+        <FaqList items={FAQ} />
       </Section>
     </div>
   );

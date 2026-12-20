@@ -2,6 +2,7 @@ import Link from "next/link";
 import { DAIDAIKICHI_CHANCE, DAIDAIKICHI_DAILY_LIMIT, KIKKYO_ODDS } from "@/lib/draw";
 import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
 import { LOVE_STATUSES } from "@/lib/profile";
+import FaqList from "./FaqList";
 
 // Home page body supplied by the owner (2026-12-18), checked against the code:
 // odds and the daily 大大吉 cap come from lib/draw.ts, the 17 statuses from
@@ -440,24 +441,7 @@ export default function HomeContent() {
       </Section>
 
       <Section id="faq" title="よくある質問">
-        <div className="grid items-start gap-3 lg:grid-cols-2 xl:grid-cols-3">
-          {FAQ.map(({ q, a }) => (
-            <details key={q} className="group rounded-card border border-line bg-surface">
-              <summary className="tap flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-bold leading-7 [&::-webkit-details-marker]:hidden">
-                <h3 className="text-base font-bold">
-                  <span className="mr-2 font-display text-primary-text">Q.</span>
-                  {q}
-                </h3>
-                <span aria-hidden="true" className="shrink-0 text-primary-text transition-transform group-open:rotate-45">
-                  ＋
-                </span>
-              </summary>
-              <div className="border-t border-line px-4 py-4 leading-8">
-                <p>{a}</p>
-              </div>
-            </details>
-          ))}
-        </div>
+        <FaqList items={FAQ} />
       </Section>
     </div>
   );
