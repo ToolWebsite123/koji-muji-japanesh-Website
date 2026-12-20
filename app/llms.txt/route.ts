@@ -7,6 +7,7 @@ const BODY = `# 恋ことみくじ
 > 一日ひとつ引ける無料の恋みくじ（恋愛おみくじ）。17の恋の状況に合わせた言葉、解説、次の一歩を届けます。会員登録なし。
 
 - [恋みくじを引く](https://koimikujido.com/draw)
+- [ふたり相性みくじ（相性占い）](https://koimikujido.com/aisho)
 - [恋みくじの言葉一覧（427通り）](https://koimikujido.com/kotoba)
 - [恋ことみくじのしくみ（確率とデータの扱い）](https://koimikujido.com/about-mikuji)
 - [大安・六曜カレンダー](https://koimikujido.com/calendar)

@@ -6,7 +6,7 @@ test("ふたり相性みくじ: result with 解説 + 次の一歩, same result f
   page.on("request", (r) => sentBodies.push(`${r.url()} ${r.postData() ?? ""}`));
 
   await page.goto("/aisho");
-  await expect(page.getByRole("heading", { name: "ふたり相性みくじ" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "相性占い ふたり相性みくじ", exact: true })).toBeVisible();
   // React must be running before typing
   await page.waitForFunction(() => document.querySelector("form") && Object.keys(document.querySelector("form")!).some((k) => k.startsWith("__react")));
 
@@ -73,9 +73,9 @@ test("ふたり相性みくじ: birthdays stay on the device, shape the result, 
   await expect(page.getByText(/春と秋のふたり/)).toBeVisible();
   await expect(page.getByRole("heading", { name: "ふたりのリズム" })).toBeVisible();
   for (const label of ["会話のテンポ", "気持ちの伝え方", "一緒にいる時間"]) {
-    await expect(page.getByText(label, { exact: true })).toBeVisible();
+    await expect(page.getByText(label, { exact: true }).first()).toBeVisible();
   }
-  await expect(page.getByText("生年月日は画像に入りません。")).toBeVisible();
+  await expect(page.getByText("生年月日は画像に入りません。").first()).toBeVisible();
 
   // Share image: no birthday text anywhere in the dialog
   await page.getByRole("button", { name: "シェア用の画像を作る" }).click();
@@ -120,4 +120,22 @@ test("ふたり相性みくじ: birthdays stay on the device, shape the result, 
   // The birthdays never left the browser
   const leaked = sentBodies.filter((s) => /2008-04-03|2007-11-20|2008%2F04%2F03|2007%2F11%2F20/.test(s));
   expect(leaked).toEqual([]);
+});
+
+// Owner doc (2026-12-20): new body, meta, JSON-LD @graph, llms.txt line
+test("ふたり相性みくじ: owner content, meta and JSON-LD @graph", async ({ page }) => {
+  await page.goto("/aisho");
+  await expect(page).toHaveTitle("相性占い｜生年月日と名前で無料の恋愛相性診断｜恋ことみくじ");
+  for (const h of ["相性占いとは？", "生年月日でわかる相性", "名前だけでも相性占いできる？", "ほかの相性診断とのちがい", "ふたり相性みくじの引き方", "結果の見かた", "相性占いは当たる？", "相性が悪いと出たら", "生年月日を入れても大丈夫？", "恋ことみくじのほかの占い", "よくある質問"]) {
+    await expect(page.getByRole("heading", { name: h, exact: true })).toBeVisible();
+  }
+  const graph = await page.evaluate(() => {
+    const el = document.querySelector('script[type="application/ld+json"]');
+    return JSON.parse(el?.textContent ?? "{}")["@graph"] as { "@type": string; mainEntity?: unknown[] }[];
+  });
+  expect(graph.map((g) => g["@type"])).toEqual(["WebApplication", "BreadcrumbList", "HowTo", "FAQPage"]);
+  expect(graph[3].mainEntity).toHaveLength(8);
+  const llms = await page.request.get("/llms.txt");
+  expect(llms.status()).toBe(200);
+  expect(await llms.text()).toContain("- [ふたり相性みくじ（相性占い）](https://koimikujido.com/aisho)");
 });

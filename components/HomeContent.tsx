@@ -101,7 +101,7 @@ const TOOLS = [
   { href: "/print", name: "印刷できる恋みくじ", text: "文化祭やイベント用に、A4用紙1枚に9枚の紙のみくじを作れます。切って二つ折りにするだけで使えます。" },
 ] as const;
 
-function Section({
+export function Section({
   id,
   title,
   children,
@@ -121,7 +121,7 @@ function Section({
   );
 }
 
-function Bullets({ items }: { items: React.ReactNode[] }) {
+export function Bullets({ items }: { items: React.ReactNode[] }) {
   return (
     <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
       {items.map((item, i) => (

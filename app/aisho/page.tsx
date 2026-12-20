@@ -1,28 +1,34 @@
 import type { Metadata } from "next";
+import AishoContent from "@/components/AishoContent";
+import { withSeo } from "@/lib/seo";
 import AishoApp from "./AishoApp";
 
-export const metadata: Metadata = {
-  title: "ふたり相性みくじ｜恋ことみくじ",
-  description: "ふたりのニックネームを入れるだけで、今日のふたりの相性がわかる無料の相性みくじ。解説と次の一歩つき。名前はあなたの端末の中だけに保存されます。",
-};
+// Meta + body from the owner's doc (2026-12-20), sections 6-8.
+export function generateMetadata(): Promise<Metadata> {
+  return withSeo("/aisho", {
+    title: "相性占い｜生年月日と名前で無料の恋愛相性診断｜恋ことみくじ",
+    description:
+      "相性占い｜ふたりの名前と生年月日で、今日の恋愛の相性を無料で診断。生まれた季節と会話・気持ち・距離のリズム、解説と次の一歩が届きます。登録不要で、名前と生年月日は端末の外に出ません。",
+  });
+}
 
 export default function AishoPage() {
   return (
-    <div className="mx-auto flex max-w-[560px] flex-col gap-6 px-4 py-6">
-      <header className="flex flex-col gap-2 text-center">
-        <h1 className="text-2xl font-extrabold">ふたり相性みくじ</h1>
-        <p className="text-sm text-muted">
-          ふたりのニックネームを入れると、今日のふたりの相性がわかります。
-          <br />
-          同じふたりの結果は1日ひとつ。朝4時に新しくなります。
+    <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-4 py-6 md:px-8">
+      <header className="flex flex-col items-center gap-3 text-center">
+        <h1 className="font-display text-3xl font-extrabold tracking-wide md:text-4xl">
+          <span className="mb-1 block text-base tracking-[0.35em] text-primary-text md:text-lg">相性占い</span>
+          ふたり相性みくじ
+        </h1>
+        <p className="max-w-[960px] leading-8 text-ink/90">
+          ふたり相性みくじは、ふたりの名前と生年月日から今日の相性を占う、無料の相性占いです。片思いの相手でも、付き合っている彼氏や彼女でも、ニックネームを入れるだけで30秒ほどで結果が出ます。
         </p>
+        <p className="text-sm text-muted">相性みくじをひく：生年月日は空のままでも占えます。入れると、ふたりの生まれた季節とリズムも合わせて見ます。</p>
       </header>
-      <AishoApp />
-      <p className="text-center text-xs text-muted">
-        名前と生年月日はこの端末の中だけに保存され、サーバーには送られません。
-        <br />
-        占いはエンターテインメントです。結果は未来を約束するものではありません。
-      </p>
+      <div className="mx-auto w-full max-w-[560px]">
+        <AishoApp />
+      </div>
+      <AishoContent />
     </div>
   );
 }
