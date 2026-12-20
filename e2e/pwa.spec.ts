@@ -53,4 +53,34 @@ test.describe("G7 PWA", () => {
     await page.getByRole("button", { name: "もう一度読み込む" }).click();
     await expect(page.getByRole("heading", { name: "よくある質問" })).toBeVisible();
   });
+
+  // Regression (2026-12-20): online, the home page showed /offline. The
+  // pages cache was versioned, so every deploy wiped the saved home page
+  // and one failed request fell back to /offline. Now the home page is
+  // saved at install and the pages cache survives deploys.
+  test("home page is saved at install and opens offline, online reload stays home", async ({ page, context }) => {
+    await page.goto("/");
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+      if (!navigator.serviceWorker.controller) {
+        await new Promise((r) => navigator.serviceWorker.addEventListener("controllerchange", r, { once: true }));
+      }
+    });
+    await expect
+      .poll(() => page.evaluate(async () => !!(await caches.match("/", { ignoreVary: true, ignoreSearch: true }))), { timeout: 10_000 })
+      .toBe(true);
+    // The saved copy lives in the unversioned pages cache
+    const cacheNames = await page.evaluate(async () => caches.keys());
+    expect(cacheNames).toContain("kk-pages");
+
+    await context.setOffline(true);
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "いまはオフラインです" })).toHaveCount(0);
+    await expect(page.locator("main")).toContainText("恋みくじ");
+
+    await context.setOffline(false);
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "いまはオフラインです" })).toHaveCount(0);
+    await expect(page.locator("main")).toContainText("恋みくじ");
+  });
 });

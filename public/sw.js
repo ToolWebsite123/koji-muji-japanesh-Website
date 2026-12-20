@@ -1,5 +1,7 @@
 // Service worker for 恋ことみくじ (PRD G7: install + offline page).
-// - Pages: network first; if offline, the last saved copy, else /offline.
+// - Pages: network first (one retry); if the network really fails, the last
+//   saved copy of that page, else /offline. A slow or shaky connection must
+//   never show the offline page while the site is reachable.
 // - Built files, fonts, icons, OGP images: cache first (their names change when they change).
 // - API calls are never cached.
 // Push notifications are added in A4.
@@ -7,7 +9,10 @@
 // Both lines are filled in by scripts/sw-precache.mjs after each build
 const VERSION = "dev";
 const PRECACHE = [];
-const PAGES = `kk-pages-${VERSION}`;
+// The pages cache is NOT versioned: it must survive deploys, otherwise every
+// deploy wipes the saved home page and one failed request shows /offline.
+// Only the static cache is versioned, because built file names change.
+const PAGES = "kk-pages";
 const STATIC = `kk-static-${VERSION}`;
 const OFFLINE_URL = "/offline";
 const PAGES_MAX = 40;
@@ -18,11 +23,24 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
       const pages = await caches.open(PAGES);
-      const res = await fetch(OFFLINE_URL, { cache: "reload" });
-      await pages.put(OFFLINE_URL, res.clone());
-      // All built scripts and styles (about 30 files), so offline pages can start
+      // Save the offline page and the home page, so a failed first request
+      // after an update still has something real to show. One failure here
+      // must not block the whole install (that would keep the old worker).
+      await Promise.allSettled(
+        [OFFLINE_URL, "/"].map(async (path) => {
+          const res = await fetch(path, { cache: "reload" });
+          if (res.ok) await pages.put(path, res.clone());
+        }),
+      );
+      // All built scripts and styles (about 30 files), so offline pages can start.
+      // addAll is all-or-nothing: one 404 during a deploy would fail the
+      // install and leave the old worker in charge, so add files one by one.
       const statics = await caches.open(STATIC);
-      await statics.addAll([...PRECACHE, "/icons/icon-192.png", "/favicon.svg", "/fonts/fonts.css", "/manifest.webmanifest"]);
+      await Promise.allSettled(
+        [...PRECACHE, "/icons/icon-192.png", "/favicon.svg", "/fonts/fonts.css", "/manifest.webmanifest"].map((path) =>
+          statics.add(path),
+        ),
+      );
       await self.skipWaiting();
     })(),
   );
@@ -43,26 +61,46 @@ async function trim(cache, max) {
   for (let i = 0; i < keys.length - max; i++) await cache.delete(keys[i]);
 }
 
+async function savePageCopy(pathname, res) {
+  // Saving a copy must never turn a good network response into the offline
+  // page, so every error here is swallowed.
+  try {
+    const cache = await caches.open(PAGES);
+    // Saved without the query string so ?utm_source=pwa matches the same page
+    await cache.put(pathname, res.clone());
+    await trim(cache, PAGES_MAX);
+  } catch {
+    // Cache full or unavailable: the page itself still loads from network.
+  }
+}
+
 async function networkFirstPage(request) {
   const url = new URL(request.url);
   const cacheable = !NO_CACHE_PAGES.some((p) => url.pathname.startsWith(p));
-  try {
-    const res = await fetch(request);
-    if (cacheable && res.ok && res.type === "basic") {
-      const cache = await caches.open(PAGES);
-      // Saved without the query string so ?utm_source=pwa matches the same page
-      await cache.put(url.pathname, res.clone());
-      trim(cache, PAGES_MAX);
+  // Two tries: one dropped request on a shaky connection is not "offline".
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(request);
+      if (cacheable && res.ok && res.type === "basic") {
+        await savePageCopy(url.pathname, res);
+      }
+      // A 5xx during a deploy: prefer the last saved copy if we have one.
+      if (res.status >= 500 && cacheable) {
+        const cache = await caches.open(PAGES);
+        const saved = await cache.match(url.pathname, { ignoreVary: true });
+        if (saved) return saved;
+      }
+      return res;
+    } catch {
+      if (attempt === 0) continue;
     }
-    return res;
-  } catch {
-    const cache = await caches.open(PAGES);
-    return (
-      (cacheable && (await cache.match(url.pathname, { ignoreVary: true }))) ||
-      (await cache.match(OFFLINE_URL, { ignoreVary: true })) ||
-      Response.error()
-    );
   }
+  const cache = await caches.open(PAGES);
+  return (
+    (cacheable && (await cache.match(url.pathname, { ignoreVary: true }))) ||
+    (await cache.match(OFFLINE_URL, { ignoreVary: true })) ||
+    Response.error()
+  );
 }
 
 async function cacheFirst(request) {
@@ -71,7 +109,7 @@ async function cacheFirst(request) {
   const hit = await cache.match(request, { ignoreVary: true });
   if (hit) return hit;
   const res = await fetch(request);
-  if (res.ok) cache.put(request, res.clone());
+  if (res.ok) cache.put(request, res.clone()).catch(() => {});
   return res;
 }
 
