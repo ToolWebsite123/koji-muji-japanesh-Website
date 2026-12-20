@@ -112,11 +112,11 @@ export function Section({
 }) {
   return (
     <section aria-labelledby={id} className="flex flex-col gap-4">
-      <h2 id={id} className="flex items-center gap-3 font-display text-xl font-extrabold tracking-wide md:text-2xl">
-        <span aria-hidden="true" className="h-6 w-1 shrink-0 rounded-full bg-gold" />
+      <h2 id={id} className="content-h2">
+        <span aria-hidden="true" className="content-h2-bar" />
         {title}
       </h2>
-      <div className="flex flex-col gap-4 leading-8 text-ink/90 [&>p]:max-w-[960px]">{children}</div>
+      <div className="content-body">{children}</div>
     </section>
   );
 }
@@ -125,8 +125,8 @@ export function Bullets({ items }: { items: React.ReactNode[] }) {
   return (
     <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
       {items.map((item, i) => (
-        <li key={i} className={`flex items-start gap-3 rounded-card border border-line bg-surface p-4 leading-7 ${items.length % 2 === 1 && i === items.length - 1 ? "md:col-span-2" : ""} ${items.length % 3 === 2 && i === items.length - 1 ? "xl:col-span-2" : items.length % 3 === 1 && i === items.length - 1 ? "xl:col-span-3" : "xl:col-span-1"}`}>
-          <span aria-hidden="true" className="mt-2.5 h-2 w-2 shrink-0 rotate-45 bg-gold" />
+        <li key={i} className={`bullet-card ${items.length % 2 === 1 && i === items.length - 1 ? "md:col-span-2" : ""} ${items.length % 3 === 2 && i === items.length - 1 ? "xl:col-span-2" : items.length % 3 === 1 && i === items.length - 1 ? "xl:col-span-3" : "xl:col-span-1"}`}>
+          <span aria-hidden="true" className="bullet-diamond" />
           <span>{item}</span>
         </li>
       ))}

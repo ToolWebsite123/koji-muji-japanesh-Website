@@ -2,8 +2,8 @@ import Link from "next/link";
 import { ConsentSettingsButton } from "./ConsentAndAnalytics";
 import Kotori from "./Kotori";
 
-const linkClass =
-  "tap inline-flex items-center px-2 text-[13px] text-muted underline-offset-4 transition-colors hover:text-primary-text hover:underline";
+// Named class in app/globals.css (same styles, far fewer HTML bytes per link)
+const linkClass = "footer-link";
 
 // Slim footer (owner request 2026-12-20): only the main tools and site info,
 // including the legal pages /external and /disclaimer in the small info row

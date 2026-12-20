@@ -76,7 +76,11 @@ export default async function PostPage({ searchParams }: Props) {
     "tap flex items-center rounded-full border border-line bg-surface px-4 py-1.5 text-sm font-bold text-primary-text no-underline hover:bg-soft";
 
   return (
-    <div className="mx-auto flex max-w-[640px] flex-col gap-8 px-4 py-6">
+    <>
+      {/* The form loads Turnstile from Cloudflare after hydration; warming the
+          connection up front saves that TLS handshake from the submit path */}
+      <link rel="preconnect" href="https://challenges.cloudflare.com" />
+      <div className="mx-auto flex max-w-[640px] flex-col gap-8 px-4 py-6">
       <header className="flex flex-col gap-2 text-center">
         <h1 className="text-2xl font-extrabold">みんなの恋の声</h1>
         <p className="-mt-1 font-display text-sm font-bold text-primary-text">恋のポストカード</p>
@@ -195,6 +199,7 @@ export default async function PostPage({ searchParams }: Props) {
           </nav>
         )}
       </section>
-    </div>
+      </div>
+    </>
   );
 }
