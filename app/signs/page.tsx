@@ -1,24 +1,39 @@
 import type { Metadata } from "next";
+import SignsContent from "@/components/SignsContent";
+import { withSeo } from "@/lib/seo";
 import SignsCheck from "./SignsCheck";
 
-export const metadata: Metadata = {
-  title: "脈ありサインチェック｜恋ことみくじ",
-  description: "10個の質問に「はい」「いいえ」で答えるだけの、無料の脈ありサインチェック。やさしいアドバイスつき。答えはどこにも送られません。",
-};
+// Meta + body from the owner's doc (2026-12-20), sections 6-9.
+export function generateMetadata(): Promise<Metadata> {
+  return withSeo("/signs", {
+    title: "脈あり診断｜10問の脈ありサインチェック（無料・登録なし）｜恋ことみくじ",
+    description:
+      "脈あり診断を10問の「はい・いいえ」で無料チェック。答えはどこにも送られません。脈ありサインと脈なしサイン、男性・女性の違い、LINEの見かた、脈なしから脈ありへの一歩までやさしく解説します。",
+  });
+}
 
 export default function SignsPage() {
   return (
-    <div className="mx-auto flex max-w-[560px] flex-col gap-6 px-4 py-6">
-      <header className="flex flex-col gap-2 text-center">
-        <h1 className="text-2xl font-extrabold">脈ありサインチェック</h1>
+    <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-4 py-6 md:px-8">
+      <header className="flex flex-col items-center gap-3 text-center">
+        <h1 className="font-display text-3xl font-extrabold tracking-wide md:text-4xl">
+          <span className="mb-1 block text-base tracking-[0.35em] text-primary-text md:text-lg">脈あり診断</span>
+          10問の脈ありサインチェック
+        </h1>
+        <p className="max-w-[960px] leading-8 text-ink/90">
+          恋ことみくじの脈あり診断は、気になる相手を思いうかべて10個の質問に「はい」か「いいえ」で答えるだけの、無料の脈ありサインチェックです。登録はいらず、答えはこの画面の中だけで使われ、どこにも送られません。
+        </p>
         <p className="text-sm text-muted">
-          気になる相手を思いうかべながら、10個の質問に答えてね。
-          <br />
-          答えはこの画面の中だけで使われ、どこにも送られません。
+          結果は、見つかったサインの数（0〜10個）と、4つの段階のどれに近いか、次にできる3つのアドバイスで表示されます。
+          <a href="#kekka" className="font-bold text-primary-text underline underline-offset-4">
+            結果の4つの段階を見る
+          </a>
         </p>
       </header>
-      <SignsCheck />
-      <p className="text-center text-xs text-muted">サインはあくまで目安です。相手の気持ちは、相手だけのもの。楽しむ気持ちで使ってね。</p>
+      <div className="mx-auto w-full max-w-[560px]">
+        <SignsCheck />
+      </div>
+      <SignsContent />
     </div>
   );
 }

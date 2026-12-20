@@ -3,6 +3,25 @@ import { expect, test } from "@playwright/test";
 // Step 6: 脈ありサインチェック — 10 questions, gentle result, nothing sent
 test("脈ありサインチェック: 10 questions, back button, result with advice, no requests", async ({ page }) => {
   await page.goto("/signs");
+  // Owner doc content (2026-12-20): meta, sections, JSON-LD @graph
+  await expect(page).toHaveTitle("脈あり診断｜10問の脈ありサインチェック（無料・登録なし）｜恋ことみくじ");
+  await expect(page.getByRole("heading", { name: "脈あり診断の結果：4つの段階" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "中学生・高校生の脈あり診断" })).toBeVisible();
+  const ld = await page.evaluate(() => {
+    const el = document.querySelector('script[type="application/ld+json"]');
+    return el ? JSON.parse(el.textContent ?? "{}") : null;
+  });
+  expect(ld["@graph"].map((n: { "@type": string }) => n["@type"])).toEqual([
+    "WebApplication",
+    "BreadcrumbList",
+    "HowTo",
+    "ItemList",
+    "FAQPage",
+  ]);
+  expect(ld["@graph"][3].itemListElement).toHaveLength(10);
+  expect(ld["@graph"][4].mainEntity).toHaveLength(8);
+  const llms = await page.request.get("/llms.txt");
+  expect(await llms.text()).toContain("脈あり診断（脈ありサインチェック）");
   await page.waitForFunction(() => Object.keys(document.querySelector("section")!).some((k) => k.startsWith("__react")));
   const requests: string[] = [];
   page.on("request", (r) => requests.push(r.url()));

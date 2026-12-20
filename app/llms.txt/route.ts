@@ -8,6 +8,7 @@ const BODY = `# 恋ことみくじ
 
 - [恋みくじを引く](https://koimikujido.com/draw)
 - [ふたり相性みくじ（相性占い）](https://koimikujido.com/aisho)
+- [脈あり診断（脈ありサインチェック）](https://koimikujido.com/signs): 10問のはい・いいえで脈ありサインを数える無料チェック。答えは送信されない
 - [恋みくじの言葉一覧（427通り）](https://koimikujido.com/kotoba)
 - [恋ことみくじのしくみ（確率とデータの扱い）](https://koimikujido.com/about-mikuji)
 - [大安・六曜カレンダー](https://koimikujido.com/calendar)
