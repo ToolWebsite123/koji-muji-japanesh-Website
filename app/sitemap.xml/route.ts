@@ -9,12 +9,14 @@ export const dynamic = "force-static";
 export function GET(): Response {
   const pages = [
     ...INDEXED_PAGES,
-    ...KOTOBA_IDS.map((id) => ({ path: `/kotoba/${id}`, priority: 0.5, changeFrequency: "yearly" as const })),
+    // Fortune-message pages: content last changed 2026-12-18 (git history
+    // of app/kotoba/[id]/page.tsx; data/fortunes.json itself 2026-12-17).
+    ...KOTOBA_IDS.map((id) => ({ path: `/kotoba/${id}`, priority: 0.5, changeFrequency: "yearly" as const, lastModified: "2026-12-18" })),
   ];
   const urls = pages
     .map(
       (p) =>
-        `  <url>\n    <loc>${absoluteUrl(p.path)}</loc>\n    <changefreq>${p.changeFrequency}</changefreq>\n    <priority>${p.priority.toFixed(1)}</priority>\n  </url>`,
+        `  <url>\n    <loc>${absoluteUrl(p.path)}</loc>\n    <lastmod>${p.lastModified}</lastmod>\n    <changefreq>${p.changeFrequency}</changefreq>\n    <priority>${p.priority.toFixed(1)}</priority>\n  </url>`,
     )
     .join("\n");
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;

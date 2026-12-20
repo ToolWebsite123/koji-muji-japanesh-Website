@@ -41,6 +41,13 @@ test.describe("恋みくじの言葉", () => {
     expect(xml).toContain(`<loc>${SITE_URL}/kotoba</loc>`);
     expect(xml).toContain(`<loc>${SITE_URL}/kotoba/f001</loc>`);
     expect(xml).toContain(`<loc>${SITE_URL}/kotoba/f427</loc>`);
+    // lastmod on every URL, real content dates (audit issue 7)
+    const urlCount = (xml.match(/<url>/g) ?? []).length;
+    const lastmods = [...xml.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)].map((m) => m[1]);
+    expect(lastmods).toHaveLength(urlCount);
+    for (const d of lastmods) expect(d <= new Date().toISOString().slice(0, 10)).toBe(true);
+    expect(xml).toContain(`<loc>${SITE_URL}/contact</loc>\n    <lastmod>2026-12-10</lastmod>`);
+    expect(xml).toContain(`<loc>${SITE_URL}/kotoba/f001</loc>\n    <lastmod>2026-12-18</lastmod>`);
     expect(xml).not.toContain(`${SITE_URL}/result`);
     expect(xml).not.toContain(`${SITE_URL}/draw`);
     const robots = await (await request.get("/robots.txt")).text();
