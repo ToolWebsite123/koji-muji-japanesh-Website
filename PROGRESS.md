@@ -307,3 +307,7 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 ## 2026-12-20 — Group A SEO fixes 5/6: llms.txt complete page list (local only, not pushed)
 - Audit issue 14: llms.txt gained /tools, /worry index + all 7 worry guides (guide-angle labels, not 片思い占い/復縁占い）, /post, /voice (with approved-only moderation note), and site-info pages /about /contact /terms /privacy /external /disclaimer. Now every indexed page except home itself is listed.
 - Tested: npm run check unit 194/194 lint 0; E2E nav-legal 4/4 --workers=1 (llms.txt assert now loops INDEXED_PAGES so a future indexed page missing from llms.txt fails the test). Not pushed/deployed.
+
+## 2026-12-20 — Group A SEO fixes 6/6: home title softened (local only, not pushed)
+- Audit issue 15: home title 「恋みくじ｜無料で当たる恋愛おみくじ診断｜恋ことみくじ」 -> 「恋みくじ｜無料の恋愛おみくじ診断｜恋ことみくじ」. Keywords 恋みくじ / 恋愛おみくじ診断 kept; the accuracy claim 当たる removed so the title matches the content tone (entertainment, not a prediction). Meta description already had no 当たる and already matched the JSON-LD WebApplication description word for word; OG/Twitter title follow via withSeo.
+- Tested: npm run check unit 194/194 lint 0; E2E nav-legal+og-image 8/8 --workers=1 (new title + og:title exact, meta description == JSON-LD description, no 当たる in description, home canonical/og:image unchanged). Not pushed/deployed.

@@ -7,7 +7,8 @@ const FEATURES = ["/aisho", "/signs", "/words", "/post", "/collection", "/diary"
 // Home carries the owner's long-form content; footer stays slim (main tools + site info)
 test("home content, tool cards and footer links", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("恋みくじ｜無料で当たる恋愛おみくじ診断｜恋ことみくじ");
+  await expect(page).toHaveTitle("恋みくじ｜無料の恋愛おみくじ診断｜恋ことみくじ");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "恋みくじ｜無料の恋愛おみくじ診断｜恋ことみくじ");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("恋みくじ");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("いまの恋に、やさしい一言を");
   await expect(page.getByRole("heading", { name: "恋みくじとは？" })).toBeVisible();
@@ -39,6 +40,10 @@ test("home content, tool cards and footer links", async ({ page }) => {
   expect(app.operatingSystem).toBe("Web");
   expect(app.isAccessibleForFree).toBe(true);
   expect(app.offers).toEqual({ "@type": "Offer", price: "0", priceCurrency: "JPY" });
+  // meta description and JSON-LD description say the same thing, no accuracy claim
+  const metaDescription = await page.locator('meta[name="description"]').getAttribute("content");
+  expect(app.description).toBe(metaDescription);
+  expect(metaDescription).not.toContain("当たる");
   // llms.txt (doc section 9) served as plain text
   const llms = await page.request.get("/llms.txt");
   expect(llms.status()).toBe(200);

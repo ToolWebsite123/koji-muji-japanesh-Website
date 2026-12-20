@@ -13,7 +13,9 @@ export const dynamic = "force-dynamic";
 
 export function generateMetadata(): Promise<Metadata> {
   return withSeo("/", {
-    title: "恋みくじ｜無料で当たる恋愛おみくじ診断｜恋ことみくじ",
+    // No accuracy claim in the title: the content itself says results are
+    // entertainment, not a prediction (audit issue 15). Keywords kept.
+    title: "恋みくじ｜無料の恋愛おみくじ診断｜恋ことみくじ",
     description:
       "恋みくじ｜無料で一日ひとつ引ける恋愛おみくじ診断。いまの恋の状況に合わせた言葉と解説、次の一歩が届きます。大安の日は大吉が出やすく、会員登録なしでスマホから今日の恋みくじを引けます。",
   });
