@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import data from "@/data/season-fortunes.json";
-import { currentSeason, nextSeason, pickSeasonMessage, type SeasonMessage } from "./season";
+import { currentSeason, nextSeason, pickSeasonMessage, SEASON_KIKKYO_COUNTS, SEASON_MESSAGE_COUNT, SEASON_ORDER, type SeasonMessage } from "./season";
 
 const jst = (s: string) => Date.parse(`${s}T12:00:00+09:00`);
 const MESSAGES = data as SeasonMessage[];
@@ -44,6 +44,14 @@ describe("季節の恋みくじ", () => {
       expect(m.text.length).toBeGreaterThanOrEqual(2);
       expect(m.next.length).toBeGreaterThan(5);
       expect(m.kikkyo).not.toBe("daikyo");
+    }
+    // The /season body tables render these constants, so they must match the data
+    expect(SEASON_ORDER).toHaveLength(5);
+    expect(MESSAGES).toHaveLength(SEASON_ORDER.length * SEASON_MESSAGE_COUNT);
+    for (const s of SEASON_ORDER) {
+      const inSeason = MESSAGES.filter((m) => m.season === s);
+      expect(inSeason).toHaveLength(SEASON_MESSAGE_COUNT);
+      for (const [level, count] of SEASON_KIKKYO_COUNTS) expect(inSeason.filter((m) => m.kikkyo === level)).toHaveLength(count);
     }
   });
 

@@ -22,6 +22,23 @@ export const SEASONS: Record<
 
 export const SEASON_STORE = "koikoto:season:v1";
 
+// Calendar order for the /season body table (exported so the page cannot drift)
+export const SEASON_ORDER: SeasonId[] = ["valentine", "sakura", "tanabata", "halloween", "christmas"];
+
+// Messages per season in data/season-fortunes.json (50 in total)
+export const SEASON_MESSAGE_COUNT = 10;
+
+// Kikkyo mix of each season's 10 messages: no 大凶 in the seasonal fortunes
+// (exported so the /season body table renders the same mix the draw uses)
+export const SEASON_KIKKYO_COUNTS: [Kikkyo, number][] = [
+  ["daidaikichi", 1],
+  ["daikichi", 2],
+  ["chukichi", 2],
+  ["shokichi", 2],
+  ["kichi", 2],
+  ["suekichi", 1],
+];
+
 function jstParts(nowMs: number) {
   const t = new Date(nowMs + 9 * 60 * 60 * 1000);
   return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
