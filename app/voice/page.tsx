@@ -5,6 +5,7 @@ import LikeButton from "@/components/ugc/LikeButton";
 import WaxSeal from "@/components/WaxSeal";
 import ReportButton from "@/components/ugc/ReportButton";
 import { getDb } from "@/lib/db";
+import { withSeo } from "@/lib/seo";
 import {
   getPublicVoicePage,
   parseVoicePage,
@@ -19,10 +20,12 @@ import { categoryLabel, isVoiceCategory, stageLabel, VOICE_CATEGORIES } from "@/
 import { getViewerKey } from "@/lib/viewer";
 import VoiceForm from "./VoiceForm";
 
-export const metadata: Metadata = {
-  title: "みんなの声ボード｜恋ことみくじ",
-  description: "「こんな機能がほしい」「ここが使いにくい」など、恋ことみくじへの声を送れる場所です。みんなの声から新しい機能が生まれます。",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/voice", {
+    title: "みんなの声ボード｜恋ことみくじ",
+    description: "「こんな機能がほしい」「ここが使いにくい」など、恋ことみくじへの声を送れる場所です。みんなの声から新しい機能が生まれます。",
+  });
+}
 export const dynamic = "force-dynamic";
 
 

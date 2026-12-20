@@ -291,3 +291,7 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 - No redirect for /worry/kataomoi or /worry/fukuen: the routes are still linked as reading guides from KataomoiContent/FukuenContent and the worry index, and their feelings/steps cards are shared with the main pages but the guide page itself is a distinct short reading. Instead both guides now link prominently to the main tool page (bordered card above the draw CTA).
 - Fixed a garbled character in the henshin-machi note (不安になる).
 - Tested: npm run check unit 192/192 lint 0; E2E worry 4/4 --workers=1 (index->theme->draw preselect, all 8 titles/descriptions/canonicals/OG, no noindex, prominent main-page links, sitemap entries, unknown slug 404). The old home-chip step was dropped from the spec (home chips were removed in the earlier home cleanup; that step already failed at HEAD). Not pushed/deployed.
+
+## 2026-12-20 — Group A SEO fixes 2/6: /post + /voice canonical/OG (local only, not pushed)
+- Audit issue 4: both pages switched from static metadata to generateMetadata + withSeo (same pattern as the SEO pages), keeping their existing Japanese title/description. Canonical/OG/Twitter now present; ?sort/?page variants canonicalize to /post and /voice.
+- Tested: npm run check unit 192/192 lint 0; E2E post+voice SEO-metadata tests 2/2 --workers=1 (title/canonical/og:title/og:url/description/twitter:card with query params). Full UGC flows untouched by this change and not re-run. Not pushed/deployed.

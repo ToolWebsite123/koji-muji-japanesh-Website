@@ -1,8 +1,19 @@
 import { expect, test } from "@playwright/test";
+import { SITE_URL } from "../lib/site-url";
 import { gotoAdmin, gotoForm, loginAdmin, stubTurnstile, uniq } from "./ugc-helpers";
 
 // Step 4: みんなの恋の声
 test.describe("みんなの恋の声", () => {
+  test("SEO metadata: title, description, canonical and OG (params canonicalize to /post)", async ({ page }) => {
+    await page.goto("/post?sort=popular&page=2");
+    await expect(page).toHaveTitle("みんなの恋の声｜恋ことみくじ");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/post`);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "みんなの恋の声｜恋ことみくじ");
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", `${SITE_URL}/post`);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.+/);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+  });
+
   test("post -> pending -> approved -> わかる / undo -> report", async ({ page, baseURL }) => {
     await stubTurnstile(page);
     const text = `勇気を出しておはようって言えた。それだけで一日うれしかった ${uniq()}`;

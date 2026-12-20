@@ -1,8 +1,19 @@
 import { expect, test } from "@playwright/test";
+import { SITE_URL } from "../lib/site-url";
 import { gotoAdmin, gotoForm, stubTurnstile, uniq } from "./ugc-helpers";
 
 // Step 3: みんなの声ボード
 test.describe("みんなの声ボード", () => {
+  test("SEO metadata: title, description, canonical and OG (params canonicalize to /voice)", async ({ page }) => {
+    await page.goto("/voice?sort=popular&page=2");
+    await expect(page).toHaveTitle("みんなの声ボード｜恋ことみくじ");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/voice`);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "みんなの声ボード｜恋ことみくじ");
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", `${SITE_URL}/voice`);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.+/);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+  });
+
   test("post -> pending -> owner approves -> like / undo -> similar hint -> status + reply -> 3 reports hide it", async ({ page, browser, baseURL }) => {
     await stubTurnstile(page);
     const tag = uniq();

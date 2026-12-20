@@ -6,14 +6,17 @@ import LikeButton from "@/components/ugc/LikeButton";
 import ReportButton from "@/components/ugc/ReportButton";
 import { getDb } from "@/lib/db";
 import { getPublicPostPage, parsePostPage, parsePostSort, POST_PAGE_SIZE, type PostSort } from "@/lib/post-list";
+import { withSeo } from "@/lib/seo";
 import { turnstileSiteKey } from "@/lib/turnstile";
 import { getViewerKey } from "@/lib/viewer";
 import PostForm from "./PostForm";
 
-export const metadata: Metadata = {
-  title: "みんなの恋の声｜恋ことみくじ",
-  description: "名前を出さずに、恋のうれしかったこと・せつなかったことを書ける場所です。「わかる」で気持ちを分けあえます。",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/post", {
+    title: "みんなの恋の声｜恋ことみくじ",
+    description: "名前を出さずに、恋のうれしかったこと・せつなかったことを書ける場所です。「わかる」で気持ちを分けあえます。",
+  });
+}
 export const dynamic = "force-dynamic";
 
 type Props = { searchParams: Promise<{ sort?: string; page?: string }> };
