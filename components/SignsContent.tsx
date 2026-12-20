@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SIGN_QUESTIONS, signResult } from "@/lib/signs";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
-import ContentArt from "./ContentArt";
+import ContentImage from "./ContentImage";
 
 // /signs page body supplied by the owner (2026-12-20), checked against the
 // code: the question table and ItemList render from SIGN_QUESTIONS and the
@@ -141,8 +141,10 @@ export default function SignsContent() {
       />
 
       <Section id="yarikata" title="脈あり診断のやり方">
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
         <p>脈あり診断は、1分ほどで終わります。思い出すのは、最近の実際のやり取りだけで大丈夫です。</p>
-        <ol className="grid gap-3 md:grid-cols-3">
+        <ol className="grid gap-3">
           {STEPS.map((text, i) => (
             <li key={text} className="flex items-start gap-4 rounded-card border border-line bg-surface p-4 leading-7">
               <span
@@ -155,6 +157,9 @@ export default function SignsContent() {
             </li>
           ))}
         </ol>
+          </div>
+          <ContentImage src="/images/content/signs.webp" alt="光るハートの吹き出しに囲まれた、ほっぺの赤いことりのイラスト" caption="脈ありのサインは、小さな積み重ね" />
+        </div>
         <table className="content-table">
           <thead>
             <tr>
@@ -202,7 +207,6 @@ export default function SignsContent() {
       </Section>
 
       <Section id="myakuari-toha" title="脈ありとは？脈なしとの違い">
-        <ContentArt variant="signs-heart" alt="大きなハートと小さなハート、ことりのイラスト" caption="脈ありのサインは、小さな積み重ね" />
         <p>
           脈ありとは、相手があなたに好意をもっていそうで、恋人になれる見込みがある状態のことです。反対に脈なしは、今のところ恋愛の相手として見られていない状態をいいます。
         </p>
@@ -279,7 +283,6 @@ export default function SignsContent() {
       </Section>
 
       <Section id="line" title="LINEやDMでわかる脈あり・脈なし">
-        <ContentArt variant="signs-chat" alt="ハート入りのメッセージの吹き出しのイラスト" caption="LINEやDMにも、気持ちは表れます" />
         <p>
           LINEやインスタのDMでは、1通ではなく、数週間のやり取りの流れを見ます。返信の速さは、部活や仕事、スマホの使いかたで人によって大きく変わるからです。
         </p>
@@ -325,7 +328,6 @@ export default function SignsContent() {
       </Section>
 
       <Section id="ippo" title="脈なしから脈ありへ：今日からできる一歩">
-        <ContentArt variant="signs-steps" alt="金色の階段をのぼることりのイラスト" caption="今日からできる、小さな一歩" />
         <p>脈なしから脈ありへ変わることはあります。恋は、おたがいを知ることから始まるからです。</p>
         <Bullets
           items={[

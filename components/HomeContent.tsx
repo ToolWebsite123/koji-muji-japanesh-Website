@@ -3,7 +3,7 @@ import { DAIDAIKICHI_CHANCE, DAIDAIKICHI_DAILY_LIMIT, KIKKYO_ODDS } from "@/lib/
 import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
 import { LOVE_STATUSES } from "@/lib/profile";
 import FaqList from "./FaqList";
-import ContentArt from "./ContentArt";
+import ContentImage from "./ContentImage";
 
 // Home page body supplied by the owner (2026-12-18), checked against the code:
 // odds and the daily 大大吉 cap come from lib/draw.ts, the 17 statuses from
@@ -199,11 +199,15 @@ export default function HomeContent() {
       />
 
       <Section id="koimikuji-toha" title="恋みくじとは？">
-        <ContentArt variant="home-letter" alt="恋文を届けることりと、ハートの封蝋が付いた手紙のイラスト" caption="ことりが運ぶ、今日の恋文" />
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
         <p>
           恋みくじ（こいみくじ）とは、恋愛運だけに絞って占うおみくじのことです。ふつうのおみくじが仕事や健康などの運勢をまとめて占うのに対し、こちらは「相手との距離」「連絡のタイミング」など恋の話だけを扱います。
         </p>
         <p>神社で引く紙の恋おみくじと、スマホで引くオンライン版の違いは次のとおりです。</p>
+          </div>
+          <ContentImage src="/images/content/home.webp" alt="封蝋の付いた恋文をくわえて、桜と星空の中を飛ぶことりのイラスト" caption="ことりが運ぶ、今日の恋文" />
+        </div>
         <table className="content-table">
           <thead>
             <tr>
@@ -258,7 +262,6 @@ export default function HomeContent() {
       </Section>
 
       <Section id="hikikata" title="引き方（3ステップ）">
-        <ContentArt variant="home-seal" alt="金色のハートが刻まれた赤い封蝋を、ふたりのことりが見守るイラスト" caption="封を開ける瞬間が、みくじのはじまり" />
         <p>引くのにかかる時間は30秒ほどです。</p>
         <ol className="grid gap-3 md:grid-cols-3">
           {STEPS.map((s, i) => (
@@ -396,7 +399,6 @@ export default function HomeContent() {
       </Section>
 
       <Section id="taian" title="大安の日に引くなら">
-        <ContentArt variant="home-sakura" alt="桜の枝の下でことりが休む、大安の日のイラスト" caption="大安の日は、大吉の追い風" />
         <p>
           大安は、六曜のなかでいちばん縁起がよいとされる日です。恋ことみくじでは、大安の日に大吉の割合が{KIKKYO_ODDS.normal.daikichi}%から
           {KIKKYO_ODDS.taian.daikichi}%に上がります。

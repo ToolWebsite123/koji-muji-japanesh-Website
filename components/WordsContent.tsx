@@ -2,7 +2,6 @@ import Link from "next/link";
 import { LOVE_WORDS, WORD_CATEGORIES } from "@/lib/words";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
-import ContentArt from "./ContentArt";
 
 // /words page body written 2026-12-20 following the owner's SEO process
 // (seo-content-writer zip), checked against the code: 37 words in 4
@@ -122,7 +121,6 @@ export default function WordsContent() {
       />
 
       <Section id="tsukaikata" title="恋愛用語の調べ方">
-        <ContentArt variant="words-book" alt="開いた恋愛用語の本とハートのイラスト" caption="言葉の意味を、やさしく調べられます" />
         <p>調べ方は、上の検索欄に言葉や読み方を入れるだけです。登録も支払いもありません。</p>
         <ol className="grid gap-3 md:grid-cols-3">
           {STEPS.map((text, i) => (
@@ -192,7 +190,6 @@ export default function WordsContent() {
       </Section>
 
       <Section id="renraku" title="連絡・SNSの言葉">
-        <ContentArt variant="words-chat" alt="メッセージの吹き出しとハートのイラスト" caption="連絡やSNSで使う言葉" />
         <p>
           連絡・SNSの言葉は、メッセージのやりとりで生まれた{LOVE_WORDS.filter((w) => w.category === "message").length}
           語です。既読スルーは読んだ表示がついているのに返事が来ないこと、未読スルーは読まれないまま返事がないことです。
@@ -251,7 +248,6 @@ export default function WordsContent() {
       </Section>
 
       <Section id="kimetsuke" title="言葉で決めつけないために">
-        <ContentArt variant="words-moon" alt="三日月の下でことりが静かに休むイラスト" caption="言葉ひとつで、決めつけないために" />
         <p>
           言葉は、今の様子を整理するための目安で、相手の気持ちを当てる判定ではありません。既読スルーが続いても、忙しいだけのことも多くあります。
         </p>

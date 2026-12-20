@@ -3,7 +3,6 @@ import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
 import { MONTH_MARK, MONTH_THEME, SHINNEN_BEST_MONTHS, SHINNEN_REST_MONTHS, SHINNEN_WEIGHTS } from "@/lib/shinnen";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
-import ContentArt from "./ContentArt";
 
 // /shinnen page body written 2026-12-20 following the owner's SEO process
 // (seo-content-writer zip), checked against the code: December already draws
@@ -126,7 +125,6 @@ export default function ShinnenContent({ year }: { year: number }) {
       />
 
       <Section id="yarikata" title="新年のおみくじのやり方">
-        <ContentArt variant="shinnen-sunrise" alt="初日の出と、向かい合うふたりのことりのイラスト" caption="一年のはじまりに引く恋みくじ" />
         <p>やり方は、ボタンを一度押すだけです。登録も支払いも、入力する項目もありません。</p>
         <ol className="grid gap-3 md:grid-cols-3">
           {STEPS.map((text, i) => (
@@ -147,7 +145,6 @@ export default function ShinnenContent({ year }: { year: number }) {
       </Section>
 
       <Section id="kekka" title="結果の見方：吉凶7種類と恋の追い風月">
-        <ContentArt variant="shinnen-slip" alt="新年の恋みくじの紙と、見守ることりのイラスト" caption="吉凶と、恋の追い風月" />
         <p>
           結果は、吉凶7種類のどれか1つと、恋の言葉、次の一歩です。新年は明るい始まりなので、良い吉凶が出やすくなっています。
         </p>
@@ -179,7 +176,6 @@ export default function ShinnenContent({ year }: { year: number }) {
       </Section>
 
       <Section id="koyomi" title="12か月の恋ごよみ">
-        <ContentArt variant="shinnen-seasons" alt="四季をめぐる輪とことりのイラスト" caption="12か月の恋ごよみ" />
         <p>
           12か月の恋ごよみは、1月から12月まで、その月のテーマとことりのひとことを並べたものです。月ごとに{MONTH_MARK.best.sign}、{MONTH_MARK.calm.sign}、{MONTH_MARK.rest.sign}の印がつきます。
         </p>

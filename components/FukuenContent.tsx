@@ -3,7 +3,6 @@ import { KIKKYO_ODDS } from "@/lib/draw";
 import { KIKKYO_LABEL, KIKKYO_ORDER } from "@/lib/kikkyo";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
-import ContentArt from "./ContentArt";
 
 // /fukuen page body written 2026-12-20 following the owner's SEO process
 // (seo-content-writer zip), checked against the code: the CTA opens
@@ -129,7 +128,6 @@ export default function FukuenContent() {
       />
 
       <Section id="yarikata" title="復縁占いのやり方：ボタンを押して引くだけ">
-        <ContentArt variant="fukuen-thread" alt="赤い糸で結ばれたふたりのことりのイラスト" caption="もう一度つながる縁を占います" />
         <p>やり方は、別れた相手を思い浮かべてボタンを押すだけです。相手の名前や生年月日を入れる占いではないので、準備はいりません。</p>
         <ol className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           {STEPS.map((text, i) => (
@@ -241,7 +239,6 @@ export default function FukuenContent() {
       </Section>
 
       <Section id="renraku" title="元彼に連絡していい？連絡の前に確かめること">
-        <ContentArt variant="fukuen-dawn" alt="夜明けの空とことりのイラスト" caption="連絡の前に、気持ちを確かめる" />
         <p>連絡していいかどうかは、占いの結果ではなく、相手の意思と今の状況で決めてください。送る前に、次のことを確かめましょう。</p>
         <Bullets
           items={[
@@ -286,7 +283,6 @@ export default function FukuenContent() {
       </Section>
 
       <Section id="kokoro" title="つらいとき・諦めるか迷うとき">
-        <ContentArt variant="fukuen-rest" alt="三日月の下でことりが静かに休むイラスト" caption="つらいときは、まず休むこと" />
         <p>復縁を願う気持ちと、前に進みたい気持ちが両方あって当たり前です。どちらかを選ぶことを、占いの結果で急がなくて大丈夫です。</p>
         <Bullets
           items={[

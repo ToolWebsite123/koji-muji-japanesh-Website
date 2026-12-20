@@ -4,7 +4,7 @@ import { KIKKYO_ODDS } from "@/lib/draw";
 import { addDays, daysBetween } from "@/lib/time";
 import { Section } from "./HomeContent";
 import FaqList from "./FaqList";
-import ContentArt from "./ContentArt";
+import ContentImage from "./ContentImage";
 
 // /calendar page body supplied by the owner (2026-12-20), checked against the
 // code: today's rokuyo + countdown render at the top of the page, the calendar
@@ -157,7 +157,15 @@ export default function CalendarContent({ today }: { today: string }) {
       />
 
       <Section id="korekara" title="大安カレンダー：今月と来月の大安">
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
         <p>大安カレンダーから、これからの大安を日付の順にまとめました。一覧は毎日自動で更新されます。</p>
+        <p>
+          大安は、ほぼ6日おきに来ますが、旧暦の月が変わる日に順番がずれるため、間が短くなったり長くなったりします。{gapExample}
+        </p>
+          </div>
+          <ContentImage src="/images/content/calendar.webp" alt="三日月と桜の下で、カレンダーの隣に座ることりのイラスト" caption="大安の日を、カレンダーで確かめる" />
+        </div>
         <table className="content-table">
           <thead>
             <tr>
@@ -174,13 +182,9 @@ export default function CalendarContent({ today }: { today: string }) {
             ))}
           </tbody>
         </table>
-        <p>
-          大安は、ほぼ6日おきに来ますが、旧暦の月が変わる日に順番がずれるため、間が短くなったり長くなったりします。{gapExample}
-        </p>
       </Section>
 
       <Section id="taian-toha" title="大安とは？">
-        <ContentArt variant="calendar-taian" alt="カレンダーの大安の日に金色の印とハートが付いたイラスト" caption="大安は、ものごとがうまくいく日" />
         <p>
           大安（たいあん・だいあん）とは、六曜のなかでいちばん縁起がよいとされる日です。「大いに安し」が語源といわれ、一日中よい日とされるので、結婚式や新しいことを始める日に選ばれてきました。
         </p>
@@ -188,7 +192,6 @@ export default function CalendarContent({ today }: { today: string }) {
       </Section>
 
       <Section id="rokuyou-imi" title="六曜の意味と吉の時間帯">
-        <ContentArt variant="calendar-moon" alt="三日月と星空の下でことりが休むイラスト" caption="六曜は、月の満ち欠けから生まれた暦" />
         <p>六曜は、先勝・友引・先負・仏滅・大安・赤口の6つです。日によって吉とされる時間帯がちがうので、恋愛での目安と一緒にまとめました。</p>
         <table className="content-table">
           <thead>
@@ -280,7 +283,6 @@ export default function CalendarContent({ today }: { today: string }) {
       </Section>
 
       <Section id="kokuhaku" title="大安に告白やデートをしたほうがいい？">
-        <ContentArt variant="calendar-date" alt="ハートが描かれたカレンダーとことりのイラスト" caption="告白やデートの日選びに" />
         <p>
           大安に告白しなければうまくいかない、ということはありません。六曜はもともと結婚式などの行事で意識されてきたもので、告白やデートの日取りまで気にする人は多くありません。
         </p>

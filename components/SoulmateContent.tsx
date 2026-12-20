@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ELEMENT_LABEL, SOULMATE_BANDS, SOULMATE_NAME_MAX, SOULMATE_PAIRS } from "@/lib/soulmate";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
-import ContentArt from "./ContentArt";
 
 // /soulmate page body written 2026-12-20 following the owner's SEO process
 // (seo-content-writer zip), checked against the code: the band and element
@@ -119,7 +118,6 @@ export default function SoulmateContent() {
       />
 
       <Section id="yarikata" title="運命の人占いのやり方">
-        <ContentArt variant="soulmate-stars" alt="星空の下、点線で結ばれたふたりのことりのイラスト" caption="運命の人との縁を占います" />
         <p>やり方は、ふたりのニックネームと誕生日（月と日）を入れて、ボタンを押すだけです。登録も支払いもありません。</p>
         <ol className="grid gap-3 md:grid-cols-3">
           {STEPS.map((text, i) => (
@@ -167,7 +165,6 @@ export default function SoulmateContent() {
       </Section>
 
       <Section id="genso" title="星座と4つの元素（火・地・風・水）">
-        <ContentArt variant="soulmate-elements" alt="火・地・風・水の4つの元素を表す丸のイラスト" caption="星座と4つの元素" />
         <p>
           点数の土台は、ふたりの星座が属する元素の組み合わせです。12星座は火・地・風・水の4つの元素に分かれていて、各元素に3つの星座があります。
         </p>
@@ -245,7 +242,6 @@ export default function SoulmateContent() {
       </Section>
 
       <Section id="sign" title="ソウルメイトのサインと確かめ方">
-        <ContentArt variant="soulmate-thread" alt="赤い糸で結ばれたふたりのことりのイラスト" caption="ソウルメイトのサインを確かめる" />
         <p>
           ソウルメイトのサインとしてよく言われるのは、初対面なのに懐かしい、沈黙が苦にならない、といった感覚です。ただ、その感覚だけで運命の人と決めることはできません。
         </p>
