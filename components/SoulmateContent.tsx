@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ELEMENT_LABEL, SOULMATE_BANDS, SOULMATE_NAME_MAX, SOULMATE_PAIRS } from "@/lib/soulmate";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
+import ContentImage from "./ContentImage";
 
 // /soulmate page body written 2026-12-20 following the owner's SEO process
 // (seo-content-writer zip), checked against the code: the band and element
@@ -118,8 +119,10 @@ export default function SoulmateContent() {
       />
 
       <Section id="yarikata" title="運命の人占いのやり方">
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
         <p>やり方は、ふたりのニックネームと誕生日（月と日）を入れて、ボタンを押すだけです。登録も支払いもありません。</p>
-        <ol className="grid gap-3 md:grid-cols-3">
+        <ol className="grid gap-3">
           {STEPS.map((text, i) => (
             <li key={text} className="flex items-start gap-4 rounded-card border border-line bg-surface p-4 leading-7">
               <span
@@ -132,6 +135,9 @@ export default function SoulmateContent() {
             </li>
           ))}
         </ol>
+          </div>
+          <ContentImage src="/images/content/soulmate.webp" alt="星空と桜の下、赤い糸で結ばれたふたりのことりのイラスト" caption="運命の糸は、星空の下で" />
+        </div>
         <p>
           ニックネームは{SOULMATE_NAME_MAX}文字以内で、本名でなくて大丈夫です。入力はこの端末の中だけに保存されるので、次に開いたときも残っていますが、「入力を消す」でいつでも消せます。
         </p>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LOVE_QUESTIONS, LOVE_TYPE_LIST, loveTypeById } from "@/lib/love-type";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
+import ContentImage from "./ContentImage";
 
 // /love-type page body written 2026-12-20 following the owner's SEO process
 // (seo-content-writer zip), checked against the code: the question table and
@@ -117,8 +118,10 @@ export default function LoveTypeContent() {
       />
 
       <Section id="yarikata" title="恋愛タイプ診断のやり方">
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
         <p>やり方は、12の質問で近いと思うほうを選ぶだけです。恋愛診断無料のページなので、登録や支払いはありません。</p>
-        <ol className="grid gap-3 md:grid-cols-3">
+        <ol className="grid gap-3">
           {STEPS.map((text, i) => (
             <li key={text} className="flex items-start gap-4 rounded-card border border-line bg-surface p-4 leading-7">
               <span
@@ -131,6 +134,9 @@ export default function LoveTypeContent() {
             </li>
           ))}
         </ol>
+          </div>
+          <ContentImage src="/images/content/love-type.webp" alt="桜の下で寄り添う、ピンクと白と紫の三羽のことりのイラスト" caption="恋のタイプは、人それぞれ" />
+        </div>
         <p>
           恋愛診断質問数は12問で、1分ほどで終わります。迷ったときは、理想の自分ではなく、最近の実際の様子に近いほうを選んでください。
         </p>

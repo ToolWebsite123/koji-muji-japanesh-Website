@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LOVE_WORDS, WORD_CATEGORIES } from "@/lib/words";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
+import ContentImage from "./ContentImage";
 
 // /words page body written 2026-12-20 following the owner's SEO process
 // (seo-content-writer zip), checked against the code: 37 words in 4
@@ -121,8 +122,10 @@ export default function WordsContent() {
       />
 
       <Section id="tsukaikata" title="恋愛用語の調べ方">
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
         <p>調べ方は、上の検索欄に言葉や読み方を入れるだけです。登録も支払いもありません。</p>
-        <ol className="grid gap-3 md:grid-cols-3">
+        <ol className="grid gap-3">
           {STEPS.map((text, i) => (
             <li key={text} className="flex items-start gap-4 rounded-card border border-line bg-surface p-4 leading-7">
               <span
@@ -135,6 +138,9 @@ export default function WordsContent() {
             </li>
           ))}
         </ol>
+          </div>
+          <ContentImage src="/images/content/words.webp" alt="桜と星空の下で、光る恋愛用語の本を読むことりのイラスト" caption="言葉の意味を、ことりと一緒に" />
+        </div>
         <p>
           検索は、ひらがなとカタカナの違いを気にせず使えます。意味の中の言葉でも探せるので、読み方がわからないときも試してみてください。
         </p>

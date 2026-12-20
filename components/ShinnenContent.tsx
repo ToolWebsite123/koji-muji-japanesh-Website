@@ -3,6 +3,7 @@ import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
 import { MONTH_MARK, MONTH_THEME, SHINNEN_BEST_MONTHS, SHINNEN_REST_MONTHS, SHINNEN_WEIGHTS } from "@/lib/shinnen";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
+import ContentImage from "./ContentImage";
 
 // /shinnen page body written 2026-12-20 following the owner's SEO process
 // (seo-content-writer zip), checked against the code: December already draws
@@ -125,8 +126,10 @@ export default function ShinnenContent({ year }: { year: number }) {
       />
 
       <Section id="yarikata" title="新年のおみくじのやり方">
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
         <p>やり方は、ボタンを一度押すだけです。登録も支払いも、入力する項目もありません。</p>
-        <ol className="grid gap-3 md:grid-cols-3">
+        <ol className="grid gap-3">
           {STEPS.map((text, i) => (
             <li key={text} className="flex items-start gap-4 rounded-card border border-line bg-surface p-4 leading-7">
               <span
@@ -139,6 +142,9 @@ export default function ShinnenContent({ year }: { year: number }) {
             </li>
           ))}
         </ol>
+          </div>
+          <ContentImage src="/images/content/shinnen.webp" alt="初日の出の鳥居の前で、新年のみくじ紙を持つことりのイラスト" caption="新しい一年の、はじまりの恋文" />
+        </div>
         <p>
           結果はこの端末の中だけに保存されるので、{year}年の間は開くたびに同じ結果が見られます。どこにも送信されません。
         </p>
