@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const FEATURES = ["/aisho", "/signs", "/words", "/post", "/collection", "/diary", "/voice"];
 
-// Home carries the owner's long-form content; every feature stays reachable from the footer
+// Home carries the owner's long-form content; footer stays slim (main tools + site info)
 test("home content, tool cards and footer links", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("恋みくじ｜無料で当たる恋愛おみくじ診断｜恋ことみくじ");
@@ -43,18 +43,20 @@ test("home content, tool cards and footer links", async ({ page }) => {
   expect(llms.status()).toBe(200);
   expect(llms.headers()["content-type"]).toContain("text/plain");
   expect(await llms.text()).toContain("# 恋ことみくじ");
-  // footer: three clear groups, every content page one click away
+  // footer: slim (owner request) — main tools + site info only, two compact rows
   const footer = page.locator("footer");
-  for (const name of ["占い・診断ツール", "ガイド・楽しむ", "サイト情報・法務"]) {
-    await expect(footer.getByRole("navigation", { name })).toBeVisible();
+  for (const name of ["占い・診断", "サイト情報"]) {
+    await expect(footer.getByRole("navigation", { name, exact: true })).toBeVisible();
   }
   for (const href of [
     "/draw", "/aisho", "/signs", "/love-type", "/soulmate", "/kataomoi", "/fukuen", "/calendar",
-    "/shinnen", "/season", "/print", "/words", "/kotoba", "/worry", "/collection", "/diary",
-    "/history", "/post", "/voice", "/tools",
-    "/about-mikuji", "/faq", "/contact", "/about", "/terms", "/privacy", "/external", "/disclaimer",
+    "/faq", "/about-mikuji", "/contact", "/about", "/terms", "/privacy",
   ]) {
     await expect(footer.locator(`a[href="${href}"]`).first()).toBeVisible();
+  }
+  // guide pages left the footer; they stay reachable from header/tools
+  for (const href of ["/shinnen", "/season", "/print", "/words", "/kotoba", "/collection", "/diary", "/history", "/post", "/voice", "/external", "/disclaimer"]) {
+    await expect(footer.locator(`a[href="${href}"]`)).toHaveCount(0);
   }
   await expect(footer.getByText("© 2026 恋ことみくじ")).toBeVisible();
   // every linked page opens (no 404)

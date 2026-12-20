@@ -159,7 +159,7 @@
    The intrinsic size keeps the scrollbar honest before first render. */
 @utility below-fold {
   content-visibility: auto;
-  contain-intrinsic-size: auto 500px;
+  contain-intrinsic-size: auto 280px;
 }
 
 /* Long-form text on legal and help pages (PRD F8) */
@@ -1006,23 +1006,12 @@
   stroke: #c99545;
 }
 .footer-heading {
-  margin-bottom: 0.5rem;
+  padding-right: 0.25rem;
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   font-weight: 800;
   color: var(--color-ink);
   letter-spacing: 0.08em;
-}
-.footer-dot {
-  width: 5px;
-  height: 5px;
-  flex-shrink: 0;
-  border-radius: 9999px;
-  background: #c99545;
-  transition: transform 0.2s;
-}
-.group:hover .footer-dot {
-  transform: scale(1.6);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .site-footer {
