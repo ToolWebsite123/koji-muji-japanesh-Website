@@ -7,6 +7,7 @@ import {
   KOTOBA_PAGE_SIZE,
   kotobaDescription,
   kotobaHref,
+  kotobaJsonLd,
   kotobaStatuses,
   kotobaTitle,
   parseKotobaFilter,
@@ -65,6 +66,26 @@ describe("恋みくじの言葉 (/kotoba)", () => {
     expect(none.total).toBe(0);
     expect(parseKotobaFilter({ q: "  笑顔  " }).q).toBe("笑顔");
     expect(kotobaHref({ q: "笑顔" })).toBe("/kotoba?q=%E7%AC%91%E9%A1%94");
+  });
+
+  it("JSON-LD: BreadcrumbList + Article for every message, no invented dates", () => {
+    for (const f of FORTUNES) {
+      const ld = JSON.parse(JSON.stringify(kotobaJsonLd(f, "/og/default.png")));
+      const [breadcrumb, article] = ld["@graph"];
+      expect(breadcrumb["@type"]).toBe("BreadcrumbList");
+      expect(breadcrumb.itemListElement.map((i: { position: number }) => i.position)).toEqual([1, 2, 3, 4]);
+      expect(breadcrumb.itemListElement[0]).toMatchObject({ name: "ホーム", item: "https://koimikujido.com/" });
+      expect(breadcrumb.itemListElement[1]).toMatchObject({ name: "恋みくじの言葉", item: "https://koimikujido.com/kotoba" });
+      expect(breadcrumb.itemListElement[2].item).toBe(`https://koimikujido.com/kotoba?kikkyo=${f.kikkyo}`);
+      expect(breadcrumb.itemListElement[3]).toMatchObject({ name: kotobaTitle(f), item: `https://koimikujido.com/kotoba/${f.id}` });
+      expect(article["@type"]).toBe("Article");
+      expect(article.headline).toBe(kotobaTitle(f));
+      expect(article.description).toBe(kotobaDescription(f));
+      expect(article.url).toBe(`https://koimikujido.com/kotoba/${f.id}`);
+      expect(article.image).toBe("https://koimikujido.com/og/default.png");
+      expect(article).not.toHaveProperty("datePublished");
+      expect(article).not.toHaveProperty("dateModified");
+    }
   });
 
   it("status labels come from the 17 love statuses", () => {

@@ -5,6 +5,8 @@ import { FORTUNES, type Fortune } from "./fortunes";
 import { KIKKYO_LABEL, KIKKYO_ORDER, type Kikkyo, isKikkyo } from "./kikkyo";
 import { normalizeForCheck } from "./ng-words";
 import { LOVE_STATUSES } from "./profile";
+import { absoluteUrl } from "./seo";
+import { SITE_NAME } from "./site";
 
 export const KOTOBA_PAGE_SIZE = 24;
 
@@ -103,3 +105,50 @@ export function statusLabel(id: string): string | undefined {
 }
 
 export const KOTOBA_IDS = FORTUNES.map((f) => f.id);
+
+// Structured data for one message page: the breadcrumb shown on the page
+// (ホーム > 恋みくじの言葉 > 吉凶) plus this page itself, and an Article
+// whose headline/description/image are the page's existing title,
+// description and share image. No datePublished/dateModified: when each
+// message was written is not recorded, so no date is invented.
+export function kotobaJsonLd(f: Fortune, imagePath: string) {
+  const url = absoluteUrl(`/kotoba/${f.id}`);
+  const org = {
+    "@type": "Organization",
+    "@id": absoluteUrl("/#org"),
+    name: SITE_NAME,
+    url: absoluteUrl("/"),
+  };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "ホーム", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "恋みくじの言葉", item: absoluteUrl("/kotoba") },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: KIKKYO_LABEL[f.kikkyo],
+            item: absoluteUrl(kotobaHref({ kikkyo: f.kikkyo })),
+          },
+          { "@type": "ListItem", position: 4, name: kotobaTitle(f), item: url },
+        ],
+      },
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: kotobaTitle(f),
+        description: kotobaDescription(f),
+        inLanguage: "ja",
+        url,
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        image: absoluteUrl(imagePath),
+        author: org,
+        publisher: org,
+        isPartOf: { "@id": absoluteUrl("/#website") },
+      },
+    ],
+  };
+}

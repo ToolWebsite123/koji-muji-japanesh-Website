@@ -7,7 +7,7 @@ import Kotori from "@/components/Kotori";
 import WaxSeal from "@/components/WaxSeal";
 import { KIKKYO_ACCENT, KIKKYO_BADGE, KIKKYO_LABEL } from "@/lib/kikkyo";
 import { FORTUNES } from "@/lib/fortunes";
-import { getKotoba, kotobaDescription, kotobaHref, kotobaLine, kotobaStatuses, kotobaTitle, similarKotoba } from "@/lib/kotoba";
+import { getKotoba, kotobaDescription, kotobaHref, kotobaJsonLd, kotobaLine, kotobaStatuses, kotobaTitle, similarKotoba } from "@/lib/kotoba";
 import { OG_DEFAULT, OG_IMAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
@@ -44,6 +44,13 @@ export default async function KotobaPage({ params }: Props) {
 
   return (
     <div className="mx-auto flex max-w-[640px] flex-col gap-6 px-4 py-6">
+      <script
+        type="application/ld+json"
+        // Static content from data/fortunes.json only (no user input)
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(kotobaJsonLd(f, OG_IMAGES[f.id] ?? OG_DEFAULT)).replace(/</g, "\\u003c"),
+        }}
+      />
       <nav aria-label="パンくずリスト" className="text-xs text-muted">
         <ol className="flex flex-wrap items-center gap-1">
           <li>

@@ -45,6 +45,21 @@ test.describe("恋みくじの言葉", () => {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/kotoba/f001`);
     expect((await page.locator('meta[name="description"]').getAttribute("content"))!.length).toBeGreaterThan(30);
     await expect(page.locator("h1")).toHaveCount(1);
+    // BreadcrumbList + Article JSON-LD (existing breadcrumb/title/description, no invented dates)
+    for (const id of ["f001", "f200", "f427"]) {
+      await page.goto(`/kotoba/${id}`);
+      const ld = await page.evaluate(() => {
+        const el = document.querySelector('script[type="application/ld+json"]');
+        return el ? JSON.parse(el.textContent ?? "{}") : null;
+      });
+      expect(ld["@graph"].map((n: { "@type": string }) => n["@type"])).toEqual(["BreadcrumbList", "Article"]);
+      expect(ld["@graph"][0].itemListElement).toHaveLength(4);
+      expect(ld["@graph"][0].itemListElement[3].item).toBe(`${SITE_URL}/kotoba/${id}`);
+      expect(ld["@graph"][1].url).toBe(`${SITE_URL}/kotoba/${id}`);
+      expect(ld["@graph"][1].headline).toContain("の恋みくじの言葉");
+      expect(ld["@graph"][1].datePublished).toBeUndefined();
+      expect(ld["@graph"][1].dateModified).toBeUndefined();
+    }
     expect((await request.get("/kotoba/f9999")).status()).toBe(404);
   });
 
