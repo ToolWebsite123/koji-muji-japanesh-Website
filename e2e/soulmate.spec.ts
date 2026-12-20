@@ -8,8 +8,39 @@ test("ソウルメイト診断: errors, score, same result again, inputs stay on
     if (r.url().includes("/api/")) api.push(r.url());
   });
   await page.goto("/soulmate");
-  await expect(page.getByRole("heading", { level: 1, name: "ソウルメイト診断" })).toBeVisible();
-  await expect(page.getByText("遊びの診断です", { exact: false }).first()).toBeVisible();
+  await expect(page).toHaveTitle("運命の人占い｜ニックネームと誕生日でソウルメイト診断｜恋ことみくじ");
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("運命の人占い");
+  await expect(page.getByText("遊びの目安", { exact: false }).first()).toBeVisible();
+  const h2Ids = await page.locator("h2").evaluateAll((els) => els.map((el) => el.id));
+  expect(h2Ids).toEqual([
+    "yarikata",
+    "kekka",
+    "genso",
+    "kumiawase",
+    "toha",
+    "ataru",
+    "sign",
+    "tanjoubi",
+    "kataomoi",
+    "chugakusei",
+    "hoka",
+    "faq",
+  ]);
+  const jsonLd = await page.locator('script[type="application/ld+json"]').first().textContent();
+  const graph = JSON.parse(jsonLd!)["@graph"];
+  expect(graph.map((n: { "@type": string }) => n["@type"])).toEqual([
+    "WebApplication",
+    "BreadcrumbList",
+    "HowTo",
+    "ItemList",
+    "FAQPage",
+  ]);
+  expect(graph[3].itemListElement).toHaveLength(5);
+  expect(graph[4].mainEntity).toHaveLength(8);
+  await expect(page.locator("section:has(> h2#faq) details")).toHaveCount(8);
+  const llms = await page.request.get("/llms.txt");
+  expect(await llms.text()).toContain("[運命の人占い（ソウルメイト診断）](https://koimikujido.com/soulmate)");
 
   await page.getByRole("button", { name: "ソウルメイト度をみる" }).click();
   await expect(page.getByText("ニックネームを入力してください。")).toHaveCount(2);

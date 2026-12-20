@@ -1,24 +1,40 @@
 import type { Metadata } from "next";
+import SoulmateContent from "@/components/SoulmateContent";
 import { withSeo } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
 import SoulmateApp from "./SoulmateApp";
 
-export async function generateMetadata(): Promise<Metadata> {
+// Meta + body from the SEO process doc (2026-12-20), sections 6-9.
+export function generateMetadata(): Promise<Metadata> {
   return withSeo("/soulmate", {
-    title: `ソウルメイト診断｜ふたりのニックネームと誕生日で｜${SITE_NAME}`,
-    description: "ふたりのニックネームと誕生日（月・日）で、ソウルメイト度を楽しく診断。入力はこの端末の中だけに保存され、送信されません。無料・登録なし。",
+    title: "運命の人占い｜ニックネームと誕生日でソウルメイト診断｜恋ことみくじ",
+    description:
+      "運命の人占いは、ふたりのニックネームと誕生日（月・日）だけでソウルメイト度がわかる無料のソウルメイト診断です。生まれた年は聞かず、入力は送信されません。登録不要で何度でも診断できます。",
   });
 }
 
 export default function SoulmatePage() {
   return (
-    <div className="mx-auto flex max-w-[640px] flex-col gap-6 px-4 py-6">
-      <header className="flex flex-col gap-2 text-center">
-        <h1 className="text-2xl font-extrabold">ソウルメイト診断</h1>
-        <p className="text-sm text-muted">ふたりのニックネームと誕生日から、ソウルメイト度を楽しく診断します。</p>
-        <p className="mx-auto rounded-full border border-line px-4 py-1 text-xs text-muted-2">遊びの診断です・結果は未来を決めるものではありません</p>
+    <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-4 py-6 md:px-8">
+      <header className="flex flex-col items-center gap-3 text-center">
+        <h1 className="font-display text-3xl font-extrabold tracking-wide md:text-4xl">
+          <span className="mb-1 block text-base tracking-[0.35em] text-primary-text md:text-lg">運命の人占い</span>
+          ソウルメイト度を無料で診断
+        </h1>
+        <p className="max-w-[960px] leading-8 text-ink/90">
+          運命の人占いは、あなたと気になる人のニックネームと誕生日（月・日）だけで、ふたりのソウルメイト度がわかる無料のソウルメイト診断です。本名も生まれた年も聞かず、入力はどこにも送信されません。
+        </p>
+        <p className="text-sm text-muted">
+          結果では、ソウルメイト度のパーセントと、ふたりを表すタイトル、星座と元素の組み合わせの言葉が表示されます。先に
+          <a href="#kekka" className="font-bold text-primary-text underline underline-offset-4">
+            結果の5つのタイトル
+          </a>
+          を見てから診断することもできます。
+        </p>
       </header>
-      <SoulmateApp />
+      <div className="mx-auto w-full max-w-[640px]">
+        <SoulmateApp />
+      </div>
+      <SoulmateContent />
     </div>
   );
 }

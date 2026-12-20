@@ -11,6 +11,7 @@ const BODY = `# 恋ことみくじ
 - [脈あり診断（脈ありサインチェック）](https://koimikujido.com/signs): 10問のはい・いいえで脈ありサインを数える無料チェック。答えは送信されない
 - [恋愛タイプ診断](https://koimikujido.com/love-type): 12問で8つの恋愛タイプがわかる無料診断。答えは送信されない
 - [恋愛用語（恋の言葉辞典）](https://koimikujido.com/words): 胸キュン・脈あり・既読スルーなど37語の意味と読み方、ヒントつき
+- [運命の人占い（ソウルメイト診断）](https://koimikujido.com/soulmate): ニックネームと誕生日（月・日）だけでソウルメイト度がわかる無料診断。入力は送信されない
 - [恋みくじの言葉一覧（427通り）](https://koimikujido.com/kotoba)
 - [恋ことみくじのしくみ（確率とデータの扱い）](https://koimikujido.com/about-mikuji)
 - [大安・六曜カレンダー](https://koimikujido.com/calendar)

@@ -69,6 +69,23 @@ const BANDS: { min: number; title: string; message: string }[] = [
   { min: 0, title: "これから始まるふたり", message: "まだ知らないことがたくさんあるふたり。だからこそ、これからの毎日が楽しみです。" },
 ];
 
+// Exported for the /soulmate page body so its tables cannot drift from the tool
+export const SOULMATE_BANDS = BANDS;
+export const SOULMATE_PAIRS: { elements: [Element, Element]; text: string }[] = (
+  [
+    ["fire", "fire"],
+    ["earth", "earth"],
+    ["air", "air"],
+    ["water", "water"],
+    ["air", "fire"],
+    ["earth", "water"],
+    ["earth", "fire"],
+    ["fire", "water"],
+    ["air", "earth"],
+    ["air", "water"],
+  ] as [Element, Element][]
+).map((elements) => ({ elements, text: PAIR_TEXT[[...elements].sort().join("-")] }));
+
 // Small stable hash of text (FNV-1a)
 function hash(s: string): number {
   let h = 2166136261;
