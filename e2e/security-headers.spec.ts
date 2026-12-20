@@ -14,6 +14,7 @@ test("security headers are present and the home page loads without CSP errors", 
   expect(headers["x-frame-options"]).toBe("DENY");
   expect(headers["x-content-type-options"]).toBe("nosniff");
   expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  expect(headers["strict-transport-security"]).toBe("max-age=31536000; includeSubDomains");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect(errors.filter((e) => e.includes("Content Security Policy"))).toEqual([]);
 

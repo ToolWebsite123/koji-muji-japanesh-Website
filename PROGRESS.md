@@ -327,3 +327,7 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 ## 2026-12-20 — Group B issues fix 7: manifest colors match the dark theme (local only, not pushed)
 - Audit issue 7: manifest theme_color #D6305A -> #590d22 (the wine --color-primary in app/globals.css) and background_color #FFF8F5 -> #150a0e (the dark-theme --color-bg, and dark is the default theme), so the PWA splash screen no longer flashes the old light pink before the dark page paints. No page UI change, so no screenshots for this one.
 - Tested: npm run check unit 194/194 lint 0; E2E pwa manifest test 1/1 --workers=1 (now asserts both colors). Not pushed/deployed.
+
+## 2026-12-20 — Group B issues fix 8: HSTS header (local only, not pushed)
+- Audit issue 8: Strict-Transport-Security: max-age=31536000; includeSubDomains added to lib/security-headers.ts (sent on every page/API response via middleware). Deliberately no preload — the real domain is not connected yet and preload is hard to undo. Browsers ignore HSTS over plain HTTP and on localhost, so local dev/preview is unaffected (the E2E below runs on http://localhost and the page loads normally with the header present).
+- Tested: npm run check unit 195/195 lint 0 (new unit test pins the exact value and the absence of preload); E2E security-headers 1/1 --workers=1 (header asserted on the home response, no CSP console errors). No UI change, no screenshots. Not pushed/deployed.

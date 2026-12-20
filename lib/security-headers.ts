@@ -29,6 +29,11 @@ export const CONTENT_SECURITY_POLICY = [
 
 export const SECURITY_HEADERS: Record<string, string> = {
   "Content-Security-Policy": CONTENT_SECURITY_POLICY,
+  // HTTPS only for a year, subdomains included. No "preload" on purpose:
+  // the real domain is not connected yet, and preload is hard to undo.
+  // Browsers ignore this header over plain HTTP and on localhost, so local
+  // preview/dev is unaffected.
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
   "X-Frame-Options": "DENY",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",

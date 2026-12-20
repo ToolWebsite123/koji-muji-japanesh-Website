@@ -19,6 +19,11 @@ describe("security headers", () => {
     expect(CONTENT_SECURITY_POLICY).toContain("manifest-src 'self'");
   });
 
+  it("sends HSTS for a year with subdomains, but no preload (domain not connected yet)", () => {
+    expect(SECURITY_HEADERS["Strict-Transport-Security"]).toBe("max-age=31536000; includeSubDomains");
+    expect(SECURITY_HEADERS["Strict-Transport-Security"]).not.toContain("preload");
+  });
+
   it("does not allow arbitrary external scripts or eval", () => {
     expect(CONTENT_SECURITY_POLICY).not.toContain("'unsafe-eval'");
     expect(CONTENT_SECURITY_POLICY).not.toMatch(/script-src[^;]*\*/);
