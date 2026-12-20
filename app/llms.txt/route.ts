@@ -21,6 +21,23 @@ const BODY = `# 恋ことみくじ
 - [恋ことみくじのしくみ（確率とデータの扱い）](https://koimikujido.com/about-mikuji)
 - [大安・六曜カレンダー](https://koimikujido.com/calendar)
 - [よくある質問](https://koimikujido.com/faq)
+- [占い・診断いちらん](https://koimikujido.com/tools): 恋みくじ・相性みくじ・恋愛タイプ診断・ソウルメイト診断など、すべての占い・診断とツールのまとめ。すべて無料・登録なし
+- [恋の悩みガイド（いまの気持ちに寄りそう言葉）](https://koimikujido.com/worry): 片思い・返信待ち・告白の迷い・交際中・失恋・出会いなど、状況別の読みものと小さな一歩
+- [片思い中のあなたへ（恋の悩みガイド）](https://koimikujido.com/worry/kataomoi): 片思い中の気持ちに寄りそう読みもの。占いではなく気持ちを整えるためのガイド
+- [返信待ちのあなたへ（恋の悩みガイド）](https://koimikujido.com/worry/henshin-machi): 返信待ち・既読スルーが不安な日の読みもの
+- [告白しようか迷うあなたへ（恋の悩みガイド）](https://koimikujido.com/worry/kokuhaku): 告白のタイミングや伝え方で迷う日の読みもの
+- [交際中のあなたへ（恋の悩みガイド）](https://koimikujido.com/worry/koukaichu): 交際中の小さなすれ違いや連絡のペースに悩む日の読みもの
+- [失恋したばかりのあなたへ（恋の悩みガイド）](https://koimikujido.com/worry/shitsuren): 失恋直後に心を休めるための読みもの
+- [復縁したいあなたへ（恋の悩みガイド）](https://koimikujido.com/worry/fukuen): 復縁したい気持ちを整理するための読みもの。占いではなく気持ちを整えるためのガイド
+- [出会いがほしいあなたへ（恋の悩みガイド）](https://koimikujido.com/worry/deai): 出会いを願って焦ってしまう日の読みもの
+- [みんなの恋の声](https://koimikujido.com/post): 名前を出さずに恋のうれしかったこと・せつなかったことを書ける場所。掲載は確認後に承認されたものだけ
+- [みんなの声ボード](https://koimikujido.com/voice): 「こんな機能がほしい」など恋ことみくじへの要望を送れる場所。掲載は確認後に承認されたものだけ
+- [運営者情報](https://koimikujido.com/about)
+- [お問い合わせ](https://koimikujido.com/contact)
+- [利用規約](https://koimikujido.com/terms)
+- [プライバシーポリシー](https://koimikujido.com/privacy)
+- [外部送信ポリシー](https://koimikujido.com/external)
+- [免責事項・困ったときの相談先](https://koimikujido.com/disclaimer)
 `;
 
 export function GET(): Response {

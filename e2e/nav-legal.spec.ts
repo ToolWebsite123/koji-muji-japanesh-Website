@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { INDEXED_PAGES } from "../lib/seo-pages";
 
 const FEATURES = ["/aisho", "/signs", "/words", "/post", "/collection", "/diary", "/voice"];
 
@@ -42,7 +43,13 @@ test("home content, tool cards and footer links", async ({ page }) => {
   const llms = await page.request.get("/llms.txt");
   expect(llms.status()).toBe(200);
   expect(llms.headers()["content-type"]).toContain("text/plain");
-  expect(await llms.text()).toContain("# 恋ことみくじ");
+  const llmsText = await llms.text();
+  expect(llmsText).toContain("# 恋ことみくじ");
+  // every indexed page is listed in llms.txt (audit issue 14)
+  for (const p of INDEXED_PAGES) {
+    if (p.path === "/") continue;
+    expect(llmsText, p.path).toContain(`https://koimikujido.com${p.path})`);
+  }
   // footer: slim (owner request) — main tools + site info only, two compact rows
   const footer = page.locator("footer");
   for (const name of ["占い・診断", "サイト情報"]) {
