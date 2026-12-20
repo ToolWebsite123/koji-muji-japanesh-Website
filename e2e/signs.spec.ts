@@ -27,6 +27,16 @@ test("脈ありサインチェック: 10 questions, back button, result with adv
   page.on("request", (r) => requests.push(r.url()));
 
   await expect(page.getByText("質問 1 / 10")).toBeVisible();
+  // Question text is a <p> (not a heading) inside an aria-live region;
+  // the page has exactly the 14 content <h2>s.
+  const h2ids = await page.evaluate(() => [...document.querySelectorAll("h2")].map((h) => h.id));
+  expect(h2ids).toEqual([
+    "yarikata", "kekka", "myakuari-toha", "sign", "danjo", "myakunashi", "line",
+    "kotsu", "ippo", "ryoomoi", "horyu", "chugakusei", "mikuji", "faq",
+  ]);
+  const q = page.locator("#signs-q");
+  expect(await q.evaluate((el) => el.tagName)).toBe("P");
+  expect(await q.evaluate((el) => el.parentElement?.getAttribute("aria-live"))).toBe("polite");
   await page.getByRole("button", { name: "はい" }).click();
   await expect(page.getByText("質問 2 / 10")).toBeVisible();
   await page.getByRole("button", { name: "ひとつ前に戻る" }).click();

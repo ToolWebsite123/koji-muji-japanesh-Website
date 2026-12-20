@@ -10,7 +10,7 @@ export default function SignsCheck() {
   const [answers, setAnswers] = useState<boolean[]>([]);
   const step = answers.length;
   const done = step >= SIGN_QUESTIONS.length;
-  const heading = useRef<HTMLHeadingElement>(null);
+  const heading = useRef<HTMLElement>(null);
 
   // Move focus to the new question / result for keyboard and screen reader users
   useEffect(() => {
@@ -28,7 +28,7 @@ export default function SignsCheck() {
             {yes}
             <span className="text-lg"> / {SIGN_QUESTIONS.length}</span>
           </p>
-          <h2 id="signs-result" ref={heading} tabIndex={-1} className="scroll-mt-24 text-xl font-extrabold outline-none">
+          <h2 id="signs-result" ref={(el) => { heading.current = el; }} tabIndex={-1} className="scroll-mt-24 text-xl font-extrabold outline-none">
             {r.title}
           </h2>
           <p className="text-sm leading-relaxed">{r.message}</p>
@@ -72,9 +72,11 @@ export default function SignsCheck() {
           <div className="h-full bg-primary transition-all" style={{ width: `${(step / SIGN_QUESTIONS.length) * 100}%` }} />
         </div>
       </div>
-      <h2 id="signs-q" ref={heading} tabIndex={-1} className="min-h-[3.5em] scroll-mt-24 text-lg font-bold outline-none text-balance">
-        {SIGN_QUESTIONS[step]}
-      </h2>
+      <div aria-live="polite">
+        <p id="signs-q" ref={(el) => { heading.current = el; }} tabIndex={-1} className="min-h-[3.5em] scroll-mt-24 text-lg font-bold outline-none text-balance">
+          {SIGN_QUESTIONS[step]}
+        </p>
+      </div>
       <div className="grid grid-cols-2 gap-3">
         <button type="button" onClick={() => setAnswers([...answers, true])} className={`${btn} border-primary bg-primary text-white`}>
           はい
