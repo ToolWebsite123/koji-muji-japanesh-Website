@@ -1,9 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Kotori from "@/components/Kotori";
+import { withSeo } from "@/lib/seo";
 import { WORRY_THEMES } from "@/lib/worry";
 
-// Worry-theme guidance index. Reached from internal links only for now:
-// no metadata/sitemap entry yet (owner deferred SEO work).
+// Worry-theme guidance index: support/guide pages with their own metadata
+// and sitemap entries. Guide angle only — the main tool keywords
+// 片思い占い / 復縁占い stay on /kataomoi and /fukuen.
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/worry", {
+    title: "恋の悩みガイド｜いまの気持ちに寄りそう言葉｜恋ことみくじ",
+    description:
+      "片思い、返信待ち、告白の迷い、交際中、失恋、出会い……いまの恋の状況に合わせた読みものと、やさしい小さな一歩をまとめました。占いの前に気持ちを整えたい日のガイドです。",
+  });
+}
 export default function WorryIndexPage() {
   return (
     <div className="mx-auto flex max-w-[720px] flex-col gap-6 px-4 py-6">

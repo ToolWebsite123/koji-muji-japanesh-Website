@@ -1,13 +1,25 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Kotori from "@/components/Kotori";
 import { OmikujiIcon } from "@/components/icons";
+import { withSeo } from "@/lib/seo";
 import { getWorryTheme, WORRY_THEMES } from "@/lib/worry";
 
-// One guidance page per love situation. Internal links only for now:
-// no metadata/sitemap entry yet (owner deferred SEO work).
+// One guidance page per love situation, each with its own guide-angle
+// title/description/canonical. Kataomoi/fukuen guides do not target
+// 片思い占い / 復縁占い (the main tool pages own those keywords); they
+// link to the main page prominently instead of redirecting, because the
+// guide route is still linked as reading from the main pages and index.
 export function generateStaticParams() {
   return WORRY_THEMES.map((t) => ({ slug: t.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const theme = getWorryTheme(slug);
+  if (!theme) return {};
+  return withSeo(`/worry/${theme.slug}`, { title: theme.metaTitle, description: theme.metaDescription });
 }
 
 export default async function WorryThemePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -58,6 +70,17 @@ export default async function WorryThemePage({ params }: { params: Promise<{ slu
         </ol>
         <p className="mt-4 text-sm leading-relaxed text-muted">{theme.note}</p>
       </section>
+
+      {theme.mainPage ? (
+        <Link
+          href={theme.mainPage.href}
+          prefetch={false}
+          className="flex flex-col items-center gap-1 rounded-card-lg border-2 border-primary bg-soft px-5 py-4 text-center transition-colors hover:bg-surface"
+        >
+          <span className="font-display text-lg font-extrabold text-primary-text">{theme.mainPage.label}はこちら →</span>
+          <span className="text-sm text-muted">{theme.mainPage.text}</span>
+        </Link>
+      ) : null}
 
       <Link
         href={`/draw?status=${theme.statusId}`}

@@ -1,12 +1,22 @@
 // Worry-theme guidance pages: gentle, original reading for each love
-// situation, linked from inside the site only. They are deliberately NOT
-// in lib/seo-pages.ts / the sitemap yet (owner deferred SEO work), and each
-// page leads into the draw with that situation already chosen.
+// situation. Indexed as support/guide pages (own title/description/
+// canonical, listed in lib/seo-pages.ts + sitemap) with a guide angle only:
+// they never target the main tool keywords 片思い占い (/kataomoi) or
+// 復縁占い (/fukuen) — those pages own those keywords (cannibalization
+// rule) and the kataomoi/fukuen guides link to them prominently instead.
+// No redirect: /worry/kataomoi and /worry/fukuen are still linked from
+// KataomoiContent/FukuenContent and the worry index as reading guides.
+// Each page also leads into the draw with that situation already chosen.
 
 export type WorryTheme = {
   slug: string;
   statusId: string; // LOVE_STATUSES id preselected on /draw
   title: string;
+  metaTitle: string;
+  metaDescription: string;
+  // Main tool page for the same situation, linked prominently (guide pages
+  // support it, they do not compete with its keyword).
+  mainPage?: { href: string; label: string; text: string };
   lead: string;
   feelings: string[];
   steps: string[];
@@ -19,6 +29,9 @@ export const WORRY_THEMES: WorryTheme[] = [
     slug: "kataomoi",
     statusId: "kataomoi",
     title: "片思い中のあなたへ",
+    metaTitle: "片思い中のあなたへ｜恋の悩みに寄りそうガイド｜恋ことみくじ",
+    metaDescription: "片思い中の気持ちに寄りそう読みものです。話せた日のうれしさ、相手の言葉を何度も考えてしまう夜に。小さな接点の増やし方など、やさしい小さな一歩をまとめました。占いではなく、気持ちを整えるためのガイドです。",
+    mainPage: { href: "/kataomoi", label: "片思い占い", text: "占いで今日の言葉を受け取りたいときは、片思い占いのページへ。" },
     lead: "好きな人がいる毎日は、うれしいのに、ときどき胸がぎゅっとなります。相手の気持ちはまだ分からなくて当たり前。分からない時間も、あなたの恋の一部です。",
     feelings: [
       "話せた日は一日中うれしくて、話せなかった日は少し寂しい",
@@ -41,6 +54,8 @@ export const WORRY_THEMES: WorryTheme[] = [
     slug: "henshin-machi",
     statusId: "henshin-machi",
     title: "返信待ちのあなたへ",
+    metaTitle: "返信待ちのあなたへ｜既読スルーが不安な日のガイド｜恋ことみくじ",
+    metaDescription: "返信待ち・既読スルーの時間がつらい日の読みものです。返信の速さと気持ちの大きさは同じではありません。スマホを置く工夫や追いメッセージで迷ったときの考え方をまとめました。",
     lead: "送ったメッセージに返事が来ない時間は、長く感じます。でも、返信の速さと気持ちの大きさは、必ずしも同じではありません。",
     feelings: [
       "通知が来るたびに、相手からかとドキッとする",
@@ -62,6 +77,8 @@ export const WORRY_THEMES: WorryTheme[] = [
     slug: "kokuhaku",
     statusId: "kokuhaku-mayoi",
     title: "告白しようか迷っているあなたへ",
+    metaTitle: "告白しようか迷うあなたへ｜伝える前の気持ちガイド｜恋ことみくじ",
+    metaDescription: "告白しようか迷っている気持ちに寄りそう読みものです。タイミングを考えすぎてしまう日、友だちのままでいる安心と進みたい気持ちの揺れに。短くて正直な一文の用意など、小さな一歩をまとめました。",
     lead: "伝えたい気持ちが育つほど、失うこわさも大きくなります。迷うのは弱さではなく、大切にしたい気持ちの表れです。",
     feelings: [
       "タイミングを考えすぎて、言い出せないまま日が過ぎる",
@@ -83,6 +100,8 @@ export const WORRY_THEMES: WorryTheme[] = [
     slug: "koukaichu",
     statusId: "koukaichu",
     title: "交際中のあなたへ",
+    metaTitle: "交際中のあなたへ｜すれ違いに悩む日のガイド｜恋ことみくじ",
+    metaDescription: "交際中の小さなすれ違いや連絡のペースに悩む日の読みものです。ドキドキが落ち着くのは安心が育っている合図でもあります。モヤモヤを小さくやさしく話す工夫をまとめました。",
     lead: "付き合ってからも、恋は少しずつ形を変えていきます。ドキドキが落ち着くのは、安心が育っている合図でもあります。",
     feelings: [
       "連絡の頻度や会う回数で、相手とペースが合わない気がする",
@@ -104,6 +123,8 @@ export const WORRY_THEMES: WorryTheme[] = [
     slug: "shitsuren",
     statusId: "shitsuren",
     title: "失恋したばかりのあなたへ",
+    metaTitle: "失恋したばかりのあなたへ｜心を休めるガイド｜恋ことみくじ",
+    metaDescription: "失恋したばかりで胸が苦しい日の読みものです。泣きたい日は泣いて、休みたい日は休んでください。睡眠と食事、SNSとの距離の置き方など、心を休めるための小さな一歩をまとめました。",
     lead: "好きだった人を失う痛みは、すぐに消えなくて当たり前です。泣きたい日は泣いて、休みたい日は休んでください。",
     feelings: [
       "ふとした瞬間に思い出して、胸が苦しくなる",
@@ -126,6 +147,9 @@ export const WORRY_THEMES: WorryTheme[] = [
     slug: "fukuen",
     statusId: "fukuen",
     title: "復縁したいあなたへ",
+    metaTitle: "復縁したいあなたへ｜気持ちを整理するガイド｜恋ことみくじ",
+    metaDescription: "復縁したい気持ちと前に進みたい気持ちが両方ある日の読みものです。連絡したい衝動との付き合い方、相手の意思の尊重、毎日の土台の整え方など、気持ちを整理するためのガイドです。",
+    mainPage: { href: "/fukuen", label: "復縁占い", text: "占いで今日の言葉を受け取りたいときは、復縁占いのページへ。" },
     lead: "別れた相手を思い出す日は、やり直したい気持ちと、前に進みたい気持ちが両方あって当たり前です。焦らず、自分の気持ちを整える時間も大切にしてください。",
     feelings: [
       "連絡したい気持ちと、迷惑かもしれない不安で揺れる",
@@ -148,6 +172,8 @@ export const WORRY_THEMES: WorryTheme[] = [
     slug: "deai",
     statusId: "deai",
     title: "出会いがほしいあなたへ",
+    metaTitle: "出会いがほしいあなたへ｜焦らない恋のガイド｜恋ことみくじ",
+    metaDescription: "出会いがほしいけれど焦ってしまう日の読みものです。好きなことの集まりなど楽しめる場所の増やし方、あいさつから始める小さな声かけなど、あなたらしく過ごす毎日のヒントをまとめました。",
     lead: "素敵な出会いを願う気持ちは、自然なものです。焦らなくても、あなたの毎日のなかに出会いの種はあります。",
     feelings: [
       "周りが恋をしているのを見て、少し焦ってしまう",

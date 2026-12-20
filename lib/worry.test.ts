@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LOVE_STATUSES } from "./profile";
+import { INDEXED_PAGES } from "./seo-pages";
 import { getWorryTheme, WORRY_THEMES } from "./worry";
 
 describe("worry themes", () => {
@@ -19,5 +20,25 @@ describe("worry themes", () => {
     }
     expect(getWorryTheme("kataomoi")?.statusId).toBe("kataomoi");
     expect(getWorryTheme("nope")).toBeNull();
+  });
+
+  it("guide metadata is unique and never targets the main tool keywords", () => {
+    expect(new Set(WORRY_THEMES.map((t) => t.metaTitle)).size).toBe(WORRY_THEMES.length);
+    expect(new Set(WORRY_THEMES.map((t) => t.metaDescription)).size).toBe(WORRY_THEMES.length);
+    for (const t of WORRY_THEMES) {
+      // 片思い占い belongs to /kataomoi, 復縁占い to /fukuen (one keyword, one page)
+      expect(t.metaTitle).not.toContain("片思い占い");
+      expect(t.metaTitle).not.toContain("復縁占い");
+      expect(t.metaDescription).not.toContain("片思い占い");
+      expect(t.metaDescription).not.toContain("復縁占い");
+    }
+    expect(getWorryTheme("kataomoi")?.mainPage?.href).toBe("/kataomoi");
+    expect(getWorryTheme("fukuen")?.mainPage?.href).toBe("/fukuen");
+  });
+
+  it("every worry guide is in the sitemap list", () => {
+    const paths = new Set(INDEXED_PAGES.map((p) => p.path));
+    expect(paths.has("/worry")).toBe(true);
+    for (const t of WORRY_THEMES) expect(paths.has(`/worry/${t.slug}`)).toBe(true);
   });
 });

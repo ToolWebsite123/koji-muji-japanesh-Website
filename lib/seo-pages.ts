@@ -19,6 +19,16 @@ export const INDEXED_PAGES: { path: string; priority: number; changeFrequency: "
   { path: "/season", priority: 0.6, changeFrequency: "monthly" },
   { path: "/post", priority: 0.6, changeFrequency: "daily" },
   { path: "/voice", priority: 0.5, changeFrequency: "weekly" },
+  // Worry guides: support/guide angle only, they do not target the main
+  // tool keywords 片思い占い (/kataomoi) or 復縁占い (/fukuen).
+  { path: "/worry", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/worry/kataomoi", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/worry/henshin-machi", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/worry/kokuhaku", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/worry/koukaichu", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/worry/shitsuren", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/worry/fukuen", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/worry/deai", priority: 0.5, changeFrequency: "monthly" },
   { path: "/about-mikuji", priority: 0.6, changeFrequency: "monthly" },
   { path: "/faq", priority: 0.6, changeFrequency: "monthly" },
   { path: "/about", priority: 0.4, changeFrequency: "yearly" },
