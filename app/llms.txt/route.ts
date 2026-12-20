@@ -16,6 +16,7 @@ const BODY = `# 恋ことみくじ
 - [クリスマス占い（季節の恋みくじ）](https://koimikujido.com/season): バレンタイン・さくら・七夕・ハロウィン・クリスマスの期間だけ引ける無料の季節恋みくじ。言葉は50通、結果は送信されない
 - [おみくじ手作り（印刷できる恋みくじ）](https://koimikujido.com/print): 文化祭・イベント用の恋みくじを10〜100枚、A4に9枚ずつ無料で印刷できるテンプレート。切り取り線と折り線つき、登録不要
 - [片思い占い（片思い中の恋みくじ）](https://koimikujido.com/kataomoi): 「片思い中」を選んだ状態で一日ひとつ引ける無料の恋みくじ。運勢と言葉、解説、次の一歩つき、登録不要
+- [復縁占い（復縁したい日の恋みくじ）](https://koimikujido.com/fukuen): 「復縁したい」を選んだ状態で一日ひとつ引ける無料の恋みくじ。運勢と言葉、解説、次の一歩つき、登録不要
 - [恋みくじの言葉一覧（427通り）](https://koimikujido.com/kotoba)
 - [恋ことみくじのしくみ（確率とデータの扱い）](https://koimikujido.com/about-mikuji)
 - [大安・六曜カレンダー](https://koimikujido.com/calendar)

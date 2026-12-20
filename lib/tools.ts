@@ -12,6 +12,7 @@ export const TOOLS: ToolItem[] = [
   { href: "/season", title: "季節の恋みくじ", text: "さくら・七夕・ハロウィン・クリスマス・バレンタインだけの、特別なデザインの恋みくじ。", tag: "季節限定" },
   { href: "/print", title: "印刷できる恋みくじ", text: "文化祭やイベントに。10〜100枚をA4で印刷できます。", tag: "印刷" },
   { href: "/kataomoi", title: "片思い占い", text: "片思い中で引く恋みくじ。今日の言葉と次の一歩が届きます。", tag: "毎日" },
+  { href: "/fukuen", title: "復縁占い", text: "復縁したいで引く恋みくじ。今日の言葉と次の一歩が届きます。", tag: "毎日" },
   { href: "/collection", title: "恋みくじ図鑑", text: "出会った恋みくじと、つづけて引いた日数を記録。", tag: "記録" },
   { href: "/words", title: "恋の言葉辞典", text: "片思い・脈あり・既読スルーなど、恋の言葉をやさしく解説。", tag: "読む" },
   { href: "/kotoba", title: "恋みくじの言葉", text: "すべての恋みくじの言葉を、運勢と恋の状況で探せます。", tag: "読む" },
