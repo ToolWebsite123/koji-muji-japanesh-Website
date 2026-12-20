@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
+import ContentArt from "./ContentArt";
 
 // /aisho page body supplied by the owner (2026-12-20), checked against the code:
 // birthdays are optional and device-only (localStorage in AishoApp, never sent),
@@ -131,6 +132,7 @@ export default function AishoContent() {
       />
 
       <Section id="aisho-toha" title="相性占いとは？">
+        <ContentArt variant="aisho-pair" alt="向かい合うふたりのことりと、間に浮かぶハートのイラスト" caption="ふたりの相性を、ことりが見ます" />
         <p>相性占いとは、ふたりの生年月日や名前などをもとに、関係の流れや気が合うポイントを読む占いです。恋愛相性だけでなく、友だちや家族との相性を見るものもあります。</p>
         <p>
           ふたり相性みくじは、恋ことみくじの「今日の恋みくじ」をふたり用にしたものです。ふたりの相性を「いい・悪い」で決めつけず、今日のふたりにいちばん合う言葉と、今日できる小さな一歩を届けます。
@@ -138,6 +140,7 @@ export default function AishoContent() {
       </Section>
 
       <Section id="seinengappi" title="生年月日でわかる相性">
+        <ContentArt variant="aisho-rhythm" alt="波のようなリズムの線の上をことりが飛ぶイラスト" caption="生まれた季節と、ふたりのリズム" />
         <p>
           生年月日を入れると、ふたりの生まれた月から季節を出し、「夏と冬のふたり」のように季節の組み合わせで今日の関係を読みます。たとえば夏生まれと冬生まれのふたりなら、「正反対だからこそ、おたがいの世界が広がっていく」という読み方になり、組み合わせごとに言葉が変わります。
         </p>
@@ -245,6 +248,7 @@ export default function AishoContent() {
       </Section>
 
       <Section id="warui" title="相性が悪いと出たら">
+        <ContentArt variant="aisho-thread" alt="赤い糸で結ばれたふたりのことりのイラスト" caption="結果は目安。糸は、ふたり次第" />
         <p>相性が悪いと出ても、あきらめる必要はありません。占いで「相性がいい」と出たふたりでもけんかはしますし、「相性が悪い」と出たふたりでも仲よく続く関係はたくさんあります。</p>
         <p>結果がよくない日は、「次の一歩」に書かれた小さな行動だけを試してみてください。相手の気持ちは相手だけのものなので、結果より実際の会話や相手の様子を大切にしてください。</p>
       </Section>

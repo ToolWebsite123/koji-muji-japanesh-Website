@@ -4,6 +4,7 @@ import { KIKKYO_ODDS } from "@/lib/draw";
 import { addDays, daysBetween } from "@/lib/time";
 import { Section } from "./HomeContent";
 import FaqList from "./FaqList";
+import ContentArt from "./ContentArt";
 
 // /calendar page body supplied by the owner (2026-12-20), checked against the
 // code: today's rokuyo + countdown render at the top of the page, the calendar
@@ -179,6 +180,7 @@ export default function CalendarContent({ today }: { today: string }) {
       </Section>
 
       <Section id="taian-toha" title="大安とは？">
+        <ContentArt variant="calendar-taian" alt="カレンダーの大安の日に金色の印とハートが付いたイラスト" caption="大安は、ものごとがうまくいく日" />
         <p>
           大安（たいあん・だいあん）とは、六曜のなかでいちばん縁起がよいとされる日です。「大いに安し」が語源といわれ、一日中よい日とされるので、結婚式や新しいことを始める日に選ばれてきました。
         </p>
@@ -186,6 +188,7 @@ export default function CalendarContent({ today }: { today: string }) {
       </Section>
 
       <Section id="rokuyou-imi" title="六曜の意味と吉の時間帯">
+        <ContentArt variant="calendar-moon" alt="三日月と星空の下でことりが休むイラスト" caption="六曜は、月の満ち欠けから生まれた暦" />
         <p>六曜は、先勝・友引・先負・仏滅・大安・赤口の6つです。日によって吉とされる時間帯がちがうので、恋愛での目安と一緒にまとめました。</p>
         <table className="content-table">
           <thead>
@@ -277,6 +280,7 @@ export default function CalendarContent({ today }: { today: string }) {
       </Section>
 
       <Section id="kokuhaku" title="大安に告白やデートをしたほうがいい？">
+        <ContentArt variant="calendar-date" alt="ハートが描かれたカレンダーとことりのイラスト" caption="告白やデートの日選びに" />
         <p>
           大安に告白しなければうまくいかない、ということはありません。六曜はもともと結婚式などの行事で意識されてきたもので、告白やデートの日取りまで気にする人は多くありません。
         </p>
