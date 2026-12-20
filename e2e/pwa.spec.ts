@@ -9,6 +9,10 @@ test.describe("G7 PWA", () => {
     expect(href).toBe("/manifest.webmanifest");
     const manifest = await (await request.get(href!)).json();
     expect(manifest).toMatchObject({ name: "恋ことみくじ", display: "standalone", lang: "ja", start_url: expect.any(String) });
+    // Splash/chrome colors match the default dark theme: wine primary + dark page bg
+    // (app/globals.css --color-primary / dark --color-bg; audit issue 7)
+    expect(manifest.theme_color).toBe("#590d22");
+    expect(manifest.background_color).toBe("#150a0e");
     const purposes = manifest.icons.map((i: { purpose: string }) => i.purpose);
     expect(purposes).toEqual(expect.arrayContaining(["any", "maskable"]));
     for (const icon of manifest.icons) {
