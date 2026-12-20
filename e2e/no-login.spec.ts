@@ -12,7 +12,8 @@ test.describe("no login, nothing locked", () => {
   test("no login link anywhere in the header, menu or footer", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator('a[href="/login"], a[href="/me"]')).toHaveCount(0);
-    await expect(page.getByText(/ログイン|マイページ/)).toHaveCount(0);
+    // Header/menu/footer only: the home FAQ itself says ログインもなく
+    await expect(page.locator("header, footer").getByText(/ログイン|マイページ/)).toHaveCount(0);
   });
 
   test("図鑑 shows unseen fortunes as not met yet, never locked", async ({ page }) => {

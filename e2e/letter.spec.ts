@@ -55,7 +55,9 @@ test.describe("恋文 draw flow", () => {
 
 test("ことり is on home and 404; 図鑑 shows sealed letters, never locks", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("main svg[viewBox='0 0 120 100']").first()).toBeVisible();
+  // Home hero is the shrine-box illustration now; ことり sits in the footer
+  await page.locator("footer").scrollIntoViewIfNeeded();
+  await expect(page.locator("footer svg[viewBox='0 0 120 100']").first()).toBeVisible();
   await page.goto("/kore-wa-nai");
   await expect(page.locator("main svg[viewBox='0 0 120 100']").first()).toBeVisible();
   await page.goto("/collection");
