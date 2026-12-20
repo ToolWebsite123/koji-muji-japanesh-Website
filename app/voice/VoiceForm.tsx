@@ -161,7 +161,8 @@ export default function VoiceForm({ siteKey }: { siteKey: string }) {
             <ul className="mt-2 flex flex-col gap-1">
               {similar.map((s) => (
                 <li key={s.id}>
-                  <a href={`#voice-${s.id}`}>{s.title}</a>
+                  {/* UGC title as link text: mark it ugc/nofollow (href is our own anchor) */}
+                  <a href={`#voice-${s.id}`} rel="ugc nofollow">{s.title}</a>
                   <span className="ml-2 text-xs text-muted">
                     {s.stage}・♥{s.likes}
                   </span>
