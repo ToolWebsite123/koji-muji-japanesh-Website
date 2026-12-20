@@ -13,7 +13,9 @@ export type ConsentChoice = "accepted" | "declined";
 
 export type AnalyticsEventMap = {
   draw_start: { source: "home" | "calendar" | "history" | "collection" | "result" | "not_found" | "landing" | "blog" | "kotoba" | "tools" | "season" | "shinnen" };
-  form_submit: { status: string; relation: string };
+  // No relation/gender/lifeStage here: the privacy policy promises those are
+  // used only to choose the fortune and are never stored or sent elsewhere.
+  form_submit: { status: string };
   draw_complete: { kikkyo: Kikkyo; is_taian: boolean; fortune_id: string };
   reaction: { fortune_id: string; value: "hit" | "miss" };
   share_click: { channel: "line" | "x" | "insta" | "download" };
