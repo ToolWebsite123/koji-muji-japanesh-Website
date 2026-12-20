@@ -78,8 +78,9 @@ export function shinnenPool(year: number, fortunes: readonly Fortune[]): Shinnen
   return { year, main, tips };
 }
 
-// New Year is a happy start: good levels come more often, 大凶 rarely (and it stays kind)
-const WEIGHTS: [Kikkyo, number][] = [
+// New Year is a happy start: good levels come more often, 大凶 rarely (and it stays kind).
+// Exported so the /shinnen body table renders the same odds the draw uses.
+export const SHINNEN_WEIGHTS: [Kikkyo, number][] = [
   ["daidaikichi", 6],
   ["daikichi", 26],
   ["chukichi", 24],
@@ -88,6 +89,10 @@ const WEIGHTS: [Kikkyo, number][] = [
   ["suekichi", 11],
   ["daikyo", 5],
 ];
+
+// 12 months split into ◎追い風 / ○おだやか / △ひと休み (exported for the page body)
+export const SHINNEN_BEST_MONTHS = 3;
+export const SHINNEN_REST_MONTHS = 2;
 
 export type MonthMark = "best" | "calm" | "rest";
 export const MONTH_MARK: Record<MonthMark, { sign: string; label: string }> = {
@@ -120,9 +125,9 @@ const GOOD: Kikkyo[] = ["daidaikichi", "daikichi", "chukichi"];
 export function drawShinnen(pool: ShinnenPool, seed: number): ShinnenResult {
   const rand = rng(seed);
   // 1. Level by weight, then one message of that level (fallback: any message)
-  let r = rand() * WEIGHTS.reduce((n, [, w]) => n + w, 0);
+  let r = rand() * SHINNEN_WEIGHTS.reduce((n, [, w]) => n + w, 0);
   let level: Kikkyo = "kichi";
-  for (const [k, w] of WEIGHTS) {
+  for (const [k, w] of SHINNEN_WEIGHTS) {
     if ((r -= w) < 0) {
       level = k;
       break;
@@ -136,8 +141,8 @@ export function drawShinnen(pool: ShinnenPool, seed: number): ShinnenResult {
   const lift = GOOD.includes(main.kikkyo) ? 0.12 : 0;
   const scores = Array.from({ length: 12 }, () => rand() + lift);
   const ranked = scores.map((s, i) => ({ s, i })).sort((a, b) => b.s - a.s);
-  const best = ranked.slice(0, 3).map((x) => x.i);
-  const rest = ranked.slice(-2).map((x) => x.i);
+  const best = ranked.slice(0, SHINNEN_BEST_MONTHS).map((x) => x.i);
+  const rest = ranked.slice(-SHINNEN_REST_MONTHS).map((x) => x.i);
 
   // 3. One tip per month, from different messages: bright tips for ◎, gentle next steps for △
   const tips = shuffled(pool.tips, rand);

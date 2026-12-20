@@ -8,7 +8,42 @@ test("新年恋みくじ: draw once, same result after reload, 12 months, share 
     if (r.url().includes("/api/")) apiCalls.push(r.url());
   });
   await page.goto("/shinnen");
-  await expect(page.getByRole("heading", { level: 1, name: "新年恋みくじ" })).toBeVisible();
+  // December already draws next year's fortune (lib/shinnen.ts shinnenYear, JST)
+  const jst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+  const year = jst.getUTCMonth() === 11 ? jst.getUTCFullYear() + 1 : jst.getUTCFullYear();
+  await expect(page).toHaveTitle(`新年のおみくじ｜${year}年の恋愛運を占う新年恋みくじ｜恋ことみくじ`);
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("新年のおみくじ");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(`${year}年の恋愛運を占う新年恋みくじ`);
+  const h2Ids = await page.locator("h2").evaluateAll((els) => els.map((el) => el.id));
+  expect(h2Ids).toEqual([
+    "yarikata",
+    "kekka",
+    "koyomi",
+    "itsu",
+    "toha",
+    "ataru",
+    "hikinaoshi",
+    "kataomoi",
+    "hozon",
+    "chugakusei",
+    "hoka",
+    "faq",
+  ]);
+  const jsonLd = await page.locator('script[type="application/ld+json"]').first().textContent();
+  const graph = JSON.parse(jsonLd!)["@graph"];
+  expect(graph.map((n: { "@type": string }) => n["@type"])).toEqual([
+    "WebApplication",
+    "BreadcrumbList",
+    "HowTo",
+    "ItemList",
+    "FAQPage",
+  ]);
+  expect(graph[3].itemListElement).toHaveLength(7);
+  expect(graph[4].mainEntity).toHaveLength(8);
+  await expect(page.locator("section:has(> h2#faq) details")).toHaveCount(8);
+  const llms = await page.request.get("/llms.txt");
+  expect(await llms.text()).toContain("[新年のおみくじ（新年恋みくじ）](https://koimikujido.com/shinnen)");
   await page.getByRole("button", { name: "新年恋みくじをひく" }).click();
 
   const months = page.getByRole("region", { name: /12か月の恋ごよみ/ }).getByRole("listitem");

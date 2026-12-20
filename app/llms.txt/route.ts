@@ -12,6 +12,7 @@ const BODY = `# 恋ことみくじ
 - [恋愛タイプ診断](https://koimikujido.com/love-type): 12問で8つの恋愛タイプがわかる無料診断。答えは送信されない
 - [恋愛用語（恋の言葉辞典）](https://koimikujido.com/words): 胸キュン・脈あり・既読スルーなど37語の意味と読み方、ヒントつき
 - [運命の人占い（ソウルメイト診断）](https://koimikujido.com/soulmate): ニックネームと誕生日（月・日）だけでソウルメイト度がわかる無料診断。入力は送信されない
+- [新年のおみくじ（新年恋みくじ）](https://koimikujido.com/shinnen): 一年に一度だけ引ける無料の新年恋みくじ。12か月の恋ごよみと恋の追い風月つき。結果は送信されない
 - [恋みくじの言葉一覧（427通り）](https://koimikujido.com/kotoba)
 - [恋ことみくじのしくみ（確率とデータの扱い）](https://koimikujido.com/about-mikuji)
 - [大安・六曜カレンダー](https://koimikujido.com/calendar)
