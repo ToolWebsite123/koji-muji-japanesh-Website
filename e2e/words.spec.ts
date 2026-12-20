@@ -13,7 +13,7 @@ test("恋愛用語: list, search (kana-insensitive), category filter, anchor, li
     "kimochi",
     "jokyo",
     "renraku",
-    "omikuji",
+    "omikuji-words",
     "toha",
     "chigai",
     "kimetsuke",
@@ -52,6 +52,21 @@ test("恋愛用語: list, search (kana-insensitive), category filter, anchor, li
   await expect(page.locator("#kataomoi")).toHaveCount(0);
   await page.locator("#taian").getByRole("link", { name: "次の大安を見る" }).click();
   await expect(page).toHaveURL(/\/calendar$/);
+
+  // No duplicate ids: id="omikuji" is only the おみくじ word card
+  await page.goto("/words");
+  await expect(page.locator("#omikuji")).toHaveCount(1);
+  await expect(page.locator("#omikuji")).toContainText("神社やお寺で引く");
+  const dupIds = await page.evaluate(() => {
+    const seen = new Set<string>();
+    const dups: string[] = [];
+    for (const el of document.querySelectorAll("[id]")) {
+      if (seen.has(el.id)) dups.push(el.id);
+      seen.add(el.id);
+    }
+    return dups;
+  });
+  expect(dupIds).toEqual([]);
 
   await page.goto("/words#myakuari");
   await expect(page.locator("#myakuari").getByRole("link", { name: "脈ありサインチェック" })).toHaveAttribute("href", "/signs");

@@ -10,6 +10,7 @@ import {
 } from "@/lib/draw";
 import { MESSAGE_ORIGIN } from "@/lib/message-origin";
 import { KIKKYO_LABEL, KIKKYO_ORDER } from "@/lib/kikkyo";
+import { withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 import { REPORTS_TO_HIDE } from "@/lib/ugc";
 
@@ -17,11 +18,11 @@ import { REPORTS_TO_HIDE } from "@/lib/ugc";
 // from middleware / lib/cache-headers.ts); nothing personal on this page.
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
+// withSeo adds canonical + og:url/og:title/og:description + twitter tags
+export const metadata: Metadata = withSeo("/about-mikuji", {
   title: `恋ことみくじのしくみ｜${SITE_NAME}`,
   description: `${SITE_NAME}の結果の決まりかた、大安の日のルール、すべて無料であること、メッセージとデータの扱いをわかりやすく説明します。`,
-  alternates: { canonical: "/about-mikuji" },
-};
+});
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 

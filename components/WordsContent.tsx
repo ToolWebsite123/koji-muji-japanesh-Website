@@ -205,7 +205,9 @@ export default function WordsContent() {
         </p>
       </Section>
 
-      <Section id="omikuji" title="おみくじ・暦の言葉">
+      {/* id is omikuji-words, not omikuji: the おみくじ word card in the list
+          above owns id="omikuji" (its DefinedTerm URL is /words#omikuji) */}
+      <Section id="omikuji-words" title="おみくじ・暦の言葉">
         <p>
           おみくじ・暦の言葉は、恋みくじに出てくる{LOVE_WORDS.filter((w) => w.category === "omikuji").length}
           語です。大吉、中吉、小吉、吉、末吉、大凶は運勢を表し、順番は神社やお寺によって違うことがあります。

@@ -28,6 +28,8 @@ test("季節の恋みくじ: coming soon outside the season, one message per day
   ];
   const h2Ids = await page.locator("h2").evaluateAll((els) => els.map((el) => el.id));
   expect(h2Ids.filter((id) => contentIds.includes(id))).toEqual(contentIds);
+  // Every h2 has an id (the season card heading is #current-season in season)
+  expect(h2Ids.every((id) => id.length > 0)).toBe(true);
   const jsonLd = await page.locator('script[type="application/ld+json"]').first().textContent();
   const graph = JSON.parse(jsonLd!)["@graph"];
   expect(graph.map((n: { "@type": string }) => n["@type"])).toEqual([

@@ -90,7 +90,7 @@ export default function SeasonApp({ season, messages }: { season: SeasonId; mess
     <div className={`season-card season-${season} relative flex flex-col items-center gap-5 overflow-hidden rounded-card-lg px-6 py-10 text-center`}>
       <SeasonOrnament season={season} />
       <p className="font-display text-sm tracking-[0.3em] text-[#f3d58e]">{s.eyebrow}</p>
-      <h2 className="font-display text-2xl font-extrabold">{s.name}</h2>
+      <h2 id="current-season" className="font-display text-2xl font-extrabold">{s.name}</h2>
       {!msg ? (
         <>
           <Kotori mood="happy" carry={season === "christmas" ? "gold-letter" : "letter"} className="kotori-bob h-24 w-28" />

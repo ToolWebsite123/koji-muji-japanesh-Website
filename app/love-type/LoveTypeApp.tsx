@@ -75,9 +75,11 @@ export default function LoveTypeApp() {
         <article aria-labelledby="type-name" className="letter-paper flex flex-col items-center gap-4 rounded-card-lg border border-line px-6 py-8 text-center" style={{ borderTop: `6px solid ${result.color}` }}>
           <p className="text-sm text-muted-2">あなたの恋愛タイプは…</p>
           <LoveTypeBird type={result} />
-          <h2 id="type-name" className="text-3xl font-extrabold">
+          {/* A result label, not a section heading: <p> with the same look
+              the <h2> had (display font, 1.5 line-height, balanced wrap) */}
+          <p id="type-name" className="font-display text-3xl font-extrabold leading-normal text-balance">
             {result.name}
-          </h2>
+          </p>
           <p className="font-bold" style={{ color: result.color }}>
             <span className="rounded-full bg-surface px-3 py-1 text-primary-text">{result.catch}</span>
           </p>

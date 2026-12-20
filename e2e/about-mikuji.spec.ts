@@ -16,6 +16,16 @@ test("恋ことみくじのしくみ: rules, free, no AI, data, linked from foot
   await expect(page.getByText("80%に上がります", { exact: false })).toBeVisible();
   await expect(page.getByText("サイトの中でAIが文章を作ることはなく", { exact: false })).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/about-mikuji$/);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", /\/about-mikuji$/);
+
+  await page.goto("/faq");
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", /\/faq$/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/faq$/);
+  // Every h2 on /faq has an id
+  const faqH2Ids = await page.locator("h2").evaluateAll((els) => els.map((el) => el.id));
+  expect(faqH2Ids.length).toBeGreaterThan(0);
+  expect(faqH2Ids.every((id) => id.length > 0)).toBe(true);
+  await expect(page.locator("h2#still-unsolved")).toHaveText("解決しないときは");
 
   await page.goto("/words#omikuji");
   const link = page.locator('a[href="/about-mikuji"]').first();

@@ -3,6 +3,7 @@ import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 import { KIKKYO_ODDS } from "@/lib/draw";
 import { MESSAGE_ORIGIN } from "@/lib/message-origin";
+import { withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 import { REPORTS_TO_HIDE } from "@/lib/ugc";
 
@@ -10,11 +11,11 @@ import { REPORTS_TO_HIDE } from "@/lib/ugc";
 // from middleware / lib/cache-headers.ts); nothing personal on this page.
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
+// withSeo adds canonical + og:url/og:title/og:description + twitter tags
+export const metadata: Metadata = withSeo("/faq", {
   title: `よくある質問｜${SITE_NAME}`,
   description: `${SITE_NAME}の使いかた、1日にひける回数、大大吉、履歴の引き継ぎなど、よくある質問にお答えします。`,
-  alternates: { canonical: "/faq" },
-};
+});
 
 // `a` is plain text (also used for Google's FAQ structured data); `extra` adds links on the page only
 const FAQ: { q: string; a: string; extra?: React.ReactNode }[] = [
@@ -169,7 +170,7 @@ export default function FaqPage() {
         ))}
       </div>
 
-      <h2>解決しないときは</h2>
+      <h2 id="still-unsolved">解決しないときは</h2>
       <p>
         ここにない質問は、<Link href="/contact" prefetch={false}>お問い合わせフォーム</Link>からお気軽にどうぞ。
       </p>

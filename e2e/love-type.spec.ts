@@ -41,6 +41,9 @@ test("恋愛タイプ診断: answer 12 questions, see a type, reload keeps it, r
     await page.locator('section[aria-labelledby="q-text"] button').first().click();
   }
   await expect(page.locator("#type-name")).toHaveText("ひだまりことり");
+  // Result type name is a <p>, not a heading (same look, cleaner outline)
+  await expect(page.locator("p#type-name")).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "ひだまりことり" })).toHaveCount(0);
   await expect(page.getByRole("region", { name: "相性のいいタイプ" })).toContainText("こもれびことり");
 
   await page.reload();
