@@ -2,6 +2,7 @@ import Link from "next/link";
 import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
 import { seasonDateLabel, SEASON_KIKKYO_COUNTS, SEASON_MESSAGE_COUNT, SEASON_ORDER, SEASONS, type SeasonId } from "@/lib/season";
 import { Bullets, Section } from "./HomeContent";
+import ContentImage from "./ContentImage";
 import FaqList from "./FaqList";
 
 // /season page body written 2026-12-20 following the owner's SEO process
@@ -137,20 +138,25 @@ export default function SeasonContent() {
       />
 
       <Section id="yarikata" title="クリスマス占いのやり方">
-        <p>やり方は、期間中にボタンを一度押すだけです。登録も支払いも、入力する項目もありません。</p>
-        <ol className="grid gap-3 md:grid-cols-3">
-          {STEPS.map((text, i) => (
-            <li key={text} className="flex items-start gap-4 rounded-card border border-line bg-surface p-4 leading-7">
-              <span
-                aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-soft font-display font-extrabold text-primary-text"
-              >
-                {i + 1}
-              </span>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
+          <p>やり方は、期間中にボタンを一度押すだけです。登録も支払いも、入力する項目もありません。</p>
+          <ol className="grid gap-3">
+            {STEPS.map((text, i) => (
+              <li key={text} className="flex items-start gap-4 rounded-card border border-line bg-surface p-4 leading-7">
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-soft font-display font-extrabold text-primary-text"
+                >
+                  {i + 1}
+                </span>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+          </div>
+          <ContentImage src="/images/content/season.webp" alt="雪とクリスマスの灯りの中で、ことりが季節の恋文を届けるイラスト" caption="季節ごとに、ことりの恋文" />
+        </div>
         <p>結果はこの端末の中だけに保存されるので、同じ日は開き直しても同じ言葉が見られます。どこにも送信されません。</p>
       </Section>
 

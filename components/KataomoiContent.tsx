@@ -2,6 +2,7 @@ import Link from "next/link";
 import { KIKKYO_ODDS } from "@/lib/draw";
 import { KIKKYO_LABEL, KIKKYO_ORDER } from "@/lib/kikkyo";
 import { Bullets, Section } from "./HomeContent";
+import ContentImage from "./ContentImage";
 import FaqList from "./FaqList";
 
 // /kataomoi page body written 2026-12-20 following the owner's SEO process
@@ -128,20 +129,25 @@ export default function KataomoiContent() {
       />
 
       <Section id="yarikata" title="片思い占いのやり方：ボタンを押して引くだけ">
-        <p>やり方は、好きな人を思い浮かべてボタンを押すだけです。名前や生年月日を入れる占いではないので、準備はいりません。</p>
-        <ol className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-          {STEPS.map((text, i) => (
-            <li key={text} className="flex items-start gap-4 rounded-card border border-line bg-surface p-4 leading-7">
-              <span
-                aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-soft font-display font-extrabold text-primary-text"
-              >
-                {i + 1}
-              </span>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
+          <p>やり方は、好きな人を思い浮かべてボタンを押すだけです。名前や生年月日を入れる占いではないので、準備はいりません。</p>
+          <ol className="grid gap-3">
+            {STEPS.map((text, i) => (
+              <li key={text} className="flex items-start gap-4 rounded-card border border-line bg-surface p-4 leading-7">
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-soft font-display font-extrabold text-primary-text"
+                >
+                  {i + 1}
+                </span>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+          </div>
+          <ContentImage src="/images/content/kataomoi.webp" alt="桜の木の下で恋文を持ち、朝日の中で好きな人を見つめることりのイラスト" caption="片思いの気持ちに、やさしい言葉を" />
+        </div>
         <p>
           引くのは一日ひとつで、同じ言葉は30日以内に繰り返しません。毎日少しずつ違う言葉が届くので、片思い診断のように一度で結論を出すのではなく、気持ちの変化を眺める使い方が向いています。
         </p>

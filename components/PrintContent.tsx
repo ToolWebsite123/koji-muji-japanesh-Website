@@ -2,6 +2,7 @@ import Link from "next/link";
 import { KIKKYO_LABEL } from "@/lib/kikkyo";
 import { PRINT_DEFAULT, PRINT_MAX, PRINT_MIN, PRINT_WEIGHTS, SLIPS_PER_PAGE } from "@/lib/print";
 import { Bullets, Section } from "./HomeContent";
+import ContentImage from "./ContentImage";
 import FaqList from "./FaqList";
 
 // /print page body written 2026-12-20 following the owner's SEO process
@@ -131,20 +132,25 @@ export default function PrintContent() {
       />
 
       <Section id="yarikata" title="おみくじ手作りのやり方：枚数を選んで印刷するだけ">
-        <p>やり方は、枚数を選んで印刷して、切って折るだけです。文例を考えたり、枠を描いたりする準備はいりません。</p>
-        <ol className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-          {STEPS.map((text, i) => (
-            <li key={text} className="flex items-start gap-4 rounded-card border border-line bg-surface p-4 leading-7">
-              <span
-                aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-soft font-display font-extrabold text-primary-text"
-              >
-                {i + 1}
-              </span>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
+          <p>やり方は、枚数を選んで印刷して、切って折るだけです。文例を考えたり、枠を描いたりする準備はいりません。</p>
+          <ol className="grid gap-3">
+            {STEPS.map((text, i) => (
+              <li key={text} className="flex items-start gap-4 rounded-card border border-line bg-surface p-4 leading-7">
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-soft font-display font-extrabold text-primary-text"
+                >
+                  {i + 1}
+                </span>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+          </div>
+          <ContentImage src="/images/content/print.webp" alt="文化祭の提灯の下で、みくじ紙を扇のように広げたことりのイラスト" caption="印刷して、切って、折るだけ" />
+        </div>
         <p>
           言葉が気に入らないときは「別の言葉にする」を押すと、同じ枚数のまま言葉が入れかわります。おみくじ印刷の前にプレビューで確かめられるので、試し刷りの無駄も減らせます。
         </p>
