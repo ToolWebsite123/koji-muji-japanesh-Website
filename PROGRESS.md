@@ -295,3 +295,7 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 ## 2026-12-20 — Group A SEO fixes 2/6: /post + /voice canonical/OG (local only, not pushed)
 - Audit issue 4: both pages switched from static metadata to generateMetadata + withSeo (same pattern as the SEO pages), keeping their existing Japanese title/description. Canonical/OG/Twitter now present; ?sort/?page variants canonicalize to /post and /voice.
 - Tested: npm run check unit 192/192 lint 0; E2E post+voice SEO-metadata tests 2/2 --workers=1 (title/canonical/og:title/og:url/description/twitter:card with query params). Full UGC flows untouched by this change and not re-run. Not pushed/deployed.
+
+## 2026-12-20 — Group A SEO fixes 3/6: /tools ItemList JSON-LD + H2 sections (local only, not pushed)
+- Audit issue 5 (tools part): /tools already had withSeo meta; added JSON-LD @graph [ItemList (all 13 tools from lib/tools.ts, absolute URLs), BreadcrumbList] and 4 H2 sections （今日引く恋みくじ / ふたり・診断 / 特別な日・印刷 / 読む・記録） via new TOOL_GROUPS in lib/tools.ts. Cards, order within groups, and the worry link are unchanged; every tool is in exactly one group (new lib/tools.test.ts).
+- Tested: npm run check unit 193/193 lint 0; E2E tools 1/1 --workers=1 (all cards open, H2s visible, ItemList length/names match TOOLS, canonical, header/phone menu links). Not pushed/deployed.

@@ -17,3 +17,13 @@ export const TOOLS: ToolItem[] = [
   { href: "/words", title: "恋の言葉辞典", text: "片思い・脈あり・既読スルーなど、恋の言葉をやさしく解説。", tag: "読む" },
   { href: "/kotoba", title: "恋みくじの言葉", text: "すべての恋みくじの言葉を、運勢と恋の状況で探せます。", tag: "読む" },
 ];
+
+// Hub sections for /tools: every tool appears in exactly one group
+// (asserted in lib/tools.test.ts), so the H2 structure never drifts
+// from the card list.
+export const TOOL_GROUPS: { title: string; hrefs: string[] }[] = [
+  { title: "今日引く恋みくじ", hrefs: ["/draw", "/kataomoi", "/fukuen"] },
+  { title: "ふたり・診断", hrefs: ["/aisho", "/signs", "/love-type", "/soulmate"] },
+  { title: "特別な日・印刷", hrefs: ["/shinnen", "/season", "/print"] },
+  { title: "読む・記録", hrefs: ["/words", "/kotoba", "/collection"] },
+];

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { TOOLS } from "../lib/tools";
+import { TOOL_GROUPS, TOOLS } from "../lib/tools";
 
 test("占い・診断 hub: every tool card opens, linked from the header and the phone menu", async ({ page, request }) => {
   await page.goto("/tools");
@@ -11,6 +11,17 @@ test("占い・診断 hub: every tool card opens, linked from the header and the
     expect((await request.get(href)).status(), href).toBe(200);
   }
   await expect(page.getByText(/有料|ログイン|レビュー|★/)).toHaveCount(0);
+
+  // H2 sections + ItemList/Breadcrumb JSON-LD (audit issue 5)
+  for (const group of TOOL_GROUPS) {
+    await expect(page.getByRole("heading", { level: 2, name: group.title })).toBeVisible();
+  }
+  const jsonLd = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent()) ?? "{}");
+  const graph = jsonLd["@graph"] as { "@type": string; itemListElement?: { name: string; url?: string }[] }[];
+  expect(graph.map((n) => n["@type"])).toEqual(["ItemList", "BreadcrumbList"]);
+  expect(graph[0].itemListElement).toHaveLength(TOOLS.length);
+  expect(graph[0].itemListElement?.map((i) => i.name)).toEqual(TOOLS.map((t) => t.title));
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/tools$/);
 
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
