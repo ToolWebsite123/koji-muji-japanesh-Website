@@ -3,6 +3,10 @@ import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 import { OPERATOR, SITE_NAME } from "@/lib/site";
 
+// Prerendered once at build time and edge-cached (public Cache-Control
+// from middleware / lib/cache-headers.ts); nothing personal on this page.
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: `プライバシーポリシー｜${SITE_NAME}`,
   description: `${SITE_NAME}で取得する情報と、その使いかた・保存期間についての説明です。`,

@@ -1,29 +1,28 @@
-// SEO helpers. Canonical and og:url come from SITE_URL (lib/site-url.ts) via
-// `metadataBase` in app/layout.tsx, so pages only pass paths. Share images
-// (og:image / twitter:image) are the one exception: they are absolute URLs
-// on the host serving the request (workers.dev today, the domain later), so
-// LINE/X previews load the image before the domain is connected.
+// SEO helpers. Canonical, og:url and share images (og:image / twitter:image)
+// all come from SITE_URL (lib/site-url.ts), the same domain as the canonical.
+// Nothing here reads the request (no headers()), so every page using withSeo
+// can be prerendered once at build time and cached by Cloudflare.
 
 import type { Metadata } from "next";
 import { OG_DEFAULT } from "./og-manifest";
-import { SITE_NAME, siteOrigin } from "./site";
+import { SITE_NAME } from "./site";
 import { SITE_URL } from "./site-url";
 
 export { INDEXED_PAGES } from "./seo-pages";
 
-// og:image entry for a share image path on the current host
-export function ogImage(origin: string, path: string = OG_DEFAULT) {
-  return { url: `${origin}${path}`, width: 1200, height: 630, alt: SITE_NAME };
+// og:image entry for a share image path, absolute on SITE_URL
+export function ogImage(path: string = OG_DEFAULT) {
+  return { url: `${SITE_URL}${path}`, width: 1200, height: 630, alt: SITE_NAME };
 }
 
 // Adds canonical, Open Graph and X (Twitter) tags that match the page's own
 // title/description. `imagePath` is a public/og path (default: the site image).
-export async function withSeo(
+export function withSeo(
   path: string,
   meta: Metadata & { title: string; description: string },
   imagePath: string = OG_DEFAULT,
-): Promise<Metadata> {
-  const image = ogImage(await siteOrigin(), imagePath);
+): Metadata {
+  const image = ogImage(imagePath);
   return {
     ...meta,
     alternates: { canonical: path },

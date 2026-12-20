@@ -20,7 +20,7 @@ import { categoryLabel, isVoiceCategory, stageLabel, VOICE_CATEGORIES } from "@/
 import { getViewerKey } from "@/lib/viewer";
 import VoiceForm from "./VoiceForm";
 
-export async function generateMetadata(): Promise<Metadata> {
+export function generateMetadata(): Metadata {
   return withSeo("/voice", {
     title: "みんなの声ボード｜恋ことみくじ",
     description: "「こんな機能がほしい」「ここが使いにくい」など、恋ことみくじへの声を送れる場所です。みんなの声から新しい機能が生まれます。",

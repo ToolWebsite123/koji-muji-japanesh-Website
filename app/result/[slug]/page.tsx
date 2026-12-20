@@ -9,7 +9,8 @@ import { getStatusGroup, STATUS_GROUP_LABEL } from "@/lib/fortunes";
 import { KIKKYO_LABEL } from "@/lib/kikkyo";
 import { OG_DEFAULT, OG_IMAGES } from "@/lib/og-manifest";
 import { DRAW_COOKIE, displayName, getDraw, isDrawOwner, statusLabel } from "@/lib/results";
-import { SITE_NAME, siteOrigin } from "@/lib/site";
+import { SITE_NAME } from "@/lib/site";
+import { SITE_URL } from "@/lib/site-url";
 import { formatJaDate } from "@/lib/time";
 import { getDb } from "@/lib/db";
 import { getReactionCounts } from "@/lib/reactions";
@@ -38,11 +39,11 @@ export async function generateMetadata({ params }: Pick<Props, "params">): Promi
   const draw = await loadDraw(slug);
   // Unknown result: same title as the 404 page (the page itself calls notFound())
   if (!draw) return { title: `ページが見つかりません｜${SITE_NAME}`, robots: { index: false, follow: false } };
-  const origin = await siteOrigin();
   const title = draw ? `今日の恋みくじは「${KIKKYO_LABEL[draw.kikkyo]}」` : "恋みくじの結果";
   const description = draw ? draw.fortune.text.join(" ") : "恋ことみくじでひいた、今日の恋みくじの結果です。";
-  // Pre-made image per fortune (scripts/gen-og.mjs). No nickname on it.
-  const image = `${origin}${(draw && OG_IMAGES[draw.fortune.id]) || OG_DEFAULT}`;
+  // Pre-made image per fortune (scripts/gen-og.mjs), on SITE_URL like every
+  // og:image. No nickname on it.
+  const image = `${SITE_URL}${(draw && OG_IMAGES[draw.fortune.id]) || OG_DEFAULT}`;
   return {
     title: `${title}｜${SITE_NAME}`,
     description,
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: Pick<Props, "params">): Promi
       type: "website",
       siteName: SITE_NAME,
       locale: "ja_JP",
-      url: `${origin}/result/${slug}`,
+      url: `${SITE_URL}/result/${slug}`,
       title,
       description,
       images: [{ url: image, width: 1200, height: 630, alt: `${title}｜${SITE_NAME}` }],

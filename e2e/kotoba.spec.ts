@@ -27,6 +27,18 @@ test.describe("恋みくじの言葉", () => {
     await expect(page.getByRole("link", { name: "恋みくじをひく" })).toHaveAttribute("href", "/draw");
   });
 
+  test("direct load of a filtered list applies the filter, title and noindex in the browser", async ({ page }) => {
+    // /kotoba is one prerendered HTML for every query; the filter is read
+    // from the address in the browser, including on a direct load.
+    await page.goto("/kotoba?kikkyo=daikyo&status=fukuen");
+    await expect(page).toHaveTitle(/大凶・復縁したいの恋みくじの言葉一覧/);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/kotoba`);
+    const cards = page.locator('ul a[href^="/kotoba/f"]');
+    expect(await cards.count()).toBeGreaterThan(0);
+    for (const t of await cards.allTextContents()) expect(t).toContain("大凶");
+  });
+
   test("message page: title, description, canonical; unknown id is 404", async ({ page, request }) => {
     await page.goto("/kotoba/f001");
     await expect(page).toHaveTitle(/^「目が合う回数は 偶然だけじゃない 今日は笑顔でいて」｜大吉の恋みくじの言葉｜恋ことみくじ$/);

@@ -1,7 +1,4 @@
-// Site-wide constants and the site's own address (server only).
-
-import { headers } from "next/headers";
-import { ogOrigin } from "./site-url";
+// Site-wide constants and the site's own address.
 
 export const SITE_NAME = "恋ことみくじ";
 export { SITE_URL } from "./site-url";
@@ -18,13 +15,3 @@ export const OPERATOR = {
 
 // Last update of the legal pages (change when their text changes)
 export const LEGAL_UPDATED = "2026年12月20日";
-
-// Origin of the host serving THIS request, for share images (og:image /
-// twitter:image) only: workers.dev today, koimikujido.com after the domain
-// connects, localhost in dev — no code change when the domain moves.
-// Only the Host header is read, never x-forwarded-host (a client can send
-// that itself), and ogOrigin() allowlists our own hosts with a SITE_URL
-// fallback, so a spoofed Host cannot point previews at another site.
-export async function siteOrigin(): Promise<string> {
-  return ogOrigin((await headers()).get("host"));
-}

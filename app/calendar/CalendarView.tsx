@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons";
 import {
   CALENDAR_MAX_MONTH,
@@ -12,7 +12,7 @@ import {
   ROKUYO_GUIDE,
   shiftMonth,
 } from "@/lib/calendar";
-import { formatJaDate } from "@/lib/time";
+import { formatJaDate, fortuneDay } from "@/lib/time";
 
 const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"] as const;
 
@@ -21,10 +21,22 @@ function formatMonthHeading(ym: string): string {
   return `${y}年${m}月`;
 }
 
-export default function CalendarView({ today }: { today: string }) {
+export default function CalendarView({ initialToday }: { initialToday: string }) {
+  // Prerendered with the build day as a snapshot (hydration matches it);
+  // on mount the real fortune day takes over, month and selection included.
+  const [today, setToday] = useState(initialToday);
   const initialMonth = clampCalendarMonth(today.slice(0, 7));
   const [month, setMonth] = useState(initialMonth);
-  const [selected, setSelected] = useState(today);
+  const [selected, setSelected] = useState(initialToday);
+
+  useEffect(() => {
+    const actual = fortuneDay();
+    if (actual !== initialToday) {
+      setToday(actual);
+      setMonth(clampCalendarMonth(actual.slice(0, 7)));
+      setSelected(actual);
+    }
+  }, [initialToday]);
 
   const cells = useMemo(() => getMonthGrid(month), [month]);
   const prevDisabled = month <= CALENDAR_MIN_MONTH;

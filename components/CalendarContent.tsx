@@ -1,17 +1,17 @@
 import Link from "next/link";
-import { getRokuyo, getUpcomingTaian, shiftMonth } from "@/lib/calendar";
 import { KIKKYO_ODDS } from "@/lib/draw";
-import { addDays, daysBetween } from "@/lib/time";
 import { Section } from "./HomeContent";
 import FaqList from "./FaqList";
-import ContentImage from "./ContentImage";
+import { CalendarTaian } from "./TodayDate";
 
 // /calendar page body supplied by the owner (2026-12-20), checked against the
 // code: today's rokuyo + countdown render at the top of the page, the calendar
 // marks today and 大安（大吉UP）, odds come from KIKKYO_ODDS in lib/draw.ts,
 // 大大吉 can appear on 大安/event days, and 一粒万倍日 etc. are not displayed.
-// The 今月と来月の大安 table and the gap example are generated from
-// lib/calendar.ts every day, never hardcoded dates.
+// This body is static SEO text in the prerendered HTML; only the
+// date-dependent pieces (今月と来月の大安 table, gap example, JSON-LD
+// dateModified) live in CalendarTaian (components/TodayDate.tsx), which
+// recomputes them in the browser from lib/calendar.ts.
 
 const FAQ = [
   {
@@ -69,44 +69,9 @@ const KICHIJITSU_ROWS = [
   ["不成就日", "何事も成就しにくいとされる凶日", "旧暦の日付で決まる"],
 ] as const;
 
-const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"] as const;
 const linkCls = "font-bold text-primary-text underline underline-offset-4";
 
-// All 大安 days in a "YYYY-MM" month, from the same rokuyo logic as the calendar
-function taianInMonth(ym: string): string[] {
-  const [y, m] = ym.split("-").map(Number);
-  const lastDay = new Date(Date.UTC(y, m, 0)).getUTCDate();
-  const days: string[] = [];
-  for (let d = 1; d <= lastDay; d++) {
-    const date = `${ym}-${String(d).padStart(2, "0")}`;
-    if (getRokuyo(date) === "大安") days.push(date);
-  }
-  return days;
-}
-
-function formatDayWithWeekday(date: string): string {
-  const d = new Date(`${date}T00:00:00Z`);
-  return `${d.getUTCDate()}日（${WEEKDAYS[d.getUTCDay()]}）`;
-}
-
-function formatMonthDay(date: string): string {
-  const [, m, d] = date.split("-").map(Number);
-  return `${m}月${d}日`;
-}
-
 export default function CalendarContent({ today }: { today: string }) {
-  const thisMonth = today.slice(0, 7);
-  const months = [thisMonth, shiftMonth(thisMonth, 1)].map((ym) => {
-    const [y, m] = ym.split("-").map(Number);
-    return { label: `${y}年${m}月`, days: taianInMonth(ym) };
-  });
-  // Live gap example: the next three 大安 days and the gaps between them
-  const nextThree = getUpcomingTaian(addDays(today, 1), 3).map((t) => t.date);
-  const gapExample =
-    nextThree.length === 3
-      ? `たとえば${formatMonthDay(nextThree[0])}の次の大安は、${daysBetween(nextThree[0], nextThree[1])}日後の${formatMonthDay(nextThree[1])}、そのあとは${daysBetween(nextThree[1], nextThree[2])}日後の${formatMonthDay(nextThree[2])}です。`
-      : "";
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -150,38 +115,8 @@ export default function CalendarContent({ today }: { today: string }) {
 
   return (
     <div className="flex flex-col gap-12 pb-10 pt-4">
-      <script
-        type="application/ld+json"
-        // Static content from this file only (no user input)
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
-
       <Section id="korekara" title="大安カレンダー：今月と来月の大安">
-        <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
-          <div className="flex min-w-0 flex-1 flex-col gap-4">
-        <p>大安カレンダーから、これからの大安を日付の順にまとめました。一覧は毎日自動で更新されます。</p>
-        <p>
-          大安は、ほぼ6日おきに来ますが、旧暦の月が変わる日に順番がずれるため、間が短くなったり長くなったりします。{gapExample}
-        </p>
-          </div>
-          <ContentImage src="/images/content/calendar.webp" alt="三日月と桜の下で、カレンダーの隣に座ることりのイラスト" caption="大安の日を、カレンダーで確かめる" />
-        </div>
-        <table className="content-table">
-          <thead>
-            <tr>
-              <th scope="col">年月</th>
-              <th scope="col">大安の日</th>
-            </tr>
-          </thead>
-          <tbody>
-            {months.map(({ label, days }) => (
-              <tr key={label}>
-                <th scope="row">{label}</th>
-                <td data-label="大安の日">{days.map(formatDayWithWeekday).join("、")}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <CalendarTaian initialToday={today} initialJsonLd={jsonLd} />
       </Section>
 
       <Section id="taian-toha" title="大安とは？">

@@ -3,6 +3,10 @@ import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 import { SITE_NAME } from "@/lib/site";
 
+// Prerendered once at build time and edge-cached (public Cache-Control
+// from middleware / lib/cache-headers.ts); nothing personal on this page.
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: `免責事項｜${SITE_NAME}`,
   description: `${SITE_NAME}の恋みくじは楽しむためのものです。結果の受け止めかたや、サービスの利用についての注意点です。`,

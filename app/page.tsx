@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import DrawStartLink from "@/components/DrawStartLink";
 import HomeContent from "@/components/HomeContent";
 import { OmikujiIcon } from "@/components/icons";
-import { getRokuyo } from "@/lib/calendar";
+import { TodayRokuyo } from "@/components/TodayDate";
 import { withSeo } from "@/lib/seo";
-import { formatJaDate, fortuneDay } from "@/lib/time";
+import { fortuneDay } from "@/lib/time";
 
-// The fortune day changes daily, so render on each request
-export const dynamic = "force-dynamic";
+// Prerendered once and edge-cached. The date/六曜 pill is a build-day
+// snapshot in the static HTML; TodayRokuyo recomputes the real fortune
+// day in the browser (components/TodayDate.tsx).
+export const dynamic = "force-static";
 
-export function generateMetadata(): Promise<Metadata> {
+export function generateMetadata(): Metadata {
   return withSeo("/", {
     // No accuracy claim in the title: the content itself says results are
     // entertainment, not a prediction (audit issue 15). Keywords kept.
@@ -21,9 +23,8 @@ export function generateMetadata(): Promise<Metadata> {
 
 
 export default function Home() {
-  // The fortune day (resets at 04:00 JST), same as the draw, counter and result page
+  // Build-day snapshot for the date pill (corrected in the browser)
   const today = fortuneDay();
-  const rokuyo = getRokuyo(today);
 
   return (
     <>
@@ -45,8 +46,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-[1920px] px-4 pb-44 pt-6 md:min-h-[480px] md:px-8 md:pb-20 md:pt-10">
           <div className="flex max-w-2xl flex-col items-center gap-5 text-center md:items-start md:text-left">
             <p className="rounded-full border border-line bg-surface/70 px-4 py-1 text-sm text-muted-2 backdrop-blur">
-              <time dateTime={today}>{formatJaDate(today)}</time>
-              {rokuyo && <span className="ml-2">{rokuyo}</span>}
+              <TodayRokuyo initialToday={today} />
             </p>
 
             <h1 id="hero-title" className="font-display text-[2.35rem] font-extrabold leading-[1.25] tracking-wider md:text-[3.7rem]">

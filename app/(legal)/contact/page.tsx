@@ -5,6 +5,10 @@ import { SITE_NAME } from "@/lib/site";
 import { turnstileSiteKey } from "@/lib/turnstile";
 import ContactForm from "./ContactForm";
 
+// Prerendered once at build time and edge-cached (public Cache-Control
+// from middleware / lib/cache-headers.ts); nothing personal on this page.
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: `お問い合わせ｜${SITE_NAME}`,
   description: `${SITE_NAME}へのご質問・不具合の報告・削除のご依頼はこちらから。`,

@@ -5,21 +5,27 @@
 // (or when the link already carries ?n= / ?s=), so the first /print HTML is
 // light. The seed is written back into the address, so reloading or sharing
 // the link prints exactly the same sheets as before.
+//
+// ?n= / ?s= are read here in the browser (useSearchParams via useEffectiveSearchParams), so /print is one
+// prerendered, edge-cached HTML for every variant. A link carrying ?n= or
+// ?s= is a personal sheet set, not for search engines: it adds noindex in
+// the browser (the static HTML is the plain, indexable /print).
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Kotori from "@/components/Kotori";
+import { useEffectiveSearchParams } from "@/components/use-effective-search-params";
+import { useQueryNoindex } from "@/components/use-query-noindex";
 import { KIKKYO_LABEL } from "@/lib/kikkyo";
-import { newPrintSeed, PRINT_MAX, PRINT_MIN, printSlipsPath, toPages, type PrintSlip } from "@/lib/print";
-
-type Props = {
-  // Count from the address (already kept inside 10–100 by the server)
-  initialCount: number;
-  // Seed from the address, when the link carries one
-  initialSeed: number | null;
-  // True when the address asked for a sheet (?n= or ?s=): make it at once.
-  // A plain /print waits until the visitor presses 「この枚数でつくる」.
-  autoLoad: boolean;
-};
+import {
+  clampCount,
+  newPrintSeed,
+  parseSeed,
+  PRINT_MAX,
+  PRINT_MIN,
+  printSlipsPath,
+  toPages,
+  type PrintSlip,
+} from "@/lib/print";
 
 type State =
   | { kind: "idle" }
@@ -51,7 +57,14 @@ function Slip({ s }: { s: PrintSlip }) {
   );
 }
 
-export default function PrintStudio({ initialCount, initialSeed, autoLoad }: Props) {
+export default function PrintStudio() {
+  const searchParams = useEffectiveSearchParams();
+  // Count from the address, kept inside 10–100; seed when the link carries one.
+  // A plain /print waits until the visitor presses 「この枚数でつくる」.
+  const initialCount = clampCount(searchParams.get("n"));
+  const initialSeed = parseSeed(searchParams.get("s"));
+  const autoLoad = searchParams.has("n") || searchParams.has("s");
+  useQueryNoindex(autoLoad);
   const [value, setValue] = useState(String(initialCount));
   const [formError, setFormError] = useState("");
   const [state, setState] = useState<State>({ kind: autoLoad ? "loading" : "idle" });
@@ -74,11 +87,20 @@ export default function PrintStudio({ initialCount, initialSeed, autoLoad }: Pro
     }
   }, []);
 
+  // A link with ?n= / ?s= opens with its sheets ready. The query can arrive
+  // after mount on a direct load of the prerendered page (see
+  // useEffectiveSearchParams), so this waits for it instead of running once
+  // on mount; the ref keeps one auto-load per distinct query, and later
+  // sheets come from the buttons below.
+  const autoLoadedFor = useRef<string | null>(null);
   useEffect(() => {
-    if (autoLoad) void generate(initialCount, initialSeed ?? newPrintSeed());
-    // Only the first load: later sheets come from the buttons below
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (!autoLoad) return;
+    const key = `${initialCount}:${initialSeed ?? ""}`;
+    if (autoLoadedFor.current === key) return;
+    autoLoadedFor.current = key;
+    setValue(String(initialCount));
+    void generate(initialCount, initialSeed ?? newPrintSeed());
+  }, [autoLoad, initialCount, initialSeed, generate]);
 
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

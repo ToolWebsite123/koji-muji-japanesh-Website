@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
 import ShinnenContent from "@/components/ShinnenContent";
+import { CurrentShinnenYear } from "@/components/TodayDate";
 import { FORTUNES } from "@/lib/fortunes";
 import { withSeo } from "@/lib/seo";
 import { shinnenPool, shinnenYear } from "@/lib/shinnen";
 import ShinnenApp from "./ShinnenApp";
 
+// Prerendered once at build time and edge-cached (public Cache-Control
+// from middleware / lib/cache-headers.ts); nothing personal on this page.
+export const dynamic = "force-static";
+
 // Meta + body from the SEO process doc (2026-12-20), sections 6-9.
 // The year comes from shinnenYear() (December already draws next year's
-// fortune), so title, description and body roll over on their own.
-export async function generateMetadata(): Promise<Metadata> {
+// fortune). The page is prerendered, so title/description/body carry the
+// build year; the header year and the draw pool are corrected in the
+// browser (CurrentShinnenYear / ShinnenApp), and a redeploy refreshes the
+// static text.
+export function generateMetadata(): Metadata {
   const year = shinnenYear();
   return withSeo("/shinnen", {
     title: `新年のおみくじ｜${year}年の恋愛運を占う新年恋みくじ｜恋ことみくじ`,
@@ -23,10 +31,10 @@ export default function ShinnenPage() {
       <header className="flex flex-col items-center gap-3 text-center">
         <h1 className="font-display text-3xl font-extrabold tracking-wide md:text-4xl">
           <span className="mb-1 block text-base tracking-[0.35em] text-primary-text md:text-lg">新年のおみくじ</span>
-          {year}年の恋愛運を占う新年恋みくじ
+          <CurrentShinnenYear initialYear={year} />年の恋愛運を占う新年恋みくじ
         </h1>
         <p className="max-w-[960px] leading-8 text-ink/90">
-          新年のおみくじは、{year}年のあなたの恋を一年に一度だけ占う、無料の新年恋みくじです。名前も生年月日も聞かず、ボタンを押すだけで引けます。
+          新年のおみくじは、<CurrentShinnenYear initialYear={year} />年のあなたの恋を一年に一度だけ占う、無料の新年恋みくじです。名前も生年月日も聞かず、ボタンを押すだけで引けます。
         </p>
         <p className="text-sm text-muted">
           結果では、吉凶と恋の言葉、次の一歩、12か月の恋ごよみと恋の追い風月が表示されます。先に
@@ -37,7 +45,7 @@ export default function ShinnenPage() {
         </p>
       </header>
       <div className="mx-auto w-full max-w-[640px]">
-        <ShinnenApp pool={shinnenPool(year, FORTUNES)} />
+        <ShinnenApp pools={[shinnenPool(year, FORTUNES), shinnenPool(year + 1, FORTUNES)]} />
       </div>
       <ShinnenContent year={year} />
     </div>

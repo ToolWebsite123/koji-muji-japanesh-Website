@@ -11,6 +11,11 @@ import { getWorryTheme, WORRY_THEMES } from "@/lib/worry";
 // 片思い占い / 復縁占い (the main tool pages own those keywords); they
 // link to the main page prominently instead of redirecting, because the
 // guide route is still linked as reading from the main pages and index.
+// Every theme page is prerendered at build time and edge-cached; an
+// unknown slug is a plain 404, never a per-request render.
+export const dynamic = "force-static";
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return WORRY_THEMES.map((t) => ({ slug: t.slug }));
 }

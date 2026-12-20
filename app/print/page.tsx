@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import PrintContent from "@/components/PrintContent";
-import { clampCount, parseSeed } from "@/lib/print";
 import { withSeo } from "@/lib/seo";
 import PrintStudio from "./PrintStudio";
 
-type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
-
-const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+// Prerendered once and edge-cached for every query variant: ?n= / ?s= are
+// read in the browser (PrintStudio), and a link carrying them adds noindex
+// there. The static HTML below is the plain, indexable /print.
+export const dynamic = "force-static";
 
 // Meta + body from the SEO process doc (2026-12-20), sections 6-9.
 // The old meta led with 印刷できる恋みくじ; the new one leads with the main
 // keyword おみくじ手作り (tab "20 Print", 1,300/mo) and names the template use.
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const q = await searchParams;
-  const meta = await withSeo("/print", {
+export function generateMetadata(): Metadata {
+  return withSeo("/print", {
     title: "おみくじ手作り｜文化祭に印刷できる恋みくじ無料テンプレート｜恋ことみくじ",
     description:
       "おみくじ手作りは、文化祭やイベント用の恋みくじを10〜100枚、A4に9枚ずつ無料で印刷できるテンプレートです。切り取り線と折り線つき、登録不要でPDF保存もできます。",
   });
-  return one(q.n) || one(q.s) ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
 
 // The page ships only the shell: slips are fetched from /api/print when a
@@ -26,12 +25,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 // ?s= still opens with its sheets ready, exactly as before. The SEO body
 // (PrintContent) sits under the tool, full-width like home, and is
 // print:hidden so printed output stays A4 sheets only.
-export default async function PrintPage({ searchParams }: Props) {
-  const q = await searchParams;
-  const n = clampCount(one(q.n));
-  const seed = parseSeed(one(q.s));
-  const autoLoad = one(q.n) !== undefined || one(q.s) !== undefined;
-
+export default function PrintPage() {
   return (
     <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-6 px-4 py-6 md:px-8 print:block print:max-w-none print:p-0">
       <header className="flex flex-col items-center gap-3 text-center print:hidden">
@@ -59,7 +53,15 @@ export default async function PrintPage({ searchParams }: Props) {
         </p>
       </noscript>
 
-      <PrintStudio initialCount={n} initialSeed={seed} autoLoad={autoLoad} />
+      <Suspense
+        fallback={
+          <p className="mx-auto w-full max-w-[210mm] rounded-card border border-line bg-surface p-5 text-center text-sm text-muted print:hidden">
+            印刷プレビューを読みこんでいます…
+          </p>
+        }
+      >
+        <PrintStudio />
+      </Suspense>
 
       <PrintContent />
     </div>

@@ -13,6 +13,10 @@ import { KIKKYO_LABEL, KIKKYO_ORDER } from "@/lib/kikkyo";
 import { SITE_NAME } from "@/lib/site";
 import { REPORTS_TO_HIDE } from "@/lib/ugc";
 
+// Prerendered once at build time and edge-cached (public Cache-Control
+// from middleware / lib/cache-headers.ts); nothing personal on this page.
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: `恋ことみくじのしくみ｜${SITE_NAME}`,
   description: `${SITE_NAME}の結果の決まりかた、大安の日のルール、すべて無料であること、メッセージとデータの扱いをわかりやすく説明します。`,

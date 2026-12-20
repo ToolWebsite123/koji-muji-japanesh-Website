@@ -6,6 +6,10 @@ import { MESSAGE_ORIGIN } from "@/lib/message-origin";
 import { SITE_NAME } from "@/lib/site";
 import { REPORTS_TO_HIDE } from "@/lib/ugc";
 
+// Prerendered once at build time and edge-cached (public Cache-Control
+// from middleware / lib/cache-headers.ts); nothing personal on this page.
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: `よくある質問｜${SITE_NAME}`,
   description: `${SITE_NAME}の使いかた、1日にひける回数、大大吉、履歴の引き継ぎなど、よくある質問にお答えします。`,

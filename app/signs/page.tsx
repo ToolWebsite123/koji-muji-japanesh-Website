@@ -3,8 +3,12 @@ import SignsContent from "@/components/SignsContent";
 import { withSeo } from "@/lib/seo";
 import SignsCheck from "./SignsCheck";
 
+// Prerendered once at build time and edge-cached (public Cache-Control
+// from middleware / lib/cache-headers.ts); nothing personal on this page.
+export const dynamic = "force-static";
+
 // Meta + body from the owner's doc (2026-12-20), sections 6-9.
-export function generateMetadata(): Promise<Metadata> {
+export function generateMetadata(): Metadata {
   return withSeo("/signs", {
     title: "脈あり診断｜10問の脈ありサインチェック（無料・登録なし）｜恋ことみくじ",
     description:

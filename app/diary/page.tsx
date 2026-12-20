@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import DiaryView from "./DiaryView";
 
+// Personal page: stays dynamic and uncached (private, no-store), never
+// prerendered or edge-cached like the public pages.
+export const dynamic = "force-dynamic";
+
 // Private page: not indexed (PRD Section 9)
 export const metadata: Metadata = {
   title: "恋日記｜恋ことみくじ",

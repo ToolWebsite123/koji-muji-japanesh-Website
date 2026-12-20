@@ -3,8 +3,12 @@ import LoveTypeContent from "@/components/LoveTypeContent";
 import { withSeo } from "@/lib/seo";
 import LoveTypeApp from "./LoveTypeApp";
 
+// Prerendered once at build time and edge-cached (public Cache-Control
+// from middleware / lib/cache-headers.ts); nothing personal on this page.
+export const dynamic = "force-static";
+
 // Meta + body from the owner's SEO process doc (2026-12-20), sections 6-9.
-export function generateMetadata(): Promise<Metadata> {
+export function generateMetadata(): Metadata {
   return withSeo("/love-type", {
     title: "恋愛タイプ診断｜12問でわかる8つの恋愛タイプ（無料）｜恋ことみくじ",
     description:

@@ -7,7 +7,7 @@ import KikkyoIcon from "@/components/KikkyoIcon";
 import Kotori from "@/components/Kotori";
 import { trackEvent } from "@/lib/analytics";
 import { KIKKYO_LABEL } from "@/lib/kikkyo";
-import { drawShinnen, MONTH_MARK, parseShinnenSaved, SHINNEN_STORE, type ShinnenPool, type ShinnenResult } from "@/lib/shinnen";
+import { drawShinnen, MONTH_MARK, parseShinnenSaved, shinnenYear, SHINNEN_STORE, type ShinnenPool, type ShinnenResult } from "@/lib/shinnen";
 import { makeShinnenImage } from "@/lib/shinnen-image";
 
 type Phase = "intro" | "opening" | "result";
@@ -17,7 +17,17 @@ const btn =
 
 // One 新年恋みくじ per year on this device. The seed is kept in localStorage, so the
 // same fortune comes back on every visit this year (nothing is sent to the server).
-export default function ShinnenApp({ pool }: { pool: ShinnenPool }) {
+export default function ShinnenApp({ pools }: { pools: ShinnenPool[] }) {
+  // /shinnen is prerendered, so the pool for the build year (and the next
+  // one) is baked in; the browser picks the pool for the real current year.
+  const [pool, setPool] = useState<ShinnenPool>(pools[0]);
+  useEffect(() => {
+    const year = shinnenYear();
+    const match = pools.find((candidate) => candidate.year === year);
+    if (match && match.year !== pool.year) setPool(match);
+    // Only on mount: the year cannot change while the page is open in practice
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // Intro first (also in the server HTML); a saved result for this year replaces it after load
   const [phase, setPhase] = useState<Phase>("intro");
   const [result, setResult] = useState<ShinnenResult | null>(null);

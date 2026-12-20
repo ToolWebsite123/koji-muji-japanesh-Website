@@ -11,7 +11,7 @@ import { turnstileSiteKey } from "@/lib/turnstile";
 import { getViewerKey } from "@/lib/viewer";
 import PostForm from "./PostForm";
 
-export async function generateMetadata(): Promise<Metadata> {
+export function generateMetadata(): Metadata {
   return withSeo("/post", {
     title: "みんなの恋の声｜恋ことみくじ",
     description: "名前を出さずに、恋のうれしかったこと・せつなかったことを書ける場所です。「わかる」で気持ちを分けあえます。",

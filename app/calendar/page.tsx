@@ -2,16 +2,19 @@ import type { Metadata } from "next";
 import CalendarContent from "@/components/CalendarContent";
 import DrawStartLink from "@/components/DrawStartLink";
 import { CalendarIcon, OmikujiIcon } from "@/components/icons";
-import { daysUntilTaian, getEventLabel, getRokuyo } from "@/lib/calendar";
+import { TaianCountdownBox, TaianCountdownText, TodayRokuyo } from "@/components/TodayDate";
 import { withSeo } from "@/lib/seo";
-import { formatJaDate, fortuneDay } from "@/lib/time";
+import { fortuneDay } from "@/lib/time";
 import CalendarView from "./CalendarView";
 
-// Today's date and upcoming 大安 list change every day in JST
-export const dynamic = "force-dynamic";
+// Prerendered once and edge-cached. Every date-dependent part (today's
+// 六曜, the 大安 countdown, CalendarView's today, the 大安 table and the
+// JSON-LD dateModified) is a build-day snapshot in the static HTML and is
+// recomputed in the browser (components/TodayDate.tsx).
+export const dynamic = "force-static";
 
 // Meta + body from the owner's doc (2026-12-20), sections 6-8.
-export function generateMetadata(): Promise<Metadata> {
+export function generateMetadata(): Metadata {
   return withSeo("/calendar", {
     title: "大安カレンダー｜今日の六曜と次の大安・六曜の意味｜恋ことみくじ",
     description:
@@ -20,21 +23,15 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default function CalendarPage() {
-  const today = fortuneDay(); // same day as the draw and the home page (changes at 4:00 JST)
-  const rokuyo = getRokuyo(today);
-  const taianIn = daysUntilTaian(today);
-  const todayEvent = getEventLabel(today);
+  // Build-day snapshot (corrected in the browser; fortune day changes 4:00 JST)
+  const today = fortuneDay();
 
   return (
     <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-4 py-6 md:px-8">
       <header className="flex flex-col items-center gap-3 text-center">
         <p className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-1 text-sm text-muted-2">
           <CalendarIcon className="h-4 w-4 text-primary" />
-          <time dateTime={today}>{formatJaDate(today)}</time>
-          {rokuyo && <span className="font-bold text-primary-text">{rokuyo}</span>}
-          {todayEvent && (
-            <span className="rounded-full bg-gold px-2 py-0.5 text-xs font-bold text-on-gold">{todayEvent}</span>
-          )}
+          <TodayRokuyo initialToday={today} rokuyoClassName="font-bold text-primary-text" showEvent />
         </p>
         <h1 className="font-display text-3xl font-extrabold tracking-wide md:text-4xl">
           <span className="mb-1 block text-base tracking-[0.35em] text-primary-text md:text-lg">大安カレンダー</span>
@@ -46,23 +43,18 @@ export default function CalendarPage() {
         <p className="text-sm text-muted">
           次の大安は、カレンダーの上に
           <strong className="text-primary-text">
-            {taianIn === null ? "「次の大安まで あと◯日」" : taianIn === 0 ? "「今日は大安です」" : `「次の大安まで あと${taianIn}日」`}
+            <TaianCountdownText initialToday={today} />
           </strong>
           と表示しています。
           <a href="#korekara" className="font-bold text-primary-text underline underline-offset-4">
             今月と来月の大安一覧を見る
           </a>
         </p>
-        <div className="rounded-card border border-line bg-soft px-6 py-3">
-          <p className="text-xs text-muted-2">{taianIn === 0 ? "今日は吉日" : "次の大安まで"}</p>
-          <p className="font-display text-xl font-extrabold text-primary-text">
-            {taianIn === null ? "—" : taianIn === 0 ? "今日は大安です" : `あと${taianIn}日`}
-          </p>
-        </div>
+        <TaianCountdownBox initialToday={today} />
       </header>
 
       <div className="mx-auto w-full max-w-[760px]">
-        <CalendarView today={today} />
+        <CalendarView initialToday={today} />
       </div>
 
       <CalendarContent today={today} />

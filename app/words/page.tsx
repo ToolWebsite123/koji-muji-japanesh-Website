@@ -4,8 +4,12 @@ import { withSeo } from "@/lib/seo";
 import { LOVE_WORDS } from "@/lib/words";
 import WordList from "./WordList";
 
+// Prerendered once at build time and edge-cached (public Cache-Control
+// from middleware / lib/cache-headers.ts); nothing personal on this page.
+export const dynamic = "force-static";
+
 // Meta + body from the SEO process doc (2026-12-20), sections 6-9.
-export function generateMetadata(): Promise<Metadata> {
+export function generateMetadata(): Metadata {
   return withSeo("/words", {
     title: "恋愛用語｜胸キュン・脈あり・既読スルー37語の意味｜恋ことみくじ",
     description:

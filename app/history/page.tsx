@@ -3,6 +3,10 @@ import Link from "next/link";
 import { BookOpenIcon, ChevronRightIcon, GridIcon } from "@/components/icons";
 import HistoryList from "./HistoryList";
 
+// Personal page: stays dynamic and uncached (private, no-store), never
+// prerendered or edge-cached like the public pages.
+export const dynamic = "force-dynamic";
+
 // Personal page: not indexed (PRD Section 17)
 export const metadata: Metadata = {
   title: "恋みくじの履歴｜恋ことみくじ",

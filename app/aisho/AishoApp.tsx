@@ -88,7 +88,11 @@ export default function AishoApp() {
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState<{ url: string; file: File } | null>(null);
   const [imgError, setImgError] = useState(false);
-  const [today] = useState(() => fortuneDay());
+  // Set after mount: the prerendered HTML must not bake in the build day
+  const [today, setToday] = useState("");
+  useEffect(() => {
+    setToday(fortuneDay());
+  }, []);
   const meBdRef = useRef<HTMLInputElement>(null);
   const partnerBdRef = useRef<HTMLInputElement>(null);
 
@@ -346,7 +350,7 @@ export default function AishoApp() {
             ref={meBdRef}
             type="date"
             value={meBirthday}
-            max={today}
+            max={today || undefined}
             onChange={(e) => setMeBirthday(e.target.value)}
             autoComplete="off"
             className={field}
@@ -375,7 +379,7 @@ export default function AishoApp() {
             ref={partnerBdRef}
             type="date"
             value={partnerBirthday}
-            max={today}
+            max={today || undefined}
             onChange={(e) => setPartnerBirthday(e.target.value)}
             autoComplete="off"
             className={field}

@@ -6,10 +6,14 @@ import { OmikujiIcon } from "@/components/icons";
 import { withSeo } from "@/lib/seo";
 import { getWorryTheme } from "@/lib/worry";
 
+// Prerendered once at build time and edge-cached (public Cache-Control
+// from middleware / lib/cache-headers.ts); nothing personal on this page.
+export const dynamic = "force-static";
+
 // Meta + body from the SEO process doc (2026-12-20): main keyword
 // 片思い占い (tab "13 Kataomoi", 3,600/mo, 79 seeds). 脈あり diagnosis
 // stays on /signs; this page only links there (cannibalization rule).
-export async function generateMetadata(): Promise<Metadata> {
+export function generateMetadata(): Metadata {
   return withSeo("/kataomoi", {
     title: "片思い占い｜叶うか気になる日の無料恋みくじ診断｜恋ことみくじ",
     description:

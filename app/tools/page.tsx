@@ -5,7 +5,11 @@ import { absoluteUrl, withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 import { TOOL_GROUPS, TOOLS } from "@/lib/tools";
 
-export async function generateMetadata(): Promise<Metadata> {
+// Prerendered once at build time and edge-cached (public Cache-Control
+// from middleware / lib/cache-headers.ts); nothing personal on this page.
+export const dynamic = "force-static";
+
+export function generateMetadata(): Metadata {
   return withSeo("/tools", {
     title: `占い・診断いちらん｜恋みくじ・恋愛タイプ・ソウルメイト｜${SITE_NAME}`,
     description: `恋ことみくじの${TOOLS.length}の占い・診断とツールをまとめました。恋みくじ、相性みくじ、恋愛タイプ診断、ソウルメイト診断、印刷できる恋みくじなど。すべて無料・登録なし。`,

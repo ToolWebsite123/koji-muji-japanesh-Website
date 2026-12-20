@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { staticCacheControl } from "./cache-headers";
+import { isPublicStaticPage, pageCacheControl, PUBLIC_PAGE_CACHE_CONTROL, staticCacheControl } from "./cache-headers";
 
 describe("static cache headers", () => {
   it("content-named fonts and OG images are kept for a year", () => {
@@ -11,11 +11,76 @@ describe("static cache headers", () => {
     expect(staticCacheControl("/fonts/fonts.css")).toBe("public, max-age=3600");
   });
 
-  it("pages, APIs and everything else keep the default (no header added)", () => {
-    expect(staticCacheControl("/")).toBeNull();
-    expect(staticCacheControl("/post")).toBeNull();
-    expect(staticCacheControl("/api/print")).toBeNull();
+  it("other files get no static-file header", () => {
     expect(staticCacheControl("/fonts/evil.js")).toBeNull();
     expect(staticCacheControl("/og/nested/x.png")).toBeNull();
+  });
+});
+
+describe("public page cache headers", () => {
+  it("every prerendered public page is public and Cloudflare-cacheable", () => {
+    for (const path of [
+      "/",
+      "/calendar",
+      "/aisho",
+      "/signs",
+      "/love-type",
+      "/soulmate",
+      "/kataomoi",
+      "/fukuen",
+      "/shinnen",
+      "/season",
+      "/print",
+      "/words",
+      "/tools",
+      "/kotoba",
+      "/kotoba/f001",
+      "/kotoba/f427",
+      "/worry",
+      "/worry/kataomoi",
+      "/faq",
+      "/about-mikuji",
+      "/about",
+      "/contact",
+      "/disclaimer",
+      "/external",
+      "/privacy",
+      "/terms",
+      "/offline",
+      "/llms.txt",
+      "/robots.txt",
+      "/sitemap.xml",
+    ]) {
+      expect(pageCacheControl(path), path).toBe(PUBLIC_PAGE_CACHE_CONTROL);
+      expect(isPublicStaticPage(path), path).toBe(true);
+    }
+    expect(PUBLIC_PAGE_CACHE_CONTROL).toContain("public");
+    expect(PUBLIC_PAGE_CACHE_CONTROL).toContain("max-age=");
+    expect(PUBLIC_PAGE_CACHE_CONTROL).toContain("s-maxage=");
+    expect(PUBLIC_PAGE_CACHE_CONTROL).not.toContain("private");
+    expect(PUBLIC_PAGE_CACHE_CONTROL).not.toContain("no-store");
+  });
+
+  it("dynamic and personal pages and APIs stay uncached (no header added)", () => {
+    for (const path of [
+      "/draw",
+      "/result/abc123",
+      "/pair/token",
+      "/post",
+      "/voice",
+      "/history",
+      "/collection",
+      "/diary",
+      "/admin",
+      "/admin/login",
+      "/api/draw",
+      "/api/print",
+      "/kotoba/f001/extra",
+      "/worry/a/b",
+      "/no-such-page",
+    ]) {
+      expect(pageCacheControl(path), path).toBeNull();
+      expect(isPublicStaticPage(path), path).toBe(false);
+    }
   });
 });

@@ -3,8 +3,12 @@ import AishoContent from "@/components/AishoContent";
 import { withSeo } from "@/lib/seo";
 import AishoApp from "./AishoApp";
 
+// Prerendered once at build time and edge-cached (public Cache-Control
+// from middleware / lib/cache-headers.ts); nothing personal on this page.
+export const dynamic = "force-static";
+
 // Meta + body from the owner's doc (2026-12-20), sections 6-8.
-export function generateMetadata(): Promise<Metadata> {
+export function generateMetadata(): Metadata {
   return withSeo("/aisho", {
     title: "相性占い｜生年月日と名前で無料の恋愛相性診断｜恋ことみくじ",
     description:

@@ -4,10 +4,14 @@ import Kotori from "@/components/Kotori";
 import { withSeo } from "@/lib/seo";
 import { WORRY_THEMES } from "@/lib/worry";
 
+// Prerendered once at build time and edge-cached (public Cache-Control
+// from middleware / lib/cache-headers.ts); nothing personal on this page.
+export const dynamic = "force-static";
+
 // Worry-theme guidance index: support/guide pages with their own metadata
 // and sitemap entries. Guide angle only — the main tool keywords
 // 片思い占い / 復縁占い stay on /kataomoi and /fukuen.
-export async function generateMetadata(): Promise<Metadata> {
+export function generateMetadata(): Metadata {
   return withSeo("/worry", {
     title: "恋の悩みガイド｜いまの気持ちに寄りそう言葉｜恋ことみくじ",
     description:

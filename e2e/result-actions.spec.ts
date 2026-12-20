@@ -57,8 +57,10 @@ test.describe("F5/F6 result page buttons, share links, images & reactions", () =
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 
     const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
-    expect(ogImage).toMatch(/\/og\/.+\.png$/);
-    const ogRes = await page.request.get(ogImage!);
+    // og:image is absolute on SITE_URL (canonical domain); the same path is
+    // served by this host, which is what we fetch here
+    expect(ogImage).toMatch(/^https:\/\/koimikujido\.com\/og\/.+\.png$/);
+    const ogRes = await page.request.get(new URL(ogImage!).pathname);
     expect(ogRes.status()).toBe(200);
     expect(ogRes.headers()["content-type"]).toContain("image/png");
     const ogBuf = await ogRes.body();

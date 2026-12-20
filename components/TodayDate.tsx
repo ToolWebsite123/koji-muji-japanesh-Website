@@ -1,0 +1,182 @@
+"use client";
+
+// Date-dependent pieces of the prerendered home / calendar pages.
+//
+// The pages are static HTML (built once, edge-cached), so "today" cannot be
+// baked in at build time. Each piece below is server-rendered with the
+// build day as a snapshot (that is what search engines and no-JS visitors
+// see, and it keeps hydration identical), then useEffect recomputes the
+// real fortune day (04:00 JST reset, lib/time.ts) in the browser and swaps
+// it in when it differs. A cached page therefore never keeps showing
+// yesterday's 六曜 / 大安 countdown.
+
+import { useEffect, useState, type ReactNode } from "react";
+import { daysUntilTaian, getEventLabel, getRokuyo, getUpcomingTaian, shiftMonth } from "@/lib/calendar";
+import { shinnenYear } from "@/lib/shinnen";
+import { addDays, daysBetween, formatJaDate, fortuneDay } from "@/lib/time";
+import ContentImage from "./ContentImage";
+
+export function useFortuneDay(initialToday: string): string {
+  const [today, setToday] = useState(initialToday);
+  useEffect(() => {
+    const actual = fortuneDay();
+    if (actual !== initialToday) setToday(actual);
+  }, [initialToday]);
+  return today;
+}
+
+// "12月20日（日） 大安" (+ the special-day badge on /calendar)
+export function TodayRokuyo({
+  initialToday,
+  rokuyoClassName = "ml-2",
+  showEvent = false,
+}: {
+  initialToday: string;
+  rokuyoClassName?: string;
+  showEvent?: boolean;
+}) {
+  const today = useFortuneDay(initialToday);
+  const rokuyo = getRokuyo(today);
+  const event = showEvent ? getEventLabel(today) : null;
+  return (
+    <>
+      <time dateTime={today}>{formatJaDate(today)}</time>
+      {rokuyo && <span className={rokuyoClassName}>{rokuyo}</span>}
+      {event && (
+        <span className="rounded-full bg-gold px-2 py-0.5 text-xs font-bold text-on-gold">{event}</span>
+      )}
+    </>
+  );
+}
+
+function taianCountdownLabel(today: string): string {
+  const taianIn = daysUntilTaian(today);
+  return taianIn === null
+    ? "「次の大安まで あと◯日」"
+    : taianIn === 0
+      ? "「今日は大安です」"
+      : `「次の大安まで あと${taianIn}日」`;
+}
+
+// The quoted countdown inside the /calendar intro sentence
+export function TaianCountdownText({ initialToday }: { initialToday: string }) {
+  const today = useFortuneDay(initialToday);
+  return <>{taianCountdownLabel(today)}</>;
+}
+
+// The countdown box under the /calendar intro
+export function TaianCountdownBox({ initialToday }: { initialToday: string }) {
+  const today = useFortuneDay(initialToday);
+  const taianIn = daysUntilTaian(today);
+  return (
+    <div className="rounded-card border border-line bg-soft px-6 py-3">
+      <p className="text-xs text-muted-2">{taianIn === 0 ? "今日は吉日" : "次の大安まで"}</p>
+      <p className="font-display text-xl font-extrabold text-primary-text">
+        {taianIn === null ? "—" : taianIn === 0 ? "今日は大安です" : `あと${taianIn}日`}
+      </p>
+    </div>
+  );
+}
+
+const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"] as const;
+
+// All 大安 days in a "YYYY-MM" month, from the same rokuyo logic as the calendar
+function taianInMonth(ym: string): string[] {
+  const [y, m] = ym.split("-").map(Number);
+  const lastDay = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const days: string[] = [];
+  for (let d = 1; d <= lastDay; d++) {
+    const date = `${ym}-${String(d).padStart(2, "0")}`;
+    if (getRokuyo(date) === "大安") days.push(date);
+  }
+  return days;
+}
+
+function formatDayWithWeekday(date: string): string {
+  const d = new Date(`${date}T00:00:00Z`);
+  return `${d.getUTCDate()}日（${WEEKDAYS[d.getUTCDay()]}）`;
+}
+
+function formatMonthDay(date: string): string {
+  const [, m, d] = date.split("-").map(Number);
+  return `${m}月${d}日`;
+}
+
+// The date-dependent part of the /calendar body: the JSON-LD (its
+// dateModified follows today), the gap example and the 今月と来月の大安
+// table. Everything else in CalendarContent is static SEO body text.
+// `initialJsonLd` is the build-day snapshot; only dateModified is swapped.
+export function CalendarTaian({
+  initialToday,
+  initialJsonLd,
+}: {
+  initialToday: string;
+  initialJsonLd: Record<string, unknown>;
+}): ReactNode {
+  const today = useFortuneDay(initialToday);
+  const thisMonth = today.slice(0, 7);
+  const months = [thisMonth, shiftMonth(thisMonth, 1)].map((ym) => {
+    const [y, m] = ym.split("-").map(Number);
+    return { label: `${y}年${m}月`, days: taianInMonth(ym) };
+  });
+  // Live gap example: the next three 大安 days and the gaps between them
+  const nextThree = getUpcomingTaian(addDays(today, 1), 3).map((t) => t.date);
+  const gapExample =
+    nextThree.length === 3
+      ? `たとえば${formatMonthDay(nextThree[0])}の次の大安は、${daysBetween(nextThree[0], nextThree[1])}日後の${formatMonthDay(nextThree[1])}、そのあとは${daysBetween(nextThree[1], nextThree[2])}日後の${formatMonthDay(nextThree[2])}です。`
+      : "";
+
+  const jsonLd = JSON.parse(JSON.stringify(initialJsonLd)) as {
+    "@graph": Record<string, unknown>[];
+  };
+  if (jsonLd["@graph"]?.[0]) jsonLd["@graph"][0].dateModified = today;
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        // Static content from CalendarContent plus today's date (no user input)
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+      <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
+        <div className="flex min-w-0 flex-1 flex-col gap-4">
+          <p>大安カレンダーから、これからの大安を日付の順にまとめました。一覧は毎日自動で更新されます。</p>
+          <p>
+            大安は、ほぼ6日おきに来ますが、旧暦の月が変わる日に順番がずれるため、間が短くなったり長くなったりします。{gapExample}
+          </p>
+        </div>
+        <ContentImage
+          src="/images/content/calendar.webp"
+          alt="三日月と桜の下で、カレンダーの隣に座ることりのイラスト"
+          caption="大安の日を、カレンダーで確かめる"
+        />
+      </div>
+      <table className="content-table">
+        <thead>
+          <tr>
+            <th scope="col">年月</th>
+            <th scope="col">大安の日</th>
+          </tr>
+        </thead>
+        <tbody>
+          {months.map(({ label, days }) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              <td data-label="大安の日">{days.map(formatDayWithWeekday).join("、")}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
+
+// The 新年恋みくじ year for the /shinnen header: build-year snapshot in the
+// static HTML, corrected in the browser (December already draws next year).
+export function CurrentShinnenYear({ initialYear }: { initialYear: number }) {
+  const [year, setYear] = useState(initialYear);
+  useEffect(() => {
+    setYear(shinnenYear());
+  }, []);
+  return <>{year}</>;
+}

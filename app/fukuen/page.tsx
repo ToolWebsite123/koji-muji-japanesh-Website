@@ -6,10 +6,14 @@ import { OmikujiIcon } from "@/components/icons";
 import { withSeo } from "@/lib/seo";
 import { getWorryTheme } from "@/lib/worry";
 
+// Prerendered once at build time and edge-cached (public Cache-Control
+// from middleware / lib/cache-headers.ts); nothing personal on this page.
+export const dynamic = "force-static";
+
 // Meta + body from the SEO process doc (2026-12-20): main keyword
 // 復縁占い (tab "14 Fukuen", 14,800/mo, 86 seeds). The other 11 SEO pages
 // keep their own keywords; this page only links to them.
-export async function generateMetadata(): Promise<Metadata> {
+export function generateMetadata(): Metadata {
   return withSeo("/fukuen", {
     title: "復縁占い｜元彼とやり直せるか気になる日の無料恋みくじ｜恋ことみくじ",
     description:

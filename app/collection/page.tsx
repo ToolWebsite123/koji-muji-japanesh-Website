@@ -4,6 +4,10 @@ import { type CatalogItem, textHash } from "@/lib/progress";
 import Kotori from "@/components/Kotori";
 import CollectionGrid from "./CollectionGrid";
 
+// Personal page: stays dynamic and uncached (private, no-store), never
+// prerendered or edge-cached like the public pages.
+export const dynamic = "force-dynamic";
+
 // Personal page: not indexed (PRD Section 9)
 export const metadata: Metadata = {
   title: "恋みくじ図鑑｜恋ことみくじ",
