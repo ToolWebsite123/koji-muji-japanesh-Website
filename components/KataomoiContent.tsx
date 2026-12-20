@@ -3,6 +3,7 @@ import { KIKKYO_ODDS } from "@/lib/draw";
 import { KIKKYO_LABEL, KIKKYO_ORDER } from "@/lib/kikkyo";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
+import ContentArt from "./ContentArt";
 
 // /kataomoi page body written 2026-12-20 following the owner's SEO process
 // (seo-content-writer zip), checked against the code: the CTA opens
@@ -128,6 +129,7 @@ export default function KataomoiContent() {
       />
 
       <Section id="yarikata" title="片思い占いのやり方：ボタンを押して引くだけ">
+        <ContentArt variant="kataomoi-letter" alt="ことりが運ぶ恋文と封蝋のイラスト" caption="片思いの気持ちに寄り添うみくじ" />
         <p>やり方は、好きな人を思い浮かべてボタンを押すだけです。名前や生年月日を入れる占いではないので、準備はいりません。</p>
         <ol className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           {STEPS.map((text, i) => (
@@ -189,6 +191,7 @@ export default function KataomoiContent() {
       </Section>
 
       <Section id="myaku" title="脈ありか気になるとき">
+        <ContentArt variant="kataomoi-distance" alt="離れたふたりのことりを点線とハートが結ぶイラスト" caption="相手との距離を、そっと確かめる" />
         <p>
           脈ありかどうかは、占いより相手の行動を数えるほうが整理できます。片思い脈ありのサインは、
           <Link prefetch={false} href="/signs" className={linkCls}>
@@ -267,6 +270,7 @@ export default function KataomoiContent() {
       </Section>
 
       <Section id="kokuhaku" title="告白が怖いときの使い方">
+        <ContentArt variant="kataomoi-sunrise" alt="朝日の前で向かい合うことりのイラスト" caption="告白の前に、心を整える" />
         <p>告白が怖いときは、占いの結果で決めなくて大丈夫です。決めるのは、あなたの気持ちと相手との時間です。</p>
         <Bullets
           items={[

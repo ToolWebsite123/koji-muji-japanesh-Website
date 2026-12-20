@@ -3,6 +3,7 @@ import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
 import { seasonDateLabel, SEASON_KIKKYO_COUNTS, SEASON_MESSAGE_COUNT, SEASON_ORDER, SEASONS, type SeasonId } from "@/lib/season";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
+import ContentArt from "./ContentArt";
 
 // /season page body written 2026-12-20 following the owner's SEO process
 // (seo-content-writer zip), checked against the code: five seasons with fixed
@@ -137,6 +138,7 @@ export default function SeasonContent() {
       />
 
       <Section id="yarikata" title="クリスマス占いのやり方">
+        <ContentArt variant="season-snow" alt="雪の結晶が舞う中でことりとハートのイラスト" caption="クリスマスの恋みくじ" />
         <p>やり方は、期間中にボタンを一度押すだけです。登録も支払いも、入力する項目もありません。</p>
         <ol className="grid gap-3 md:grid-cols-3">
           {STEPS.map((text, i) => (
@@ -155,6 +157,7 @@ export default function SeasonContent() {
       </Section>
 
       <Section id="kikan" title="5つの季節と引ける期間">
+        <ContentArt variant="season-bamboo" alt="笹に短冊をかけた七夕のイラスト" caption="季節ごとに開く、5つのみくじ" />
         <p>引ける期間は季節ごとに決まっていて、期間の外では引けません。日付はすべて日本時間です。</p>
         <table className="content-table">
           <thead>
@@ -203,6 +206,7 @@ export default function SeasonContent() {
       </Section>
 
       <Section id="tanoshimi" title="季節ごとの楽しみ方">
+        <ContentArt variant="season-sakura" alt="桜の枝とことりのイラスト" caption="春はさくら恋みくじ" />
         <p>季節ごとの楽しみ方は、行事の過ごし方に合わせて変えられます。結果の次の一歩を、その日の小さな行動の目安にしてください。</p>
         <table className="content-table">
           <thead>

@@ -3,6 +3,7 @@ import { KIKKYO_LABEL } from "@/lib/kikkyo";
 import { PRINT_DEFAULT, PRINT_MAX, PRINT_MIN, PRINT_WEIGHTS, SLIPS_PER_PAGE } from "@/lib/print";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
+import ContentArt from "./ContentArt";
 
 // /print page body written 2026-12-20 following the owner's SEO process
 // (seo-content-writer zip), checked against the code: 10-100 slips (default
@@ -131,6 +132,7 @@ export default function PrintContent() {
       />
 
       <Section id="yarikata" title="おみくじ手作りのやり方：枚数を選んで印刷するだけ">
+        <ContentArt variant="print-slips" alt="扇のように広げた手作り恋みくじの紙のイラスト" caption="切って折るだけの紙のみくじ" />
         <p>やり方は、枚数を選んで印刷して、切って折るだけです。文例を考えたり、枠を描いたりする準備はいりません。</p>
         <ol className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           {STEPS.map((text, i) => (
@@ -211,6 +213,7 @@ export default function PrintContent() {
       </Section>
 
       <Section id="kirikata" title="切り方と折り方">
+        <ContentArt variant="print-scissors" alt="はさみと恋みくじの紙のイラスト" caption="切り方と折り方" />
         <p>切り方は、破線の切り取り線にそって切るだけです。1枚ずつ切り離したら、点線の折り線で内側に二つ折りにしてください。</p>
         <Bullets
           items={[
@@ -223,6 +226,7 @@ export default function PrintContent() {
       </Section>
 
       <Section id="bunkasai" title="文化祭・イベントでの使い方">
+        <ContentArt variant="print-festival" alt="文化祭の提灯が並ぶ下でことりが休むイラスト" caption="文化祭やイベントに" />
         <p>
           文化祭おみくじとして使うときは、来場者の見込みより少し多めに作るのが安心です。足りなくなっても、その場で同じリンクから追加で印刷できます。
         </p>
