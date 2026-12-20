@@ -311,3 +311,8 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 ## 2026-12-20 — Group A SEO fixes 6/6: home title softened (local only, not pushed)
 - Audit issue 15: home title 「恋みくじ｜無料で当たる恋愛おみくじ診断｜恋ことみくじ」 -> 「恋みくじ｜無料の恋愛おみくじ診断｜恋ことみくじ」. Keywords 恋みくじ / 恋愛おみくじ診断 kept; the accuracy claim 当たる removed so the title matches the content tone (entertainment, not a prediction). Meta description already had no 当たる and already matched the JSON-LD WebApplication description word for word; OG/Twitter title follow via withSeo.
 - Tested: npm run check unit 194/194 lint 0; E2E nav-legal+og-image 8/8 --workers=1 (new title + og:title exact, meta description == JSON-LD description, no 当たる in description, home canonical/og:image unchanged). Not pushed/deployed.
+
+## 2026-12-20 — Group B issues fix 5: footer /external + /disclaimer links back (local only, not pushed)
+- Audit issue 5: 外部送信ポリシー (/external) and 免責事項 (/disclaimer) are back in the slim footer's small サイト情報 row (after プライバシーポリシー), so every legal page is one click from every page again. The Cookie・解析の設定 button moved into the same list so it packs onto the last link line on phones instead of taking its own row.
+- Measured footer height (local preview, home, after scroll): 1280px 209px -> 209px, 375px 531px -> 531px (includes 64px bottom-nav safe padding) — no growth at either width, light/dark.
+- Tested: npm run check unit 194/194 lint 0; E2E nav-legal 4/4 --workers=1 (footer now asserts /external + /disclaimer present, guide pages still absent); screenshots footer5-home 375/1280 light/dark in ~/workspace/koikoto-mikuji-audit/issues-fix/, overflow 0, console errors 0, eyeballed 375 light + 1280 dark. Not pushed/deployed.

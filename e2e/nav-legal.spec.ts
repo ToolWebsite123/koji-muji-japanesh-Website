@@ -62,12 +62,12 @@ test("home content, tool cards and footer links", async ({ page }) => {
   }
   for (const href of [
     "/draw", "/aisho", "/signs", "/love-type", "/soulmate", "/kataomoi", "/fukuen", "/calendar",
-    "/faq", "/about-mikuji", "/contact", "/about", "/terms", "/privacy",
+    "/faq", "/about-mikuji", "/contact", "/about", "/terms", "/privacy", "/external", "/disclaimer",
   ]) {
     await expect(footer.locator(`a[href="${href}"]`).first()).toBeVisible();
   }
   // guide pages left the footer; they stay reachable from header/tools
-  for (const href of ["/shinnen", "/season", "/print", "/words", "/kotoba", "/collection", "/diary", "/history", "/post", "/voice", "/external", "/disclaimer"]) {
+  for (const href of ["/shinnen", "/season", "/print", "/words", "/kotoba", "/collection", "/diary", "/history", "/post", "/voice"]) {
     await expect(footer.locator(`a[href="${href}"]`)).toHaveCount(0);
   }
   await expect(footer.getByText("© 2026 恋ことみくじ")).toBeVisible();

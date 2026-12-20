@@ -5,7 +5,9 @@ import Kotori from "./Kotori";
 const linkClass =
   "tap inline-flex items-center px-2 text-[13px] text-muted underline-offset-4 transition-colors hover:text-primary-text hover:underline";
 
-// Slim footer (owner request 2026-12-20): only the main tools and site info.
+// Slim footer (owner request 2026-12-20): only the main tools and site info,
+// including the legal pages /external and /disclaimer in the small info row
+// (audit issue 5: they must stay one click away from every page).
 // Every other page stays reachable from the header, /tools and in-page links.
 const toolNav = [
   { href: "/draw", label: "恋みくじ" },
@@ -25,9 +27,19 @@ const infoNav = [
   { href: "/about", label: "運営者情報" },
   { href: "/terms", label: "利用規約" },
   { href: "/privacy", label: "プライバシーポリシー" },
+  { href: "/external", label: "外部送信ポリシー" },
+  { href: "/disclaimer", label: "免責事項" },
 ] as const;
 
-function FooterNav({ label, items }: { label: string; items: readonly { href: string; label: string }[] }) {
+function FooterNav({
+  label,
+  items,
+  children,
+}: {
+  label: string;
+  items: readonly { href: string; label: string }[];
+  children?: React.ReactNode;
+}) {
   return (
     <nav aria-label={label} className="flex flex-wrap items-center gap-x-1">
       <span className="footer-heading">{label}</span>
@@ -44,6 +56,7 @@ function FooterNav({ label, items }: { label: string; items: readonly { href: st
             </Link>
           </li>
         ))}
+        {children}
       </ul>
     </nav>
   );
@@ -69,9 +82,14 @@ export default function Footer() {
 
         <FooterNav label="占い・診断" items={toolNav} />
 
-        <div className="flex flex-wrap items-center [&_button]:px-2 [&_button]:text-[13px]">
-          <FooterNav label="サイト情報" items={infoNav} />
-          <ConsentSettingsButton />
+        {/* The cookie-settings button sits in the same list so it packs onto
+            the last link line on phones instead of adding its own row */}
+        <div className="[&_button]:px-2 [&_button]:text-[13px]">
+          <FooterNav label="サイト情報" items={infoNav}>
+            <li>
+              <ConsentSettingsButton />
+            </li>
+          </FooterNav>
         </div>
       </div>
 
