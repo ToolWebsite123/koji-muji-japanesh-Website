@@ -38,6 +38,11 @@ npm run fortunes:approve -- all  # approve reviewed fortunes (owner only)
 npm run contacts                 # read contact messages from the LOCAL database
 ```
 
+Fonts: `scripts/copy-fonts.mjs` re-subsets each font piece to the glyphs the
+site's text uses when python3 with fontTools + brotli is available
+(`pip install fonttools brotli`). Without it the build still works and copies
+the original, larger @fontsource pieces instead.
+
 Deploying: pushing to `main` on GitHub deploys the live site automatically
 (Cloudflare Workers Builds). Never push without the owner's clear "go".
 See `DEPLOY.md` for the launch checklist and `PROGRESS.md` for the build log.
