@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LOVE_QUESTIONS, LOVE_TYPE_LIST, loveTypeById } from "@/lib/love-type";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
+import ContentArt from "./ContentArt";
 
 // /love-type page body written 2026-12-20 following the owner's SEO process
 // (seo-content-writer zip), checked against the code: the question table and
@@ -158,6 +159,7 @@ export default function LoveTypeContent() {
       </Section>
 
       <Section id="kekka" title="結果の8つの恋愛タイプ">
+        <ContentArt variant="lovetype-birds" alt="三羽のことりとハートのイラスト" caption="8つのタイプ、それぞれの恋のかたち" />
         <p>
           結果は、ことりの名前がついた8つの恋愛タイプのどれか1つです。どのタイプにも優劣はなく、恋の進め方の違いを表しています。
         </p>
@@ -186,6 +188,7 @@ export default function LoveTypeContent() {
       </Section>
 
       <Section id="jiku" title="3つの軸でタイプが決まる仕組み">
+        <ContentArt variant="lovetype-axes" alt="3つの軸とハート、ことりのイラスト" caption="3つの軸でタイプが決まります" />
         <p>タイプは、行動、伝え方、距離感の3つの軸の組み合わせで決まります。各軸に4問ずつあり、多く選んだほうに寄ります。</p>
         <table className="content-table">
           <thead>
@@ -275,6 +278,7 @@ export default function LoveTypeContent() {
       </Section>
 
       <Section id="tomodachi" title="友達と結果を見せ合う楽しみ方">
+        <ContentArt variant="lovetype-friends" alt="向かい合うことり同士が結果を見せ合うイラスト" caption="友達と見せ合うと、もっと楽しい" />
         <p>
           友達と見せ合うときは、タイプの名前よりも、説明のどこが当てはまるかを話すのがおすすめです。シェア画像を使えば、答えを見せずに結果だけを送れます。
         </p>
