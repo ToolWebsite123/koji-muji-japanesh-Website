@@ -1,23 +1,21 @@
 // Copies the self-hosted Japanese fonts from @fontsource into public/fonts/
 // and writes one stylesheet, public/fonts/fonts.css.
 //
-// @fontsource splits each weight into ~120 small files; the browser downloads only
-// the pieces whose characters are on the page. We keep only the pieces that the site's
-// own text uses (about 4 in 10), and each unicode-range is trimmed to the characters
-// the site actually uses, so the stylesheet stays small and style/layout is quick on
-// phones (the full ranges made fonts.css 112 KB of mostly range lists).
-// A kanji typed by a visitor that the site's own text never uses falls back to the
-// phone's own font for that character, as rare kanji already did.
+// One subset file per family/weight (4 files total: Zen Maru Gothic 400/700,
+// Shippori Mincho 600/800), each containing only the glyphs the site's own
+// text uses. A page therefore downloads at most 4 font files (measured
+// 2026-12-21: the previous @fontsource piece split made a page download
+// 49-89 small files). The 4 files are content-hashed and cached immutable
+// for a year (lib/cache-headers.ts), so they are downloaded once and reused
+// on every page; fonts load after first paint with font-display: swap
+// (components/FontLoader.tsx), so they never block the first screen.
+// A kanji typed by a visitor that the site's own text never uses falls back
+// to the phone's own font for that character, as rare kanji already did.
 //
-// Each kept piece is then re-subset to only the glyphs the site's own text uses
-// in that piece (a piece holds ~100 glyphs, the site often uses a handful), which
-// cuts the downloaded bytes by about two thirds with no visual change: every
-// character the site renders keeps the same font and weight. Subsetting needs
-// python3 with fontTools + brotli (`pip install fonttools brotli`); without it
-// the original @fontsource pieces are copied instead and the build still works,
-// just with bigger font files. Subset files carry a content hash in their name
-// so the year-long immutable cache (lib/cache-headers.ts) never serves a stale
-// subset after the site's text grows. Set KOI_NO_FONT_SUBSET=1 to skip subsetting.
+// Subsetting needs python3 with fontTools + brotli (`pip install fonttools
+// brotli`). Without it (or with KOI_NO_FONT_SUBSET=1) the script falls back
+// to the old @fontsource piece split below: the build still works, pages
+// just download many more, bigger font files.
 //
 // Runs automatically before `npm run dev` and `npm run build` (see package.json).
 
@@ -184,6 +182,135 @@ function subsetPieces() {
     rmSync(tmpDir, { recursive: true, force: true });
   }
 }
+
+// --- Merged subsets: one file per family/weight ---------------------------
+// Returns true when the 4 merged files + fonts.css were written.
+const MERGED_PY = `
+import hashlib, io, json, os, sys
+from fontTools import subset
+from fontTools.ttLib import TTFont
+
+manifest = json.load(sys.stdin)
+out = {}
+for job in manifest["jobs"]:
+    font = TTFont(job["src"])
+    cmap = font.getBestCmap() or {}
+    hits = [c for c in job["chars"] if c in cmap]
+    opts = subset.Options(
+        flavor="woff2",
+        layout_features=["kern", "liga", "clig", "ccmp", "locl", "mark", "mkmk"],
+        name_IDs=[0, 14],
+        notdef_outline=True,
+        recalc_bounds=True,
+    )
+    ss = subset.Subsetter(opts)
+    ss.populate(unicodes=hits + [0x20])
+    ss.subset(font)
+    after = font.getBestCmap() or {}
+    missing = [c for c in hits if c not in after]
+    if missing:
+        raise SystemExit(f"merged subset lost glyphs for {job['file']}: {missing[:8]}")
+    buf = io.BytesIO()
+    font.flavor = "woff2"
+    font.save(buf)
+    data = buf.getvalue()
+    digest = hashlib.sha256(data).hexdigest()[:8]
+    name = job["file"] + "." + digest + ".woff2"
+    with open(os.path.join(manifest["tmpDir"], name), "wb") as fh:
+        fh.write(data)
+    out[job["file"]] = name
+json.dump(out, sys.stdout)
+`;
+
+function tryMergedFonts() {
+  if (process.env.KOI_NO_FONT_SUBSET) return false;
+  const families = [
+    { pkg: "zen-maru-gothic", family: "'Zen Maru Gothic'", weights: [400, 700] },
+    { pkg: "shippori-mincho", family: "'Shippori Mincho'", weights: [600, 800] },
+  ];
+  const mergedJobs = [];
+  for (const { pkg, family, weights } of families) {
+    for (const w of weights) {
+      mergedJobs.push({
+        family,
+        weight: w,
+        file: `${pkg}-${w}`,
+        src: join(root, "node_modules", "@fontsource", pkg, "files", `${pkg}-japanese-${w}-normal.woff2`),
+        chars: usedList,
+      });
+    }
+  }
+  // Cache each subset under node_modules/.cache (keyed by source bytes,
+  // character list and subsetting code) so repeat local builds are instant.
+  const cacheDir = join(root, "node_modules", ".cache", "koi-fonts-merged");
+  mkdirSync(cacheDir, { recursive: true });
+  const names = new Map();
+  const misses = [];
+  for (const job of mergedJobs) {
+    const key = createHash("sha256")
+      .update(readFileSync(job.src))
+      .update(JSON.stringify(job.chars))
+      .update(MERGED_PY)
+      .digest("hex");
+    job.cachePath = join(cacheDir, `${key}.woff2`);
+    if (existsSync(job.cachePath)) {
+      const data = readFileSync(job.cachePath);
+      const name = `${job.file}.${createHash("sha256").update(data).digest("hex").slice(0, 8)}.woff2`;
+      writeFileSync(join(outDir, name), data);
+      names.set(job.file, name);
+    } else {
+      misses.push(job);
+    }
+  }
+  if (misses.length > 0) {
+    const tmpDir = mkdtempSync(join(tmpdir(), "koi-fonts-merged-"));
+    try {
+      const manifest = JSON.stringify({ tmpDir, jobs: misses });
+      const run = spawnSync("python3", ["-c", MERGED_PY], {
+        input: manifest,
+        encoding: "utf8",
+        maxBuffer: 16 * 1024 * 1024,
+      });
+      if (run.status !== 0) {
+        console.warn(
+          `fonts: merged subsetting skipped (python3/fontTools/brotli unavailable?), falling back to pieces. ${String(run.stderr ?? "").trim().split("\n").pop() ?? ""}`,
+        );
+        return false;
+      }
+      const fresh = new Map(Object.entries(JSON.parse(run.stdout)));
+      if (fresh.size !== misses.length) return false;
+      for (const job of misses) {
+        const name = fresh.get(job.file);
+        copyFileSync(join(tmpDir, name), join(outDir, name));
+        copyFileSync(join(tmpDir, name), job.cachePath);
+        names.set(job.file, name);
+      }
+    } catch (e) {
+      console.warn(`fonts: merged subsetting skipped (${e.message}), falling back to pieces.`);
+      return false;
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
+  }
+  const keep = new Set(["fonts.css", ...names.values()]);
+  let css = "/* GENERATED by scripts/copy-fonts.mjs — do not edit. */\n";
+  let totalBytes = 0;
+  for (const job of mergedJobs) {
+    const name = names.get(job.file);
+    totalBytes += statSync(join(outDir, name)).size;
+    css += `@font-face{font-family:${job.family};font-display:swap;font-weight:${job.weight};src:url(/fonts/${name}) format("woff2")}\n`;
+  }
+  for (const f of readdirSync(outDir)) if (!keep.has(f)) rmSync(join(outDir, f));
+  writeFileSync(join(outDir, "fonts.css"), css);
+  console.log(
+    `fonts: ${names.size} merged subset files, fonts.css ${Math.round(css.length / 1024)} KB, fonts ${Math.round(totalBytes / 1024)} KB total`,
+  );
+  return true;
+}
+
+if (tryMergedFonts()) process.exit(0);
+
+// --- Fallback: @fontsource pieces (only when subsetting is unavailable) ---
 
 const subsetNames = subsetPieces();
 let css = "/* GENERATED by scripts/copy-fonts.mjs — do not edit. */\n";

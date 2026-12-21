@@ -1,7 +1,9 @@
 // Cache-Control policy, applied by middleware.ts.
 //
-// Static files whose names already say when they change (font pieces, OG
-// images) are content-named, so browsers may keep them for a year.
+// Static files whose names already say when they change (font files, OG
+// images) are content-named, so browsers may keep them for a year,
+// immutable. Fixed-name images/icons/manifest also get a year (no
+// immutable: the name does not change when the file does).
 // fonts.css keeps one name, so it is only kept for an hour; a glyph added
 // by a deploy falls back to the phone's own font until then, never breaks.
 //
@@ -10,8 +12,9 @@
 // personal, so they are public and Cloudflare-cacheable: browsers keep a
 // page for 5 minutes, the Cloudflare edge for an hour, and stale copies may
 // be served for a day while the edge revalidates. Date-dependent parts of
-// those pages (today's 六曜, the 大安 countdown, ...) are computed in the
-// browser, so a cached page never shows yesterday's date.
+// those pages (today's 六曜, the 大安 countdown, ...) are not in the cached
+// HTML at all; they are computed in the browser, so a cached page never
+// shows yesterday's date.
 //
 // Everything else returns null and keeps the framework default
 // (private, no-store): /draw, /result, /pair, /post, /voice, /history,
@@ -20,8 +23,19 @@
 
 export function staticCacheControl(pathname: string): string | null {
   if (pathname === "/fonts/fonts.css") return "public, max-age=3600";
+  // Content-hashed file names: a changed file gets a new name, so immutable.
   if (/^\/fonts\/[^/]+\.woff2$/.test(pathname)) return "public, max-age=31536000, immutable";
   if (/^\/og\/[^/]+\.png$/.test(pathname)) return "public, max-age=31536000, immutable";
+  // Images, icons, favicon and the manifest keep fixed names, so no
+  // immutable — but they change rarely, so a year-long cache is fine
+  // (replacing one under the same name needs a rename or a cache purge).
+  if (pathname === "/manifest.webmanifest") return "public, max-age=31536000";
+  if (/^\/(images|icons)\/.+\.(webp|png|jpe?g|svg|gif|avif)$/.test(pathname)) {
+    return "public, max-age=31536000";
+  }
+  if (pathname === "/favicon.ico" || pathname === "/favicon.svg") {
+    return "public, max-age=31536000";
+  }
   return null;
 }
 

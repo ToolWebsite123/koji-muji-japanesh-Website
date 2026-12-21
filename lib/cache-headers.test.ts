@@ -11,6 +11,19 @@ describe("static cache headers", () => {
     expect(staticCacheControl("/fonts/fonts.css")).toBe("public, max-age=3600");
   });
 
+  it("images, icons, favicon and manifest are kept for a year (not immutable)", () => {
+    for (const path of [
+      "/images/hero-home.webp",
+      "/images/content/calendar.webp",
+      "/icons/icon-512.png",
+      "/favicon.ico",
+      "/favicon.svg",
+      "/manifest.webmanifest",
+    ]) {
+      expect(staticCacheControl(path), path).toBe("public, max-age=31536000");
+    }
+  });
+
   it("other files get no static-file header", () => {
     expect(staticCacheControl("/fonts/evil.js")).toBeNull();
     expect(staticCacheControl("/og/nested/x.png")).toBeNull();
