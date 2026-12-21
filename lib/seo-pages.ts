@@ -22,7 +22,9 @@ const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "dai
   { path: "/", priority: 1, changeFrequency: "daily", lastModified: "2026-12-21" },
   { path: "/calendar", priority: 0.8, changeFrequency: "daily", lastModified: "2026-12-20" },
   { path: "/aisho", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-20" },
-  { path: "/signs", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-20" },
+  { path: "/signs", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-21" },
+  { path: "/signs/line", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-21" },
+  { path: "/signs/shokuba", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-21" },
   { path: "/words", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-20" },
   { path: "/omikuji-junban", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-21" },
   { path: "/tarot", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-21" },
@@ -31,7 +33,10 @@ const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "dai
   { path: "/kotoba", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-18" },
   { path: "/shinnen", priority: 0.7, changeFrequency: "yearly", lastModified: "2026-12-20" },
   { path: "/print", priority: 0.6, changeFrequency: "yearly", lastModified: "2026-12-20" },
-  { path: "/love-type", priority: 0.7, changeFrequency: "yearly", lastModified: "2026-12-20" },
+  { path: "/love-type", priority: 0.7, changeFrequency: "yearly", lastModified: "2026-12-21" },
+  { path: "/love-type/aisho", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-21" },
+  // The 36 /love-type/aisho/[pair] pages are appended in app/sitemap.xml/route.ts
+  // from lib/love-type-pairs.ts (same pattern as the /kotoba/[id] pages).
   { path: "/soulmate", priority: 0.7, changeFrequency: "yearly", lastModified: "2026-12-20" },
   { path: "/kataomoi", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-20" },
   { path: "/fukuen", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-20" },

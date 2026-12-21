@@ -23,6 +23,9 @@ export const CONTENT_UPDATED = {
   calendar: "2026-12-21",
   "about-mikuji": "2026-12-20",
   faq: "2026-12-20",
+  "signs-line": "2026-12-21",
+  "signs-shokuba": "2026-12-21",
+  "love-type-aisho": "2026-12-21",
 } as const;
 
 export type ContentPage = keyof typeof CONTENT_UPDATED;

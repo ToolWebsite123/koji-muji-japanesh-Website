@@ -6,7 +6,10 @@ export const TOOLS: ToolItem[] = [
   { href: "/draw", title: "恋みくじ", text: "一日ひとつ。ことりが今日のあなたへの恋文を届けます。", tag: "毎日" },
   { href: "/aisho", title: "ふたり相性みくじ", text: "ふたりの名前で、今日の相性をみる恋みくじ。", tag: "ふたりで" },
   { href: "/signs", title: "脈ありサインチェック", text: "10の質問で、気になる人との恋の空気をチェック。", tag: "診断" },
+  { href: "/signs/line", title: "脈あり LINEサイン", text: "返信の速さや既読スルーなど、LINEの10問チェック。", tag: "診断" },
+  { href: "/signs/shokuba", title: "職場 脈ありサイン", text: "職場・バイト・部活の10問チェック。仕事の親切との違いも。", tag: "診断" },
   { href: "/love-type", title: "恋愛タイプ診断", text: "12の質問で、8つのことりタイプからあなたの恋のかたちを。", tag: "診断" },
+  { href: "/love-type/aisho", title: "恋愛タイプ相性", text: "8タイプ全36ペアの相性一覧。同じタイプ同士も読めます。", tag: "診断" },
   { href: "/soulmate", title: "ソウルメイト診断", text: "ニックネームと誕生日で、ふたりのソウルメイト度を楽しく。", tag: "ふたりで" },
   { href: "/shinnen", title: "新年恋みくじ", text: "一年に一度。12か月の恋ごよみつきの特別な恋みくじ。", tag: "年に一度" },
   { href: "/season", title: "季節の恋みくじ", text: "さくら・七夕・ハロウィン・クリスマス・バレンタインだけの、特別なデザインの恋みくじ。", tag: "季節限定" },
@@ -27,7 +30,7 @@ export const TOOLS: ToolItem[] = [
 // from the card list.
 export const TOOL_GROUPS: { title: string; hrefs: string[] }[] = [
   { title: "今日引く恋みくじ", hrefs: ["/draw", "/kataomoi", "/fukuen"] },
-  { title: "ふたり・診断", hrefs: ["/aisho", "/signs", "/love-type", "/soulmate", "/tarot", "/tanjoubi"] },
+  { title: "ふたり・診断", hrefs: ["/aisho", "/signs", "/signs/line", "/signs/shokuba", "/love-type", "/love-type/aisho", "/soulmate", "/tarot", "/tanjoubi"] },
   { title: "特別な日・印刷", hrefs: ["/shinnen", "/season", "/print"] },
   { title: "読む・記録", hrefs: ["/words", "/omikuji-junban", "/jinja", "/kotoba", "/collection"] },
 ];

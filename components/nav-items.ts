@@ -18,7 +18,10 @@ export const headerNav = [
 
 // The rest of the menu (phones and tablets)
 export const menuNav = [
+  { href: "/signs/line", label: "脈あり LINEサイン" },
+  { href: "/signs/shokuba", label: "職場 脈ありサイン" },
   { href: "/love-type", label: "恋愛タイプ診断" },
+  { href: "/love-type/aisho", label: "恋愛タイプ相性" },
   { href: "/soulmate", label: "ソウルメイト診断" },
   { href: "/season", label: "季節の恋みくじ" },
   { href: "/print", label: "印刷できる恋みくじ" },

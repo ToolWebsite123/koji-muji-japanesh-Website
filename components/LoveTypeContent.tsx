@@ -192,6 +192,13 @@ export default function LoveTypeContent() {
           相性のいいタイプは、話し方や距離感が合いやすい目安です。タイプが違う相手と仲よくなれない、という意味ではありません。
         </p>
         <p>結果の画面では、シェア用の画像も作れます。画像に入るのはタイプの名前と説明だけで、あなたの答えは入りません。</p>
+        <p>
+          タイプ同士の相性は、
+          <Link prefetch={false} href="/love-type/aisho" className={linkCls}>
+            恋愛タイプ相性（全36ペア）
+          </Link>
+          で読めます。同じタイプ同士も含め、ペアごとの良さとすれ違いやすい点をまとめています。
+        </p>
       </Section>
 
       <Section id="jiku" title="3つの軸でタイプが決まる仕組み">

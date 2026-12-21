@@ -303,6 +303,17 @@ export default function SignsContent() {
         <p>
           マッチングアプリの場合は、メッセージが続くか、会う日が具体的に決まるかを見ます。アプリは18歳以上が使うものなので、中学生・高校生は学校やふだんの生活での様子で考えてください。
         </p>
+        <p>
+          LINEだけに絞って見たいときは
+          <Link href="/signs/line" prefetch={false} className={linkCls}>
+            脈あり LINEサインチェック
+          </Link>
+          、職場・バイト・部活の相手なら
+          <Link href="/signs/shokuba" prefetch={false} className={linkCls}>
+            職場 脈ありサインチェック
+          </Link>
+          も使えます。どちらも10問で、答えはどこにも送られません。
+        </p>
       </Section>
 
       <Section id="kotsu" title="脈ありサインを見るときの3つのコツ">
