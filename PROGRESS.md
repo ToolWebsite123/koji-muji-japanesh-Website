@@ -476,3 +476,8 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 - Kept all later fixes: client-side date/六曜 pill, content-page right-side images, cards, privacy copy, fonts.
 - Tested: npm run check 212/212 unit, lint 0, typecheck 0. Targeted E2E --workers=1: nav-legal + og-image 9/9. Screenshots home 375/1280 x light/dark (~/workspace/koikoto-mikuji-audit/hero-shrine-restore/): overflow 0, console errors 0, hero image loaded all four, desktop light + mobile light/dark eyeballed (text readable, shrine art visible right on desktop).
 - Not pushed/deployed.
+
+## 2026-12-21 — Home hero: text panel/box-shadow removed (local only, not pushed)
+- Owner: the box/shadow panel behind the left hero text should not be there. Removed .hero-text-panel (semi-opaque background, border, box-shadow, backdrop blur) and its rounded/padding classes; hero text now sits directly on the shrine illustration with only the existing soft gradient overlay for readability, light and dark.
+- Tested: npm run check 212/212 unit, lint 0, typecheck 0. Targeted E2E --workers=1: nav-legal + og-image 9/9. Screenshots home 375/1280 x light/dark (~/workspace/koikoto-mikuji-audit/hero-no-panel/): overflow 0, console errors 0, all four eyeballed (no box, text readable both themes).
+- Not pushed/deployed.
