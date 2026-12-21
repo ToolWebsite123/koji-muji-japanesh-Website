@@ -289,7 +289,7 @@ export default function WordsContent() {
           </Link>
           が向いています。大安の日を知りたいときは
           <Link prefetch={false} href="/calendar" className={linkCls}>
-            恋みくじカレンダー
+            大安カレンダー
           </Link>
           で確かめられます。
         </p>

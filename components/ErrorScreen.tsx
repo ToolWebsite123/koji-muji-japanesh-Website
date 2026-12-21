@@ -4,7 +4,7 @@ import Kotori from "./Kotori";
 // Shared look for the 404 and error pages: big mark, heading, kind text, actions, helpful links
 const HELP_LINKS = [
   { href: "/draw", label: "恋みくじをひく" },
-  { href: "/calendar", label: "恋みくじカレンダー" },
+  { href: "/calendar", label: "大安カレンダー" },
   { href: "/words", label: "恋の言葉辞典" },
   { href: "/faq", label: "よくある質問" },
 ] as const;

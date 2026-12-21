@@ -27,7 +27,7 @@ export const menuNav = [
   { href: "/words", label: "恋の言葉辞典" },
   { href: "/kotoba", label: "恋みくじの言葉" },
   { href: "/collection", label: "恋みくじ図鑑" },
-  { href: "/diary", label: "恋の日記" },
+  { href: "/diary", label: "恋日記" },
   { href: "/about-mikuji", label: "しくみ" },
   { href: "/faq", label: "よくある質問" },
 ] as const;
@@ -39,7 +39,7 @@ export const featureNav = [
   { href: "/words", label: "恋の言葉辞典", text: "恋の言葉を、やさしく解説" },
   { href: "/post", label: "みんなの恋の声", text: "匿名の恋のひとことを読む・書く" },
   { href: "/collection", label: "恋みくじ図鑑", text: "出会ったみくじと、つづけた日数" },
-  { href: "/diary", label: "恋の日記", text: "気持ちを一行だけ、端末に残す" },
+  { href: "/diary", label: "恋日記", text: "気持ちを一行だけ、端末に残す" },
   { href: "/voice", label: "みんなの声ボード", text: "ほしい機能をリクエスト" },
   { href: "/tools", label: "占い・診断いちらん", text: "恋愛タイプ、ソウルメイト、印刷できる恋みくじも" },
   { href: "/kotoba", label: "恋みくじの言葉", text: "すべての恋みくじの言葉を、運勢と状況で探す" },

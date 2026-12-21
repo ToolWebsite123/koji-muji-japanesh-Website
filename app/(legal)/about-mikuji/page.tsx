@@ -94,7 +94,7 @@ export default function AboutMikujiPage() {
       <p>
         六曜の「大安」の日は、大吉が出る割合が{KIKKYO_ODDS.taian.daikichi}%に上がります。次の大安は
         <Link href="/calendar" prefetch={false}>
-          恋みくじカレンダー
+          大安カレンダー
         </Link>
         で確かめられます。
       </p>
@@ -131,7 +131,7 @@ export default function AboutMikujiPage() {
 
       <h2 id="data">データの扱い</h2>
       <ul>
-        <li>履歴・図鑑・恋の日記・相性みくじの名前と生年月日は、あなたの端末（ブラウザ）の中だけに保存します。</li>
+        <li>履歴・図鑑・恋日記・相性みくじの名前と生年月日は、あなたの端末（ブラウザ）の中だけに保存します。</li>
         <li>
           「1日1回」を守るため、ランダムな英数字の匿名IDを Cookie に保存します。お名前やメールアドレスとは結びつきません。
         </li>

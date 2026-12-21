@@ -57,7 +57,7 @@ export const LOVE_WORDS: LoveWord[] = [
   { id: "kichi", word: "吉", yomi: "きち", category: "omikuji", meaning: "よい運勢をあらわす、おみくじの基本のことば。", hint: "おだやかな毎日の積み重ねが、恋の土台になります。" },
   { id: "suekichi", word: "末吉", yomi: "すえきち", category: "omikuji", meaning: "今はひかえめでも、これから先によくなっていくとされる運勢。", hint: "あせらなくて大丈夫。ゆっくり上がっていく途中の日です。" },
   { id: "daikyo", word: "大凶", yomi: "だいきょう", category: "omikuji", meaning: "おみくじで、注意が必要なことをあらわすことば。悪いことが起きるという意味ではない。", hint: "大凶は「ここから上がっていくしるし」。今日は自分にやさしくする日にしよう。" },
-  { id: "rokuyo", word: "六曜", yomi: "ろくよう", category: "omikuji", meaning: "大安・友引・先勝・先負・赤口・仏滅の六つで、日の吉凶をあらわす暦の考え方。", hint: "暦は気分をととのえるための目安。どんな日も、大切な一日にできます。", link: { href: "/calendar", label: "恋みくじカレンダー" } },
+  { id: "rokuyo", word: "六曜", yomi: "ろくよう", category: "omikuji", meaning: "大安・友引・先勝・先負・赤口・仏滅の六つで、日の吉凶をあらわす暦の考え方。", hint: "暦は気分をととのえるための目安。どんな日も、大切な一日にできます。", link: { href: "/calendar", label: "大安カレンダー" } },
   { id: "taian", word: "大安", yomi: "たいあん", category: "omikuji", meaning: "六曜のひとつで、何をするにもよいとされる日。恋ことみくじでは大安の日に大吉が出やすくなる。", hint: "大安の日は、伝えたい気持ちを言葉にするのにぴったりです。", link: { href: "/calendar", label: "次の大安を見る" } },
   { id: "enmusubi", word: "縁結び", yomi: "えんむすび", category: "omikuji", meaning: "人と人、とくに男女の縁が結ばれること。また、それを願うこと。", hint: "縁は、日々のあいさつや小さな親切から少しずつ育っていきます。" },
   { id: "akai-ito", word: "赤い糸", yomi: "あかいいと", category: "omikuji", meaning: "結ばれる運命のふたりの小指は、目に見えない赤い糸でつながっているという言い伝え。", hint: "運命を待つだけでなく、自分から一歩ふみ出すことで縁はつながります。" },
