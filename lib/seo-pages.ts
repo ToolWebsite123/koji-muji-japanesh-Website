@@ -24,6 +24,7 @@ const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "dai
   { path: "/aisho", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-20" },
   { path: "/signs", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-20" },
   { path: "/words", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-20" },
+  { path: "/omikuji-junban", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-21" },
   { path: "/kotoba", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-18" },
   { path: "/shinnen", priority: 0.7, changeFrequency: "yearly", lastModified: "2026-12-20" },
   { path: "/print", priority: 0.6, changeFrequency: "yearly", lastModified: "2026-12-20" },
