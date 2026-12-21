@@ -45,6 +45,22 @@ describe("draw profile privacy (gender / life stage / relation are not stored)",
     }
   });
 
+  it("the /draw privacy line says exactly what is saved where", () => {
+    const form = readFileSync("app/draw/DrawForm.tsx", "utf8");
+    expect(form).toContain(
+      "入力内容は次回のためにこの端末に保存されます。結果を作るためにサーバーへ送られ、ニックネーム・敬称・恋の状況・ぼかし設定は結果と一緒に保存されます（性別・年代・相手との関係は保存しません）。",
+    );
+  });
+
+  it("the draw route never logs the profile", () => {
+    const src = readFileSync("app/api/draw/route.ts", "utf8");
+    for (const line of src.split("\n").filter((l) => l.includes("console."))) {
+      for (const field of [...NOT_STORED, "profile", "parsed.data", " raw", "(raw"]) {
+        expect(line, line).not.toContain(field);
+      }
+    }
+  });
+
   it("analytics never receives them (form_submit carries status only)", () => {
     const analytics = readFileSync("lib/analytics.ts", "utf8");
     expect(analytics).toContain("form_submit: { status: string }");

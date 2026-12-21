@@ -281,7 +281,7 @@ export default function DrawForm({ initialStatus }: { initialStatus?: string }) 
           この内容でみくじをひく
         </button>
         <p className="text-center text-xs text-muted">
-          入力した内容はこの端末にだけ保存され、次回も使えます。
+          入力内容は次回のためにこの端末に保存されます。結果を作るためにサーバーへ送られ、ニックネーム・敬称・恋の状況・ぼかし設定は結果と一緒に保存されます（性別・年代・相手との関係は保存しません）。
         </p>
         <p role="status" className="min-h-5 text-center text-sm text-primary-text">
           {phase === "error" ? "うまくひけませんでした。時間をおいてもう一度お試しください。" : ""}
