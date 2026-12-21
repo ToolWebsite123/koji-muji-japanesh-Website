@@ -93,7 +93,7 @@ export default async function KotobaPage({ params }: Props) {
         <h1 id="kotoba-title" className="sr-only">
           {level}の恋みくじ「{kotobaLine(f)}」
         </h1>
-        <p className="flex flex-col font-display text-2xl font-extrabold leading-[2.35rem]" aria-hidden="true">
+        <p className="flex flex-col text-2xl font-extrabold leading-[2.35rem]" aria-hidden="true">
           {f.text.map((l) => (
             <span key={l}>{l}</span>
           ))}

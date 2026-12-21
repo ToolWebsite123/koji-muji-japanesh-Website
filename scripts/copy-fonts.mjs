@@ -1,25 +1,30 @@
-// Copies the self-hosted Japanese fonts from @fontsource into public/fonts/
+// Copies the self-hosted heading font from @fontsource into public/fonts/
 // and writes one stylesheet, public/fonts/fonts.css.
 //
-// One subset file per family/weight (4 files total: Zen Maru Gothic 400/700,
-// Shippori Mincho 600/800), each containing only the glyphs the site's own
-// text uses. A page therefore downloads at most 4 font files (measured
-// 2026-12-21: the previous @fontsource piece split made a page download
-// 49-89 small files). The 4 files are content-hashed and cached immutable
-// for a year (lib/cache-headers.ts), so they are downloaded once and reused
-// on every page; fonts load after first paint with font-display: swap
-// (components/FontLoader.tsx), so they never block the first screen.
-// A kanji typed by a visitor that the site's own text never uses falls back
-// to the phone's own font for that character, as rare kanji already did.
+// Owner order 2026-12-21: body text is the device's own Japanese system font
+// (app/globals.css --font-sans, no download at all; fortune lines and
+// post/diary body text included). The only web font left is the decorative
+// Shippori Mincho for headings/display text (--font-display, h1-h3), as ONE
+// subset file (weight 800, declared for the 400-800 range so semibold/bold
+// display text uses the same file) containing only the glyphs headings and
+// display labels can show (see the collection below). Target: total font
+// files under 200 KB, 1 file per page. The file is content-hashed and
+// cached immutable for a year (lib/cache-headers.ts), so it is downloaded
+// once and reused on every page; it loads after first paint with
+// font-display: swap (components/FontLoader.tsx), so it never blocks the
+// first screen. A heading character outside the subset (e.g. a kanji in a
+// visitor's nickname) falls back to the phone's own mincho for that
+// character, as rare kanji already did.
 //
 // Subsetting needs python3 with fontTools + brotli (`pip install fonttools
 // brotli`), which Cloudflare Workers Builds does not have (verified live
 // 2026-12-21: the build fell back to the piece split, 268 @font-face rules).
-// So the 4 subset files + fonts.css are ALSO committed under assets/fonts/:
+// So the subset file + fonts.css are ALSO committed under assets/fonts/:
 // a build with fontTools regenerates and refreshes that folder; a build
 // without it (or with KOI_NO_FONT_SUBSET=1, which simulates that) copies the
 // committed files into public/fonts/ instead. Only if the committed files
-// are missing too does the old @fontsource piece split below run.
+// are missing too does the old @fontsource piece split below run (Shippori
+// Mincho 800 pieces only, trimmed to the same heading glyphs).
 //
 // Runs automatically before `npm run dev` and `npm run build` (see package.json).
 
@@ -35,17 +40,55 @@ const outDir = join(root, "public", "fonts");
 // Committed copy of the subset output, for build machines without fontTools.
 const committedDir = join(root, "assets", "fonts");
 
-// 500 is left out on purpose: medium text uses 400 and saves about 6 files per page
-const FONTS = [
-  { pkg: "zen-maru-gothic", weights: [400, 700] },
-  { pkg: "shippori-mincho", weights: [600, 800] },
-];
+// Piece-split fallback only: the one heading family/weight.
+const FONTS = [{ pkg: "shippori-mincho", weights: [800] }];
 
-// Every character in the site's own text
+// Heading/display glyphs only (body text is the system font and needs no
+// subset). Collected generously so a heading never misses a glyph the site
+// itself writes, while staying far below the old all-text subset:
+//   - always: ASCII, fullwidth alphanumerics, all hiragana/katakana (so a
+//     kana nickname in a heading still renders in Shippori), Japanese
+//     punctuation and date/number kanji;
+//   - every source line that renders a heading or display text (h1-h3,
+//     font-display, content-h2, footer-heading, print slip title/level);
+//   - the text inside h1-h3 elements (headings written over several lines);
+//   - string values of title/name/label/heading/eyebrow/word keys and props
+//     (Section titles, tool/theme/shrine/card/zodiac names, level labels…);
+//   - short Japanese string literals in lib/ (dynamic heading vocabularies
+//     like event labels, rank labels and status phrases).
+// Fortune text (data/*.json) is deliberately NOT collected: fortune lines
+// are body text now. Anything still missing falls back per character to
+// the device mincho in the --font-display stack.
 const used = new Set();
-for (const file of globSync(["app/**/*.{ts,tsx}", "components/**/*.{ts,tsx}", "lib/**/*.ts", "data/*.json"], { cwd: root })) {
+const addText = (text) => {
+  for (const c of text) used.add(c.codePointAt(0));
+};
+for (const [a, b] of [
+  [0x20, 0x7e], // ASCII
+  [0x3041, 0x3096], // hiragana
+  [0x30a1, 0x30fa], // katakana
+  [0x30fc, 0x30fe], // ー ヽ ヾ
+  [0xff10, 0xff19], // fullwidth digits
+  [0xff21, 0xff3a], // fullwidth A-Z
+  [0xff41, 0xff5a], // fullwidth a-z
+]) {
+  for (let c = a; c <= b; c++) used.add(c);
+}
+addText("、。・「」『』（）【】！？：；〜…％→←↑↓★☆♡♥♪✂〇々年月日曜日時分秒円人回枚問歳＋－／＼｜＠＃");
+for (const file of globSync(["app/**/*.{ts,tsx}", "components/**/*.{ts,tsx}", "lib/**/*.ts"], { cwd: root })) {
   if (file.includes(".test.")) continue;
-  for (const c of readFileSync(join(root, file), "utf8")) used.add(c.codePointAt(0));
+  const text = readFileSync(join(root, file), "utf8");
+  for (const line of text.split("\n")) {
+    if (/<h[123][\s>]|font-display|content-h2|footer-heading|print-slip-(?:title|level)/.test(line)) addText(line);
+  }
+  for (const m of text.matchAll(/<h[123][^>]*>([\s\S]*?)<\/h[123]>/g)) addText(m[1].replace(/<[^>]+>/g, ""));
+  for (const m of text.matchAll(/(?:title|name|label|heading|eyebrow|word)\s*[:=]\s*"([^"\n]+)"/g)) addText(m[1]);
+  for (const m of text.matchAll(/(?:title|name|label|heading|eyebrow|word)\s*[:=]\s*`([^`\n]+)`/g)) addText(m[1]);
+  if (file.startsWith("lib/")) {
+    for (const m of text.matchAll(/"([^"\n]{1,14})"/g)) {
+      if ([...m[1]].some((c) => c.codePointAt(0) > 0x2000)) addText(m[1]);
+    }
+  }
 }
 const usedList = [...used].filter((c) => c > 0x20);
 // Fingerprint of the glyph set, stored with the committed subsets so a
@@ -122,8 +165,8 @@ for job in manifest["jobs"]:
     ss.populate(unicodes=job["chars"] + [0x20])
     ss.subset(font)
     # Every character the original piece had must survive subsetting.
-    # (A character in the unicode-range but never in the piece, e.g. ≈ in
-    # Zen Maru, already fell back to the phone's font before subsetting.)
+    # (A character in the unicode-range but never in the piece already
+    # fell back to the phone's font before subsetting.)
     cmap = font.getBestCmap() or {}
     missing = [c for c in job["chars"] if c in original_cmap and c not in cmap]
     if missing:
@@ -192,8 +235,8 @@ function subsetPieces() {
   }
 }
 
-// --- Merged subsets: one file per family/weight ---------------------------
-// Returns true when the 4 merged files + fonts.css were written.
+// --- Merged subset: the one Shippori Mincho 800 heading file --------------
+// Returns true when the merged file + fonts.css were written.
 const MERGED_PY = `
 import hashlib, io, json, os, sys
 from fontTools import subset
@@ -233,10 +276,7 @@ json.dump(out, sys.stdout)
 
 function tryMergedFonts() {
   if (process.env.KOI_NO_FONT_SUBSET) return false;
-  const families = [
-    { pkg: "zen-maru-gothic", family: "'Zen Maru Gothic'", weights: [400, 700] },
-    { pkg: "shippori-mincho", family: "'Shippori Mincho'", weights: [600, 800] },
-  ];
+  const families = [{ pkg: "shippori-mincho", family: "'Shippori Mincho'", weights: [800] }];
   const mergedJobs = [];
   for (const { pkg, family, weights } of families) {
     for (const w of weights) {
@@ -307,7 +347,9 @@ function tryMergedFonts() {
   for (const job of mergedJobs) {
     const name = names.get(job.file);
     totalBytes += statSync(join(outDir, name)).size;
-    css += `@font-face{font-family:${job.family};font-display:swap;font-weight:${job.weight};src:url(/fonts/${name}) format("woff2")}\n`;
+    // One 800 file serves every display weight (400-800): headings are
+    // mostly extrabold already, and a second weight would double the bytes.
+    css += `@font-face{font-family:${job.family};font-display:swap;font-weight:400 800;src:url(/fonts/${name}) format("woff2")}\n`;
   }
   for (const f of readdirSync(outDir)) if (!keep.has(f)) rmSync(join(outDir, f));
   writeFileSync(join(outDir, "fonts.css"), css);

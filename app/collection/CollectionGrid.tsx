@@ -136,7 +136,7 @@ export default function CollectionGrid({ catalog }: { catalog: CatalogItem[] }) 
                     <KikkyoIcon kikkyo={c.k} className="h-3.5 w-3.5 rounded-full bg-white/85 p-px" />
                     {KIKKYO_LABEL[c.k]}
                   </span>
-                  <span className="flex-1 font-display text-sm leading-relaxed">
+                  <span className="flex-1 text-sm leading-relaxed">
                     {got.l.map((line, i) => (
                       <span key={i} className="block">
                         {line}

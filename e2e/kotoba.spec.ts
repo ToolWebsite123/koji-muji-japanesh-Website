@@ -58,7 +58,15 @@ test.describe("恋みくじの言葉", () => {
         const el = document.querySelector('script[type="application/ld+json"]');
         return el ? JSON.parse(el.textContent ?? "{}") : null;
       });
-      expect(ld["@graph"].map((n: { "@type": string }) => n["@type"])).toEqual(["BreadcrumbList", "Article"]);
+      expect(ld["@graph"].map((n: { "@type": string }) => n["@type"])).toEqual([
+        "BreadcrumbList",
+        "Article",
+        "Organization",
+      ]);
+      // Group B item 6: author/publisher are @id references; definition once
+      expect(ld["@graph"][1].author).toEqual({ "@id": "https://koimikujido.com/#organization" });
+      expect(ld["@graph"][1].publisher).toEqual({ "@id": "https://koimikujido.com/#organization" });
+      expect(ld["@graph"][2]["@id"]).toBe("https://koimikujido.com/#organization");
       expect(ld["@graph"][0].itemListElement).toHaveLength(4);
       expect(ld["@graph"][0].itemListElement[3].item).toBe(`${SITE_URL}/kotoba/${id}`);
       // Visible breadcrumb matches the JSON-LD; last item is the short

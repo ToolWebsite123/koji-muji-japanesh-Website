@@ -115,7 +115,7 @@ export default function KotobaView({ filter }: { filter: KotobaFilter }) {
                 <KikkyoIcon kikkyo={f.kikkyo} className="h-4 w-4" />
                 {KIKKYO_LABEL[f.kikkyo]}
               </span>
-              <span className="font-display text-base font-bold leading-relaxed">{kotobaLine(f)}</span>
+              <span className="text-base font-bold leading-relaxed">{kotobaLine(f)}</span>
             </Link>
           </li>
         ))}

@@ -29,9 +29,13 @@
   --color-focus: #590d22; /* Keyboard focus ring */
   --color-error: #a4133c; /* Form errors: distinct from wine headings, >= 4.5:1 on surface */
 
-  /* Fonts: self-hosted in public/fonts (scripts/copy-fonts.mjs), then the phone's own fonts */
+  /* Fonts (owner order 2026-12-21): body text is the device's own Japanese
+     system font (no web font download); only headings/display text use the
+     self-hosted Shippori Mincho subset (scripts/copy-fonts.mjs), then the
+     device's own mincho. Fortune lines and post/diary body text are body
+     text, so they use --font-sans like everything else. */
   --font-sans:
-    "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo",
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, "Noto Sans JP", Meiryo,
     system-ui, sans-serif;
   --font-display:
     "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
@@ -1303,7 +1307,7 @@
 .print-slip-text {
   display: flex;
   flex-direction: column;
-  font-family: var(--font-display);
+  /* Fortune lines on the printed slips: body (system) font, like on screen */
   font-size: 2.2cqw;
   font-weight: 700;
   line-height: 1.45;

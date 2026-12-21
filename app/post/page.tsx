@@ -172,7 +172,7 @@ export default async function PostPage({ searchParams }: Props) {
                     </svg>
                   </span>
                 </div>
-                <p className="whitespace-pre-wrap break-words font-display text-[1.05rem] leading-[2.1rem]">{p.body}</p>
+                <p className="whitespace-pre-wrap break-words text-[1.05rem] leading-[2.1rem]">{p.body}</p>
                 <p className="text-xs text-muted">
                   {p.nickname || "ひみつ"}・{new Date(p.created_at).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" })}
                 </p>

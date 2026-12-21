@@ -47,8 +47,13 @@ export const C = {
   surface: "#FFFFFF",
 };
 
+// Display text (level pill, name, brand) may use the Shippori Mincho heading
+// subset; everything else, fortune lines included, is the device system font
+// (owner order 2026-12-21: no body web font). A heading glyph outside the
+// subset falls back to the device mincho, per character.
 export const MINCHO = '"Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif';
-export const MARU = '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif';
+export const MARU =
+  '"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, "Noto Sans JP", Meiryo, system-ui, sans-serif';
 
 const PILL: Record<Kikkyo, { bg: string; fg: string }> = {
   daidaikichi: { bg: C.gold, fg: C.ink },
@@ -60,16 +65,13 @@ const PILL: Record<Kikkyo, { bg: string; fg: string }> = {
   daikyo: { bg: C.ink, fg: "#FFFFFF" },
 };
 
-// Make sure the web fonts are ready before drawing (else the canvas uses a fallback).
+// Make sure the heading web font is ready before drawing (else the canvas
+// uses the system mincho fallback). Body text needs no loading.
 // Gives up after 3 s on slow networks: a system font is better than no image.
 export async function loadFonts(text: string) {
   try {
     await Promise.race([
-      Promise.all([
-        document.fonts.load(`800 100px "Shippori Mincho"`, text),
-        document.fonts.load(`600 100px "Shippori Mincho"`, text),
-        document.fonts.load(`700 100px "Zen Maru Gothic"`, text),
-      ]),
+      document.fonts.load(`800 100px "Shippori Mincho"`, text),
       new Promise((resolve) => setTimeout(resolve, 3000)),
     ]);
   } catch {
@@ -243,7 +245,7 @@ function drawStory(ctx: CanvasRenderingContext2D, d: ShareImageData) {
   nameLines.forEach((l, i) => text(ctx, l, cardX + 150, nameTop + 40 + i * 80, `800 58px ${MINCHO}`, C.ink));
   ctx.textAlign = "center";
   pill(ctx, d.kikkyo, cx, pillTop, 110);
-  d.lines.forEach((line, i) => text(ctx, line, cx, firstLine + i * lineStep, `600 76px ${MINCHO}`, C.ink));
+  d.lines.forEach((line, i) => text(ctx, line, cx, firstLine + i * lineStep, `600 76px ${MARU}`, C.ink));
   ctx.textAlign = "right";
   text(ctx, "ことりより", cardX + cardW - 190, signY, `700 40px ${MINCHO}`, C.muted2);
   drawKotori(ctx, cardX + cardW - 175, signY - 70, 110);
@@ -365,7 +367,7 @@ function drawWallpaper(ctx: CanvasRenderingContext2D, d: ShareImageData) {
   // Top ~30% stays empty for the lock-screen clock
   let y = pill(ctx, d.kikkyo, cx, 600, 96) + 180;
   for (const line of d.lines) {
-    text(ctx, line, cx, y, `600 80px ${MINCHO}`, pal.ink);
+    text(ctx, line, cx, y, `600 80px ${MARU}`, pal.ink);
     y += 140;
   }
 

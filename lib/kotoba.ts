@@ -5,8 +5,7 @@ import { FORTUNES, type Fortune } from "./fortunes";
 import { KIKKYO_LABEL, KIKKYO_ORDER, type Kikkyo, isKikkyo } from "./kikkyo";
 import { normalizeForCheck } from "./ng-words";
 import { LOVE_STATUSES } from "./profile";
-import { absoluteUrl } from "./seo";
-import { SITE_NAME } from "./site";
+import { absoluteUrl, organizationNode, organizationRef } from "./seo";
 
 export const KOTOBA_PAGE_SIZE = 24;
 
@@ -114,14 +113,6 @@ export const KOTOBA_IDS = FORTUNES.map((f) => f.id);
 // message was written is not recorded, so no date is invented.
 export function kotobaJsonLd(f: Fortune, imagePath: string) {
   const url = absoluteUrl(`/kotoba/${f.id}`);
-  const org = {
-    "@type": "Organization",
-    "@id": absoluteUrl("/#org"),
-    name: SITE_NAME,
-    url: absoluteUrl("/"),
-    logo: absoluteUrl("/icons/icon-512.png"),
-    contactPoint: { "@type": "ContactPoint", url: absoluteUrl("/contact") },
-  };
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -148,10 +139,11 @@ export function kotobaJsonLd(f: Fortune, imagePath: string) {
         url,
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
         image: absoluteUrl(imagePath),
-        author: org,
-        publisher: org,
+        author: organizationRef(),
+        publisher: organizationRef(),
         isPartOf: { "@id": absoluteUrl("/#website") },
       },
+      organizationNode(),
     ],
   };
 }

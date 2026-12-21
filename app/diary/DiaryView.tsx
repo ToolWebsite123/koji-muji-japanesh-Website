@@ -140,7 +140,7 @@ export default function DiaryView() {
                       {md.mark} {md.label}
                     </span>
                   </div>
-                  {e.note && <p className="break-words font-display text-[1.05rem] leading-[2.35rem]">{e.note}</p>}
+                  {e.note && <p className="break-words text-[1.05rem] leading-[2.35rem]">{e.note}</p>}
                   <p className="text-right text-sm text-muted-2">
                     <time dateTime={day}>{formatJaDate(day)}</time>のわたしより
                   </p>

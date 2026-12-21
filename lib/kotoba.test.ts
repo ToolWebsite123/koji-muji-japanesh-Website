@@ -69,10 +69,10 @@ describe("恋みくじの言葉 (/kotoba)", () => {
     expect(kotobaHref({ q: "笑顔" })).toBe("/kotoba?q=%E7%AC%91%E9%A1%94");
   });
 
-  it("JSON-LD: BreadcrumbList + Article for every message, no invented dates", () => {
+  it("JSON-LD: BreadcrumbList + Article + Organization once, no invented dates", () => {
     for (const f of FORTUNES) {
       const ld = JSON.parse(JSON.stringify(kotobaJsonLd(f, "/og/default.png")));
-      const [breadcrumb, article] = ld["@graph"];
+      const [breadcrumb, article, organization] = ld["@graph"];
       expect(breadcrumb["@type"]).toBe("BreadcrumbList");
       expect(breadcrumb.itemListElement.map((i: { position: number }) => i.position)).toEqual([1, 2, 3, 4]);
       expect(breadcrumb.itemListElement[0]).toMatchObject({ name: "ホーム", item: "https://koimikujido.com/" });
@@ -86,6 +86,16 @@ describe("恋みくじの言葉 (/kotoba)", () => {
       expect(article.image).toBe("https://koimikujido.com/og/default.png");
       expect(article).not.toHaveProperty("datePublished");
       expect(article).not.toHaveProperty("dateModified");
+      // Group B item 6: author/publisher reference the Organization by @id
+      // only; the full definition appears exactly once in the same graph.
+      expect(article.author).toEqual({ "@id": "https://koimikujido.com/#organization" });
+      expect(article.publisher).toEqual({ "@id": "https://koimikujido.com/#organization" });
+      expect(ld["@graph"].filter((n: { "@type": string }) => n["@type"] === "Organization")).toHaveLength(1);
+      expect(organization).toMatchObject({
+        "@type": "Organization",
+        "@id": "https://koimikujido.com/#organization",
+        name: "恋ことみくじ",
+      });
     }
   });
 

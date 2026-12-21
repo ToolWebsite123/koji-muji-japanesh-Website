@@ -47,10 +47,18 @@ test("おみくじ順番: title, one H1, H2 ids, tables, odds from constants, FA
     }
   }
 
-  // JSON-LD: BreadcrumbList + Article + FAQPage, FAQ identical to visible
+  // JSON-LD: BreadcrumbList + Article + FAQPage + Organization once, FAQ identical to visible
   const jsonLd = await page.locator('script[type="application/ld+json"]').first().textContent();
   const graph = JSON.parse(jsonLd!)["@graph"];
-  expect(graph.map((n: { "@type": string }) => n["@type"])).toEqual(["BreadcrumbList", "Article", "FAQPage"]);
+  expect(graph.map((n: { "@type": string }) => n["@type"])).toEqual([
+    "BreadcrumbList",
+    "Article",
+    "FAQPage",
+    "Organization",
+  ]);
+  expect(graph[1].author).toEqual({ "@id": "https://koimikujido.com/#organization" });
+  expect(graph[1].publisher).toEqual({ "@id": "https://koimikujido.com/#organization" });
+  expect(graph[3]["@id"]).toBe("https://koimikujido.com/#organization");
   expect(graph[1].dateModified).toBe("2026-12-21");
   const visibleFaq = await page.locator("section:has(> h2#faq) details").evaluateAll((els) =>
     els.map((el) => ({

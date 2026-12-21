@@ -82,7 +82,7 @@ export default function HistoryList() {
                         <span className="rounded-full bg-soft px-2 font-bold text-primary-text">大安</span>
                       )}
                     </span>
-                    <span className="truncate font-display font-semibold">{e.lines.join(" ")}</span>
+                    <span className="truncate font-semibold">{e.lines.join(" ")}</span>
                   </span>
                 </Link>
               </li>

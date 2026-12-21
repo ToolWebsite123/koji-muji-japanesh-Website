@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { CONTENT_UPDATED } from "@/lib/content-dates";
 import { OG_DEFAULT } from "@/lib/og-manifest";
-import { absoluteUrl } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
+import { absoluteUrl, organizationNode, organizationRef } from "@/lib/seo";
 import UpdatedDate from "./UpdatedDate";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
@@ -128,14 +127,6 @@ const SHRINES: Shrine[] = [
 
 export default function JinjaContent() {
   const url = absoluteUrl("/jinja");
-  const org = {
-    "@type": "Organization",
-    "@id": absoluteUrl("/#org"),
-    name: SITE_NAME,
-    url: absoluteUrl("/"),
-    logo: absoluteUrl("/icons/icon-512.png"),
-    contactPoint: { "@type": "ContactPoint", url: absoluteUrl("/contact") },
-  };
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -155,8 +146,8 @@ export default function JinjaContent() {
         url,
         image: absoluteUrl(OG_DEFAULT),
         dateModified: CONTENT_UPDATED.jinja,
-        author: org,
-        publisher: org,
+        author: organizationRef(),
+        publisher: organizationRef(),
         isPartOf: { "@id": absoluteUrl("/#website") },
       },
       {
@@ -167,6 +158,7 @@ export default function JinjaContent() {
           acceptedAnswer: { "@type": "Answer", text: a },
         })),
       },
+      organizationNode(),
     ],
   };
 

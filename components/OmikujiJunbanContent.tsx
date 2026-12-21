@@ -3,8 +3,7 @@ import { CONTENT_UPDATED } from "@/lib/content-dates";
 import { DAIDAIKICHI_CHANCE, DAIDAIKICHI_DAILY_LIMIT, KIKKYO_ODDS } from "@/lib/draw";
 import { KIKKYO_LABEL, KIKKYO_ORDER } from "@/lib/kikkyo";
 import { OG_DEFAULT } from "@/lib/og-manifest";
-import { absoluteUrl } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
+import { absoluteUrl, organizationNode, organizationRef } from "@/lib/seo";
 import UpdatedDate from "./UpdatedDate";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
@@ -126,14 +125,6 @@ const linkCls = "font-bold text-primary-text underline underline-offset-4";
 
 export default function OmikujiJunbanContent() {
   const url = absoluteUrl("/omikuji-junban");
-  const org = {
-    "@type": "Organization",
-    "@id": absoluteUrl("/#org"),
-    name: SITE_NAME,
-    url: absoluteUrl("/"),
-    logo: absoluteUrl("/icons/icon-512.png"),
-    contactPoint: { "@type": "ContactPoint", url: absoluteUrl("/contact") },
-  };
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -154,8 +145,8 @@ export default function OmikujiJunbanContent() {
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
         image: absoluteUrl(OG_DEFAULT),
         dateModified: CONTENT_UPDATED["omikuji-junban"],
-        author: org,
-        publisher: org,
+        author: organizationRef(),
+        publisher: organizationRef(),
         isPartOf: { "@id": absoluteUrl("/#website") },
       },
       {
@@ -166,6 +157,7 @@ export default function OmikujiJunbanContent() {
           acceptedAnswer: { "@type": "Answer", text: a },
         })),
       },
+      organizationNode(),
     ],
   };
 

@@ -113,7 +113,7 @@ export default function SeasonApp({ season, messages }: { season: SeasonId; mess
             {KIKKYO_LABEL[msg.kikkyo]}
           </p>
           <div className="letter-paper w-full rounded-card border border-line px-5 py-6">
-            <p className="flex flex-col gap-1 font-display text-xl font-extrabold leading-relaxed">
+            <p className="flex flex-col gap-1 text-xl font-extrabold leading-relaxed">
               {msg.text.map((l) => (
                 <span key={l}>{l}</span>
               ))}

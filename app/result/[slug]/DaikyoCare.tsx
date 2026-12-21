@@ -59,7 +59,7 @@ export default function DaikyoCare({ slug, kikkyo }: { slug: string; kikkyo: "da
         <figcaption id="omamori-label" className="text-xs font-bold tracking-widest text-primary-text">
           おまもりの言葉
         </figcaption>
-        <blockquote className="font-display text-xl font-bold leading-relaxed">{omamoriFor(slug)}</blockquote>
+        <blockquote className="text-xl font-bold leading-relaxed">{omamoriFor(slug)}</blockquote>
       </figure>
 
       <p className="text-center text-xs leading-relaxed text-muted">

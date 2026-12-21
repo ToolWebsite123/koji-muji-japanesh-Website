@@ -11,8 +11,9 @@ import { SITE_URL } from "@/lib/site-url";
 import { THEME_COLOR, THEME_KEY } from "@/lib/theme";
 import "./globals.css";
 
-// Fonts: Zen Maru Gothic (body) and Shippori Mincho (display) are self-hosted
-// from public/fonts/ and loaded by <FontLoader /> (see scripts/copy-fonts.mjs).
+// Fonts: body text uses the device system font; only headings/display use
+// the self-hosted Shippori Mincho subset from public/fonts/, loaded by
+// <FontLoader /> (see scripts/copy-fonts.mjs).
 
 // Static metadata: og:image / twitter:image are absolute URLs on SITE_URL
 // (the canonical domain), so the layout never reads the request and every

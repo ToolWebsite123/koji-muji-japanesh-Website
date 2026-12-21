@@ -62,7 +62,7 @@ export default function LetterCard({ kikkyo, lines, to, date, taian, status, wri
         {KIKKYO_LABEL[kikkyo]}
       </p>
 
-      <div className="text-center font-display text-2xl leading-[2.35rem] font-semibold">
+      <div className="text-center text-2xl leading-[2.35rem] font-semibold">
         {lines.map((line, n) =>
           write ? (
             <p key={n}>
@@ -109,7 +109,7 @@ function HeartOfWords({ lines, animate }: { lines: string[]; animate: boolean })
       {points.map((p, k) => (
         <span
           key={k}
-          className={`absolute -translate-x-1/2 -translate-y-1/2 font-display text-sm font-bold text-[var(--gold-ink)] ${animate ? "heart-word" : ""}`}
+          className={`absolute -translate-x-1/2 -translate-y-1/2 text-sm font-bold text-[var(--gold-ink)] ${animate ? "heart-word" : ""}`}
           style={
             {
               left: p.x,

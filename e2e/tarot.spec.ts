@@ -51,10 +51,18 @@ test("恋愛タロット: title, one H1, H2 ids, 1枚/3枚 draw flows, 22 cards,
     await expect(el).toContainText(card.reversed);
   }
 
-  // JSON-LD: BreadcrumbList + WebApplication + FAQPage, FAQ identical to visible
+  // JSON-LD: BreadcrumbList + WebApplication + FAQPage + Organization once, FAQ identical to visible
   const jsonLd = await page.locator('script[type="application/ld+json"]').first().textContent();
   const graph = JSON.parse(jsonLd!)["@graph"];
-  expect(graph.map((n: { "@type": string }) => n["@type"])).toEqual(["BreadcrumbList", "WebApplication", "FAQPage"]);
+  expect(graph.map((n: { "@type": string }) => n["@type"])).toEqual([
+    "BreadcrumbList",
+    "WebApplication",
+    "FAQPage",
+    "Organization",
+  ]);
+  expect(graph[1].author).toEqual({ "@id": "https://koimikujido.com/#organization" });
+  expect(graph[1].publisher).toEqual({ "@id": "https://koimikujido.com/#organization" });
+  expect(graph[3]["@id"]).toBe("https://koimikujido.com/#organization");
   expect(graph[1].dateModified).toBe("2026-12-21");
   const visibleFaq = await page.locator("section:has(> h2#faq) details").evaluateAll((els) =>
     els.map((el) => ({

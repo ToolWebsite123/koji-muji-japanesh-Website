@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { CONTENT_UPDATED } from "@/lib/content-dates";
 import { OG_DEFAULT } from "@/lib/og-manifest";
-import { absoluteUrl } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
+import { absoluteUrl, organizationNode, organizationRef } from "@/lib/seo";
 import { STAR_SIGNS, compatibilityMark } from "@/lib/tanjoubi";
 import UpdatedDate from "./UpdatedDate";
 import { Bullets, Section } from "./HomeContent";
@@ -56,14 +55,6 @@ const linkCls = "font-bold text-primary-text underline underline-offset-4";
 
 export default function TanjoubiContent() {
   const url = absoluteUrl("/tanjoubi");
-  const org = {
-    "@type": "Organization",
-    "@id": absoluteUrl("/#org"),
-    name: SITE_NAME,
-    url: absoluteUrl("/"),
-    logo: absoluteUrl("/icons/icon-512.png"),
-    contactPoint: { "@type": "ContactPoint", url: absoluteUrl("/contact") },
-  };
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -85,8 +76,8 @@ export default function TanjoubiContent() {
         operatingSystem: "Web",
         image: absoluteUrl(OG_DEFAULT),
         dateModified: CONTENT_UPDATED.tanjoubi,
-        author: org,
-        publisher: org,
+        author: organizationRef(),
+        publisher: organizationRef(),
         isPartOf: { "@id": absoluteUrl("/#website") },
         offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
       },
@@ -98,6 +89,7 @@ export default function TanjoubiContent() {
           acceptedAnswer: { "@type": "Answer", text: a },
         })),
       },
+      organizationNode(),
     ],
   };
 

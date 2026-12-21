@@ -2,9 +2,10 @@
 
 import { useEffect } from "react";
 
-// Loads the Japanese web fonts AFTER the page is visible.
-// Until then the phone's own Japanese font is used (font-display: swap),
-// so the first screen never waits for font files (good for LCP).
+// Loads the Shippori Mincho heading subset AFTER the page is visible.
+// Body text is the phone's own system font and never waits for a download;
+// headings swap from the phone's mincho when the subset arrives
+// (font-display: swap), so the first screen never waits (good for LCP).
 export default function FontLoader() {
   useEffect(() => {
     if (document.getElementById("site-fonts")) return;

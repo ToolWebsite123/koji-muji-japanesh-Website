@@ -242,7 +242,7 @@ export default function AishoApp() {
             {AISHO_RANK_LABEL[r.rank]}
           </p>
           <h2 className="text-lg font-bold text-primary-text">{r.title}</h2>
-          <div className="flex flex-col gap-1 font-display text-2xl font-bold">
+          <div className="flex flex-col gap-1 text-2xl font-bold">
             {r.lines.map((l) => (
               <span key={l}>{l}</span>
             ))}

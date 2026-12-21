@@ -35,6 +35,13 @@ test("home content, tool cards and footer links", async ({ page }) => {
     "HowTo",
     "FAQPage",
   ]);
+  // Group B item 6: Organization defined once at #organization; WebSite
+  // publisher references it by @id only
+  const org = ld["@graph"].find((e: { "@type": string }) => e["@type"] === "Organization");
+  expect(org["@id"]).toBe("https://koimikujido.com/#organization");
+  expect(ld["@graph"].filter((e: { "@type": string }) => e["@type"] === "Organization")).toHaveLength(1);
+  const website = ld["@graph"].find((e: { "@type": string }) => e["@type"] === "WebSite");
+  expect(website.publisher).toEqual({ "@id": "https://koimikujido.com/#organization" });
   const app = ld["@graph"].find((e: { "@type": string }) => e["@type"] === "WebApplication");
   expect(app.applicationCategory).toBe("LifestyleApplication");
   expect(app.operatingSystem).toBe("Web");

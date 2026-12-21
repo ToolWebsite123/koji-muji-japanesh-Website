@@ -118,7 +118,7 @@ export default function ShinnenApp({ pools }: { pools: ShinnenPool[] }) {
           {KIKKYO_LABEL[m.kikkyo]}
         </h2>
         <div className="letter-paper w-full rounded-card border border-line px-5 py-6">
-          <p className="flex flex-col gap-1 font-display text-xl font-extrabold leading-relaxed">
+          <p className="flex flex-col gap-1 text-xl font-extrabold leading-relaxed">
             {m.text.map((l) => (
               <span key={l}>{l}</span>
             ))}

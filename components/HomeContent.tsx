@@ -4,6 +4,7 @@ import UpdatedDate from "./UpdatedDate";
 import { DAIDAIKICHI_CHANCE, DAIDAIKICHI_DAILY_LIMIT, KIKKYO_ODDS } from "@/lib/draw";
 import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
 import { LOVE_STATUSES } from "@/lib/profile";
+import { organizationNode, organizationRef } from "@/lib/seo";
 import FaqList from "./FaqList";
 import ContentImage from "./ContentImage";
 
@@ -153,18 +154,9 @@ export default function HomeContent() {
         url: "https://koimikujido.com/",
         name: "恋ことみくじ",
         inLanguage: "ja",
-        publisher: { "@id": "https://koimikujido.com/#org" },
+        publisher: organizationRef(),
       },
-      {
-        "@type": "Organization",
-        "@id": "https://koimikujido.com/#org",
-        name: "恋ことみくじ",
-        url: "https://koimikujido.com/",
-        // The real 512px icon (the manifest one); /icon-512.png does not exist.
-        // No sameAs: the site has no official social accounts to list.
-        logo: "https://koimikujido.com/icons/icon-512.png",
-        contactPoint: { "@type": "ContactPoint", url: "https://koimikujido.com/contact" },
-      },
+      organizationNode(),
       {
         "@type": "WebApplication",
         dateModified: CONTENT_UPDATED["home"],

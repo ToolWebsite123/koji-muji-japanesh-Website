@@ -42,3 +42,26 @@ export function withSeo(
 export function absoluteUrl(path: string): string {
   return new URL(path, SITE_URL).toString();
 }
+
+// The site's one Organization entity. Pages that name it as author/publisher
+// reference it by @id only (organizationRef) and include the full definition
+// node (organizationNode) exactly once in the same @graph, so no reference
+// dangles and the full object is never repeated inside a page.
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
+export function organizationRef() {
+  return { "@id": ORGANIZATION_ID };
+}
+
+export function organizationNode() {
+  return {
+    "@type": "Organization",
+    "@id": ORGANIZATION_ID,
+    name: SITE_NAME,
+    url: absoluteUrl("/"),
+    // The real 512px icon (the manifest one); /icon-512.png does not exist.
+    // No sameAs: the site has no official social accounts to list.
+    logo: absoluteUrl("/icons/icon-512.png"),
+    contactPoint: { "@type": "ContactPoint", url: absoluteUrl("/contact") },
+  };
+}
