@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { pageCacheControl, staticCacheControl } from "@/lib/cache-headers";
+import { hostPolicy } from "@/lib/host-policy";
 import { SECURITY_HEADERS } from "@/lib/security-headers";
 
 // Adds the security headers (lib/security-headers.ts) to every page and API
@@ -7,21 +8,39 @@ import { SECURITY_HEADERS } from "@/lib/security-headers";
 // content-named static files (font pieces, OG images) and public /
 // Cloudflare-cacheable for the prerendered public pages. Dynamic pages
 // (/draw, /result, /post, /admin, ...) and APIs get no cache header here
-// and keep the framework default (private, no-store). Other static build
-// files are excluded: they are served as assets and do not need a policy.
+// and keep the framework default (private, no-store).
+//
+// Host policy (lib/host-policy.ts): *.workers.dev responses also get
+// X-Robots-Tag: noindex, nofollow so the preview copy is never indexed;
+// koimikujido.com never does. The workers.dev -> domain and www -> bare
+// 301s are prepared there behind DOMAIN_REDIRECTS_ENABLED (currently
+// false: prepared, NOT enabled, until the domain is connected).
+//
+// The matcher covers favicon/icons/manifest/sw.js too, so the X-Robots-Tag
+// and the long cache headers (lib/cache-headers.ts) reach them. Only
+// _next/static build chunks are excluded: they are served as assets
+// without the Worker (cloudflare.config.ts runWorkerFirst).
 export function middleware(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+  const hostname = (request.headers.get("host") ?? request.nextUrl.hostname).split(":")[0];
+  const policy = hostPolicy(hostname, pathname, request.nextUrl.search);
+  if (policy.redirectTo) {
+    const redirect = NextResponse.redirect(policy.redirectTo, 301);
+    for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+      redirect.headers.set(name, value);
+    }
+    return redirect;
+  }
   const response = NextResponse.next();
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
     response.headers.set(name, value);
   }
-  const pathname = request.nextUrl.pathname;
+  if (policy.xRobotsTag) response.headers.set("X-Robots-Tag", policy.xRobotsTag);
   const cacheControl = staticCacheControl(pathname) ?? pageCacheControl(pathname);
   if (cacheControl) response.headers.set("Cache-Control", cacheControl);
   return response;
 }
 
 export const config = {
-  matcher: [
-    "/((?!_next/static|_next/image|favicon.svg|favicon.ico|icons/|manifest.webmanifest|sw.js).*)",
-  ],
+  matcher: ["/((?!_next/static|_next/image).*)"],
 };
