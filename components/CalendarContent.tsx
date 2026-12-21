@@ -71,7 +71,7 @@ const KICHIJITSU_ROWS = [
 
 const linkCls = "font-bold text-primary-text underline underline-offset-4";
 
-export default function CalendarContent({ today }: { today: string }) {
+export default function CalendarContent() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -84,7 +84,6 @@ export default function CalendarContent({ today }: { today: string }) {
         description:
           "大安カレンダー｜今日の六曜と次の大安まであと何日かがひと目でわかる六曜カレンダー。今月と来月の大安一覧、大安とは何か、六曜の意味と決まり方、大安の告白やデートの考え方までまとめました。",
         isPartOf: { "@id": "https://koimikujido.com/#website" },
-        dateModified: today,
       },
       {
         "@type": "BreadcrumbList",
@@ -116,7 +115,7 @@ export default function CalendarContent({ today }: { today: string }) {
   return (
     <div className="flex flex-col gap-12 pb-10 pt-4">
       <Section id="korekara" title="大安カレンダー：今月と来月の大安">
-        <CalendarTaian initialToday={today} initialJsonLd={jsonLd} />
+        <CalendarTaian initialJsonLd={jsonLd} />
       </Section>
 
       <Section id="taian-toha" title="大安とは？">

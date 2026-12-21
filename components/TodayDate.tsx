@@ -2,13 +2,13 @@
 
 // Date-dependent pieces of the prerendered home / calendar pages.
 //
-// The pages are static HTML (built once, edge-cached), so "today" cannot be
-// baked in at build time. Each piece below is server-rendered with the
-// build day as a snapshot (that is what search engines and no-JS visitors
-// see, and it keeps hydration identical), then useEffect recomputes the
-// real fortune day (04:00 JST reset, lib/time.ts) in the browser and swaps
-// it in when it differs. A cached page therefore never keeps showing
-// yesterday's 六曜 / 大安 countdown.
+// The pages are static HTML (built once, edge-cached), so "today" must not
+// be baked in at build time: a cached copy would keep showing the build
+// day's date / 六曜 / next-大安 until the next deploy. Each piece below
+// therefore renders a date-free placeholder on the server (and on the first
+// client render, so hydration matches), then useEffect computes the real
+// fortune day (04:00 JST reset, lib/time.ts) in the browser and fills it in.
+// Search engines and no-JS visitors see the placeholder, never a stale date.
 
 import { useEffect, useState, type ReactNode } from "react";
 import { daysUntilTaian, getEventLabel, getRokuyo, getUpcomingTaian, shiftMonth } from "@/lib/calendar";
@@ -16,26 +16,32 @@ import { shinnenYear } from "@/lib/shinnen";
 import { addDays, daysBetween, formatJaDate, fortuneDay } from "@/lib/time";
 import ContentImage from "./ContentImage";
 
-export function useFortuneDay(initialToday: string): string {
-  const [today, setToday] = useState(initialToday);
+// null until mounted in the browser: the cached server HTML carries no date.
+export function useFortuneDay(): string | null {
+  const [today, setToday] = useState<string | null>(null);
   useEffect(() => {
-    const actual = fortuneDay();
-    if (actual !== initialToday) setToday(actual);
-  }, [initialToday]);
+    setToday(fortuneDay());
+  }, []);
   return today;
 }
 
 // "12月20日（日） 大安" (+ the special-day badge on /calendar)
 export function TodayRokuyo({
-  initialToday,
   rokuyoClassName = "ml-2",
   showEvent = false,
 }: {
-  initialToday: string;
   rokuyoClassName?: string;
   showEvent?: boolean;
 }) {
-  const today = useFortuneDay(initialToday);
+  const today = useFortuneDay();
+  if (today === null) {
+    // Same line height / roughly the same width as "12月20日（日） 大安"
+    return (
+      <span aria-hidden="true" className="inline-block min-w-[9.5em]">
+        {"\u00a0"}
+      </span>
+    );
+  }
   const rokuyo = getRokuyo(today);
   const event = showEvent ? getEventLabel(today) : null;
   return (
@@ -59,15 +65,16 @@ function taianCountdownLabel(today: string): string {
 }
 
 // The quoted countdown inside the /calendar intro sentence
-export function TaianCountdownText({ initialToday }: { initialToday: string }) {
-  const today = useFortuneDay(initialToday);
-  return <>{taianCountdownLabel(today)}</>;
+export function TaianCountdownText() {
+  const today = useFortuneDay();
+  // Before mount: the generic quoted form, with no day count in it
+  return <>{today === null ? "「次の大安まで あと◯日」" : taianCountdownLabel(today)}</>;
 }
 
 // The countdown box under the /calendar intro
-export function TaianCountdownBox({ initialToday }: { initialToday: string }) {
-  const today = useFortuneDay(initialToday);
-  const taianIn = daysUntilTaian(today);
+export function TaianCountdownBox() {
+  const today = useFortuneDay();
+  const taianIn = today === null ? null : daysUntilTaian(today);
   return (
     <div className="rounded-card border border-line bg-soft px-6 py-3">
       <p className="text-xs text-muted-2">{taianIn === 0 ? "今日は吉日" : "次の大安まで"}</p>
@@ -103,24 +110,28 @@ function formatMonthDay(date: string): string {
 }
 
 // The date-dependent part of the /calendar body: the JSON-LD (its
-// dateModified follows today), the gap example and the 今月と来月の大安
-// table. Everything else in CalendarContent is static SEO body text.
-// `initialJsonLd` is the build-day snapshot; only dateModified is swapped.
+// dateModified follows today, added only in the browser), the gap example
+// and the 今月と来月の大安 table. Everything else in CalendarContent is
+// static SEO body text. `initialJsonLd` carries no dateModified, so the
+// cached server HTML contains no build-day date anywhere.
 export function CalendarTaian({
-  initialToday,
   initialJsonLd,
 }: {
-  initialToday: string;
   initialJsonLd: Record<string, unknown>;
 }): ReactNode {
-  const today = useFortuneDay(initialToday);
-  const thisMonth = today.slice(0, 7);
-  const months = [thisMonth, shiftMonth(thisMonth, 1)].map((ym) => {
-    const [y, m] = ym.split("-").map(Number);
-    return { label: `${y}年${m}月`, days: taianInMonth(ym) };
-  });
+  const today = useFortuneDay();
+  const months =
+    today === null
+      ? [
+          { label: "—", days: [] as string[] },
+          { label: "—", days: [] as string[] },
+        ]
+      : [today.slice(0, 7), shiftMonth(today.slice(0, 7), 1)].map((ym) => {
+          const [y, m] = ym.split("-").map(Number);
+          return { label: `${y}年${m}月`, days: taianInMonth(ym) };
+        });
   // Live gap example: the next three 大安 days and the gaps between them
-  const nextThree = getUpcomingTaian(addDays(today, 1), 3).map((t) => t.date);
+  const nextThree = today === null ? [] : getUpcomingTaian(addDays(today, 1), 3).map((t) => t.date);
   const gapExample =
     nextThree.length === 3
       ? `たとえば${formatMonthDay(nextThree[0])}の次の大安は、${daysBetween(nextThree[0], nextThree[1])}日後の${formatMonthDay(nextThree[1])}、そのあとは${daysBetween(nextThree[1], nextThree[2])}日後の${formatMonthDay(nextThree[2])}です。`
@@ -129,7 +140,7 @@ export function CalendarTaian({
   const jsonLd = JSON.parse(JSON.stringify(initialJsonLd)) as {
     "@graph": Record<string, unknown>[];
   };
-  if (jsonLd["@graph"]?.[0]) jsonLd["@graph"][0].dateModified = today;
+  if (today !== null && jsonLd["@graph"]?.[0]) jsonLd["@graph"][0].dateModified = today;
 
   return (
     <>
@@ -159,10 +170,10 @@ export function CalendarTaian({
           </tr>
         </thead>
         <tbody>
-          {months.map(({ label, days }) => (
-            <tr key={label}>
+          {months.map(({ label, days }, i) => (
+            <tr key={`${label}-${i}`}>
               <th scope="row">{label}</th>
-              <td data-label="大安の日">{days.map(formatDayWithWeekday).join("、")}</td>
+              <td data-label="大安の日">{days.length > 0 ? days.map(formatDayWithWeekday).join("、") : "—"}</td>
             </tr>
           ))}
         </tbody>

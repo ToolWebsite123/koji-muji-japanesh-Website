@@ -4,13 +4,13 @@ import DrawStartLink from "@/components/DrawStartLink";
 import { CalendarIcon, OmikujiIcon } from "@/components/icons";
 import { TaianCountdownBox, TaianCountdownText, TodayRokuyo } from "@/components/TodayDate";
 import { withSeo } from "@/lib/seo";
-import { fortuneDay } from "@/lib/time";
 import CalendarView from "./CalendarView";
 
 // Prerendered once and edge-cached. Every date-dependent part (today's
-// 六曜, the 大安 countdown, CalendarView's today, the 大安 table and the
-// JSON-LD dateModified) is a build-day snapshot in the static HTML and is
-// recomputed in the browser (components/TodayDate.tsx).
+// 六曜, the 大安 countdown, CalendarView's today marker, the 大安 table and
+// the JSON-LD dateModified) is absent from the static HTML and rendered
+// in the browser from the real fortune day (components/TodayDate.tsx), so
+// a cached copy never shows a stale date.
 export const dynamic = "force-static";
 
 // Meta + body from the owner's doc (2026-12-20), sections 6-8.
@@ -23,15 +23,13 @@ export function generateMetadata(): Metadata {
 }
 
 export default function CalendarPage() {
-  // Build-day snapshot (corrected in the browser; fortune day changes 4:00 JST)
-  const today = fortuneDay();
 
   return (
     <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-4 py-6 md:px-8">
       <header className="flex flex-col items-center gap-3 text-center">
         <p className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-1 text-sm text-muted-2">
           <CalendarIcon className="h-4 w-4 text-primary" />
-          <TodayRokuyo initialToday={today} rokuyoClassName="font-bold text-primary-text" showEvent />
+          <TodayRokuyo rokuyoClassName="font-bold text-primary-text" showEvent />
         </p>
         <h1 className="font-display text-3xl font-extrabold tracking-wide md:text-4xl">
           <span className="mb-1 block text-base tracking-[0.35em] text-primary-text md:text-lg">大安カレンダー</span>
@@ -43,21 +41,21 @@ export default function CalendarPage() {
         <p className="text-sm text-muted">
           次の大安は、カレンダーの上に
           <strong className="text-primary-text">
-            <TaianCountdownText initialToday={today} />
+            <TaianCountdownText />
           </strong>
           と表示しています。
           <a href="#korekara" className="font-bold text-primary-text underline underline-offset-4">
             今月と来月の大安一覧を見る
           </a>
         </p>
-        <TaianCountdownBox initialToday={today} />
+        <TaianCountdownBox />
       </header>
 
       <div className="mx-auto w-full max-w-[760px]">
-        <CalendarView initialToday={today} />
+        <CalendarView />
       </div>
 
-      <CalendarContent today={today} />
+      <CalendarContent />
 
       <div className="mx-auto w-full max-w-[560px]">
         <DrawStartLink

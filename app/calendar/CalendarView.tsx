@@ -21,24 +21,37 @@ function formatMonthHeading(ym: string): string {
   return `${y}年${m}月`;
 }
 
-export default function CalendarView({ initialToday }: { initialToday: string }) {
-  // Prerendered with the build day as a snapshot (hydration matches it);
-  // on mount the real fortune day takes over, month and selection included.
-  const [today, setToday] = useState(initialToday);
-  const initialMonth = clampCalendarMonth(today.slice(0, 7));
-  const [month, setMonth] = useState(initialMonth);
-  const [selected, setSelected] = useState(initialToday);
+export default function CalendarView() {
+  // No date in the cached server HTML: the grid (current month, today
+  // marker, selected day) is rendered only after mount, from the real
+  // fortune day in the browser. Before that a same-height placeholder
+  // holds the space, so a cached page never shows a stale month/today.
+  const [today, setToday] = useState<string | null>(null);
+  const [month, setMonth] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
 
   useEffect(() => {
     const actual = fortuneDay();
-    if (actual !== initialToday) {
-      setToday(actual);
-      setMonth(clampCalendarMonth(actual.slice(0, 7)));
-      setSelected(actual);
-    }
-  }, [initialToday]);
+    setToday(actual);
+    setMonth(clampCalendarMonth(actual.slice(0, 7)));
+    setSelected(actual);
+  }, []);
 
-  const cells = useMemo(() => getMonthGrid(month), [month]);
+  const cells = useMemo(() => (month === null ? [] : getMonthGrid(month)), [month]);
+
+  if (today === null || month === null || selected === null) {
+    return (
+      <section aria-labelledby="calendar-heading" aria-busy="true" className="flex flex-col gap-4">
+        <div className="min-h-[560px] rounded-card-lg border border-line bg-surface p-2 sm:p-4">
+          <h2 id="calendar-heading" className="sr-only">
+            六曜カレンダー
+          </h2>
+        </div>
+      </section>
+    );
+  }
+  const initialMonth = clampCalendarMonth(today.slice(0, 7));
+
   const prevDisabled = month <= CALENDAR_MIN_MONTH;
   const nextDisabled = month >= CALENDAR_MAX_MONTH;
   const isCurrentMonth = month === initialMonth;
@@ -50,7 +63,7 @@ export default function CalendarView({ initialToday }: { initialToday: string })
   function moveMonth(delta: number) {
     // Only the month changes. The selected day stays where the user put it,
     // so the 1st is never highlighted by surprise.
-    setMonth(clampCalendarMonth(shiftMonth(month, delta)));
+    setMonth((m) => (m === null ? m : clampCalendarMonth(shiftMonth(m, delta))));
   }
 
   return (

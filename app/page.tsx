@@ -4,11 +4,10 @@ import HomeContent from "@/components/HomeContent";
 import { OmikujiIcon } from "@/components/icons";
 import { TodayRokuyo } from "@/components/TodayDate";
 import { withSeo } from "@/lib/seo";
-import { fortuneDay } from "@/lib/time";
 
-// Prerendered once and edge-cached. The date/六曜 pill is a build-day
-// snapshot in the static HTML; TodayRokuyo recomputes the real fortune
-// day in the browser (components/TodayDate.tsx).
+// Prerendered once and edge-cached. The date/六曜 pill carries no date in
+// the static HTML; TodayRokuyo fills in the real fortune day in the
+// browser (components/TodayDate.tsx), so a cached copy is never stale.
 export const dynamic = "force-static";
 
 export function generateMetadata(): Metadata {
@@ -23,8 +22,6 @@ export function generateMetadata(): Metadata {
 
 
 export default function Home() {
-  // Build-day snapshot for the date pill (corrected in the browser)
-  const today = fortuneDay();
 
   return (
     <>
@@ -46,7 +43,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-[1920px] px-4 pb-44 pt-6 md:min-h-[480px] md:px-8 md:pb-20 md:pt-10">
           <div className="flex max-w-2xl flex-col items-center gap-5 text-center md:items-start md:text-left">
             <p className="rounded-full border border-line bg-surface/70 px-4 py-1 text-sm text-muted-2 backdrop-blur">
-              <TodayRokuyo initialToday={today} />
+              <TodayRokuyo />
             </p>
 
             <h1 id="hero-title" className="font-display text-[2.35rem] font-extrabold leading-[1.25] tracking-wider md:text-[3.7rem]">
