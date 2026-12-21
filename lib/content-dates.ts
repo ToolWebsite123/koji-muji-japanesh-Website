@@ -13,7 +13,7 @@ export const CONTENT_UPDATED = {
   kataomoi: "2026-12-21",
   fukuen: "2026-12-21",
   shinnen: "2026-12-20",
-  season: "2026-12-20",
+  season: "2026-12-21",
   print: "2026-12-20",
   words: "2026-12-20",
   calendar: "2026-12-21",

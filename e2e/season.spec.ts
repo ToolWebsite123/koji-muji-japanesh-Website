@@ -8,9 +8,11 @@ test("季節の恋みくじ: coming soon outside the season, one message per day
     if (r.url().includes("/api/")) apiCalls.push(r.url());
   });
   await page.goto("/season");
-  await expect(page).toHaveTitle("クリスマス占い｜バレンタイン・七夕も引ける季節の恋みくじ｜恋ことみくじ");
+  // Static meta is neutral (never stale in cache); the browser adjusts the
+  // title/H1 to the active or next season after mount (Group C item 20)
+  await expect(page).toHaveTitle(/^(クリスマス|バレンタイン|さくら|七夕|ハロウィン)占い｜季節の恋みくじ｜恋ことみくじ$/);
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("クリスマス占い");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/(クリスマス|バレンタイン|さくら|七夕|ハロウィン)占い/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("季節の恋みくじは5つの期間だけ引けます");
   const contentIds = [
     "yarikata",
@@ -50,8 +52,12 @@ test("季節の恋みくじ: coming soon outside the season, one message per day
   await expect(kikan).toContainText("12月20日〜12月25日");
   await expect(kikan).toContainText("50通");
   const llms = await page.request.get("/llms.txt");
-  expect(await llms.text()).toContain("[クリスマス占い（季節の恋みくじ）](https://koimikujido.com/season)");
+  expect(await llms.text()).toContain("[季節の恋みくじ](https://koimikujido.com/season)");
   const soon = page.getByRole("heading", { name: "ただいま準備中です" });
+  // The static HTML is a neutral loading note; wait for the real season state
+  await expect
+    .poll(async () => (await soon.isVisible()) || (await page.getByRole("button", { name: /恋みくじをひく/ }).isVisible()))
+    .toBe(true);
   if (await soon.isVisible()) {
     const section = page.getByRole("region", { name: "ただいま準備中です" });
     await expect(section).toContainText(/次は(さくら|七夕|ハロウィン|クリスマス|バレンタイン)恋みくじ/);

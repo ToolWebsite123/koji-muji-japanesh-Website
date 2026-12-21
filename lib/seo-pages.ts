@@ -30,7 +30,7 @@ const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "dai
   { path: "/kataomoi", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-20" },
   { path: "/fukuen", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-20" },
   { path: "/tools", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-20" },
-  { path: "/season", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-20" },
+  { path: "/season", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-21" },
   { path: "/post", priority: 0.6, changeFrequency: "daily", lastModified: "2026-12-20" },
   { path: "/voice", priority: 0.5, changeFrequency: "weekly", lastModified: "2026-12-20" },
   // Worry guides: support/guide angle only, they do not target the main

@@ -1,9 +1,9 @@
 "use client";
 
 // Which season is open depends on today's date, so it cannot be baked into
-// the prerendered /season HTML. The page passes every season's messages
-// plus the build-day snapshot (what the static HTML shows and hydration
-// matches); on mount the real current/next season takes over.
+// the prerendered /season HTML (a build-day snapshot would go stale in the
+// edge cache). The static HTML shows a neutral loading note; on mount the
+// real current/next season takes over.
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -19,23 +19,25 @@ import SeasonApp, { SeasonOrnament } from "./SeasonApp";
 
 type Next = { id: SeasonId; daysLeft: number };
 
-export default function SeasonGate({
-  messages,
-  initialSeason,
-  initialNext,
-}: {
-  messages: SeasonMessage[];
-  initialSeason: SeasonId | null;
-  initialNext: Next;
-}) {
-  const [season, setSeason] = useState<SeasonId | null>(initialSeason);
-  const [next, setNext] = useState<Next>(initialNext);
+export default function SeasonGate({ messages }: { messages: SeasonMessage[] }) {
+  const [season, setSeason] = useState<SeasonId | null>(null);
+  const [next, setNext] = useState<Next | null>(null);
 
   useEffect(() => {
     setSeason(currentSeason());
     const n = nextSeason();
     setNext({ id: n.id, daysLeft: n.daysLeft });
   }, []);
+
+  if (!next) {
+    return (
+      <div className="mx-auto w-full max-w-[640px]">
+        <p className="rounded-card-lg border border-line bg-surface p-6 text-center text-sm text-muted" aria-live="polite">
+          季節の恋みくじを読みこんでいます…
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto w-full max-w-[640px]">

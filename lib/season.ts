@@ -82,3 +82,45 @@ export function pickSeasonMessage(messages: SeasonMessage[], seed: number, day: 
   for (const c of day) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
   return messages[h % messages.length];
 }
+
+// /season title/H1/description (Group C item 20): the page is prerendered
+// once and edge-cached, so a season-specific title baked into the static
+// HTML would go stale (e.g. クリスマス占い still showing in February).
+// The static HTML therefore carries the neutral 季節の恋みくじ wording
+// below (all five seasons named, never wrong), and the browser adjusts
+// the H1, document.title and meta description to the active season — or
+// the next one out of season — after mount (app/season/SeasonHeader.tsx).
+// Tradeoff: crawlers that do not render JS see the neutral title, not a
+// season keyword first; a server-rendered season title would need a
+// per-request render and lose the static cache, and a build-time one
+// would be stale within weeks. Neutral-static + client-adjusted is the
+// only option that is never wrong in cached HTML.
+export const SEASON_LABEL: Record<SeasonId, string> = {
+  sakura: "さくら占い",
+  tanabata: "七夕占い",
+  halloween: "ハロウィン占い",
+  christmas: "クリスマス占い",
+  valentine: "バレンタイン占い",
+};
+
+export const SEASON_NEUTRAL_TITLE = "季節の恋みくじ｜バレンタイン・さくら・七夕・ハロウィン・クリスマス｜恋ことみくじ";
+export const SEASON_NEUTRAL_DESCRIPTION =
+  "季節の恋みくじは、バレンタイン・さくら・七夕・ハロウィン・クリスマスの5つの期間だけ引ける無料の恋みくじです。登録不要で、結果はこの端末だけに保存されます。";
+
+// The season the header should name today: the open one, else the next
+export function seasonHeadline(nowMs: number = Date.now()): { id: SeasonId; active: boolean } {
+  const current = currentSeason(nowMs);
+  if (current) return { id: current, active: true };
+  return { id: nextSeason(nowMs).id, active: false };
+}
+
+export function seasonTitle(id: SeasonId): string {
+  return `${SEASON_LABEL[id]}｜季節の恋みくじ｜恋ことみくじ`;
+}
+
+export function seasonDescription(id: SeasonId, active: boolean): string {
+  if (active) {
+    return `${SEASON_LABEL[id]}は、${seasonDateLabel(id)}だけ引ける無料の${SEASONS[id].name}です。登録不要で、結果はこの端末だけに保存されます。`;
+  }
+  return `次は${SEASONS[id].name}。${seasonDateLabel(id)}に引ける無料の季節の恋みくじです。登録不要で、結果はこの端末だけに保存されます。`;
+}

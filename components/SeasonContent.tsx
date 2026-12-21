@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CONTENT_UPDATED } from "@/lib/content-dates";
 import UpdatedDate from "./UpdatedDate";
 import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
-import { seasonDateLabel, SEASON_KIKKYO_COUNTS, SEASON_MESSAGE_COUNT, SEASON_ORDER, SEASONS, type SeasonId } from "@/lib/season";
+import { seasonDateLabel, SEASON_KIKKYO_COUNTS, SEASON_MESSAGE_COUNT, SEASON_NEUTRAL_DESCRIPTION, SEASON_ORDER, SEASONS, type SeasonId } from "@/lib/season";
 import { Bullets, Section } from "./HomeContent";
 import ContentImage from "./ContentImage";
 import FaqList from "./FaqList";
@@ -74,8 +74,9 @@ const FAQ = [
   },
 ] as const;
 
-const DESCRIPTION =
-  "クリスマス占いは、12月20日〜25日だけ引ける無料のクリスマス恋みくじです。バレンタイン・さくら・七夕・ハロウィンも期間限定で引けます。登録不要で、結果はこの端末だけに保存されます。";
+// Neutral year-round description (Group C item 20): this JSON-LD is baked
+// into the prerendered HTML, so it must not name one season as current.
+const DESCRIPTION = SEASON_NEUTRAL_DESCRIPTION;
 
 const linkCls = "font-bold text-primary-text underline underline-offset-4";
 
@@ -87,7 +88,7 @@ export default function SeasonContent() {
         "@type": "WebApplication",
         dateModified: CONTENT_UPDATED["season"],
         "@id": "https://koimikujido.com/season#app",
-        name: "クリスマス占い（季節の恋みくじ）",
+        name: "季節の恋みくじ",
         url: "https://koimikujido.com/season",
         applicationCategory: "LifestyleApplication",
         operatingSystem: "Web",
@@ -101,12 +102,12 @@ export default function SeasonContent() {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido.com/" },
-          { "@type": "ListItem", position: 2, name: "クリスマス占い", item: "https://koimikujido.com/season" },
+          { "@type": "ListItem", position: 2, name: "季節の恋みくじ", item: "https://koimikujido.com/season" },
         ],
       },
       {
         "@type": "HowTo",
-        name: "クリスマス占いのやり方",
+        name: "季節の恋みくじのやり方",
         step: STEPS.map((text, i) => ({ "@type": "HowToStep", position: i + 1, text })),
       },
       {
@@ -140,7 +141,7 @@ export default function SeasonContent() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      <Section id="yarikata" title="クリスマス占いのやり方">
+      <Section id="yarikata" title="季節の恋みくじのやり方">
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
           <div className="flex min-w-0 flex-1 flex-col gap-4">
           <p>やり方は、期間中にボタンを一度押すだけです。登録も支払いも、入力する項目もありません。</p>
