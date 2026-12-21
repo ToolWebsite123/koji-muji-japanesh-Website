@@ -13,9 +13,13 @@
 // to the phone's own font for that character, as rare kanji already did.
 //
 // Subsetting needs python3 with fontTools + brotli (`pip install fonttools
-// brotli`). Without it (or with KOI_NO_FONT_SUBSET=1) the script falls back
-// to the old @fontsource piece split below: the build still works, pages
-// just download many more, bigger font files.
+// brotli`), which Cloudflare Workers Builds does not have (verified live
+// 2026-12-21: the build fell back to the piece split, 268 @font-face rules).
+// So the 4 subset files + fonts.css are ALSO committed under assets/fonts/:
+// a build with fontTools regenerates and refreshes that folder; a build
+// without it (or with KOI_NO_FONT_SUBSET=1, which simulates that) copies the
+// committed files into public/fonts/ instead. Only if the committed files
+// are missing too does the old @fontsource piece split below run.
 //
 // Runs automatically before `npm run dev` and `npm run build` (see package.json).
 
@@ -28,6 +32,8 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, "public", "fonts");
+// Committed copy of the subset output, for build machines without fontTools.
+const committedDir = join(root, "assets", "fonts");
 
 // 500 is left out on purpose: medium text uses 400 and saves about 6 files per page
 const FONTS = [
@@ -42,6 +48,9 @@ for (const file of globSync(["app/**/*.{ts,tsx}", "components/**/*.{ts,tsx}", "l
   for (const c of readFileSync(join(root, file), "utf8")) used.add(c.codePointAt(0));
 }
 const usedList = [...used].filter((c) => c > 0x20);
+// Fingerprint of the glyph set, stored with the committed subsets so a
+// fontTools-less build can warn when the site's text has outgrown them.
+const charsHash = createHash("sha256").update(JSON.stringify([...usedList].sort((a, b) => a - b))).digest("hex").slice(0, 16);
 
 // The characters of a piece's unicode-range that the site's own text uses,
 // plus those characters as a compact range list (consecutive codepoints
@@ -273,7 +282,7 @@ function tryMergedFonts() {
       });
       if (run.status !== 0) {
         console.warn(
-          `fonts: merged subsetting skipped (python3/fontTools/brotli unavailable?), falling back to pieces. ${String(run.stderr ?? "").trim().split("\n").pop() ?? ""}`,
+          `fonts: merged subsetting skipped (python3/fontTools/brotli unavailable?), using committed assets/fonts. ${String(run.stderr ?? "").trim().split("\n").pop() ?? ""}`,
         );
         return false;
       }
@@ -286,7 +295,7 @@ function tryMergedFonts() {
         names.set(job.file, name);
       }
     } catch (e) {
-      console.warn(`fonts: merged subsetting skipped (${e.message}), falling back to pieces.`);
+      console.warn(`fonts: merged subsetting skipped (${e.message}), using committed assets/fonts.`);
       return false;
     } finally {
       rmSync(tmpDir, { recursive: true, force: true });
@@ -302,15 +311,53 @@ function tryMergedFonts() {
   }
   for (const f of readdirSync(outDir)) if (!keep.has(f)) rmSync(join(outDir, f));
   writeFileSync(join(outDir, "fonts.css"), css);
+  // Refresh the committed copy so fontTools-less builds (Cloudflare) ship
+  // exactly these files. Commit assets/fonts/ whenever this changes it.
+  mkdirSync(committedDir, { recursive: true });
+  const committedKeep = new Set([...keep, "manifest.json"]);
+  for (const f of keep) copyFileSync(join(outDir, f), join(committedDir, f));
+  for (const f of readdirSync(committedDir)) if (!committedKeep.has(f)) rmSync(join(committedDir, f));
+  writeFileSync(
+    join(committedDir, "manifest.json"),
+    JSON.stringify({ charsHash, files: [...names.values()].sort() }, null, 2) + "\n",
+  );
   console.log(
     `fonts: ${names.size} merged subset files, fonts.css ${Math.round(css.length / 1024)} KB, fonts ${Math.round(totalBytes / 1024)} KB total`,
   );
   return true;
 }
 
-if (tryMergedFonts()) process.exit(0);
+// No fontTools on this machine: ship the committed subsets. Returns true
+// when assets/fonts/ held a complete set (fonts.css + every file it names).
+function shipCommittedFonts() {
+  try {
+    const manifest = JSON.parse(readFileSync(join(committedDir, "manifest.json"), "utf8"));
+    const files = ["fonts.css", ...manifest.files];
+    if (!files.every((f) => existsSync(join(committedDir, f)))) return false;
+    const keep = new Set(files);
+    for (const f of files) copyFileSync(join(committedDir, f), join(outDir, f));
+    for (const f of readdirSync(outDir)) if (!keep.has(f)) rmSync(join(outDir, f));
+    if (manifest.charsHash !== charsHash) {
+      console.warn(
+        "fonts: WARNING site text changed since assets/fonts/ was generated; " +
+          "new glyphs fall back to the system font until `npm run fonts` runs on a machine with fontTools and assets/fonts/ is committed.",
+      );
+    }
+    const cssBytes = statSync(join(outDir, "fonts.css")).size;
+    const totalBytes = manifest.files.reduce((n, f) => n + statSync(join(outDir, f)).size, 0);
+    console.log(
+      `fonts: ${manifest.files.length} committed subset files (no fontTools here), fonts.css ${Math.round(cssBytes / 1024)} KB, fonts ${Math.round(totalBytes / 1024)} KB total`,
+    );
+    return true;
+  } catch {
+    return false;
+  }
+}
 
-// --- Fallback: @fontsource pieces (only when subsetting is unavailable) ---
+if (tryMergedFonts()) process.exit(0);
+if (shipCommittedFonts()) process.exit(0);
+
+// --- Last resort: @fontsource pieces (no fontTools AND no committed subsets) ---
 
 const subsetNames = subsetPieces();
 let css = "/* GENERATED by scripts/copy-fonts.mjs — do not edit. */\n";
