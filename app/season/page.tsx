@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import SeasonContent from "@/components/SeasonContent";
 import data from "@/data/season-fortunes.json";
 import { currentSeason, nextSeason, type SeasonMessage } from "@/lib/season";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import SeasonGate from "./SeasonGate";
 
@@ -19,7 +20,7 @@ export function generateMetadata(): Metadata {
     title: "クリスマス占い｜バレンタイン・七夕も引ける季節の恋みくじ｜恋ことみくじ",
     description:
       "クリスマス占いは、12月20日〜25日だけ引ける無料のクリスマス恋みくじです。バレンタイン・さくら・七夕・ハロウィンも期間限定で引けます。登録不要で、結果はこの端末だけに保存されます。",
-  });
+  }, OG_PAGES["season"]);
 }
 
 export default function SeasonPage() {

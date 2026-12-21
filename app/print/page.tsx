@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import PrintContent from "@/components/PrintContent";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import PrintStudio from "./PrintStudio";
 
@@ -17,7 +18,7 @@ export function generateMetadata(): Metadata {
     title: "おみくじ手作り｜文化祭に印刷できる恋みくじ無料テンプレート｜恋ことみくじ",
     description:
       "おみくじ手作りは、文化祭やイベント用の恋みくじを10〜100枚、A4に9枚ずつ無料で印刷できるテンプレートです。切り取り線と折り線つき、登録不要でPDF保存もできます。",
-  });
+  }, OG_PAGES["print"]);
 }
 
 // The page ships only the shell: slips are fetched from /api/print when a

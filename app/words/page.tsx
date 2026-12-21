@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import WordsContent from "@/components/WordsContent";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import { LOVE_WORDS } from "@/lib/words";
 import WordList from "./WordList";
@@ -14,7 +15,7 @@ export function generateMetadata(): Metadata {
     title: "恋愛用語｜胸キュン・脈あり・既読スルー37語の意味｜恋ことみくじ",
     description:
       "恋愛用語37語の意味を、気持ち・恋の状況・連絡・SNS・おみくじ・暦の4つに分けてやさしく解説します。胸キュンや脈あり、既読スルー、大安まで読み方と小さなヒントつき。登録不要で無料です。",
-  });
+  }, OG_PAGES["words"]);
 }
 
 export default function WordsPage() {

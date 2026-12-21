@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ShinnenContent from "@/components/ShinnenContent";
 import { CurrentShinnenYear } from "@/components/TodayDate";
 import { FORTUNES } from "@/lib/fortunes";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import { shinnenPool, shinnenYear } from "@/lib/shinnen";
 import ShinnenApp from "./ShinnenApp";
@@ -21,7 +22,7 @@ export function generateMetadata(): Metadata {
   return withSeo("/shinnen", {
     title: `新年のおみくじ｜${year}年の恋愛運を占う新年恋みくじ｜恋ことみくじ`,
     description: `新年のおみくじは、${year}年の恋愛運を一年に一度だけ占う無料の新年恋みくじです。吉凶と12か月の恋ごよみ、恋の追い風月がわかります。登録不要で、結果はこの端末に保存されます。`,
-  });
+  }, OG_PAGES["shinnen"]);
 }
 
 export default function ShinnenPage() {

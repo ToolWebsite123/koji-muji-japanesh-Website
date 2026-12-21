@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SoulmateContent from "@/components/SoulmateContent";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import SoulmateApp from "./SoulmateApp";
 
@@ -13,7 +14,7 @@ export function generateMetadata(): Metadata {
     title: "運命の人占い｜ニックネームと誕生日でソウルメイト診断｜恋ことみくじ",
     description:
       "運命の人占いは、ふたりのニックネームと誕生日（月・日）だけでソウルメイト度がわかる無料のソウルメイト診断です。生まれた年は聞かず、入力は送信されません。登録不要で何度でも診断できます。",
-  });
+  }, OG_PAGES["soulmate"]);
 }
 
 export default function SoulmatePage() {

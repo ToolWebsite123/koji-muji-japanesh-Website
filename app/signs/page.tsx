@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SignsContent from "@/components/SignsContent";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import SignsCheck from "./SignsCheck";
 
@@ -13,7 +14,7 @@ export function generateMetadata(): Metadata {
     title: "脈あり診断｜10問の脈ありサインチェック（無料・登録なし）｜恋ことみくじ",
     description:
       "脈あり診断を10問の「はい・いいえ」で無料チェック。答えはどこにも送られません。脈ありサインと脈なしサイン、男性・女性の違い、LINEの見かた、脈なしから脈ありへの一歩までやさしく解説します。",
-  });
+  }, OG_PAGES["signs"]);
 }
 
 export default function SignsPage() {

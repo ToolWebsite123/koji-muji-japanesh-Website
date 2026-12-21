@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LoveTypeContent from "@/components/LoveTypeContent";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import LoveTypeApp from "./LoveTypeApp";
 
@@ -13,7 +14,7 @@ export function generateMetadata(): Metadata {
     title: "恋愛タイプ診断｜12問でわかる8つの恋愛タイプ（無料）｜恋ことみくじ",
     description:
       "恋愛タイプ診断は12問に答えるだけの無料の恋愛診断テストです。行動・言葉・距離の3つの軸から8つの恋愛タイプを判定し、恋の傾向と小さな一歩がわかります。登録不要で答えは送信されません。",
-  });
+  }, OG_PAGES["love-type"]);
 }
 
 export default function LoveTypePage() {

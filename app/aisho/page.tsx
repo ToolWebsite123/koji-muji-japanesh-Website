@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AishoContent from "@/components/AishoContent";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import AishoApp from "./AishoApp";
 
@@ -13,7 +14,7 @@ export function generateMetadata(): Metadata {
     title: "相性占い｜ニックネームで無料の恋愛相性診断（生年月日は任意）｜恋ことみくじ",
     description:
       "相性占い｜ふたりのニックネーム（生年月日は任意）で、今日の恋愛の相性を無料で診断。生まれた季節と会話・気持ち・距離のリズム、解説と次の一歩が届きます。登録不要で、名前と生年月日は端末の外に出ません。",
-  });
+  }, OG_PAGES["aisho"]);
 }
 
 export default function AishoPage() {

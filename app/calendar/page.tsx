@@ -3,6 +3,7 @@ import CalendarContent from "@/components/CalendarContent";
 import DrawStartLink from "@/components/DrawStartLink";
 import { CalendarIcon, OmikujiIcon } from "@/components/icons";
 import { TaianCountdownBox, TaianCountdownText, TodayRokuyo } from "@/components/TodayDate";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import CalendarView from "./CalendarView";
 
@@ -19,7 +20,7 @@ export function generateMetadata(): Metadata {
     title: "大安カレンダー｜今日の六曜と次の大安・六曜の意味｜恋ことみくじ",
     description:
       "大安カレンダー｜今日の六曜と次の大安まであと何日かがひと目でわかる六曜カレンダー。今月と来月の大安一覧、大安とは何か、六曜の意味と決まり方、大安の告白やデートの考え方までまとめました。",
-  });
+  }, OG_PAGES["calendar"]);
 }
 
 export default function CalendarPage() {

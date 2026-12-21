@@ -61,6 +61,18 @@ test.describe("og:image on SITE_URL (canonical domain)", () => {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/tools`);
   });
 
+  test("tool pages: each has its own title OG image (og + twitter match, file loads)", async ({ page, request }) => {
+    for (const slug of ["aisho", "signs", "love-type", "soulmate", "kataomoi", "fukuen", "shinnen", "season", "print", "words", "calendar"]) {
+      await page.goto(`/${slug}`);
+      const og = await page.locator('meta[property="og:image"]').getAttribute("content");
+      const twitter = await page.locator('meta[name="twitter:image"]').getAttribute("content");
+      expect(og, slug).toMatch(new RegExp(`^${SITE_URL.replaceAll(".", "\\.")}/og/page-${slug}-[a-f0-9]+\\.png$`));
+      expect(twitter, slug).toBe(og);
+      const img = await request.get(new URL(og!).pathname);
+      expect(img.status(), slug).toBe(200);
+    }
+  });
+
   test("served as workers.dev, og:image and canonical both stay on the domain", async () => {
     const { status, body } = await getWithHost("/", WORKERS_HOST);
     expect(status).toBe(200);

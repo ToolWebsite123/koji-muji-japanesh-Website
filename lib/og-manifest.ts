@@ -432,3 +432,18 @@ export const OG_IMAGES: Record<string, string> = {
   f426: "/og/f426-90ba58d9.png",
   f427: "/og/f427-1f023c07.png",
 };
+
+// Tool page slug → its own share image path (title text, wine/gold)
+export const OG_PAGES: Record<string, string> = {
+  "aisho": "/og/page-aisho-21368d87.png",
+  "signs": "/og/page-signs-76ab5d89.png",
+  "love-type": "/og/page-love-type-094f3609.png",
+  "soulmate": "/og/page-soulmate-074d908b.png",
+  "kataomoi": "/og/page-kataomoi-dd5aec27.png",
+  "fukuen": "/og/page-fukuen-f8c01968.png",
+  "shinnen": "/og/page-shinnen-67d10ea9.png",
+  "season": "/og/page-season-ad3b464d.png",
+  "print": "/og/page-print-7848ec1e.png",
+  "words": "/og/page-words-f3cfa8d2.png",
+  "calendar": "/og/page-calendar-c6880c79.png",
+};

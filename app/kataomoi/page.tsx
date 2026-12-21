@@ -3,6 +3,7 @@ import Link from "next/link";
 import KataomoiContent from "@/components/KataomoiContent";
 import Kotori from "@/components/Kotori";
 import { OmikujiIcon } from "@/components/icons";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import { getWorryTheme } from "@/lib/worry";
 
@@ -18,7 +19,7 @@ export function generateMetadata(): Metadata {
     title: "片思い占い｜叶うか気になる日の無料恋みくじ診断｜恋ことみくじ",
     description:
       "片思い占いは、「片思い中」を選んだ状態で一日ひとつ引ける無料の恋みくじです。運勢と言葉、解説、次の一歩が届きます。登録不要で、告白や連絡の目安に使えます。中学生・高校生もそのまま使えます。",
-  });
+  }, OG_PAGES["kataomoi"]);
 }
 
 // Guide + tool page, like the worry pages but full-width with SEO body:
