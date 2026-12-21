@@ -177,7 +177,7 @@ export default function HomeContent() {
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
         description:
-          "恋みくじ｜無料で一日ひとつ引ける恋愛おみくじ診断。いまの恋の状況に合わせた言葉と解説、次の一歩が届きます。大安の日は大吉が出やすく、会員登録なしでスマホから今日の恋みくじを引けます。",
+          "無料で一日ひとつ引ける恋みくじ。いまの恋の状況に合わせた言葉と解説、次の一歩が届きます。大安の日は大吉が出やすく、会員登録なしでスマホから今日の恋みくじを引けます。",
       },
       {
         "@type": "HowTo",

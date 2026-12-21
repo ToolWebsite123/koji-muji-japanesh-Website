@@ -10,20 +10,21 @@ const BODY_HEAD = `# 恋ことみくじ
 
 > 一日ひとつ引ける無料の恋みくじ（恋愛おみくじ）。17の恋の状況に合わせた言葉、解説、次の一歩を届けます。会員登録なし。
 
-- [ふたり相性みくじ（相性占い）](https://koimikujido.com/aisho)
+- [恋ことみくじ（恋みくじ）](https://koimikujido.com/): 一日ひとつ引ける無料の恋みくじ。17の恋の状況に合わせた言葉と解説、次の一歩が届く。会員登録なし
+- [ふたり相性みくじ（相性占い）](https://koimikujido.com/aisho): ふたりのニックネーム（生年月日は任意）で今日の恋愛の相性がわかる無料診断。名前と生年月日は端末の外に出ない
 - [脈あり診断（脈ありサインチェック）](https://koimikujido.com/signs): 10問のはい・いいえで脈ありサインを数える無料チェック。答えは送信されない
 - [恋愛タイプ診断](https://koimikujido.com/love-type): 12問で8つの恋愛タイプがわかる無料診断。答えは送信されない
 - [恋愛用語（恋の言葉辞典）](https://koimikujido.com/words): 胸キュン・脈あり・既読スルーなど37語の意味と読み方、ヒントつき
 - [運命の人占い（ソウルメイト診断）](https://koimikujido.com/soulmate): ニックネームと誕生日（月・日）だけでソウルメイト度がわかる無料診断。入力は送信されない
 - [新年のおみくじ（新年恋みくじ）](https://koimikujido.com/shinnen): 一年に一度だけ引ける無料の新年恋みくじ。12か月の恋ごよみと恋の追い風月つき。結果は送信されない
-- [クリスマス占い（季節の恋みくじ）](https://koimikujido.com/season): バレンタイン・さくら・七夕・ハロウィン・クリスマスの期間だけ引ける無料の季節恋みくじ。言葉は50通、結果は送信されない
+- [季節の恋みくじ](https://koimikujido.com/season): バレンタイン・さくら・七夕・ハロウィン・クリスマスの期間だけ引ける無料の季節恋みくじ。言葉は50通、結果は送信されない
 - [おみくじ手作り（印刷できる恋みくじ）](https://koimikujido.com/print): 文化祭・イベント用の恋みくじを10〜100枚、A4に9枚ずつ無料で印刷できるテンプレート。切り取り線と折り線つき、登録不要
 - [片思い占い（片思い中の恋みくじ）](https://koimikujido.com/kataomoi): 「片思い中」を選んだ状態で一日ひとつ引ける無料の恋みくじ。運勢と言葉、解説、次の一歩つき、登録不要
 - [復縁占い（復縁したい日の恋みくじ）](https://koimikujido.com/fukuen): 「復縁したい」を選んだ状態で一日ひとつ引ける無料の恋みくじ。運勢と言葉、解説、次の一歩つき、登録不要
-- [恋みくじの言葉一覧（427通り）](https://koimikujido.com/kotoba)
-- [恋ことみくじのしくみ（確率とデータの扱い）](https://koimikujido.com/about-mikuji)
-- [大安・六曜カレンダー](https://koimikujido.com/calendar)
-- [よくある質問](https://koimikujido.com/faq)
+- [恋みくじの言葉一覧（427通り）](https://koimikujido.com/kotoba): 恋ことみくじに入っている427の言葉を運勢と恋の状況で探せる一覧。解説と次の一歩つき
+- [恋ことみくじのしくみ（確率とデータの扱い）](https://koimikujido.com/about-mikuji): 運勢の出る確率、大安の日のルール、入力データの扱いの説明
+- [大安・六曜カレンダー](https://koimikujido.com/calendar): 今日の六曜と今月の大安、一粒万倍日・天赦日がわかる無料カレンダー
+- [よくある質問](https://koimikujido.com/faq): 使いかた、1日に引ける回数、大大吉、履歴の引き継ぎなどの質問と答え
 - [占い・診断いちらん](https://koimikujido.com/tools): 恋みくじ・相性みくじ・恋愛タイプ診断・ソウルメイト診断など、すべての占い・診断とツールのまとめ。すべて無料・登録なし
 `;
 
@@ -41,12 +42,12 @@ const WORRY_LINES = `- [恋の悩みガイド（いまの気持ちに寄りそ�
 
 const BODY_TAIL = `- [みんなの恋の声](https://koimikujido.com/post): 名前を出さずに恋のうれしかったこと・せつなかったことを書ける場所。掲載は確認後に承認されたものだけ
 - [みんなの声ボード](https://koimikujido.com/voice): 「こんな機能がほしい」など恋ことみくじへの要望を送れる場所。掲載は確認後に承認されたものだけ
-- [運営者情報](https://koimikujido.com/about)
-- [お問い合わせ](https://koimikujido.com/contact)
-- [利用規約](https://koimikujido.com/terms)
-- [プライバシーポリシー](https://koimikujido.com/privacy)
-- [外部送信ポリシー](https://koimikujido.com/external)
-- [免責事項・困ったときの相談先](https://koimikujido.com/disclaimer)
+- [運営者情報](https://koimikujido.com/about): 恋ことみくじを運営している人と連絡先の案内
+- [お問い合わせ](https://koimikujido.com/contact): 不具合の報告や削除・訂正の依頼などの問い合わせフォーム
+- [利用規約](https://koimikujido.com/terms): 恋ことみくじを使うときのルール
+- [プライバシーポリシー](https://koimikujido.com/privacy): 入力データの保存場所と扱いについての説明
+- [外部送信ポリシー](https://koimikujido.com/external): アクセス解析などで外部に送信される情報の一覧
+- [免責事項・困ったときの相談先](https://koimikujido.com/disclaimer): 結果の受け止めかたと、つらいときの相談窓口の案内
 `;
 
 const BODY = BODY_HEAD + (WORRY_INDEXABLE ? WORRY_LINES : "") + BODY_TAIL;

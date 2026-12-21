@@ -17,7 +17,7 @@ export const KOTOBA_INDEXABLE = false;
 export const WORRY_INDEXABLE = false;
 
 const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "daily" | "weekly" | "monthly" | "yearly"; lastModified: string }[] = [
-  { path: "/", priority: 1, changeFrequency: "daily", lastModified: "2026-12-20" },
+  { path: "/", priority: 1, changeFrequency: "daily", lastModified: "2026-12-21" },
   { path: "/calendar", priority: 0.8, changeFrequency: "daily", lastModified: "2026-12-20" },
   { path: "/aisho", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-20" },
   { path: "/signs", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-20" },

@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "恋日記｜恋ことみくじ",
   description: "恋みくじと一緒に残した、あなただけの恋日記です。",
-  robots: { index: false, follow: false },
+  robots: { index: false, follow: true },
 };
 
 export default function DiaryPage() {
