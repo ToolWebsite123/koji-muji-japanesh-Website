@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { addDays } from "./time";
 import {
   CALENDAR_MAX_MONTH,
   CALENDAR_MIN_MONTH,
@@ -7,7 +8,9 @@ import {
   getMonthGrid,
   getRokuyo,
   getUpcomingTaian,
+  isIchiryuManbaibi,
   isTaian,
+  isTenshabi,
   shiftMonth,
 } from "./calendar";
 
@@ -61,5 +64,32 @@ describe("calendar helpers (/calendar)", () => {
     expect(clampCalendarMonth("2029-01")).toBe(CALENDAR_MAX_MONTH);
     expect(getEventLabel("2026-02-14")).toBe("バレンタインデー");
   });
-});
 
+  it("calculates 一粒万倍日 / 天赦日 matching published 2026 and 2027 lists", () => {
+    const collect = (year: number, fn: (d: string) => boolean) => {
+      const out: string[] = [];
+      for (let d = `${year}-01-01`; d.startsWith(String(year)); d = addDays(d, 1)) {
+        if (fn(d)) out.push(d.slice(5));
+      }
+      return out;
+    };
+    // 2026: 一粒万倍日 64 days, 天赦日 6 days (published lists, checked 2026-12-21)
+    expect(collect(2026, isTenshabi)).toEqual(["03-05", "05-04", "05-20", "07-19", "10-01", "12-16"]);
+    const ichi2026 = collect(2026, isIchiryuManbaibi);
+    expect(ichi2026).toHaveLength(64);
+    expect(ichi2026.filter((d) => d.startsWith("01-"))).toEqual(["01-01", "01-02", "01-05", "01-14", "01-17", "01-26", "01-29"]);
+    expect(ichi2026.filter((d) => d.startsWith("02-"))).toEqual(["02-08", "02-13", "02-20", "02-25"]);
+    expect(ichi2026.filter((d) => d.startsWith("12-"))).toEqual(["12-01", "12-02", "12-15", "12-16", "12-27", "12-28"]);
+    // 2027: 一粒万倍日 60 days, 天赦日 6 days
+    expect(collect(2027, isTenshabi)).toEqual(["02-28", "04-29", "05-15", "07-14", "09-26", "12-11"]);
+    const ichi2027 = collect(2027, isIchiryuManbaibi);
+    expect(ichi2027).toHaveLength(60);
+    expect(ichi2027.filter((d) => d.startsWith("01-"))).toEqual(["01-09", "01-12", "01-21", "01-24"]);
+    // 節入り day itself is the new 節月: 2026-03-05 啓蟄, 寅日 in 卯月
+    expect(isIchiryuManbaibi("2026-03-05")).toBe(true);
+    expect(isIchiryuManbaibi("2026-02-09")).toBe(false);
+    // Outside the 節入り table: no claim
+    expect(isIchiryuManbaibi("2025-12-31")).toBe(false);
+    expect(isTenshabi("2029-01-01")).toBe(false);
+  });
+});

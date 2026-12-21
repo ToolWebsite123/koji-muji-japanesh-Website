@@ -9,6 +9,8 @@ import {
   getEventLabel,
   getMonthGrid,
   getRokuyo,
+  isIchiryuManbaibi,
+  isTenshabi,
   ROKUYO_GUIDE,
   shiftMonth,
 } from "@/lib/calendar";
@@ -58,6 +60,8 @@ export default function CalendarView() {
 
   const selectedRokuyo = getRokuyo(selected);
   const selectedEvent = getEventLabel(selected);
+  const selectedIchiryu = isIchiryuManbaibi(selected);
+  const selectedTensha = isTenshabi(selected);
   const selectedGuide = selectedRokuyo ? ROKUYO_GUIDE[selectedRokuyo] : null;
 
   function moveMonth(delta: number) {
@@ -161,6 +165,8 @@ export default function CalendarView() {
               cell.rokuyo ?? "",
               isToday ? "今日" : "",
               cell.eventLabel ?? "",
+              cell.tenshabi ? "天赦日" : "",
+              cell.ichiryuManbaibi ? "一粒万倍日" : "",
             ]
               .filter(Boolean)
               .join(" ");
@@ -184,6 +190,14 @@ export default function CalendarView() {
                 )}
                 <span className={`text-sm font-bold leading-none ${dayColor}`}>{cell.dayNumber}</span>
                 <span className={`text-[10px] leading-tight ${rokuyoColor}`}>{cell.rokuyo ?? "—"}</span>
+                {(cell.tenshabi || cell.ichiryuManbaibi) && (
+                  <span
+                    aria-hidden="true"
+                    className={`text-[9px] font-bold leading-tight ${isSelected ? "text-white" : "text-primary-text"}`}
+                  >
+                    {cell.tenshabi ? "天赦日" : "一粒万倍"}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -202,6 +216,14 @@ export default function CalendarView() {
           <span className="flex items-center gap-1.5">
             <span className="inline-block h-2.5 w-2.5 rounded-full bg-gold" aria-hidden="true" />
             特別な日
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="text-[10px] font-bold text-primary-text" aria-hidden="true">一粒万倍</span>
+            一粒万倍日
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="text-[10px] font-bold text-primary-text" aria-hidden="true">天赦日</span>
+            天赦日
           </span>
         </div>
       </div>
@@ -232,12 +254,28 @@ export default function CalendarView() {
               {selectedEvent}
             </span>
           )}
+          {selectedTensha && (
+            <span className="rounded-full bg-gold px-2.5 py-0.5 text-xs font-bold text-on-gold">天赦日</span>
+          )}
+          {selectedIchiryu && (
+            <span className="rounded-full border border-gold bg-surface px-2.5 py-0.5 text-xs font-bold text-primary-text">
+              一粒万倍日
+            </span>
+          )}
         </div>
 
         {selectedGuide ? (
           <>
             <p className="text-sm text-ink">{selectedGuide.summary}</p>
             <p className="text-sm font-medium text-primary-text">{selectedGuide.loveHint}</p>
+            {selectedTensha && (
+              <p className="text-xs text-muted-2">天赦日：天がすべてを赦すとされる、暦の上で最上の吉日です。</p>
+            )}
+            {selectedIchiryu && (
+              <p className="text-xs text-muted-2">
+                一粒万倍日：一粒の籾が万倍にも実るように、始めたことが大きく育つとされる吉日です。
+              </p>
+            )}
             {selectedEvent && selectedRokuyo !== "大安" && (
               <p className="text-xs text-muted-2">
                 ※ {selectedEvent}は特別な日のため、めったに出ない「大大吉」のチャンスがある日です。

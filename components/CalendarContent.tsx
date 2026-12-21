@@ -7,7 +7,8 @@ import { CalendarTaian } from "./TodayDate";
 // /calendar page body supplied by the owner (2026-12-20), checked against the
 // code: today's rokuyo + countdown render at the top of the page, the calendar
 // marks today and 大安（大吉UP）, odds come from KIKKYO_ODDS in lib/draw.ts,
-// 大大吉 can appear on 大安/event days, and 一粒万倍日 etc. are not displayed.
+// 大大吉 can appear on 大安/event days. 一粒万倍日 and 天赦日 are calculated
+// in lib/calendar.ts (節月 + day 干支) and shown on the calendar; 不成就日 is not.
 // This body is static SEO text in the prerendered HTML; only the
 // date-dependent pieces (今月と来月の大安 table, gap example, JSON-LD
 // dateModified) live in CalendarTaian (components/TodayDate.tsx), which
@@ -39,8 +40,8 @@ const FAQ = [
     a: "科学的な根拠はなく、昔から伝わる目安です。明治時代には暦に載せることが禁止されたこともありますが、今も多くのカレンダーに書かれています。",
   },
   {
-    q: "一粒万倍日や不成就日も表示されますか？",
-    a: "表示していません。恋ことみくじの大安カレンダーは、六曜と大安、恋みくじのとくべつな日を表示しています。",
+    q: "一粒万倍日や天赦日も表示されますか？",
+    a: "はい、カレンダーに表示しています。不成就日は表示していません。恋ことみくじの大安カレンダーは、六曜と大安、一粒万倍日、天赦日、恋みくじのとくべつな日を表示しています。",
   },
 ] as const;
 
@@ -122,7 +123,7 @@ export default function CalendarContent() {
         <p>
           大安（たいあん・だいあん）とは、六曜のなかでいちばん縁起がよいとされる日です。「大いに安し」が語源といわれ、一日中よい日とされるので、結婚式や新しいことを始める日に選ばれてきました。
         </p>
-        <p>大安以外の吉日の考え方もあり、大安とほかの暦注が重なる日を気にする人もいます。恋ことみくじの大安カレンダーでは、六曜だけを表示しています。</p>
+        <p>大安以外の吉日の考え方もあり、大安とほかの暦注が重なる日を気にする人もいます。恋ことみくじの大安カレンダーでは、六曜と一粒万倍日・天赦日を表示しています。</p>
       </Section>
 
       <Section id="rokuyou-imi" title="六曜の意味と吉の時間帯">
