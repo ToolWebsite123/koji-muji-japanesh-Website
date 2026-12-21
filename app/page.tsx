@@ -41,7 +41,7 @@ export default function Home() {
         />
         <div className="hero-photo-overlay absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1920px] px-4 pb-44 pt-6 md:min-h-[480px] md:px-8 md:pb-20 md:pt-10">
-          <div className="flex max-w-2xl flex-col items-center gap-5 text-center md:items-start md:text-left">
+          <div className="hero-text-panel flex max-w-2xl flex-col items-center gap-5 rounded-card-lg p-5 text-center md:items-start md:p-7 md:text-left">
             <p className="rounded-full border border-line bg-surface/70 px-4 py-1 text-sm text-muted-2 backdrop-blur">
               <TodayRokuyo />
             </p>
