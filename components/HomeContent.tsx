@@ -153,7 +153,10 @@ export default function HomeContent() {
         "@id": "https://koimikujido.com/#org",
         name: "恋ことみくじ",
         url: "https://koimikujido.com/",
-        logo: "https://koimikujido.com/icon-512.png",
+        // The real 512px icon (the manifest one); /icon-512.png does not exist.
+        // No sameAs: the site has no official social accounts to list.
+        logo: "https://koimikujido.com/icons/icon-512.png",
+        contactPoint: { "@type": "ContactPoint", url: "https://koimikujido.com/contact" },
       },
       {
         "@type": "WebApplication",

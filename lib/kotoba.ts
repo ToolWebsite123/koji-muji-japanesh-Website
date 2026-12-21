@@ -118,6 +118,8 @@ export function kotobaJsonLd(f: Fortune, imagePath: string) {
     "@id": absoluteUrl("/#org"),
     name: SITE_NAME,
     url: absoluteUrl("/"),
+    logo: absoluteUrl("/icons/icon-512.png"),
+    contactPoint: { "@type": "ContactPoint", url: absoluteUrl("/contact") },
   };
   return {
     "@context": "https://schema.org",
