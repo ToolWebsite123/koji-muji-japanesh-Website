@@ -4,6 +4,7 @@ import Link from "next/link";
 import Kotori from "@/components/Kotori";
 import LikeButton from "@/components/ugc/LikeButton";
 import ReportButton from "@/components/ugc/ReportButton";
+import { boardIndexable, getBoardPublicCounts } from "@/lib/board-indexing";
 import { getDb } from "@/lib/db";
 import { getPublicPostPage, parsePostPage, parsePostSort, POST_PAGE_SIZE, type PostSort } from "@/lib/post-list";
 import { withSeo } from "@/lib/seo";
@@ -15,20 +16,13 @@ import UserFortuneForm from "./UserFortuneForm";
 export async function generateMetadata(): Promise<Metadata> {
   // No public posts yet -> noindex,follow (an empty board is thin content);
   // as soon as one approved post exists the page becomes indexable again.
-  let publicCount = 0;
-  try {
-    const db = await getDb();
-    const row = await db
-      .prepare("SELECT COUNT(*) AS c FROM posts WHERE moderation = 'approved' AND hidden = 0 AND care = 0")
-      .first<{ c: number }>();
-    publicCount = row?.c ?? 0;
-  } catch {
-    publicCount = 0;
-  }
+  // Shared with sitemap.xml (lib/board-indexing.ts): while noindex, the
+  // page is also out of the sitemap; both flip on the first approved post.
+  const { post: publicCount } = await getBoardPublicCounts();
   return withSeo("/post", {
     title: "みんなの恋の声｜恋ことみくじ",
     description: "名前を出さずに、恋のうれしかったこと・せつなかったことを書ける場所です。「わかる」で気持ちを分けあえます。",
-    ...(publicCount > 0 ? {} : { robots: { index: false, follow: true } }),
+    ...(boardIndexable(publicCount) ? {} : { robots: { index: false, follow: true } }),
   });
 }
 export const dynamic = "force-dynamic";

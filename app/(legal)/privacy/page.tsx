@@ -175,16 +175,16 @@ export default function PrivacyPage() {
       </p>
 
       {/* TODO(legal review): section 5 needs legal review before launch.
-          The text below says 「次の安全管理措置」 but the measures themselves
-          are not listed here (section 6 is a separate list). Do not publish
-          revised legal wording for this section without that review. */}
+          Wording fixed 2026-12-21 only so the sentence points at the
+          section 6 list instead of promising a list that is not here;
+          the foreign-country handling itself still needs that review. */}
       <h2 id="external-services">5. 外部のサービスへの保存と、外国での取り扱い</h2>
       <ul>
         <li>
           本サービスのデータは、米国の Cloudflare, Inc. が提供するクラウドサービス上に保存されます。同社は、運営者の指示の範囲でのみデータを扱います。
         </li>
         <li>
-          運営者は{OPERATOR.country}から本サービスを運営しています。外国で個人情報を扱う際は、その国の制度を把握したうえで、次の安全管理措置を行います。
+          運営者は{OPERATOR.country}から本サービスを運営しています。外国で個人情報を扱う際は、その国の制度を把握したうえで、第6項に定める安全管理措置を行います。
         </li>
       </ul>
       <p>

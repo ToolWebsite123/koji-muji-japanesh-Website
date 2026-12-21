@@ -21,6 +21,23 @@ describe("host policy (workers.dev noindex; domain redirects prepared, off)", ()
     }
   });
 
+  it("lookalike hosts never match: only a true workers.dev suffix is noindex", () => {
+    // Suffix must be a whole label: these merely contain the strings.
+    for (const host of [
+      "workers.dev.evil.example",
+      "evilworkers.dev",
+      "koimikujido.com.evil.example",
+      "notkoimikujido.com",
+    ]) {
+      expect(hostPolicy(host, "/", "").xRobotsTag, host).toBeNull();
+    }
+    // Case-insensitive, and the bare workers.dev host itself counts.
+    expect(hostPolicy("X.WORKERS.DEV", "/", "").xRobotsTag).toBe("noindex, nofollow");
+    expect(hostPolicy("workers.dev", "/", "").xRobotsTag).toBe("noindex, nofollow");
+    expect(hostPolicy("KOIMIKUJIDO.COM", "/", "").xRobotsTag).toBeNull();
+    expect(hostPolicy("WWW.KOIMIKUJIDO.COM", "/", "").xRobotsTag).toBeNull();
+  });
+
   it("when enabled, workers.dev and www 301 to the bare domain, same path + query", () => {
     expect(hostPolicy("a.b.workers.dev", "/kotoba/f001", "?page=2", true).redirectTo).toBe(
       "https://koimikujido.com/kotoba/f001?page=2",

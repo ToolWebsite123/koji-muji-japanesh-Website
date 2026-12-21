@@ -2,6 +2,7 @@
 // KOTOBA_INDEXABLE is true, one page per fortune message (/kotoba/[id]).
 // Absolute URLs from SITE_URL. Personal pages (/result, /draw, ...) are never listed.
 
+import { filterBoardPages, getBoardPublicCounts } from "@/lib/board-indexing";
 import { KOTOBA_IDS } from "@/lib/kotoba";
 import { LOVE_TYPE_PAIRS, pairHref } from "@/lib/love-type-pairs";
 import { absoluteUrl, INDEXED_PAGES } from "@/lib/seo";
@@ -21,8 +22,12 @@ export async function GET(): Promise<Response> {
   } catch (err) {
     console.error("sitemap user fortunes failed", err);
   }
+  // /post and /voice are listed only while indexable (at least one
+  // approved public item); the same counts drive their noindex metadata
+  // (lib/board-indexing.ts), so sitemap and robots meta always agree.
+  const boardCounts = await getBoardPublicCounts();
   const pages = [
-    ...INDEXED_PAGES,
+    ...filterBoardPages(INDEXED_PAGES, boardCounts),
     // Fortune-message pages: detail pages improved 2026-12-21 (Group C:
     // card image, tags, share, CreativeWork JSON-LD).
     // Love-type pair pages: 36 unordered pairs, content written 2026-12-21
