@@ -13,9 +13,10 @@ export type ConsentChoice = "accepted" | "declined";
 
 export type AnalyticsEventMap = {
   draw_start: { source: "home" | "calendar" | "history" | "collection" | "result" | "not_found" | "landing" | "blog" | "kotoba" | "tools" | "season" | "shinnen" };
-  // No relation/gender/lifeStage here: the privacy policy promises those are
-  // used only to choose the fortune and are never stored or sent elsewhere.
-  form_submit: { status: string };
+  // No profile fields at all here (not even status/恋の状況): the privacy
+  // policy and /external promise analytics gets usage events only, never
+  // what the visitor chose about their love life.
+  form_submit: Record<string, never>;
   draw_complete: { kikkyo: Kikkyo; is_taian: boolean; fortune_id: string };
   reaction: { fortune_id: string; value: "hit" | "miss" };
   share_click: { channel: "line" | "x" | "insta" | "download" };
@@ -24,7 +25,6 @@ export type AnalyticsEventMap = {
   // birthday is only "yes"/"no" (whether the optional birthdays were used) — never the dates
   aisho_complete: { rank: string; birthday: "yes" | "no" };
   ugc_submit: { kind: "voice" | "post" };
-  ad_consent: { choice: ConsentChoice };
 };
 
 export type AnalyticsEventName = keyof AnalyticsEventMap;
@@ -61,12 +61,13 @@ export function isValidGaId(id: string | undefined): id is string {
 }
 
 export function consentPayload(choice: ConsentChoice | null) {
-  const granted = choice === "accepted" ? "granted" : "denied";
+  // Only analytics follows the visitor's choice. There are no ads on this
+  // site, so the ad signals are always denied, accepted or not.
   return {
-    analytics_storage: granted,
-    ad_storage: granted,
-    ad_user_data: granted,
-    ad_personalization: granted,
+    analytics_storage: choice === "accepted" ? "granted" : "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
   } as const;
 }
 

@@ -17,11 +17,13 @@ describe("analytics & consent helpers (F9)", () => {
       ad_personalization: "denied",
     });
     expect(consentPayload("declined").analytics_storage).toBe("denied");
+    // Ad signals are always denied (no ads on this site); only
+    // analytics_storage follows the choice.
     expect(consentPayload("accepted")).toEqual({
       analytics_storage: "granted",
-      ad_storage: "granted",
-      ad_user_data: "granted",
-      ad_personalization: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
     });
   });
 

@@ -114,7 +114,7 @@ export default function DrawForm({ initialStatus }: { initialStatus?: string }) 
     const clean = normalizeProfile(profile);
     saveProfile(clean);
     setServerNicknameError(false);
-    trackEvent("form_submit", { status: clean.status });
+    trackEvent("form_submit", {});
     setDrawn(null);
     setOpened(null);
     setPhase("drawing");

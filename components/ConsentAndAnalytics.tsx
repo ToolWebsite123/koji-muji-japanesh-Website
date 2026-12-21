@@ -12,7 +12,6 @@ import {
   openConsentBanner,
   readConsent,
   saveConsent,
-  trackEvent,
 } from "@/lib/analytics";
 
 export function ConsentSettingsButton() {
@@ -74,7 +73,6 @@ export default function ConsentAndAnalytics({ gaId }: { gaId: string }) {
     setOpen(false);
     const gtag = ensureGtag();
     gtag("consent", "update", consentPayload(next));
-    trackEvent("ad_consent", { choice: next });
     window.dispatchEvent(new CustomEvent(CONSENT_CHOSEN_EVENT));
   }
 

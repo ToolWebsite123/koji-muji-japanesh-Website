@@ -61,10 +61,11 @@ describe("draw profile privacy (gender / life stage / relation are not stored)",
     }
   });
 
-  it("analytics never receives them (form_submit carries status only)", () => {
+  it("analytics never receives them (form_submit carries no params at all)", () => {
     const analytics = readFileSync("lib/analytics.ts", "utf8");
-    expect(analytics).toContain("form_submit: { status: string }");
+    expect(analytics).toContain("form_submit: Record<string, never>");
+    expect(analytics).not.toContain("ad_consent");
     const form = readFileSync("app/draw/DrawForm.tsx", "utf8");
-    expect(form).toContain('trackEvent("form_submit", { status: clean.status })');
+    expect(form).toContain('trackEvent("form_submit", {})');
   });
 });
