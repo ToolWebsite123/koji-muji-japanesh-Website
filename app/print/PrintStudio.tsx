@@ -69,8 +69,19 @@ export default function PrintStudio() {
   const [formError, setFormError] = useState("");
   const [state, setState] = useState<State>({ kind: autoLoad ? "loading" : "idle" });
   const requestId = useRef(0);
+  // One /api/print call per generate (Group C item 24): generate() writes
+  // ?n=&s= into the address, which makes the auto-load effect below see a
+  // "new" query and fetch the same sheets again. Recording the key here
+  // (before the fetch) makes that effect a no-op for sheets we just made,
+  // and the in-flight key stops a double submit fetching twice.
+  const autoLoadedFor = useRef<string | null>(null);
+  const inFlight = useRef<string | null>(null);
 
   const generate = useCallback(async (n: number, seed: number) => {
+    const key = `${n}:${seed}`;
+    if (inFlight.current === key) return;
+    inFlight.current = key;
+    autoLoadedFor.current = key;
     const id = ++requestId.current;
     setState({ kind: "loading" });
     try {
@@ -84,6 +95,8 @@ export default function PrintStudio() {
     } catch {
       if (requestId.current !== id) return;
       setState({ kind: "error", n, seed });
+    } finally {
+      if (inFlight.current === key) inFlight.current = null;
     }
   }, []);
 
@@ -92,7 +105,6 @@ export default function PrintStudio() {
   // useEffectiveSearchParams), so this waits for it instead of running once
   // on mount; the ref keeps one auto-load per distinct query, and later
   // sheets come from the buttons below.
-  const autoLoadedFor = useRef<string | null>(null);
   useEffect(() => {
     if (!autoLoad) return;
     const key = `${initialCount}:${initialSeed ?? ""}`;
@@ -145,7 +157,8 @@ export default function PrintStudio() {
           />
           <button
             type="submit"
-            className="tap rounded-full border border-line bg-soft px-5 text-sm font-bold text-primary-text hover:bg-surface"
+            disabled={state.kind === "loading"}
+            className="tap rounded-full border border-line bg-soft px-5 text-sm font-bold text-primary-text hover:bg-surface disabled:opacity-50"
           >
             この枚数でつくる
           </button>

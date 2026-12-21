@@ -108,3 +108,23 @@ test("/print without JavaScript explains what to do", async ({ browser }) => {
   expect(await page.content()).toContain("JavaScriptをオンにしてください");
   await context.close();
 });
+
+test("/print: /api/print is called once per generate (no double call)", async ({ page }) => {
+  let calls = 0;
+  page.on("request", (r) => {
+    if (r.url().includes("/api/print")) calls++;
+  });
+  await page.goto("/print?n=10&s=99");
+  await expect(page.locator(".print-slip")).toHaveCount(10);
+  await page.waitForTimeout(500);
+  expect(calls).toBe(1);
+  await page.getByRole("button", { name: "この枚数でつくる" }).click();
+  await expect(page).toHaveURL(/\/print\?n=10&s=\d+$/);
+  await expect(page.locator(".print-slip")).toHaveCount(10);
+  await page.waitForTimeout(500);
+  expect(calls).toBe(2);
+  await page.getByRole("button", { name: "別の言葉にする" }).click();
+  await expect(page.locator(".print-slip")).toHaveCount(10);
+  await page.waitForTimeout(500);
+  expect(calls).toBe(3);
+});
