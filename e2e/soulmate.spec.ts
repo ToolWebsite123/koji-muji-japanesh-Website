@@ -24,6 +24,7 @@ test("ソウルメイト診断: errors, score, same result again, inputs stay on
     "tanjoubi",
     "kataomoi",
     "chugakusei",
+    "deai",
     "hoka",
     "faq",
   ]);
@@ -37,8 +38,8 @@ test("ソウルメイト診断: errors, score, same result again, inputs stay on
     "FAQPage",
   ]);
   expect(graph[3].itemListElement).toHaveLength(5);
-  expect(graph[4].mainEntity).toHaveLength(8);
-  await expect(page.locator("section:has(> h2#faq) details")).toHaveCount(8);
+  expect(graph[4].mainEntity).toHaveLength(9);
+  await expect(page.locator("section:has(> h2#faq) details")).toHaveCount(9);
   const llms = await page.request.get("/llms.txt");
   expect(await llms.text()).toContain("[運命の人占い（ソウルメイト診断）](https://koimikujido.com/soulmate)");
 
@@ -76,4 +77,12 @@ test("ソウルメイト診断: errors, score, same result again, inputs stay on
   await expect(page.getByRole("group", { name: "あなた" }).getByLabel("ニックネーム")).toHaveValue("");
   expect(await page.evaluate(() => localStorage.getItem("koikoto:soulmate:v1"))).toBeNull();
   expect(api).toEqual([]);
+});
+
+test("Phase 5: 出会いのきっかけ section gives tips without predicting a person", async ({ page }) => {
+  await page.goto("/soulmate#deai");
+  await expect(page.getByRole("heading", { name: "出会いのきっかけを増やす小さな工夫" })).toBeVisible();
+  const section = page.locator("section:has(> h2#deai)");
+  await expect(section).toContainText("名前や顔、出会う日を言い当てることはできません");
+  await expect(section).toContainText("SNSで知らない人とふたりで会う約束はしないでください");
 });

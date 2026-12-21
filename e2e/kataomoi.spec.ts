@@ -10,10 +10,10 @@ test.describe("kataomoi page", () => {
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.getByRole("heading", { name: "こんな気持ち、ありませんか" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "やさしい小さな一歩" })).toBeVisible();
-    for (const id of ["yarikata", "kekka", "kanau", "myaku", "shindan", "toha", "ataru", "kokuhaku", "line", "chugakusei", "hoka", "faq"]) {
+    for (const id of ["yarikata", "kekka", "kanau", "myaku", "shindan", "toha", "ataru", "kokuhaku", "line", "chugakusei", "akirameru", "hoka", "faq"]) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
-    await expect(page.locator("main details")).toHaveCount(8);
+    await expect(page.locator("main details")).toHaveCount(9);
   });
 
   test("CTA opens the draw with 片思い中 preselected", async ({ page }) => {
@@ -31,7 +31,7 @@ test.describe("kataomoi page", () => {
     const types = graphs.flatMap((g) => (g["@graph"] ?? []).map((n: { "@type": string }) => n["@type"]));
     expect(types).toEqual(expect.arrayContaining(["WebApplication", "BreadcrumbList", "HowTo", "ItemList", "FAQPage"]));
     const faq = graphs.flatMap((g) => g["@graph"] ?? []).find((n: { "@type": string }) => n["@type"] === "FAQPage");
-    expect(faq.mainEntity).toHaveLength(8);
+    expect(faq.mainEntity).toHaveLength(9);
   });
 
   test("indexable: canonical, sitemap and llms.txt list it; no noindex", async ({ page, request }) => {
@@ -57,4 +57,26 @@ test.describe("kataomoi page", () => {
     await page.goto("/worry/kataomoi");
     await expect(page.getByRole("link", { name: "片思い占い →" })).toBeVisible();
   });
+});
+
+test("Phase 5: 諦めるべき？セルフチェック is gentle, browser-only, boundary respected", async ({ page }) => {
+  await page.goto("/kataomoi#akirameru");
+  await expect(page.getByRole("heading", { name: /諦めるべき/ })).toBeVisible();
+  const api: string[] = [];
+  page.on("request", (r) => { if (r.url().includes("/api/")) api.push(r.url()); });
+  await page.getByRole("button", { name: "結果を見る" }).click();
+  await expect(page.getByText("まだ答えていない質問があります。全部に答えてから押してください。")).toBeVisible();
+  for (const label of [
+    "うれしくて、元気が出る",
+    "両方から自然に話しかけ合っている",
+    "断られた・避けられている・ブロックされた",
+    "勉強や趣味も楽しめている",
+    "ゆっくり仲良くなっていきたい",
+  ]) {
+    await page.getByLabel(label).check();
+  }
+  await page.getByRole("button", { name: "結果を見る" }).click();
+  await expect(page.locator("#kataomoi-check-result")).toContainText("相手の意思を尊重して");
+  await expect(page.getByText("あなたの価値は、相手の答えでは決まりません。")).toBeVisible();
+  expect(api).toEqual([]);
 });

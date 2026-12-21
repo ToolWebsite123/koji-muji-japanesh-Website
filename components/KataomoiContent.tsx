@@ -6,6 +6,7 @@ import { KIKKYO_LABEL, KIKKYO_ORDER } from "@/lib/kikkyo";
 import { Bullets, Section } from "./HomeContent";
 import ContentImage from "./ContentImage";
 import FaqList from "./FaqList";
+import KataomoiSelfCheck from "./KataomoiSelfCheck";
 
 // /kataomoi page body written 2026-12-20 following the owner's SEO process
 // (seo-content-writer zip), checked against the code: the CTA opens
@@ -59,6 +60,10 @@ const FAQ = [
   {
     q: "告白する日を占いで決めてもいいですか？",
     a: "決めなくて大丈夫です。結果は行動のヒントで、決めるのはあなたの気持ちと相手との時間です。気が進まない日は、自分の気持ちを優先してください。",
+  },
+  {
+    q: "片思いを諦めるべきか、チェックでわかりますか？",
+    a: "諦めるべきかどうかを決めるチェックではありません。5つの質問で、相手とのバランスや自分の心の余裕を振り返る目安です。答えは送信も保存もされません。",
   },
   {
     q: "中学生や高校生でも使えますか？",
@@ -245,7 +250,7 @@ export default function KataomoiContent() {
                   ふたり相性みくじ
                 </Link>
               </td>
-              <td data-label="わかること">名前と生年月日で見る今日の相性</td>
+              <td data-label="わかること">ニックネームで見る今日の相性（生年月日は任意）</td>
             </tr>
             <tr>
               <th scope="row">自分の恋のかたち</th>
@@ -309,6 +314,16 @@ export default function KataomoiContent() {
           ]}
         />
         <p>無料と書いてあっても、結果の続きで支払いを求めるサイトには注意してください。このページは最後まで無料です。</p>
+      </Section>
+
+      <Section id="akirameru" title="「諦めるべき？」と迷うときのセルフチェック">
+        <p>
+          「諦めるべきかな」と迷う日があっても、答えを今日出さなくて大丈夫です。このセルフチェックは、相手とのバランスと自分の心の余裕を振り返るための目安で、続ける・諦めるを決めつけるものではありません。
+        </p>
+        <p>
+          5つの質問に答えると、今の気持ちに合わせたやさしい言葉と小さな一歩が表示されます。答えはこの画面の中だけで使われ、送信も保存もされません。つらさが大きいときは、恋をがんばることより、自分の心と体をいたわることを優先してください。
+        </p>
+        <KataomoiSelfCheck />
       </Section>
 
       <Section id="hoka" title="ほかの占い・読みものとの使い分け">

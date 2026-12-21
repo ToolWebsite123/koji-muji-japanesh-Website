@@ -6,6 +6,7 @@ import { KIKKYO_LABEL, KIKKYO_ORDER } from "@/lib/kikkyo";
 import { Bullets, Section } from "./HomeContent";
 import ContentImage from "./ContentImage";
 import FaqList from "./FaqList";
+import FukuenChecklist from "./FukuenChecklist";
 
 // /fukuen page body written 2026-12-20 following the owner's SEO process
 // (seo-content-writer zip), checked against the code: the CTA opens
@@ -59,6 +60,10 @@ const FAQ = [
   {
     q: "連絡する日を占いで決めてもいいですか？",
     a: "決めなくて大丈夫です。結果は行動のヒントで、連絡するかどうかは相手の意思とあなたの気持ちで決めてください。断られているときや返事がないときは、連絡を重ねないでください。",
+  },
+  {
+    q: "振り返りチェックで復縁できる可能性はわかりますか？",
+    a: "可能性の数字は出しません。別れた理由、たった時間、本当に望むこと、相手の意思を振り返る目安です。答えは送信も保存もされません。はっきりモードをオンにすると、結果の言葉が少しはっきりした言い方になります。",
   },
   {
     q: "中学生や高校生でも使えますか？",
@@ -319,6 +324,16 @@ export default function FukuenContent() {
           ]}
         />
         <p>無料と書いてあっても、結果の続きで支払いを求めるサイトには注意してください。このページは最後まで無料です。</p>
+      </Section>
+
+      <Section id="furikaeri" title="復縁を考える前の振り返りチェック">
+        <p>
+          連絡するかどうかを決める前に、別れた理由、別れてからたった時間、自分が本当に望むこと、相手の今の意思を、ひとつずつ振り返ってみましょう。復縁できる可能性の数字を出すチェックではありません。
+        </p>
+        <p>
+          4つの質問に答えると、今の状況に合わせた振り返りの言葉が表示されます。答えはこの画面の中だけで使われ、送信も保存もされません。もう少しはっきりした言葉がほしいときは、チェックの中の「はっきりモード」をオンにできます。きつい言葉や、結果を決めつける言葉は使いません。
+        </p>
+        <FukuenChecklist />
       </Section>
 
       <Section id="hoka" title="ほかの占い・読みものとの使い分け">

@@ -10,10 +10,10 @@ test.describe("fukuen page", () => {
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.getByRole("heading", { name: "こんな気持ち、ありませんか" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "やさしい小さな一歩" })).toBeVisible();
-    for (const id of ["yarikata", "kekka", "kanosei", "shindan", "renraku", "block", "toha", "ataru", "kokoro", "chugakusei", "hoka", "faq"]) {
+    for (const id of ["yarikata", "kekka", "kanosei", "shindan", "renraku", "block", "toha", "ataru", "kokoro", "chugakusei", "furikaeri", "hoka", "faq"]) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
-    await expect(page.locator("main details")).toHaveCount(8);
+    await expect(page.locator("main details")).toHaveCount(9);
     await expect(page.getByText("別のアカウントや共通の友だち経由で連絡するのはやめましょう")).toBeVisible();
     await expect(page.getByText("追いメッセージを重ねない")).toBeVisible();
   });
@@ -33,7 +33,7 @@ test.describe("fukuen page", () => {
     const types = graphs.flatMap((g) => (g["@graph"] ?? []).map((n: { "@type": string }) => n["@type"]));
     expect(types).toEqual(expect.arrayContaining(["WebApplication", "BreadcrumbList", "HowTo", "ItemList", "FAQPage"]));
     const faq = graphs.flatMap((g) => g["@graph"] ?? []).find((n: { "@type": string }) => n["@type"] === "FAQPage");
-    expect(faq.mainEntity).toHaveLength(8);
+    expect(faq.mainEntity).toHaveLength(9);
   });
 
   test("indexable: canonical, sitemap and llms.txt list it; no noindex", async ({ page, request }) => {
@@ -61,4 +61,29 @@ test.describe("fukuen page", () => {
     await page.goto("/worry/shitsuren");
     await expect(page.getByRole("link", { name: "復縁占い →" })).toBeVisible();
   });
+});
+
+test("Phase 5: 振り返りチェック + はっきりモード toggle (default off, wording changes)", async ({ page }) => {
+  await page.goto("/fukuen#furikaeri");
+  await expect(page.getByRole("heading", { name: /振り返りチェック/ })).toBeVisible();
+  const toggle = page.getByLabel(/はっきりモード/);
+  await expect(toggle).not.toBeChecked();
+  const api: string[] = [];
+  page.on("request", (r) => { if (r.url().includes("/api/")) api.push(r.url()); });
+  for (const label of [
+    "すれ違いや価値観のちがいで、理由を言葉にできる",
+    "3か月以上",
+    "もう一度、関係を築き直したい",
+    "連絡は取れていて、拒まれていない",
+  ]) {
+    await page.getByLabel(label).check();
+  }
+  await page.getByRole("button", { name: "振り返りの結果を見る" }).click();
+  await expect(page.locator("#fukuen-check-result")).toContainText("理由と望みが見えてきました");
+  await expect(page.getByText(/復縁できるかどうかは相手の意思にもよる/)).toBeVisible();
+  await toggle.check();
+  await expect(page.getByText(/はっきり言います。考える材料はそろってきました/)).toBeVisible();
+  await toggle.uncheck();
+  await expect(page.getByText(/復縁できるかどうかは相手の意思にもよる/)).toBeVisible();
+  expect(api).toEqual([]);
 });

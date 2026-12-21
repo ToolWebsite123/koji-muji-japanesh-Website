@@ -7,9 +7,9 @@
 export const CONTENT_UPDATED = {
   home: "2026-12-21",
   aisho: "2026-12-21",
-  signs: "2026-12-20",
+  signs: "2026-12-21",
   "love-type": "2026-12-21",
-  soulmate: "2026-12-20",
+  soulmate: "2026-12-21",
   kataomoi: "2026-12-21",
   fukuen: "2026-12-21",
   shinnen: "2026-12-20",

@@ -11,6 +11,8 @@ describe("脈ありサインチェック", () => {
     for (let n = 0; n <= 10; n++) {
       const r = signResult(n);
       expect(r.advice.length).toBeGreaterThanOrEqual(2);
+      expect(r.straightAdvice.length).toBeGreaterThanOrEqual(2);
+      expect(r.straightAdvice).not.toEqual(r.advice);
       ids.push(r.id);
     }
     expect(ids).toEqual(["start", "start", "start", "growing", "growing", "growing", "good", "good", "good", "many", "many"]);

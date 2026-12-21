@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SIGN_QUESTIONS, signResult } from "@/lib/signs";
+import StraightTalkToggle from "@/components/StraightTalkToggle";
 
 const btn = "tap rounded-full border px-6 py-3 font-bold";
 
@@ -11,6 +12,8 @@ export default function SignsCheck() {
   // and re-answering one question does not erase the later ones.
   const [answers, setAnswers] = useState<(boolean | null)[]>(() => SIGN_QUESTIONS.map(() => null));
   const [step, setStep] = useState(0);
+  // はっきりモード: opt-in, default off; only changes advice wording.
+  const [straight, setStraight] = useState(false);
   const done = step >= SIGN_QUESTIONS.length;
 
   function answer(value: boolean) {
@@ -34,6 +37,7 @@ export default function SignsCheck() {
     const r = signResult(yes);
     return (
       <div className="flex flex-col gap-5">
+        <StraightTalkToggle id="signs-straight" checked={straight} onChange={setStraight} />
         <section aria-labelledby="signs-result" className="flex flex-col items-center gap-3 rounded-card-lg border border-line bg-surface p-6 text-center">
           <p className="text-sm text-muted">見つかったサイン</p>
           <p className="font-display text-4xl font-extrabold text-primary-text">
@@ -50,7 +54,7 @@ export default function SignsCheck() {
             アドバイス
           </h3>
           <ul className="flex list-disc flex-col gap-1 pl-5 text-sm">
-            {r.advice.map((a) => (
+            {(straight ? r.straightAdvice : r.advice).map((a) => (
               <li key={a}>{a}</li>
             ))}
           </ul>
@@ -68,6 +72,8 @@ export default function SignsCheck() {
   }
 
   return (
+    <div className="flex flex-col gap-4">
+      <StraightTalkToggle id="signs-straight" checked={straight} onChange={setStraight} />
     <section aria-labelledby="signs-q" className="flex flex-col gap-5 rounded-card border border-line bg-surface p-5">
       <div className="flex flex-col gap-2">
         <p className="text-sm font-bold text-primary-text">
@@ -103,5 +109,6 @@ export default function SignsCheck() {
         </button>
       )}
     </section>
+    </div>
   );
 }

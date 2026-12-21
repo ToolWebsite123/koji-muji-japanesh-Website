@@ -19,7 +19,7 @@ test("脈ありサインチェック: 10 questions, back button, result with adv
     "FAQPage",
   ]);
   expect(ld["@graph"][3].itemListElement).toHaveLength(10);
-  expect(ld["@graph"][4].mainEntity).toHaveLength(8);
+  expect(ld["@graph"][4].mainEntity).toHaveLength(9);
   const llms = await page.request.get("/llms.txt");
   expect(await llms.text()).toContain("脈あり診断（脈ありサインチェック）");
   await page.waitForFunction(() => Object.keys(document.querySelector("section")!).some((k) => k.startsWith("__react")));
@@ -50,4 +50,16 @@ test("脈ありサインチェック: 10 questions, back button, result with adv
 
   await page.getByRole("button", { name: "もう一度チェック" }).click();
   await expect(page.getByText("質問 1 / 10")).toBeVisible();
+});
+
+test("Phase 5: はっきりモード is off by default and changes result advice wording", async ({ page }) => {
+  await page.goto("/signs");
+  const toggle = page.getByLabel(/はっきりモード/);
+  await expect(toggle).not.toBeChecked();
+  for (let i = 0; i < 10; i++) await page.getByRole("button", { name: "いいえ" }).click();
+  await expect(page.getByText("まずは笑顔のあいさつから。それだけで印象はやわらかく変わります。")).toBeVisible();
+  await page.getByLabel(/はっきりモード/).check();
+  await expect(page.getByText(/はっきり言うと、今はサインがほとんど見えていません/)).toBeVisible();
+  await page.getByLabel(/はっきりモード/).uncheck();
+  await expect(page.getByText("まずは笑顔のあいさつから。それだけで印象はやわらかく変わります。")).toBeVisible();
 });
