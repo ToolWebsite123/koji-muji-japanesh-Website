@@ -274,7 +274,7 @@ export default function AishoContent() {
         </p>
         <p>
           告白やデートの日を決めたいときは、
-          <Link href="/calendar" prefetch={false} className={linkCls}>
+          <Link href="/calendar" prefetch={false} className={`${linkCls} inline-flex min-h-6 items-center`}>
             大安・六曜カレンダー
           </Link>
           で次の大安を確かめてから相性みくじを引くと、気持ちの準備がしやすくなります。

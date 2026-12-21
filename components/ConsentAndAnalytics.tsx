@@ -111,7 +111,7 @@ export default function ConsentAndAnalytics({ gaId }: { gaId: string }) {
           <button
             type="button"
             onClick={() => handleChoice("accepted")}
-            className="tap rounded-full bg-primary px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-primary-dark"
+            className="tap rounded-full border border-line bg-surface px-4 py-2 text-sm font-bold text-ink transition-colors hover:bg-soft"
           >
             同意する
           </button>

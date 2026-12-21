@@ -350,6 +350,16 @@
     font-weight: 700;
   }
 
+  /* Wide (4-column) tables sit in a scroll wrapper so they can never break
+     the page width; on phones the stacked-card rules below still apply
+     inside it (the table is display:block, width:100%, so no sideways
+     scroll appears there). */
+  .table-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+
   /* Home content tables: real <table> on desktop, stacked label-value cards
      on phones so nothing scrolls sideways. */
   .content-table {

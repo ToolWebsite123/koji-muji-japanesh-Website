@@ -327,7 +327,7 @@ export default function ShinnenContent({ year }: { year: number }) {
             今日の恋みくじ
           </Link>
           を引いてみてください。引く日の吉凶が気になるときは、
-          <Link prefetch={false} href="/calendar" className={linkCls}>
+          <Link prefetch={false} href="/calendar" className={`${linkCls} inline-flex min-h-6 items-center`}>
             大安・六曜カレンダー
           </Link>
           で確かめられます。

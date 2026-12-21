@@ -297,26 +297,28 @@ export default function HomeContent() {
         <p>
           恋ことみくじの運勢は、大大吉、大吉、中吉、小吉、吉、末吉、大凶の7種類です。いちばん出やすいのは大吉で、大凶はふだんの日で{KIKKYO_ODDS.normal.daikyo}%です。
         </p>
-        <table className="content-table">
-          <thead>
-            <tr>
-              <th scope="col">運勢</th>
-              <th scope="col">ふだんの日</th>
-              <th scope="col">大安の日</th>
-              <th scope="col">恋愛での読み方</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ODDS_ROWS.map(({ level, reading }) => (
-              <tr key={level}>
-                <th scope="row">{KIKKYO_LABEL[level]}</th>
-                <td data-label="ふだんの日">{KIKKYO_ODDS.normal[level]}%</td>
-                <td data-label="大安の日">{KIKKYO_ODDS.taian[level]}%</td>
-                <td data-label="恋愛での読み方">{reading}</td>
+        <div className="table-scroll">
+          <table className="content-table">
+            <thead>
+              <tr>
+                <th scope="col">運勢</th>
+                <th scope="col">ふだんの日</th>
+                <th scope="col">大安の日</th>
+                <th scope="col">恋愛での読み方</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {ODDS_ROWS.map(({ level, reading }) => (
+                <tr key={level}>
+                  <th scope="row">{KIKKYO_LABEL[level]}</th>
+                  <td data-label="ふだんの日">{KIKKYO_ODDS.normal[level]}%</td>
+                  <td data-label="大安の日">{KIKKYO_ODDS.taian[level]}%</td>
+                  <td data-label="恋愛での読み方">{reading}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <p>おみくじの順番は神社によって少しちがい、「吉」が「中吉」より上のところもあります。恋ことみくじでは、上の表の順番で考えます。</p>
         <p>
           「大大吉」は、上の表とは別に決まる、とくべつな運勢です。大安の日と、元日、バレンタインデー、ホワイトデー、七夕、クリスマスイブ、クリスマスにだけ、引くたびに
@@ -417,7 +419,7 @@ export default function HomeContent() {
         </p>
         <p>
           告白やデートの日を決めたいときは、次の大安を
-          <Link href="/calendar" prefetch={false} className="font-bold text-primary-text underline underline-offset-4">
+          <Link href="/calendar" prefetch={false} className="inline-flex min-h-6 items-center font-bold text-primary-text underline underline-offset-4">
             大安・六曜カレンダー
           </Link>
           で確かめてから引くと、気持ちの準備がしやすくなります。

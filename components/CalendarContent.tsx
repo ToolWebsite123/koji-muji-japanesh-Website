@@ -132,26 +132,28 @@ export default function CalendarContent() {
 
       <Section id="rokuyou-imi" title="六曜の意味と吉の時間帯">
         <p>六曜は、先勝・友引・先負・仏滅・大安・赤口の6つです。日によって吉とされる時間帯がちがうので、恋愛での目安と一緒にまとめました。</p>
-        <table className="content-table">
-          <thead>
-            <tr>
-              <th scope="col">六曜</th>
-              <th scope="col">読み方</th>
-              <th scope="col">吉とされる時間</th>
-              <th scope="col">恋愛での目安</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ROKUYO_ROWS.map(([name, reading, time, love]) => (
-              <tr key={name}>
-                <th scope="row">{name}</th>
-                <td data-label="読み方">{reading}</td>
-                <td data-label="吉とされる時間">{time}</td>
-                <td data-label="恋愛での目安">{love}</td>
+        <div className="table-scroll">
+          <table className="content-table">
+            <thead>
+              <tr>
+                <th scope="col">六曜</th>
+                <th scope="col">読み方</th>
+                <th scope="col">吉とされる時間</th>
+                <th scope="col">恋愛での目安</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {ROKUYO_ROWS.map(([name, reading, time, love]) => (
+                <tr key={name}>
+                  <th scope="row">{name}</th>
+                  <td data-label="読み方">{reading}</td>
+                  <td data-label="吉とされる時間">{time}</td>
+                  <td data-label="恋愛での目安">{love}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <p>六曜は昔から言いならわされてきた目安で、科学的な根拠があるものではありません。気持ちを整えるきっかけとして、ゆるやかに使うのがおすすめです。</p>
       </Section>
 
