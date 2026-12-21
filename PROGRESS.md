@@ -470,3 +470,9 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 - Kept all later fixes: client-side date/六曜 pill (TodayRokuyo, no stale cached date), content-page right-side images, cards, privacy copy. Only the hero visual changed.
 - Tested: npm run check 212/212 unit, lint 0, typecheck 0. Targeted E2E --workers=1: nav-legal + og-image 9/9. Screenshots home 375/1280 x light/dark (~/workspace/koikoto-mikuji-audit/hero-restore/): overflow 0, console errors 0, desktop light + mobile dark eyeballed (old design back, date pill 12月21日（月）大安).
 - Not pushed/deployed.
+
+## 2026-12-21 — Home hero: shrine omikuji-box design restored again (local only, not pushed)
+- Owner clarified: neither the pre-c6eb16e HeroScene design nor a new variant — restore the design made after it, i.e. the shrine omikuji-box illustration hero from c6eb16e (reverting b389b6b's hero removal). Hero photo background with left gradient + semi-opaque text panel (readable light/dark), mobile crop with the art in the lower part, preload, public/images/hero-home.webp (1600px) + hero-home-900.webp restored from history.
+- Kept all later fixes: client-side date/六曜 pill, content-page right-side images, cards, privacy copy, fonts.
+- Tested: npm run check 212/212 unit, lint 0, typecheck 0. Targeted E2E --workers=1: nav-legal + og-image 9/9. Screenshots home 375/1280 x light/dark (~/workspace/koikoto-mikuji-audit/hero-shrine-restore/): overflow 0, console errors 0, hero image loaded all four, desktop light + mobile light/dark eyeballed (text readable, shrine art visible right on desktop).
+- Not pushed/deployed.

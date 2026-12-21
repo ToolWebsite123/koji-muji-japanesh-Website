@@ -949,6 +949,69 @@
   filter: var(--hero-bird-glow);
 }
 
+/* Home hero photo: text sits over the left gradient, bird and box stay visible on the right; overlay keeps it readable */
+.hero-photo { object-position: 50% 32%; }
+@media (max-width: 767px) {
+  .hero-photo { top: auto; height: 46%; }
+}
+.hero-photo-overlay {
+  background: linear-gradient(180deg, rgb(253 246 236 / 0.94) 0%, rgb(253 246 236 / 0.86) 46%, rgb(253 246 236 / 0.28) 68%, rgb(253 246 236 / 0.05) 84%, transparent 100%);
+}
+@media (min-width: 768px) {
+  .hero-photo { object-position: 68% 36%; }
+  .hero-photo-overlay {
+    background: linear-gradient(90deg, rgb(253 246 236 / 0.95) 0%, rgb(253 246 236 / 0.82) 38%, rgb(253 246 236 / 0.1) 62%, transparent 78%);
+  }
+}
+:root[data-theme="dark"] .hero-photo { filter: brightness(0.52) saturate(1.05); }
+:root[data-theme="dark"] .hero-photo-overlay {
+  background: linear-gradient(180deg, rgb(18 7 11 / 0.92) 0%, rgb(18 7 11 / 0.82) 46%, rgb(18 7 11 / 0.3) 68%, rgb(18 7 11 / 0.08) 84%, transparent 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-photo { filter: brightness(0.52) saturate(1.05); }
+  :root:not([data-theme="light"]) .hero-photo-overlay {
+    background: linear-gradient(180deg, rgb(18 7 11 / 0.92) 0%, rgb(18 7 11 / 0.82) 46%, rgb(18 7 11 / 0.3) 68%, rgb(18 7 11 / 0.08) 84%, transparent 100%);
+  }
+}
+@media (min-width: 768px) {
+  :root[data-theme="dark"] .hero-photo-overlay {
+    background: linear-gradient(90deg, rgb(18 7 11 / 0.94) 0%, rgb(18 7 11 / 0.8) 38%, rgb(18 7 11 / 0.12) 62%, transparent 78%);
+  }
+}
+@media (prefers-color-scheme: dark) and (min-width: 768px) {
+  :root:not([data-theme="light"]) .hero-photo-overlay {
+    background: linear-gradient(90deg, rgb(18 7 11 / 0.94) 0%, rgb(18 7 11 / 0.8) 38%, rgb(18 7 11 / 0.12) 62%, transparent 78%);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-photo-overlay { background: linear-gradient(180deg, rgb(253 246 236 / 0.97) 0%, rgb(253 246 236 / 0.94) 54%, rgb(253 246 236 / 0.35) 72%, transparent 88%); }
+  :root[data-theme="dark"] .hero-photo-overlay { background: linear-gradient(180deg, rgb(18 7 11 / 0.96) 0%, rgb(18 7 11 / 0.92) 54%, rgb(18 7 11 / 0.4) 72%, transparent 88%); }
+}
+@media (prefers-color-scheme: dark) and (max-width: 767px) {
+  :root:not([data-theme="light"]) .hero-photo-overlay { background: linear-gradient(180deg, rgb(18 7 11 / 0.96) 0%, rgb(18 7 11 / 0.92) 54%, rgb(18 7 11 / 0.4) 72%, transparent 88%); }
+}
+
+/* Semi-opaque panel behind the hero text so it stays readable over the art */
+.hero-text-panel {
+  background: rgb(253 246 236 / 0.72);
+  border: 1px solid rgb(89 13 34 / 0.14);
+  box-shadow: 0 18px 44px rgb(42 18 24 / 0.16);
+  backdrop-filter: blur(6px);
+}
+:root[data-theme="dark"] .hero-text-panel {
+  background: rgb(18 7 11 / 0.66);
+  border-color: rgb(226 184 107 / 0.28);
+  box-shadow: 0 18px 44px rgb(0 0 0 / 0.4);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-text-panel {
+    background: rgb(18 7 11 / 0.66);
+    border-color: rgb(226 184 107 / 0.28);
+    box-shadow: 0 18px 44px rgb(0 0 0 / 0.4);
+  }
+}
+
 /* Home hero scene */
 /* Home hero background: aurora blobs + 青海波 pattern + sparkles (HeroScene.tsx) */
 .hero-bg {

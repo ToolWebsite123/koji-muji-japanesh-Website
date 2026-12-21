@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import DrawStartLink from "@/components/DrawStartLink";
-import HeroScene from "@/components/HeroScene";
-import HeroSlip from "@/components/HeroSlip";
 import HomeContent from "@/components/HomeContent";
 import { OmikujiIcon } from "@/components/icons";
 import { TodayRokuyo } from "@/components/TodayDate";
@@ -27,11 +25,23 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero: aurora light + 青海波 pattern (light/dark theme) with ことり (original, no photo) */}
+      <link rel="preload" as="image" href="/images/hero-home.webp" imageSrcSet="/images/hero-home-900.webp 900w, /images/hero-home.webp 1600w" imageSizes="100vw" fetchPriority="high" />
+      {/* Hero: generated shrine omikuji-box illustration, text over a gradient on the left */}
       <section aria-labelledby="hero-title" className="night-tokens relative overflow-hidden">
-        <HeroScene />
-        <div className="relative mx-auto grid max-w-[1920px] items-center gap-4 px-4 pb-14 pt-6 md:min-h-[440px] md:grid-cols-[1.25fr_1fr] md:gap-6 md:px-8 xl:gap-12 md:pb-16 md:pt-8">
-          <div className="flex flex-col items-center gap-5 text-center md:items-start md:text-left">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static hero art, srcSet sized by hand */}
+        <img
+          src="/images/hero-home.webp"
+          srcSet="/images/hero-home-900.webp 900w, /images/hero-home.webp 1600w"
+          sizes="100vw"
+          width={1600}
+          height={761}
+          alt="おみくじ箱の中から、光るみくじ紙を持って顔を出すことりのイラスト"
+          fetchPriority="high"
+          className="hero-photo absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="hero-photo-overlay absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto max-w-[1920px] px-4 pb-44 pt-6 md:min-h-[480px] md:px-8 md:pb-20 md:pt-10">
+          <div className="hero-text-panel flex max-w-2xl flex-col items-center gap-5 rounded-card-lg p-5 text-center md:items-start md:p-7 md:text-left">
             <p className="rounded-full border border-line bg-surface/70 px-4 py-1 text-sm text-muted-2 backdrop-blur">
               <TodayRokuyo />
             </p>
@@ -76,17 +86,6 @@ export default function Home() {
             </DrawStartLink>
           </div>
 
-          <div className="hero-slip-wrap relative flex justify-center pt-8 md:py-0">
-            <span className="hero-rays" aria-hidden="true" />
-            <span className="hero-halo" aria-hidden="true" />
-            <span className="hero-halo-dash" aria-hidden="true" />
-            <HeroSlip />
-          </div>
-
-          {/* vertical line of text on the right edge (wide screens) */}
-          <p className="hero-vertical absolute right-2 top-10 hidden md:flex" aria-hidden="true">
-            ことりが、今日の恋文を運びます。
-          </p>
         </div>
         {/* Soft wave into the page */}
         <svg viewBox="0 0 1200 60" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-8 w-full md:h-12" aria-hidden="true">
