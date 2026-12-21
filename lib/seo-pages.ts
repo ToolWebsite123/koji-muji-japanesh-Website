@@ -50,7 +50,7 @@ const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "dai
   { path: "/terms", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-20" },
   { path: "/privacy", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-20" },
   { path: "/external", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-10" },
-  { path: "/disclaimer", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-20" },
+  { path: "/disclaimer", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-21" },
 ];
 
 export const INDEXED_PAGES = ALL_INDEXED_PAGES.filter(

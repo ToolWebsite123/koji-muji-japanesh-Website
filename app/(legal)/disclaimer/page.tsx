@@ -45,6 +45,26 @@ export default function DisclaimerPage() {
         </a>
         の相談窓口を頼ってください。
       </p>
+      {/* Numbers verified 2026-12-21 from official pages: 文部科学省
+          「24時間子供SOSダイヤル」について
+          (https://www.mext.go.jp/a_menu/shotou/seitoshidou/1306988.htm)
+          and 長野県「チャイルドライン(18歳までの子ども専用電話)」
+          (https://www.pref.nagano.lg.jp/jisedai/kyoiku/kodomo/sodan/childline.html),
+          link target https://childline.or.jp/ */}
+      <ul>
+        <li>
+          <a href="https://www.mext.go.jp/a_menu/shotou/seitoshidou/1306988.htm" target="_blank" rel="noopener noreferrer">
+            文部科学省「24時間子供SOSダイヤル」
+          </a>
+          ：<a href="tel:0120078310">0120-0-78310</a>（24時間・無料）
+        </li>
+        <li>
+          <a href="https://childline.or.jp/" target="_blank" rel="noopener noreferrer">
+            チャイルドライン
+          </a>
+          （18歳まで）：<a href="tel:0120997777">0120-99-7777</a>（毎日16時〜21時、12月29日〜1月3日は休止・無料）
+        </li>
+      </ul>
 
       <h2>暦の情報について</h2>
       <p>
