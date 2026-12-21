@@ -66,7 +66,7 @@ export default function KotobaView({ filter }: { filter: KotobaFilter }) {
       </form>
 
       <section aria-label="運勢でしぼりこむ" className="flex flex-col gap-2">
-        <h2 className="text-sm font-bold text-muted-2">運勢</h2>
+        <p className="text-sm font-bold text-muted-2">運勢</p>
         <div className="flex flex-wrap gap-2">
           <Chip href={kotobaHref({ status: filter.status, q: filter.q })} active={!filter.kikkyo}>すべて</Chip>
           {KIKKYO_ORDER.map((k) => (
@@ -78,7 +78,7 @@ export default function KotobaView({ filter }: { filter: KotobaFilter }) {
       </section>
 
       <section aria-label="恋の状況でしぼりこむ" className="flex flex-col gap-2">
-        <h2 className="text-sm font-bold text-muted-2">恋の状況</h2>
+        <p className="text-sm font-bold text-muted-2">恋の状況</p>
         <div className="flex flex-wrap gap-2">
           <Chip href={kotobaHref({ kikkyo: filter.kikkyo, q: filter.q })} active={!filter.status}>すべて</Chip>
           {KOTOBA_STATUSES.map((s) => (

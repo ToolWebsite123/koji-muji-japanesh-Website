@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { FORTUNES } from "@/lib/fortunes";
-import { parseKotobaFilter } from "@/lib/kotoba";
 import { withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 import KotobaIndex from "./KotobaIndex";
-import KotobaView from "./KotobaView";
 
 // Prerendered once and edge-cached for every query variant: the filter
 // (?kikkyo=…&status=…&q=…&page=…) is read in the browser (KotobaIndex).
@@ -21,9 +18,8 @@ export function generateMetadata(): Metadata {
 }
 
 export default function KotobaPage() {
-  return (
-    <Suspense fallback={<KotobaView filter={parseKotobaFilter({})} />}>
-      <KotobaIndex />
-    </Suspense>
-  );
+  // No Suspense fallback copy of the list: the fallback plus the resolved
+  // list put two <h1>s and two filter sets in the prerendered HTML.
+  // KotobaIndex itself renders the plain list for the static HTML.
+  return <KotobaIndex />;
 }
