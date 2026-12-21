@@ -13,10 +13,10 @@ describe("indexed pages / sitemap lastmod", () => {
       expect(d.getTime(), p.path).toBeLessThanOrEqual(Date.now());
     }
   });
-  it("kotoba/worry indexing flags default false and worry stays out of the sitemap list", () => {
-    expect(KOTOBA_INDEXABLE).toBe(false);
-    expect(WORRY_INDEXABLE).toBe(false);
-    expect(INDEXED_PAGES.some((p) => p.path === "/worry" || p.path.startsWith("/worry/"))).toBe(false);
+  it("kotoba/worry indexing flags are on (owner, 2026-12-21) and worry is in the sitemap list", () => {
+    expect(KOTOBA_INDEXABLE).toBe(true);
+    expect(WORRY_INDEXABLE).toBe(true);
+    expect(INDEXED_PAGES.filter((p) => p.path === "/worry" || p.path.startsWith("/worry/"))).toHaveLength(8);
     expect(INDEXED_PAGES.some((p) => p.path === "/kotoba")).toBe(true);
   });
 });

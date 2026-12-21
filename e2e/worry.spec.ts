@@ -3,7 +3,7 @@ import { SITE_URL } from "../lib/site-url";
 import { WORRY_THEMES } from "../lib/worry";
 
 // Worry-theme guidance pages: support/guide pages with their own metadata,
-// currently noindex,follow and out of sitemap/llms (WORRY_INDEXABLE=false,
+// indexable and in sitemap/llms (WORRY_INDEXABLE=true since 2026-12-21,
 // lib/seo-pages.ts). They never target 片思い占い (/kataomoi) or 復縁占い
 // (/fukuen); the kataomoi/fukuen guides link to the main tool page.
 test.describe("worry-theme guidance", () => {
@@ -24,7 +24,7 @@ test.describe("worry-theme guidance", () => {
     await expect(page).toHaveTitle("恋の悩みガイド｜いまの気持ちに寄りそう言葉｜恋ことみくじ");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/worry`);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /読みもの/);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex, follow/);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 
     for (const theme of WORRY_THEMES) {
       await page.goto(`/worry/${theme.slug}`);
@@ -32,7 +32,10 @@ test.describe("worry-theme guidance", () => {
       await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", theme.metaDescription);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/worry/${theme.slug}`);
       await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", theme.metaTitle);
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex, follow/);
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+      // cannibalization: guide titles never target the main tool keywords
+      expect(theme.metaTitle).not.toContain("片思い占い");
+      expect(theme.metaTitle).not.toContain("復縁占い");
     }
 
     const res = await page.goto("/worry/nope");
@@ -49,16 +52,16 @@ test.describe("worry-theme guidance", () => {
     await expect(page.getByRole("link", { name: /復縁占いはこちら/ })).toHaveAttribute("href", "/fukuen");
   });
 
-  test("worry pages are out of the sitemap and llms.txt while WORRY_INDEXABLE is false", async ({ request }) => {
+  test("worry pages are in the sitemap and llms.txt (WORRY_INDEXABLE=true); /draw stays out", async ({ request }) => {
     const res = await request.get("/sitemap.xml");
     expect(res.status()).toBe(200);
     const xml = await res.text();
-    expect(xml).not.toContain(`${SITE_URL}/worry</loc>`);
+    expect(xml).toContain(`${SITE_URL}/worry</loc>`);
     for (const theme of WORRY_THEMES) {
-      expect(xml).not.toContain(`${SITE_URL}/worry/${theme.slug}</loc>`);
+      expect(xml).toContain(`${SITE_URL}/worry/${theme.slug}</loc>`);
     }
     const llms = await (await request.get("/llms.txt")).text();
-    expect(llms).not.toContain("koimikujido.com/worry");
+    expect(llms).toContain("koimikujido.com/worry)");
     expect(llms).not.toContain("koimikujido.com/draw");
   });
 });

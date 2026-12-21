@@ -43,8 +43,8 @@ test.describe("恋みくじの言葉", () => {
     await page.goto("/kotoba/f001");
     await expect(page).toHaveTitle(/^「目が合う回数は 偶然だけじゃない 今日は笑顔でいて」｜大吉の恋みくじの言葉｜恋ことみくじ$/);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/kotoba/f001`);
-    // message pages are noindex,follow while KOTOBA_INDEXABLE is false
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex, follow/);
+    // message pages are indexable (KOTOBA_INDEXABLE=true since 2026-12-21)
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     expect((await page.locator('meta[name="description"]').getAttribute("content"))!.length).toBeGreaterThan(30);
     await expect(page.locator("h1")).toHaveCount(1);
     // BreadcrumbList + Article JSON-LD (existing breadcrumb/title/description, no invented dates)
@@ -79,11 +79,12 @@ test.describe("恋みくじの言葉", () => {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/kotoba`);
   });
 
-  test("sitemap lists the kotoba index, no message pages (KOTOBA_INDEXABLE=false), never a personal result", async ({ request }) => {
+  test("sitemap lists the kotoba index and all 427 message pages (KOTOBA_INDEXABLE=true), never a personal result", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     expect(xml).toContain(`<loc>${SITE_URL}/kotoba</loc>`);
-    expect(xml).not.toContain(`<loc>${SITE_URL}/kotoba/f001</loc>`);
-    expect(xml).not.toContain(`<loc>${SITE_URL}/kotoba/f427</loc>`);
+    expect(xml).toContain(`<loc>${SITE_URL}/kotoba/f001</loc>`);
+    expect(xml).toContain(`<loc>${SITE_URL}/kotoba/f427</loc>`);
+    expect((xml.match(/\/kotoba\/f\d+<\/loc>/g) ?? []).length).toBe(427);
     // lastmod on every URL, real content dates (audit issue 7)
     const urlCount = (xml.match(/<url>/g) ?? []).length;
     const lastmods = [...xml.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)].map((m) => m[1]);

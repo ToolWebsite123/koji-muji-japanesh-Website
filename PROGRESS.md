@@ -481,3 +481,11 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 - Owner: the box/shadow panel behind the left hero text should not be there. Removed .hero-text-panel (semi-opaque background, border, box-shadow, backdrop blur) and its rounded/padding classes; hero text now sits directly on the shrine illustration with only the existing soft gradient overlay for readability, light and dark.
 - Tested: npm run check 212/212 unit, lint 0, typecheck 0. Targeted E2E --workers=1: nav-legal + og-image 9/9. Screenshots home 375/1280 x light/dark (~/workspace/koikoto-mikuji-audit/hero-no-panel/): overflow 0, console errors 0, all four eyeballed (no box, text readable both themes).
 - Not pushed/deployed.
+
+## 2026-12-21 — Indexing ON for /worry + /kotoba/f* (local only, not pushed)
+- Owner order after competitor check (omikuji-do indexes its small user-post pages in bulk; ichizenn/NOTE15 index only landing/tool pages): WORRY_INDEXABLE and KOTOBA_INDEXABLE in lib/seo-pages.ts both false -> true. /worry + 7 theme pages and /kotoba/f001-f427 are now indexable, back in sitemap.xml and llms.txt (worry lines; kotoba list line already there).
+- Cannibalization: worry guide titles/descriptions still never target 片思い占い/復縁占い (those stay on /kataomoi and /fukuen; guides link prominently to them) — now pinned in e2e/worry.spec.ts.
+- Unchanged noindex: /draw, /history, /collection, /diary, /pair/*, /result, /admin, /offline, /voice+/post while 0 public posts, /kotoba filter params (?status/?kikkyo/?q). workers.dev still X-Robots-Tag noindex until domain connects.
+- Verified on local preview build: sitemap 459 URLs (32 indexed pages incl. 8 worry + 427 kotoba message pages); llms.txt 8 worry lines, 0 draw; /worry, /worry/kataomoi, /worry/fukuen, /kotoba/f001, /kotoba/f427 have no robots meta (indexable); draw/history/collection/diary/voice/post still noindex,follow.
+- Tested: npm run check 212/212 unit, lint 0, typecheck 0. Targeted E2E --workers=1: kotoba + worry 9/9 (assertions updated to indexable).
+- Not pushed/deployed. /admin untouched.

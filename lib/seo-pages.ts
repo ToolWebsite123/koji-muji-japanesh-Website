@@ -7,14 +7,16 @@
 // auto-updated: when a page's content changes, update its date by hand.
 // Never put a guessed or future date here.
 // Indexing switches (Group A item 7). While false, the pages are
-// noindex,follow and stay out of sitemap.xml and llms.txt:
+// noindex,follow and stay out of sitemap.xml and llms.txt. Owner turned
+// both ON 2026-12-21 (competitor check: omikuji-do indexes its small
+// pages in bulk):
 // - KOTOBA_INDEXABLE: the 427 /kotoba/f001-f427 message pages
 //   (the /kotoba list itself stays indexable either way)
 // - WORRY_INDEXABLE: /worry and its 7 theme pages
 // Flip to true (and redeploy) to make them indexable again; the metadata,
 // sitemap and llms.txt all read these flags.
-export const KOTOBA_INDEXABLE = false;
-export const WORRY_INDEXABLE = false;
+export const KOTOBA_INDEXABLE = true;
+export const WORRY_INDEXABLE = true;
 
 const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "daily" | "weekly" | "monthly" | "yearly"; lastModified: string }[] = [
   { path: "/", priority: 1, changeFrequency: "daily", lastModified: "2026-12-21" },
