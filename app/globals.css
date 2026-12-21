@@ -353,6 +353,10 @@
     background: var(--color-soft);
     font-weight: 700;
   }
+  .legal td {
+    /* Long URLs/words wrap inside the cell instead of widening the table */
+    overflow-wrap: anywhere;
+  }
 
   /* Wide (4-column) tables sit in a scroll wrapper so they can never break
      the page width; on phones the stacked-card rules below still apply
@@ -362,6 +366,14 @@
     overflow-x: auto;
     max-width: 100%;
     -webkit-overflow-scrolling: touch;
+  }
+  @media (max-width: 639px) {
+    /* Owner rule: no table box ever scrolls sideways on a phone. The
+       content tables inside are stacked cards at this width, so the
+       wrapper must not offer horizontal scrolling at all. */
+    .table-scroll {
+      overflow-x: visible;
+    }
   }
 
   /* Home content tables: real <table> on desktop, stacked label-value cards
@@ -419,6 +431,9 @@
     .content-table td {
       border-bottom: 0;
       padding: 0.25rem 1rem;
+      /* Stacked cards: long row headers/words wrap, never widen the card */
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
     .content-table td::before {
       content: attr(data-label);

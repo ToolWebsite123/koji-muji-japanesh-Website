@@ -3,6 +3,7 @@ import { CONTENT_UPDATED } from "@/lib/content-dates";
 import { OG_DEFAULT } from "@/lib/og-manifest";
 import { absoluteUrl, organizationNode, organizationRef } from "@/lib/seo";
 import { STAR_SIGNS, compatibilityMark } from "@/lib/tanjoubi";
+import TanjoubiCompatibility from "./TanjoubiCompatibility";
 import UpdatedDate from "./UpdatedDate";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
@@ -181,7 +182,10 @@ export default function TanjoubiContent() {
         <p>
           星座同士の相性は、元素の組み合わせで読むのが基本です。◎は同じ元素、○は相性の良い元素同士、△は違いから学び合える組み合わせを表します。
         </p>
-        <div className="table-scroll min-w-0 max-w-[calc(100vw-2rem)] md:max-w-full">
+        {/* Phones: sign picker + grouped cards, never a sideways-scrolling
+            table. md and up: the full 12x12 table, unchanged. */}
+        <TanjoubiCompatibility />
+        <div className="table-scroll hidden min-w-0 md:block md:max-w-full">
           <table className="w-full min-w-[560px] border-collapse text-center">
             <caption className="sr-only">12星座同士の相性表</caption>
             <thead>
