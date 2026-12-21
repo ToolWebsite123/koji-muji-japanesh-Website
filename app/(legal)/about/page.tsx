@@ -17,7 +17,7 @@ export const metadata: Metadata = withSeo("/about", {
 
 export default function AboutPage() {
   return (
-    <LegalPage title="運営者情報" showUpdated={false}>
+    <LegalPage title="運営者情報" updated="2026年12月21日">
       <h2 id="site">サイトについて</h2>
       <p>
         {SITE_NAME}は、恋に悩んだり、少しだけ背中を押してほしかったりする日に、そっと寄りそう言葉を届ける無料の恋みくじです。
@@ -32,6 +32,17 @@ export default function AboutPage() {
         <li>相性診断、脈あり診断、恋愛タイプ診断、片思い・復縁の恋みくじ</li>
         <li>大安カレンダー、恋愛用語辞典、印刷できる恋みくじ</li>
         <li>匿名で読める・書ける、みんなの恋の声</li>
+        <li>
+          <Link href="/tarot" prefetch={false}>恋愛タロット</Link>、
+          <Link href="/tanjoubi" prefetch={false}>誕生日占い</Link>、
+          <Link href="/jinja" prefetch={false}>縁結び神社のガイド</Link>、
+          <Link href="/omikuji-junban" prefetch={false}>おみくじの順番と意味のガイド</Link>
+        </li>
+        <li>
+          利用者が書いた恋みくじの言葉を投稿できる
+          <Link href="/post?tab=fortune" prefetch={false}>みんなの恋ことば</Link>
+          （運営者が確認してから公開します）
+        </li>
       </ul>
       <p>
         どの機能も無料で、会員登録もありません。現在、広告も掲載していません。結果は未来を約束するものではなく、楽しむための目安です。

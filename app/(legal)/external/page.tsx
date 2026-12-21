@@ -37,6 +37,7 @@ export default function ExternalPage() {
   return (
     <LegalPage
       title="外部送信ポリシー"
+      updated="2026年12月21日"
       lead="電気通信事業法の外部送信規律にもとづき、利用者の端末から外部の事業者へ送信される情報を公表します。"
     >
       <h2>1. 現在の外部送信</h2>
@@ -76,6 +77,10 @@ export default function ExternalPage() {
           </table>
         ))
       )}
+
+      <p>
+        みんなの恋ことば（利用者が書いた恋みくじの言葉）の投稿フォームでも、迷惑な投稿を防ぐため Cloudflare Turnstile を使います。投稿された言葉やニックネーム自体は外部の事業者へ送信せず、本サービスのサーバーに保存します。保存する内容と保存期間は、<Link href="/privacy" prefetch={false}>プライバシーポリシー</Link>の第1項・第3項をご確認ください。
+      </p>
 
       <h2>2. シェアボタンについて</h2>
       <p>
