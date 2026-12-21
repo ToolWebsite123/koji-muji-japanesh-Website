@@ -194,6 +194,11 @@ const PAGE_OG = [
   { slug: "print", title: "印刷できる恋みくじ" },
   { slug: "words", title: "恋の言葉辞典" },
   { slug: "calendar", title: "大安カレンダー" },
+  { slug: "tarot", title: "恋愛タロット" },
+  { slug: "tanjoubi", title: "誕生日占い" },
+  { slug: "jinja", title: "縁結び神社" },
+  { slug: "omikuji-junban", title: "おみくじ順番" },
+  { slug: "tools", title: "占い・診断いちらん" },
 ];
 
 function pageImage(title) {

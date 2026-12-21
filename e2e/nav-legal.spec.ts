@@ -62,6 +62,7 @@ test("home content, tool cards and footer links", async ({ page }) => {
   }
   for (const href of [
     "/draw", "/aisho", "/signs", "/love-type", "/soulmate", "/kataomoi", "/fukuen", "/season", "/print", "/worry", "/calendar",
+    "/tarot", "/tanjoubi", "/jinja", "/omikuji-junban",
     "/faq", "/about-mikuji", "/contact", "/about", "/terms", "/privacy", "/external", "/disclaimer",
   ]) {
     await expect(footer.locator(`a[href="${href}"]`).first()).toBeVisible();
@@ -97,6 +98,27 @@ test("privacy, terms, external and FAQ describe posts, likes, reports, Turnstile
   await page.goto("/external");
   await expect(page.getByRole("rowheader", { name: "サービス名" })).toHaveCount(2);
   await expect(page.getByText("Cloudflare Turnstile", { exact: false }).first()).toBeVisible();
+
+  // Group A item 5: og:url on /about /contact /privacy, H2 ids, visible
+  // breadcrumb on legal pages + /faq
+  for (const [path, name] of [["/about", "運営者情報"], ["/contact", "お問い合わせ"], ["/privacy", "プライバシーポリシー"], ["/faq", "よくある質問"], ["/terms", "利用規約"], ["/external", "外部送信ポリシー"], ["/disclaimer", "免責事項"]] as const) {
+    await page.goto(path);
+    const crumbs = page.getByRole("navigation", { name: "パンくずリスト" });
+    await expect(crumbs.getByRole("link", { name: "恋ことみくじ" }), path).toHaveAttribute("href", "/");
+    await expect(crumbs, path).toContainText(name);
+  }
+  for (const path of ["/about", "/contact", "/privacy"]) {
+    await page.goto(path);
+    await expect(page.locator('meta[property="og:url"]'), path).toHaveAttribute("content", `https://koimikujido.com${path}`);
+    await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute("href", `https://koimikujido.com${path}`);
+  }
+  for (const path of ["/about", "/privacy"]) {
+    await page.goto(path);
+    const ids = await page.locator("h2").evaluateAll((els) => els.map((e) => e.id));
+    expect(ids.length, path).toBeGreaterThan(0);
+    expect(ids.every(Boolean), `${path}: ${ids.join(",")}`).toBe(true);
+    expect(new Set(ids).size, path).toBe(ids.length);
+  }
 
   await page.goto("/faq");
   const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");

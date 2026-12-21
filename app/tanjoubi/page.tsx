@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import TanjoubiContent, { TANJOUBI_DESCRIPTION, TANJOUBI_TITLE } from "@/components/TanjoubiContent";
 import TanjoubiTool from "@/components/TanjoubiTool";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 
 // Prerendered once at build time and edge-cached; the tool is a client
@@ -12,7 +13,7 @@ export function generateMetadata(): Metadata {
   return withSeo("/tanjoubi", {
     title: TANJOUBI_TITLE,
     description: TANJOUBI_DESCRIPTION,
-  });
+  }, OG_PAGES["tanjoubi"]);
 }
 
 export default function TanjoubiPage() {

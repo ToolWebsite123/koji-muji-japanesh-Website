@@ -5,9 +5,9 @@ import Link from "next/link";
 // page (aria-current, not a link). Links keep a 24px+ tap height.
 export type BreadcrumbItem = { name: string; href?: string };
 
-export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+export default function Breadcrumbs({ items, className = "-mb-4" }: { items: BreadcrumbItem[]; className?: string }) {
   return (
-    <nav aria-label="パンくずリスト" className="-mb-4 text-xs text-muted">
+    <nav aria-label="パンくずリスト" className={`${className} text-xs text-muted`}>
       <ol className="flex flex-wrap items-center gap-1">
         {items.map((item, i) => (
           <li key={`${item.name}-${i}`} className="flex items-center gap-1">

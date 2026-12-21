@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import OmikujiJunbanContent, { JUNBAN_DESCRIPTION, JUNBAN_TITLE } from "@/components/OmikujiJunbanContent";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 
 // Prerendered once at build time and edge-cached (public Cache-Control
@@ -11,7 +12,7 @@ export function generateMetadata(): Metadata {
   return withSeo("/omikuji-junban", {
     title: JUNBAN_TITLE,
     description: JUNBAN_DESCRIPTION,
-  });
+  }, OG_PAGES["omikuji-junban"]);
 }
 
 export default function OmikujiJunbanPage() {

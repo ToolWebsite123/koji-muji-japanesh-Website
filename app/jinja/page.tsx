@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JinjaContent, { JINJA_DESCRIPTION, JINJA_TITLE } from "@/components/JinjaContent";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 
 // Prerendered once at build time and edge-cached; guide content only,
@@ -11,7 +12,7 @@ export function generateMetadata(): Metadata {
   return withSeo("/jinja", {
     title: JINJA_TITLE,
     description: JINJA_DESCRIPTION,
-  });
+  }, OG_PAGES["jinja"]);
 }
 
 export default function JinjaPage() {

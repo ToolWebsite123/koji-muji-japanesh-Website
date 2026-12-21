@@ -21,6 +21,10 @@ const toolNav = [
   { href: "/print", label: "印刷できる恋みくじ" },
   { href: "/worry", label: "恋の悩みガイド" },
   { href: "/calendar", label: "大安カレンダー" },
+  { href: "/tarot", label: "恋愛タロット" },
+  { href: "/tanjoubi", label: "誕生日占い" },
+  { href: "/jinja", label: "縁結び神社" },
+  { href: "/omikuji-junban", label: "おみくじ順番" },
 ] as const;
 
 const infoNav = [

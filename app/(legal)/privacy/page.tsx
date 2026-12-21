@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
+import { withSeo } from "@/lib/seo";
 import { OPERATOR, SITE_NAME } from "@/lib/site";
 
 // Prerendered once at build time and edge-cached (public Cache-Control
 // from middleware / lib/cache-headers.ts); nothing personal on this page.
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
+// withSeo adds canonical + og:url/og:title/og:description + twitter tags
+export const metadata: Metadata = withSeo("/privacy", {
   title: `プライバシーポリシー｜${SITE_NAME}`,
   description: `${SITE_NAME}で取得する情報と、その使いかた・保存期間についての説明です。`,
-  alternates: { canonical: "/privacy" },
-};
+});
 
 // Keep this page in sync with what the code really stores (lib/db.ts, lib/cookies.ts,
 // lib/history.ts, app/draw/DrawForm.tsx). PRD Section 15: APPI.
@@ -23,7 +24,7 @@ export default function PrivacyPage() {
         」（以下「本サービス」）における利用者の情報を、個人情報の保護に関する法律（個人情報保護法）その他の法令にしたがって、次のとおり取り扱います。
       </p>
 
-      <h2>1. 取得する情報</h2>
+      <h2 id="collected">1. 取得する情報</h2>
       <h3>(1) 恋みくじをひくときに入力する情報</h3>
       <p>
         ニックネーム、呼ばれかた（敬称）、性別、気になる人の性別、年代などの区分、相手との関係、恋の状況、ぼかしモードの設定です。どれも「ひみつ」のまま利用できます。
@@ -107,7 +108,7 @@ export default function PrivacyPage() {
         をご確認ください。
       </p>
 
-      <h2>2. 利用目的</h2>
+      <h2 id="purposes">2. 利用目的</h2>
       <ul>
         <li>恋みくじの結果を選び、表示し、結果ページを共有できるようにするため</li>
         <li>1日1回のルールや、同じ結果が続かないしくみを動かすため</li>
@@ -118,7 +119,7 @@ export default function PrivacyPage() {
         <li>不正な利用を防ぎ、サービスを安全に運営するため</li>
       </ul>
 
-      <h2>3. 保存期間</h2>
+      <h2 id="retention">3. 保存期間</h2>
       <table>
         <tbody>
           <tr>
@@ -168,7 +169,7 @@ export default function PrivacyPage() {
         </tbody>
       </table>
 
-      <h2>4. 第三者への提供</h2>
+      <h2 id="third-parties">4. 第三者への提供</h2>
       <p>
         運営者は、法令にもとづく場合を除き、利用者の同意なく個人情報を第三者に提供しません。結果ページは、そのURLを知っている人なら誰でも見られます。ニックネームを見られたくない場合は、ぼかしモードをご利用ください。公開された投稿も、誰でも見られます。
       </p>
@@ -177,7 +178,7 @@ export default function PrivacyPage() {
           The text below says 「次の安全管理措置」 but the measures themselves
           are not listed here (section 6 is a separate list). Do not publish
           revised legal wording for this section without that review. */}
-      <h2>5. 外部のサービスへの保存と、外国での取り扱い</h2>
+      <h2 id="external-services">5. 外部のサービスへの保存と、外国での取り扱い</h2>
       <ul>
         <li>
           本サービスのデータは、米国の Cloudflare, Inc. が提供するクラウドサービス上に保存されます。同社は、運営者の指示の範囲でのみデータを扱います。
@@ -191,30 +192,30 @@ export default function PrivacyPage() {
         <Link href="/external" prefetch={false}>外部送信ポリシー</Link>をご確認ください。
       </p>
 
-      <h2>6. 安全管理措置</h2>
+      <h2 id="security">6. 安全管理措置</h2>
       <ul>
         <li>サーバーに保存するデータは必要なものだけにし、会員IDは保存しません（会員登録のしくみはありません）。IPアドレスは、不正利用を防ぐ目的で元に戻せない形（ハッシュ）に変えたものだけを短期間保存します。</li>
         <li>通信は暗号化（HTTPS）し、Cookie には改ざん防止の署名をつけています。</li>
         <li>データベースにアクセスできるのは運営者のみです。投稿を確認する管理画面は、管理用の秘密鍵を知っている運営者だけが開けます。</li>
       </ul>
 
-      <h2>7. 開示・訂正・削除のご依頼</h2>
+      <h2 id="requests">7. 開示・訂正・削除のご依頼</h2>
       <p>
         ご自身の情報の開示・訂正・利用停止・削除をご希望の場合は、<Link href="/contact" prefetch={false}>お問い合わせフォーム</Link>
         からご連絡ください。結果ページの削除をご希望の場合は、その結果ページのURLを、投稿の削除をご希望の場合は、その投稿の内容と投稿したおおよその日時をお知らせください。ご本人確認ができる範囲で、すみやかに対応します。
       </p>
 
-      <h2>8. 18歳未満の方へ</h2>
+      <h2 id="minors">8. 18歳未満の方へ</h2>
       <p>
         本サービスは、本名や連絡先がなくても使えるように作っています。ニックネームや投稿に、本名や学校名、連絡先などを入れないようにしてください。投稿やお問い合わせでメールアドレスを送る場合は、保護者の方と相談してからにしてください。
       </p>
 
-      <h2>9. このポリシーの変更</h2>
+      <h2 id="changes">9. このポリシーの変更</h2>
       <p>
         法令の変更やサービス内容の変更にあわせて、このポリシーを変更することがあります。大切な変更は、このページでお知らせします。
       </p>
 
-      <h2>10. お問い合わせ窓口</h2>
+      <h2 id="contact">10. お問い合わせ窓口</h2>
       <p>
         {OPERATOR.name}
         <br />

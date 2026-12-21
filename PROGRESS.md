@@ -679,3 +679,11 @@ Presenting as an option only. If approved messages could one day be drawn as rea
 8. Store ip_hash (30 days, never shown) for abuse correlation, or rely on the rate-limit bucket only? Recommendation: store, 30-day clear.
 9. Admin: no message editing, nickname-clear only, no bulk approve (bulk reject deferred) — OK?
 10. Likes （わかる-style) in v1? Recommendation: no, add later only if wanted.
+
+## 2026-12-21 — Group A items 1-5 (local only, not pushed/deployed)
+- Item 1: KOTOBA_INDEXABLE/WORRY_INDEXABLE true→false (owner latest). /kotoba/f001-f427, /worry, /worry/* are noindex,follow; sitemap (67 URLs) and llms.txt exclude them (/kotoba list stays indexable/listed). Existing client logic verified: /kotoba?page=N self-canonical; status/kikkyo/q filters noindex,follow with plain /kotoba canonical. Unit + E2E pins updated (seo-pages.test, kotoba/worry specs).
+- Item 2: /love-type question h2#q-text → p#q-text aria-live="polite", same classes/look (like /signs).
+- Item 3: own OG images for /tarot /tanjoubi /jinja /omikuji-junban /tools via scripts/gen-og.mjs PAGE_OG (wine/gold static title PNGs, 5 drawn); wired og+twitter via OG_PAGES in each page; lib/og-manifest.ts regenerated.
+- Item 4: footer 占い・診断 row adds 恋愛タロット/誕生日占い/縁結び神社/おみくじ順番, still slim two-row footer.
+- Item 5: /about /contact /privacy metadata via withSeo (og:url + twitter, canonical unchanged); every H2 on /about (4) and /privacy (10) has an id; visible breadcrumb (恋ことみくじ › page) on /faq, /kotoba list, and all LegalPage pages (about/contact/privacy/terms/external/disclaimer/about-mikuji) — no BreadcrumbList JSON-LD existed on those, so nothing to mismatch; /kotoba/[id] breadcrumb already matched its JSON-LD.
+- Verified: npm run check pass (51 files/235 tests); targeted E2E kotoba+worry+og-image+nav-legal+love-type 19/19 pass; screenshots screens/groupA/ (gitignored) /, /love-type, /kotoba, /faq, /about, /tarot, /tools, /worry at 375/1280 light+dark (stored theme forced) + footer shots — all 200, overflow 0, console errors 0; served HTML spot-checks: robots noindex,follow on /kotoba/f427 and /worry/deai, og:url on /about, llms.txt has no worry lines.

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import KikkyoIcon from "@/components/KikkyoIcon";
 import { KIKKYO_ACCENT, KIKKYO_LABEL, KIKKYO_ORDER } from "@/lib/kikkyo";
 import {
@@ -31,6 +32,7 @@ export default function KotobaView({ filter }: { filter: KotobaFilter }) {
 
   return (
     <div className="mx-auto flex max-w-[720px] flex-col gap-6 px-4 py-6">
+      <Breadcrumbs items={[{ name: "恋ことみくじ", href: "/" }, { name: "恋みくじの言葉" }]} className="-mb-2" />
       <header className="flex flex-col gap-2 text-center">
         <h1 className="text-2xl font-extrabold">恋みくじの言葉</h1>
         <p className="text-sm text-muted">

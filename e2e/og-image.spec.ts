@@ -54,15 +54,15 @@ test.describe("og:image on SITE_URL (canonical domain)", () => {
     expect(img.headers()["content-type"]).toContain("image/png");
   });
 
-  test("withSeo page (/tools): og:image on SITE_URL; canonical unchanged", async ({ page }) => {
+  test("withSeo page (/tools): own og:image on SITE_URL; canonical unchanged", async ({ page }) => {
     await page.goto("/tools");
     const og = await page.locator('meta[property="og:image"]').getAttribute("content");
-    expect(og).toMatch(new RegExp(`^${SITE_URL.replaceAll(".", "\\.")}/og/default-[a-f0-9]+\\.png$`));
+    expect(og).toMatch(new RegExp(`^${SITE_URL.replaceAll(".", "\\.")}/og/page-tools-[a-f0-9]+\\.png$`));
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/tools`);
   });
 
   test("tool pages: each has its own title OG image (og + twitter match, file loads)", async ({ page, request }) => {
-    for (const slug of ["aisho", "signs", "love-type", "soulmate", "kataomoi", "fukuen", "shinnen", "season", "print", "words", "calendar"]) {
+    for (const slug of ["aisho", "signs", "love-type", "soulmate", "kataomoi", "fukuen", "shinnen", "season", "print", "words", "calendar", "tarot", "tanjoubi", "jinja", "omikuji-junban", "tools"]) {
       await page.goto(`/${slug}`);
       const og = await page.locator('meta[property="og:image"]').getAttribute("content");
       const twitter = await page.locator('meta[name="twitter:image"]').getAttribute("content");

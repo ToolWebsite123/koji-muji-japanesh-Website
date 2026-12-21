@@ -30,6 +30,11 @@ test("恋愛タイプ診断: answer 12 questions, see a type, reload keeps it, r
   expect(await llms.text()).toContain("[恋愛タイプ診断](https://koimikujido.com/love-type)");
 
   const quiz = page.getByRole("region", { name: "気になる人ができたら？" });
+  // question is a <p aria-live="polite">, not a heading (Group A item 2)
+  const q = page.locator("#q-text");
+  await expect(q).toHaveJSProperty("tagName", "P");
+  await expect(q).toHaveAttribute("aria-live", "polite");
+  await expect(page.getByRole("heading", { name: "気になる人ができたら？" })).toHaveCount(0);
   await expect(quiz.getByText("質問 1 / 12")).toBeVisible();
   await quiz.getByRole("button", { name: "自分から話しかけてみる" }).click();
   await expect(page.getByText("質問 2 / 12")).toBeVisible();

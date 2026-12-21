@@ -158,9 +158,11 @@ export default function LoveTypeApp() {
           <div className="h-full rounded-full bg-primary transition-[width]" style={{ width: `${(i / LOVE_QUESTIONS.length) * 100}%` }} />
         </div>
       </div>
-      <h2 id="q-text" className="text-xl font-extrabold">
+      {/* A question label, not a section heading: <p> with the same look
+          the <h2> had, announced politely like /signs (Group A item 2) */}
+      <p id="q-text" aria-live="polite" className="text-xl font-extrabold">
         {q.text}
-      </h2>
+      </p>
       <div className="flex flex-col gap-3">
         {(["a", "b"] as const).map((side) => (
           <button

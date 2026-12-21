@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Link from "next/link";
 import Kotori from "@/components/Kotori";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { absoluteUrl, withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 import { TOOL_GROUPS, TOOLS } from "@/lib/tools";
@@ -14,7 +15,7 @@ export function generateMetadata(): Metadata {
   return withSeo("/tools", {
     title: `占い・診断いちらん｜恋みくじ・恋愛タイプ・ソウルメイト｜${SITE_NAME}`,
     description: `恋ことみくじの${TOOLS.length}の占い・診断とツールをまとめました。恋みくじ、相性みくじ、恋愛タイプ診断、ソウルメイト診断、印刷できる恋みくじなど。すべて無料・登録なし。`,
-  });
+  }, OG_PAGES["tools"]);
 }
 
 export default function ToolsPage() {

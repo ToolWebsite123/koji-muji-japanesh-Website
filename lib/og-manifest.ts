@@ -446,4 +446,9 @@ export const OG_PAGES: Record<string, string> = {
   "print": "/og/page-print-7848ec1e.png",
   "words": "/og/page-words-f3cfa8d2.png",
   "calendar": "/og/page-calendar-c6880c79.png",
+  "tarot": "/og/page-tarot-08a225ef.png",
+  "tanjoubi": "/og/page-tanjoubi-2896271e.png",
+  "jinja": "/og/page-jinja-81e3653a.png",
+  "omikuji-junban": "/og/page-omikuji-junban-9ce6981e.png",
+  "tools": "/og/page-tools-135bed2c.png",
 };

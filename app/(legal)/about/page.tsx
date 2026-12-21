@@ -2,22 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 import { MESSAGE_ORIGIN } from "@/lib/message-origin";
+import { withSeo } from "@/lib/seo";
 import { OPERATOR, SITE_NAME } from "@/lib/site";
 
 // Prerendered once at build time and edge-cached (public Cache-Control
 // from middleware / lib/cache-headers.ts); nothing personal on this page.
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
+// withSeo adds canonical + og:url/og:title/og:description + twitter tags
+export const metadata: Metadata = withSeo("/about", {
   title: `運営者情報｜${SITE_NAME}`,
   description: `${SITE_NAME}の運営者と、サイトに込めた思いについて。`,
-  alternates: { canonical: "/about" },
-};
+});
 
 export default function AboutPage() {
   return (
     <LegalPage title="運営者情報" showUpdated={false}>
-      <h2>サイトについて</h2>
+      <h2 id="site">サイトについて</h2>
       <p>
         {SITE_NAME}は、恋に悩んだり、少しだけ背中を押してほしかったりする日に、そっと寄りそう言葉を届ける無料の恋みくじです。
       </p>
@@ -25,7 +26,7 @@ export default function AboutPage() {
         片思い、返信待ち、復縁したい気持ちなど、いまの恋の状況にあわせたメッセージと、今日すぐにできる小さな行動を一緒にお届けします。結果がどうであっても、読んだあとに少し気持ちが軽くなることを大切にしています。
       </p>
 
-      <h2>できること</h2>
+      <h2 id="features">できること</h2>
       <ul>
         <li>一日ひとつの恋みくじ（毎朝4時に切り替わります）</li>
         <li>相性診断、脈あり診断、恋愛タイプ診断、片思い・復縁の恋みくじ</li>
@@ -36,7 +37,7 @@ export default function AboutPage() {
         どの機能も無料で、会員登録もありません。現在、広告も掲載していません。結果は未来を約束するものではなく、楽しむための目安です。
       </p>
 
-      <h2>大切にしていること</h2>
+      <h2 id="values">大切にしていること</h2>
       <ul>
         <li>無料で、登録なしで、すぐに使えること</li>
         <li>本名や連絡先を入力しなくても楽しめること</li>
@@ -44,7 +45,7 @@ export default function AboutPage() {
         <li>メッセージは、恋ことみくじのために用意したオリジナルであること</li>
       </ul>
 
-      <h2>運営者</h2>
+      <h2 id="operator">運営者</h2>
       <p>
         {SITE_NAME}は、{OPERATOR.name}が{OPERATOR.country}から運営しています。
         {/* TODO(owner): if a writer/checker name should be shown, add it here;

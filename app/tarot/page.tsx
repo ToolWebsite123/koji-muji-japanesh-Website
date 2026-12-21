@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import TarotContent, { TAROT_DESCRIPTION, TAROT_TITLE } from "@/components/TarotContent";
 import TarotTool from "@/components/TarotTool";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 
 // Prerendered once at build time and edge-cached; the draw itself is a
@@ -12,7 +13,7 @@ export function generateMetadata(): Metadata {
   return withSeo("/tarot", {
     title: TAROT_TITLE,
     description: TAROT_DESCRIPTION,
-  });
+  }, OG_PAGES["tarot"]);
 }
 
 export default function TarotPage() {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
+import { withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 import { turnstileSiteKey } from "@/lib/turnstile";
 import ContactForm from "./ContactForm";
@@ -9,11 +10,11 @@ import ContactForm from "./ContactForm";
 // from middleware / lib/cache-headers.ts); nothing personal on this page.
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
+// withSeo adds canonical + og:url/og:title/og:description + twitter tags
+export const metadata: Metadata = withSeo("/contact", {
   title: `お問い合わせ｜${SITE_NAME}`,
   description: `${SITE_NAME}へのご質問・不具合の報告・削除のご依頼はこちらから。`,
-  alternates: { canonical: "/contact" },
-};
+});
 
 export default function ContactPage() {
   return (
