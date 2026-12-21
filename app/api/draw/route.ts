@@ -25,7 +25,7 @@ import {
 import { FORTUNES } from "@/lib/fortunes";
 import type { Kikkyo } from "@/lib/kikkyo";
 import { checkNickname } from "@/lib/ng-words";
-import { normalizeProfile } from "@/lib/profile";
+import { NICKNAME_INPUT_MAX_LENGTH, normalizeProfile } from "@/lib/profile";
 import { checkRateLimit, rateLimitedResponse } from "@/lib/rate-limit";
 import { addDays, fortuneDay } from "@/lib/time";
 import { sameOrigin } from "@/lib/ugc-server";
@@ -36,7 +36,7 @@ const RESULT_KEEP_DAYS = 365;
 
 // 1. Input shape check (zod). Unknown option values become "ひみつ" later.
 const DrawInput = z.object({
-  nickname: z.string().check(z.maxLength(64)),
+  nickname: z.string().check(z.maxLength(NICKNAME_INPUT_MAX_LENGTH)), // UTF-16 cap; 16-grapheme limit is checkNickname below
   honorific: z.string().check(z.maxLength(32)),
   gender: z.string().check(z.maxLength(32)),
   targetGender: z.string().check(z.maxLength(32)),

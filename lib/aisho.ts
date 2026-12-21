@@ -2,7 +2,7 @@
 // to the server. The same pair gets the same result all day (changes at 04:00 JST),
 // so "one per day per pair" needs no storage at all. All text is original.
 
-import { charCount } from "./profile";
+import { charCount, NICKNAME_MAX } from "./profile";
 
 export type AishoRank = "daikichi" | "chukichi" | "kichi" | "shokichi" | "suekichi";
 
@@ -215,7 +215,7 @@ export const AISHO: AishoResult[] = [
   },
 ];
 
-export const AISHO_NAME_MAX = 12;
+export const AISHO_NAME_MAX = NICKNAME_MAX; // 16, same as everywhere (item 21)
 
 // Same person written differently (全角/半角, カタカナ/ひらがな, spaces) = same name
 export function normalizeName(name: string): string {

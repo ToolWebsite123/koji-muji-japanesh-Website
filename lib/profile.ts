@@ -67,7 +67,15 @@ export const LOVE_STATUSES = [
   secret,
 ] as const satisfies readonly Option[];
 
+// One nickname limit everywhere (Group C item 21): 16 grapheme clusters
+// (what a person counts as one character: a family emoji or a flag is 1).
 export const NICKNAME_MAX = 16;
+// HTML maxLength counts UTF-16 code units, not graphemes, so maxLength=16
+// would stop a nickname of 16 emoji at 8. Nickname inputs use this larger
+// UTF-16 cap (room for ZWJ emoji sequences) and the grapheme limit above
+// is enforced in code (checkNickname / aishoNameError / soulmate), on the
+// server too for every endpoint that accepts a nickname.
+export const NICKNAME_INPUT_MAX_LENGTH = NICKNAME_MAX * 16;
 
 export type Profile = {
   nickname: string; // "" = ひみつ (shown as "あなた")
@@ -99,7 +107,7 @@ export function normalizeProfile(input: unknown): Profile {
   const o = (typeof input === "object" && input !== null ? input : {}) as Record<string, unknown>;
   const pick = (list: readonly Option[], v: unknown) => (isOneOf(list, v) ? v : SECRET);
   return {
-    nickname: typeof o.nickname === "string" ? o.nickname.trim().slice(0, 64) : "",
+    nickname: typeof o.nickname === "string" ? o.nickname.trim().slice(0, NICKNAME_INPUT_MAX_LENGTH) : "",
     honorific: pick(HONORIFICS, o.honorific),
     gender: pick(GENDERS, o.gender),
     targetGender: pick(GENDERS, o.targetGender),
@@ -110,7 +118,17 @@ export function normalizeProfile(input: unknown): Profile {
   };
 }
 
-// Number of characters as people count them (emoji = 1)
+// Number of characters as people count them: grapheme clusters via
+// Intl.Segmenter (a ZWJ family emoji, a flag, or か + combining mark = 1).
+// Falls back to code points where Intl.Segmenter is unavailable.
+const graphemeSegmenter =
+  typeof Intl !== "undefined" && "Segmenter" in Intl
+    ? new Intl.Segmenter("ja", { granularity: "grapheme" })
+    : null;
+
 export function charCount(text: string): number {
-  return [...text].length;
+  if (!graphemeSegmenter) return [...text].length;
+  let n = 0;
+  for (const _segment of graphemeSegmenter.segment(text)) n++;
+  return n;
 }

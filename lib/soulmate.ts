@@ -2,11 +2,13 @@
 // For fun only. Runs on the device; the inputs are kept only in this browser if the user wants.
 // Same inputs give the same result, in either order.
 
+import { NICKNAME_MAX } from "./profile";
+
 export type Birthday = { month: number; day: number };
 export type Element = "fire" | "earth" | "air" | "water";
 
 export const SOULMATE_STORE = "koikoto:soulmate:v1";
-export const SOULMATE_NAME_MAX = 16;
+export const SOULMATE_NAME_MAX = NICKNAME_MAX; // 16, same as everywhere (item 21)
 
 const DAYS_IN_MONTH = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 

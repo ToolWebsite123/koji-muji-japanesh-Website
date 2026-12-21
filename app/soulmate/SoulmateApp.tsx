@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Kotori from "@/components/Kotori";
 import { checkNickname, NICKNAME_ERROR_TEXT } from "@/lib/ng-words";
+import { charCount, NICKNAME_INPUT_MAX_LENGTH } from "@/lib/profile";
 import { ELEMENT_LABEL, isValidBirthday, SOULMATE_NAME_MAX, SOULMATE_STORE, soulmateOf, type SoulmateResult } from "@/lib/soulmate";
 
 type Person = { name: string; month: string; day: string };
@@ -14,7 +15,7 @@ const btn =
 
 function personError(p: Person): string | null {
   if (!p.name.trim()) return "ニックネームを入力してください。";
-  if ([...p.name.trim()].length > SOULMATE_NAME_MAX) return `ニックネームは${SOULMATE_NAME_MAX}文字以内で入力してください。`;
+  if (charCount(p.name.trim()) > SOULMATE_NAME_MAX) return `ニックネームは${SOULMATE_NAME_MAX}文字以内で入力してください。`;
   const ng = checkNickname(p.name);
   if (ng) return NICKNAME_ERROR_TEXT[ng];
   if (!isValidBirthday({ month: Number(p.month), day: Number(p.day) })) return "誕生日（月と日）を選んでください。";
@@ -28,7 +29,7 @@ function PersonFields({ id, label, value, onChange, error }: { id: string; label
       <label htmlFor={`${id}-name`} className="text-sm text-muted-2">
         ニックネーム
       </label>
-      <input id={`${id}-name`} value={value.name} maxLength={SOULMATE_NAME_MAX + 4} onChange={(e) => onChange({ ...value, name: e.target.value })} className={field} autoComplete="off" />
+      <input id={`${id}-name`} value={value.name} maxLength={NICKNAME_INPUT_MAX_LENGTH} onChange={(e) => onChange({ ...value, name: e.target.value })} className={field} autoComplete="off" />
       <div className="grid grid-cols-2 gap-2">
         <label className="flex flex-col gap-1 text-sm text-muted-2">
           誕生月

@@ -6,6 +6,7 @@ import CareNote from "@/components/CareNote";
 import Turnstile from "@/components/Turnstile";
 import { trackEvent } from "@/lib/analytics";
 import { checkNickname, NICKNAME_ERROR_TEXT } from "@/lib/ng-words";
+import { NICKNAME_INPUT_MAX_LENGTH } from "@/lib/profile";
 import { BODY_MAX, POST_MIN, POSTS_PER_DAY } from "@/lib/ugc";
 import { checkUgcText, needsCare, UGC_ERROR_TEXT, type UgcTextError } from "@/lib/ugc-check";
 
@@ -136,6 +137,7 @@ export default function PostForm({ siteKey }: { siteKey: string }) {
         <input
           id="post-nickname"
           value={nickname}
+          maxLength={NICKNAME_INPUT_MAX_LENGTH}
           onChange={(e) => setNickname(e.target.value)}
           placeholder="ひみつ"
           autoComplete="nickname"

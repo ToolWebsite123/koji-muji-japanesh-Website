@@ -5,7 +5,7 @@ import { env } from "cloudflare:workers";
 import * as z from "zod/mini";
 import { getDb } from "@/lib/db";
 import { checkNickname } from "@/lib/ng-words";
-import { charCount } from "@/lib/profile";
+import { charCount, NICKNAME_INPUT_MAX_LENGTH } from "@/lib/profile";
 import { fortuneDayStartMs } from "@/lib/time";
 import { BODY_MAX, POSTS_PER_DAY, TITLE_MAX, VOICE_CATEGORIES } from "@/lib/ugc";
 import { checkUgcText, needsCare } from "@/lib/ugc-check";
@@ -16,7 +16,7 @@ const Input = z.object({
   category: z.enum(VOICE_CATEGORIES.map((c) => c.id) as [string, ...string[]]),
   title: z.string().check(z.maxLength(TITLE_MAX * 2)),
   body: z.string().check(z.maxLength(BODY_MAX * 2)),
-  nickname: z.optional(z.string().check(z.maxLength(40))),
+  nickname: z.optional(z.string().check(z.maxLength(NICKNAME_INPUT_MAX_LENGTH))), // UTF-16 cap; 16-grapheme limit is checkNickname below
   token: z.string().check(z.maxLength(2048)),
 });
 

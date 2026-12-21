@@ -22,6 +22,8 @@ import {
 import { makeAishoImage } from "@/lib/aisho-image";
 import { trackEvent } from "@/lib/analytics";
 import { checkNickname, NICKNAME_ERROR_TEXT } from "@/lib/ng-words";
+import { AISHO_NAME_MAX } from "@/lib/aisho";
+import { NICKNAME_INPUT_MAX_LENGTH } from "@/lib/profile";
 import { formatJaDate, fortuneDay } from "@/lib/time";
 
 // { me, partner, meBirthday, partnerBirthday } — this device only, never sent
@@ -59,7 +61,7 @@ function BirdPair({ rank, flying = false }: { rank: AishoRank | null; flying?: b
 function nameError(name: string): string {
   const e = aishoNameError(name);
   if (e === "empty") return "ニックネームを入れてね。";
-  if (e === "too_long") return "12文字以内で入れてね。";
+  if (e === "too_long") return `${AISHO_NAME_MAX}文字以内で入れてね。`;
   const ng = checkNickname(name);
   return ng ? NICKNAME_ERROR_TEXT[ng] : "";
 }
@@ -338,7 +340,7 @@ export default function AishoApp() {
           <label htmlFor="aisho-me" className="font-bold">
             あなたのニックネーム
           </label>
-          <input id="aisho-me" value={me} onChange={(e) => setMe(e.target.value)} placeholder="例：さくら" autoComplete="nickname" className={field} aria-invalid={!!errors.me} />
+          <input id="aisho-me" value={me} maxLength={NICKNAME_INPUT_MAX_LENGTH} onChange={(e) => setMe(e.target.value)} placeholder="例：さくら" autoComplete="nickname" className={field} aria-invalid={!!errors.me} />
           {errors.me && <p role="alert" className="text-sm error-text">{errors.me}</p>}
         </div>
         <div className="flex flex-col gap-1">
@@ -367,7 +369,7 @@ export default function AishoApp() {
           <label htmlFor="aisho-partner" className="font-bold">
             相手のニックネーム
           </label>
-          <input id="aisho-partner" value={partner} onChange={(e) => setPartner(e.target.value)} placeholder="例：はると" autoComplete="off" className={field} aria-invalid={!!errors.partner} />
+          <input id="aisho-partner" value={partner} maxLength={NICKNAME_INPUT_MAX_LENGTH} onChange={(e) => setPartner(e.target.value)} placeholder="例：はると" autoComplete="off" className={field} aria-invalid={!!errors.partner} />
           {errors.partner && <p role="alert" className="text-sm error-text">{errors.partner}</p>}
         </div>
         <div className="flex flex-col gap-1">

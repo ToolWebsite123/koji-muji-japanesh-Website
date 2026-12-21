@@ -28,7 +28,8 @@ export const MODERATION_LABEL: Record<Moderation, string> = {
 export const TITLE_MAX = 30;
 export const BODY_MAX = 200;
 export const POST_MIN = 10; // 恋の声: at least a short sentence
-export const NICKNAME_MAX = 12;
+// Nickname limit is the site-wide 16 graphemes (lib/profile.ts, item 21)
+export { NICKNAME_MAX } from "./profile";
 export const REPLY_MAX = 120;
 export const POSTS_PER_DAY = 3;
 export const REPORTS_TO_HIDE = 3;

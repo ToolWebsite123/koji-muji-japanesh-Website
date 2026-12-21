@@ -16,6 +16,7 @@ import {
   HONORIFICS,
   LIFE_STAGES,
   LOVE_STATUSES,
+  NICKNAME_INPUT_MAX_LENGTH,
   NICKNAME_MAX,
   normalizeProfile,
   RELATIONS,
@@ -157,6 +158,7 @@ export default function DrawForm({ initialStatus }: { initialStatus?: string }) 
           autoComplete="off"
           enterKeyHint="done"
           value={profile.nickname}
+          maxLength={NICKNAME_INPUT_MAX_LENGTH}
           onChange={(e) => set("nickname", e.target.value)}
           onBlur={() => setNicknameTouched(true)}
           aria-invalid={showNicknameError}

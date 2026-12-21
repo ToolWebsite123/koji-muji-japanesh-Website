@@ -6,7 +6,7 @@ import { env } from "cloudflare:workers";
 import * as z from "zod/mini";
 import { getDb } from "@/lib/db";
 import { checkNickname } from "@/lib/ng-words";
-import { charCount } from "@/lib/profile";
+import { charCount, NICKNAME_INPUT_MAX_LENGTH } from "@/lib/profile";
 import { fortuneDayStartMs } from "@/lib/time";
 import { POST_MIN, BODY_MAX, POSTS_PER_DAY } from "@/lib/ugc";
 import { checkUgcText, needsCare } from "@/lib/ugc-check";
@@ -15,7 +15,7 @@ import { checkTurnstile } from "@/lib/turnstile";
 
 const Input = z.object({
   body: z.string().check(z.maxLength(BODY_MAX * 2)),
-  nickname: z.optional(z.string().check(z.maxLength(40))),
+  nickname: z.optional(z.string().check(z.maxLength(NICKNAME_INPUT_MAX_LENGTH))), // UTF-16 cap; 16-grapheme limit is checkNickname below
   token: z.string().check(z.maxLength(2048)),
 });
 
