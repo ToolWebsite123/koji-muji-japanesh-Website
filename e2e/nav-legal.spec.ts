@@ -17,7 +17,7 @@ test("home content, tool cards and footer links", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "ほかにも、こんな楽しみかた" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "いまの気持ちから読む" })).toHaveCount(0);
   const tools = page.getByRole("region", { name: "一緒に使える無料の占い・診断" });
-  for (const href of ["/aisho", "/signs", "/love-type", "/shinnen", "/print"]) {
+  for (const href of ["/aisho", "/signs", "/love-type", "/shinnen", "/print", "/soulmate", "/kataomoi", "/fukuen", "/season", "/worry"]) {
     await expect(tools.locator(`a[href="${href}"]`)).toHaveCount(1);
   }
   // FAQ accordion + JSON-LD match the visible questions
@@ -61,13 +61,14 @@ test("home content, tool cards and footer links", async ({ page }) => {
     await expect(footer.getByRole("navigation", { name, exact: true })).toBeVisible();
   }
   for (const href of [
-    "/draw", "/aisho", "/signs", "/love-type", "/soulmate", "/kataomoi", "/fukuen", "/calendar",
+    "/draw", "/aisho", "/signs", "/love-type", "/soulmate", "/kataomoi", "/fukuen", "/season", "/print", "/worry", "/calendar",
     "/faq", "/about-mikuji", "/contact", "/about", "/terms", "/privacy", "/external", "/disclaimer",
   ]) {
     await expect(footer.locator(`a[href="${href}"]`).first()).toBeVisible();
   }
   // guide pages left the footer; they stay reachable from header/tools
-  for (const href of ["/shinnen", "/season", "/print", "/words", "/kotoba", "/collection", "/diary", "/history", "/post", "/voice"]) {
+  // (season/print/worry are in the footer since Group B item 17)
+  for (const href of ["/shinnen", "/words", "/kotoba", "/collection", "/diary", "/history", "/post", "/voice"]) {
     await expect(footer.locator(`a[href="${href}"]`)).toHaveCount(0);
   }
   await expect(footer.getByText("© 2026 恋ことみくじ")).toBeVisible();
