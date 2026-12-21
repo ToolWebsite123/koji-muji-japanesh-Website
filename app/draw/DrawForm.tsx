@@ -63,10 +63,14 @@ export default function DrawForm({ initialStatus }: { initialStatus?: string }) 
   const router = useRouter();
   // Animation setting (PRD F3): user's choice, or forced off by the phone's "reduce motion"
   const [motionOff, setMotionOff] = useState(false);
+  // Submit stays disabled until hydration: a pre-hydration / no-JS submit
+  // must never put nickname/gender/age in the URL (form is method=post too).
+  const [hydrated, setHydrated] = useState(false);
   const [systemReduced, setSystemReduced] = useState(false);
 
   // Restore previous answers and settings after the page loads
   useEffect(() => {
+    setHydrated(true);
     const stored = loadProfile();
     if (stored) setProfile(stored);
     // From a worry-theme page: that situation is already chosen
@@ -138,7 +142,7 @@ export default function DrawForm({ initialStatus }: { initialStatus?: string }) 
     {phase === "drawing" && (
       <LetterArrival motionOff={motionOff || systemReduced} kikkyo={drawn?.kikkyo ?? null} onOpen={handleOpen} />
     )}
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-7">
+    <form method="post" action="/draw" onSubmit={handleSubmit} noValidate className="flex flex-col gap-7">
       {/* Nickname */}
       <div className="flex flex-col gap-2">
         <label htmlFor="nickname" className="font-bold">
@@ -276,7 +280,8 @@ export default function DrawForm({ initialStatus }: { initialStatus?: string }) 
       <div className="flex flex-col gap-2">
         <button
           type="submit"
-          className="tap w-full rounded-full bg-primary px-6 py-4 text-lg font-bold text-white shadow-sm transition-colors hover:bg-primary-dark"
+          disabled={!hydrated}
+          className="tap w-full rounded-full bg-primary px-6 py-4 text-lg font-bold text-white shadow-sm transition-colors hover:bg-primary-dark disabled:opacity-60"
         >
           この内容でみくじをひく
         </button>
