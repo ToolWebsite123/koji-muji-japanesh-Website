@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LOVE_STATUSES } from "./profile";
-import { INDEXED_PAGES } from "./seo-pages";
+import { INDEXED_PAGES, WORRY_INDEXABLE } from "./seo-pages";
 import { getWorryTheme, WORRY_THEMES } from "./worry";
 
 describe("worry themes", () => {
@@ -36,9 +36,9 @@ describe("worry themes", () => {
     expect(getWorryTheme("fukuen")?.mainPage?.href).toBe("/fukuen");
   });
 
-  it("every worry guide is in the sitemap list", () => {
+  it("worry guides are in the sitemap list only while WORRY_INDEXABLE", () => {
     const paths = new Set(INDEXED_PAGES.map((p) => p.path));
-    expect(paths.has("/worry")).toBe(true);
-    for (const t of WORRY_THEMES) expect(paths.has(`/worry/${t.slug}`)).toBe(true);
+    expect(paths.has("/worry")).toBe(WORRY_INDEXABLE);
+    for (const t of WORRY_THEMES) expect(paths.has(`/worry/${t.slug}`)).toBe(WORRY_INDEXABLE);
   });
 });
