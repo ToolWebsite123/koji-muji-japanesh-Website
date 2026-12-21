@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CONTENT_UPDATED } from "@/lib/content-dates";
+import UpdatedDate from "./UpdatedDate";
 import { KIKKYO_ODDS } from "@/lib/draw";
 import { KIKKYO_LABEL, KIKKYO_ORDER } from "@/lib/kikkyo";
 import { Bullets, Section } from "./HomeContent";
@@ -75,6 +77,7 @@ export default function FukuenContent() {
     "@graph": [
       {
         "@type": "WebApplication",
+        dateModified: CONTENT_UPDATED["fukuen"],
         "@id": "https://koimikujido.com/fukuen#app",
         name: "復縁占い（復縁したい日の恋みくじ）",
         url: "https://koimikujido.com/fukuen",
@@ -340,6 +343,7 @@ export default function FukuenContent() {
       <Section id="faq" title="よくある質問">
         <FaqList items={FAQ} />
       </Section>
+      <UpdatedDate page="fukuen" />
     </div>
   );
 }

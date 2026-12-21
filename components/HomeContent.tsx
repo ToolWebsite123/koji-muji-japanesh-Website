@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CONTENT_UPDATED } from "@/lib/content-dates";
+import UpdatedDate from "./UpdatedDate";
 import { DAIDAIKICHI_CHANCE, DAIDAIKICHI_DAILY_LIMIT, KIKKYO_ODDS } from "@/lib/draw";
 import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
 import { LOVE_STATUSES } from "@/lib/profile";
@@ -165,6 +167,7 @@ export default function HomeContent() {
       },
       {
         "@type": "WebApplication",
+        dateModified: CONTENT_UPDATED["home"],
         "@id": "https://koimikujido.com/#app",
         name: "恋ことみくじ",
         url: "https://koimikujido.com/",
@@ -458,6 +461,7 @@ export default function HomeContent() {
       <Section id="faq" title="よくある質問">
         <FaqList items={FAQ} />
       </Section>
+      <UpdatedDate page="home" />
     </div>
   );
 }

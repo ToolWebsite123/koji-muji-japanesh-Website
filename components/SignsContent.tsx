@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CONTENT_UPDATED } from "@/lib/content-dates";
+import UpdatedDate from "./UpdatedDate";
 import { SIGN_QUESTIONS, signResult } from "@/lib/signs";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
@@ -87,6 +89,7 @@ export default function SignsContent() {
     "@graph": [
       {
         "@type": "WebApplication",
+        dateModified: CONTENT_UPDATED["signs"],
         "@id": "https://koimikujido.com/signs#app",
         name: "脈あり診断（脈ありサインチェック）",
         url: "https://koimikujido.com/signs",
@@ -393,6 +396,7 @@ export default function SignsContent() {
       <Section id="faq" title="よくある質問">
         <FaqList items={FAQ} />
       </Section>
+      <UpdatedDate page="signs" />
     </div>
   );
 }

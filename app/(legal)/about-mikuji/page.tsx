@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
+import { CONTENT_UPDATED, formatContentDate } from "@/lib/content-dates";
 import { EVENT_LABELS } from "@/lib/calendar";
 import {
   DAIDAIKICHI_CHANCE,
@@ -33,8 +34,24 @@ export default function AboutMikujiPage() {
     <LegalPage
       title="恋ことみくじのしくみ"
       lead="安心して楽しんでもらえるように、結果の決まりかたやデータの扱いを、かくさずにお伝えします。"
-      showUpdated={false}
+      updated={formatContentDate(CONTENT_UPDATED["about-mikuji"])}
     >
+      <script
+        type="application/ld+json"
+        // Static content from this file only (no user input)
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": "https://koimikujido.com/about-mikuji#page",
+            name: "恋ことみくじのしくみ",
+            url: "https://koimikujido.com/about-mikuji",
+            inLanguage: "ja",
+            dateModified: CONTENT_UPDATED["about-mikuji"],
+            isPartOf: { "@id": "https://koimikujido.com/#website" },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <h2 id="draw">結果はどうやって決まるの？</h2>
       <p>恋みくじは、次の順番で一枚を選んでいます。</p>
       <ol>

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CONTENT_UPDATED } from "@/lib/content-dates";
+import UpdatedDate from "./UpdatedDate";
 import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
 import { seasonDateLabel, SEASON_KIKKYO_COUNTS, SEASON_MESSAGE_COUNT, SEASON_ORDER, SEASONS, type SeasonId } from "@/lib/season";
 import { Bullets, Section } from "./HomeContent";
@@ -83,6 +85,7 @@ export default function SeasonContent() {
     "@graph": [
       {
         "@type": "WebApplication",
+        dateModified: CONTENT_UPDATED["season"],
         "@id": "https://koimikujido.com/season#app",
         name: "クリスマス占い（季節の恋みくじ）",
         url: "https://koimikujido.com/season",
@@ -300,6 +303,7 @@ export default function SeasonContent() {
       <Section id="faq" title="よくある質問">
         <FaqList items={FAQ} />
       </Section>
+      <UpdatedDate page="season" />
     </div>
   );
 }

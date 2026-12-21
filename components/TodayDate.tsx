@@ -109,11 +109,11 @@ function formatMonthDay(date: string): string {
   return `${m}月${d}日`;
 }
 
-// The date-dependent part of the /calendar body: the JSON-LD (its
-// dateModified follows today, added only in the browser), the gap example
-// and the 今月と来月の大安 table. Everything else in CalendarContent is
-// static SEO body text. `initialJsonLd` carries no dateModified, so the
-// cached server HTML contains no build-day date anywhere.
+// The date-dependent part of the /calendar body: the gap example and the
+// 今月と来月の大安 table. Everything else in CalendarContent is static SEO
+// body text. The JSON-LD is passed through unchanged: its dateModified is
+// the page's content date (lib/content-dates.ts), fixed in the static
+// HTML — it is not "today" and is never added in the browser.
 export function CalendarTaian({
   initialJsonLd,
 }: {
@@ -137,16 +137,13 @@ export function CalendarTaian({
       ? `たとえば${formatMonthDay(nextThree[0])}の次の大安は、${daysBetween(nextThree[0], nextThree[1])}日後の${formatMonthDay(nextThree[1])}、そのあとは${daysBetween(nextThree[1], nextThree[2])}日後の${formatMonthDay(nextThree[2])}です。`
       : "";
 
-  const jsonLd = JSON.parse(JSON.stringify(initialJsonLd)) as {
-    "@graph": Record<string, unknown>[];
-  };
-  if (today !== null && jsonLd["@graph"]?.[0]) jsonLd["@graph"][0].dateModified = today;
+  const jsonLd = initialJsonLd;
 
   return (
     <>
       <script
         type="application/ld+json"
-        // Static content from CalendarContent plus today's date (no user input)
+        // Static content from CalendarContent only (no user input, no today date)
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">

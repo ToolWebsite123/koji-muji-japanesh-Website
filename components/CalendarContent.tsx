@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CONTENT_UPDATED } from "@/lib/content-dates";
+import UpdatedDate from "./UpdatedDate";
 import { KIKKYO_ODDS } from "@/lib/draw";
 import { Section } from "./HomeContent";
 import FaqList from "./FaqList";
@@ -10,9 +12,10 @@ import { CalendarTaian } from "./TodayDate";
 // 大大吉 can appear on 大安/event days. 一粒万倍日 and 天赦日 are calculated
 // in lib/calendar.ts (節月 + day 干支) and shown on the calendar; 不成就日 is not.
 // This body is static SEO text in the prerendered HTML; only the
-// date-dependent pieces (今月と来月の大安 table, gap example, JSON-LD
-// dateModified) live in CalendarTaian (components/TodayDate.tsx), which
-// recomputes them in the browser from lib/calendar.ts.
+// date-dependent pieces (今月と来月の大安 table, gap example) live in
+// CalendarTaian (components/TodayDate.tsx), which recomputes them in the
+// browser from lib/calendar.ts. JSON-LD dateModified is the content date
+// from lib/content-dates.ts, fixed in this static HTML.
 
 const FAQ = [
   {
@@ -78,6 +81,7 @@ export default function CalendarContent() {
     "@graph": [
       {
         "@type": "WebPage",
+        dateModified: CONTENT_UPDATED["calendar"],
         "@id": "https://koimikujido.com/calendar#page",
         name: "大安カレンダー",
         url: "https://koimikujido.com/calendar",
@@ -262,6 +266,7 @@ export default function CalendarContent() {
       <Section id="faq" title="よくある質問">
         <FaqList items={FAQ} />
       </Section>
+      <UpdatedDate page="calendar" />
     </div>
   );
 }

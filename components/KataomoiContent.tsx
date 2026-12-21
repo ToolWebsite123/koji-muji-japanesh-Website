@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CONTENT_UPDATED } from "@/lib/content-dates";
+import UpdatedDate from "./UpdatedDate";
 import { KIKKYO_ODDS } from "@/lib/draw";
 import { KIKKYO_LABEL, KIKKYO_ORDER } from "@/lib/kikkyo";
 import { Bullets, Section } from "./HomeContent";
@@ -75,6 +77,7 @@ export default function KataomoiContent() {
     "@graph": [
       {
         "@type": "WebApplication",
+        dateModified: CONTENT_UPDATED["kataomoi"],
         "@id": "https://koimikujido.com/kataomoi#app",
         name: "片思い占い（片思い中の恋みくじ）",
         url: "https://koimikujido.com/kataomoi",
@@ -330,6 +333,7 @@ export default function KataomoiContent() {
       <Section id="faq" title="よくある質問">
         <FaqList items={FAQ} />
       </Section>
+      <UpdatedDate page="kataomoi" />
     </div>
   );
 }

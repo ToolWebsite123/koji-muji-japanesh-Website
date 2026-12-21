@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CONTENT_UPDATED } from "@/lib/content-dates";
+import UpdatedDate from "./UpdatedDate";
 import { ELEMENT_LABEL, SOULMATE_BANDS, SOULMATE_NAME_MAX, SOULMATE_PAIRS } from "@/lib/soulmate";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
@@ -66,6 +68,7 @@ export default function SoulmateContent() {
     "@graph": [
       {
         "@type": "WebApplication",
+        dateModified: CONTENT_UPDATED["soulmate"],
         "@id": "https://koimikujido.com/soulmate#app",
         name: "運命の人占い（ソウルメイト診断）",
         url: "https://koimikujido.com/soulmate",
@@ -328,6 +331,7 @@ export default function SoulmateContent() {
       <Section id="faq" title="よくある質問">
         <FaqList items={FAQ} />
       </Section>
+      <UpdatedDate page="soulmate" />
     </div>
   );
 }

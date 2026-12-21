@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CONTENT_UPDATED } from "@/lib/content-dates";
+import UpdatedDate from "./UpdatedDate";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
 import ContentImage from "./ContentImage";
@@ -82,6 +84,7 @@ export default function AishoContent() {
     "@graph": [
       {
         "@type": "WebApplication",
+        dateModified: CONTENT_UPDATED["aisho"],
         "@id": "https://koimikujido.com/aisho#app",
         name: "ふたり相性みくじ",
         url: "https://koimikujido.com/aisho",
@@ -288,6 +291,7 @@ export default function AishoContent() {
       <Section id="faq" title="よくある質問">
         <FaqList items={FAQ} />
       </Section>
+      <UpdatedDate page="aisho" />
     </div>
   );
 }

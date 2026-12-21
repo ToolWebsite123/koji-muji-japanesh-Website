@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CONTENT_UPDATED } from "@/lib/content-dates";
+import UpdatedDate from "./UpdatedDate";
 import { LOVE_QUESTIONS, LOVE_TYPE_LIST, loveTypeById } from "@/lib/love-type";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
@@ -64,6 +66,7 @@ export default function LoveTypeContent() {
     "@graph": [
       {
         "@type": "WebApplication",
+        dateModified: CONTENT_UPDATED["love-type"],
         "@id": "https://koimikujido.com/love-type#app",
         name: "恋愛タイプ診断",
         url: "https://koimikujido.com/love-type",
@@ -307,6 +310,7 @@ export default function LoveTypeContent() {
       <Section id="faq" title="よくある質問">
         <FaqList items={FAQ} />
       </Section>
+      <UpdatedDate page="love-type" />
     </div>
   );
 }

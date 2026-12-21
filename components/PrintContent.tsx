@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CONTENT_UPDATED } from "@/lib/content-dates";
+import UpdatedDate from "./UpdatedDate";
 import { KIKKYO_LABEL } from "@/lib/kikkyo";
 import { PRINT_DEFAULT, PRINT_MAX, PRINT_MIN, PRINT_WEIGHTS, SLIPS_PER_PAGE } from "@/lib/print";
 import { Bullets, Section } from "./HomeContent";
@@ -79,6 +81,7 @@ export default function PrintContent() {
     "@graph": [
       {
         "@type": "WebApplication",
+        dateModified: CONTENT_UPDATED["print"],
         "@id": "https://koimikujido.com/print#app",
         name: "おみくじ手作り（印刷できる恋みくじ）",
         url: "https://koimikujido.com/print",
@@ -309,6 +312,7 @@ export default function PrintContent() {
       <Section id="faq" title="よくある質問">
         <FaqList items={FAQ} />
       </Section>
+      <UpdatedDate page="print" />
     </div>
   );
 }

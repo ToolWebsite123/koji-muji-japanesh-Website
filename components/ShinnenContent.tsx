@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CONTENT_UPDATED } from "@/lib/content-dates";
+import UpdatedDate from "./UpdatedDate";
 import { KIKKYO_LABEL, type Kikkyo } from "@/lib/kikkyo";
 import { MONTH_MARK, MONTH_THEME, SHINNEN_BEST_MONTHS, SHINNEN_REST_MONTHS, SHINNEN_WEIGHTS } from "@/lib/shinnen";
 import { Bullets, Section } from "./HomeContent";
@@ -72,6 +74,7 @@ export default function ShinnenContent({ year }: { year: number }) {
     "@graph": [
       {
         "@type": "WebApplication",
+        dateModified: CONTENT_UPDATED["shinnen"],
         "@id": "https://koimikujido.com/shinnen#app",
         name: `新年のおみくじ（${year}年 新年恋みくじ）`,
         url: "https://koimikujido.com/shinnen",
@@ -335,6 +338,7 @@ export default function ShinnenContent({ year }: { year: number }) {
       <Section id="faq" title="よくある質問">
         <FaqList items={faq} />
       </Section>
+      <UpdatedDate page="shinnen" />
     </div>
   );
 }

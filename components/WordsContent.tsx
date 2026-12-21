@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CONTENT_UPDATED } from "@/lib/content-dates";
+import UpdatedDate from "./UpdatedDate";
 import { LOVE_WORDS, WORD_CATEGORIES } from "@/lib/words";
 import { Bullets, Section } from "./HomeContent";
 import FaqList from "./FaqList";
@@ -77,6 +79,7 @@ export default function WordsContent() {
     "@graph": [
       {
         "@type": "WebPage",
+        dateModified: CONTENT_UPDATED["words"],
         "@id": "https://koimikujido.com/words#page",
         name: "恋愛用語 37語の意味をやさしく解説",
         url: "https://koimikujido.com/words",
@@ -302,6 +305,7 @@ export default function WordsContent() {
       <Section id="faq" title="よくある質問">
         <FaqList items={FAQ} />
       </Section>
+      <UpdatedDate page="words" />
     </div>
   );
 }

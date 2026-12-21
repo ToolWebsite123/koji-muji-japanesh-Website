@@ -7,11 +7,12 @@ import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import CalendarView from "./CalendarView";
 
-// Prerendered once and edge-cached. Every date-dependent part (today's
-// 六曜, the 大安 countdown, CalendarView's today marker, the 大安 table and
-// the JSON-LD dateModified) is absent from the static HTML and rendered
-// in the browser from the real fortune day (components/TodayDate.tsx), so
-// a cached copy never shows a stale date.
+// Prerendered once and edge-cached. Every today-dependent part (today's
+// 六曜, the 大安 countdown, CalendarView's today marker, the 大安 table) is
+// absent from the static HTML and rendered in the browser from the real
+// fortune day (components/TodayDate.tsx), so a cached copy never shows a
+// stale date. The JSON-LD dateModified is the fixed content date
+// (lib/content-dates.ts), not today.
 export const dynamic = "force-static";
 
 // Meta + body from the owner's doc (2026-12-20), sections 6-8.
