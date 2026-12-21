@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
+import { MESSAGE_ORIGIN } from "@/lib/message-origin";
 import { OPERATOR, SITE_NAME } from "@/lib/site";
 
 // Prerendered once at build time and edge-cached (public Cache-Control
@@ -45,11 +46,10 @@ export default function AboutPage() {
 
       <h2>運営者</h2>
       <p>
-        {SITE_NAME}は、{OPERATOR.name}が{OPERATOR.country}
-        から運営しています。恋みくじの言葉や解説を用意し、内容を確認しているのは
-        {/* TODO(owner): fill in who writes/checks the messages; no name is
-            recorded in the code yet, so none is invented here. */}
-        【TODO：作成者・確認者を記入】です。ご連絡は
+        {SITE_NAME}は、{OPERATOR.name}が{OPERATOR.country}から運営しています。
+        {/* TODO(owner): if a writer/checker name should be shown, add it here;
+            the code records no personal name, so none is invented. */}
+        {MESSAGE_ORIGIN}ご連絡は
         <Link href="/contact" prefetch={false}>
           お問い合わせフォーム
         </Link>
@@ -68,10 +68,6 @@ export default function AboutPage() {
           <tr>
             <th scope="row">運営国</th>
             <td>{OPERATOR.country}</td>
-          </tr>
-          <tr>
-            <th scope="row">メッセージの作成・確認</th>
-            <td>【TODO：作成者・確認者を記入】</td>
           </tr>
           <tr>
             <th scope="row">開設</th>
