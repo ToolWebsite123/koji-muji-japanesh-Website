@@ -17,6 +17,7 @@ export const CONTENT_UPDATED = {
   print: "2026-12-20",
   words: "2026-12-20",
   "omikuji-junban": "2026-12-21",
+  tarot: "2026-12-21",
   calendar: "2026-12-21",
   "about-mikuji": "2026-12-20",
   faq: "2026-12-20",

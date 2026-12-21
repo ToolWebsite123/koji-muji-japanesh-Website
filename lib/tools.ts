@@ -15,6 +15,7 @@ export const TOOLS: ToolItem[] = [
   { href: "/fukuen", title: "復縁占い", text: "復縁したいで引く恋みくじ。今日の言葉と次の一歩が届きます。", tag: "毎日" },
   { href: "/collection", title: "恋みくじ図鑑", text: "出会った恋みくじと、つづけて引いた日数を記録。", tag: "記録" },
   { href: "/words", title: "恋の言葉辞典", text: "片思い・脈あり・既読スルーなど、恋の言葉をやさしく解説。", tag: "読む" },
+  { href: "/tarot", title: "恋愛タロット", text: "大アルカナ22枚。1枚引きと、相手の気持ちをみる3枚引き。", tag: "タロット" },
   { href: "/omikuji-junban", title: "おみくじ順番", text: "大吉・吉・中吉・小吉・末吉の順番と意味、凶の結び方を解説。", tag: "読む" },
   { href: "/kotoba", title: "恋みくじの言葉", text: "すべての恋みくじの言葉を、運勢と恋の状況で探せます。", tag: "読む" },
 ];
@@ -24,7 +25,7 @@ export const TOOLS: ToolItem[] = [
 // from the card list.
 export const TOOL_GROUPS: { title: string; hrefs: string[] }[] = [
   { title: "今日引く恋みくじ", hrefs: ["/draw", "/kataomoi", "/fukuen"] },
-  { title: "ふたり・診断", hrefs: ["/aisho", "/signs", "/love-type", "/soulmate"] },
+  { title: "ふたり・診断", hrefs: ["/aisho", "/signs", "/love-type", "/soulmate", "/tarot"] },
   { title: "特別な日・印刷", hrefs: ["/shinnen", "/season", "/print"] },
   { title: "読む・記録", hrefs: ["/words", "/omikuji-junban", "/kotoba", "/collection"] },
 ];

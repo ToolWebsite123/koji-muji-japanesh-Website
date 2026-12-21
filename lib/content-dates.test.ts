@@ -7,7 +7,7 @@ describe("content dates (最終更新日 / dateModified)", () => {
       expect(iso, page).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(Number.isNaN(Date.parse(iso)), page).toBe(false);
     }
-    expect(Object.keys(CONTENT_UPDATED)).toHaveLength(15);
+    expect(Object.keys(CONTENT_UPDATED)).toHaveLength(16);
   });
 
   it("formats for display", () => {
