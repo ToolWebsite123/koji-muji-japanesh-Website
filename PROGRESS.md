@@ -464,3 +464,9 @@ SITE_URL = https://koimikujido.com, defined only in `lib/site-url.ts`.
 - Verified simulating Cloudflare (KOI_NO_FONT_SUBSET=1): `npm run fonts` -> 4 committed files, fonts.css 631 B / 4 @font-face (was 71 KB / 268), fonts 836 KB total; full build + preview home 200, all 4 woff2 200; browser home load = fonts.css + 3 woff2 requests (Zen Maru 400/700, Shippori 800; 600 unused on home), all 200, fonts loaded, overflow 0, console errors 0 at 375/1280 x light/dark, screenshots eyeballed (look unchanged).
 - Tested: npm run check 212/212 unit, lint 0, typecheck 0. Targeted E2E --workers=1 with KOI_NO_FONT_SUBSET=1 (build inside E2E uses committed fonts): pwa + nav-legal 7/7.
 - Not pushed/deployed. Not verified: live site after next deploy (expect fonts.css ~1 KB / 4 rules and 3-4 font files per page).
+
+## 2026-12-21 — Home hero: previous design restored (local only, not pushed)
+- Owner preferred the previous hero over the shrine omikuji-box illustration (c6eb16e). Restored the pre-c6eb16e hero: HeroScene (aurora + 青海波) background, two-column grid with HeroSlip (ことり slip card) on the right and the vertical text line; removed the hero photo, preload, gradient overlay, the semi-opaque hero text panel (added later for photo readability), its CSS, and public/images/hero-home*.webp.
+- Kept all later fixes: client-side date/六曜 pill (TodayRokuyo, no stale cached date), content-page right-side images, cards, privacy copy. Only the hero visual changed.
+- Tested: npm run check 212/212 unit, lint 0, typecheck 0. Targeted E2E --workers=1: nav-legal + og-image 9/9. Screenshots home 375/1280 x light/dark (~/workspace/koikoto-mikuji-audit/hero-restore/): overflow 0, console errors 0, desktop light + mobile dark eyeballed (old design back, date pill 12月21日（月）大安).
+- Not pushed/deployed.
