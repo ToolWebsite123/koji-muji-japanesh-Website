@@ -26,6 +26,7 @@ export const menuNav = [
   { href: "/post", label: "みんなの恋の声" },
   { href: "/words", label: "恋の言葉辞典" },
   { href: "/tarot", label: "恋愛タロット" },
+  { href: "/tanjoubi", label: "誕生日占い" },
   { href: "/omikuji-junban", label: "おみくじ順番" },
   { href: "/kotoba", label: "恋みくじの言葉" },
   { href: "/collection", label: "恋みくじ図鑑" },
