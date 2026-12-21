@@ -125,7 +125,7 @@ test("ふたり相性みくじ: birthdays stay on the device, shape the result, 
 // Owner doc (2026-12-20): new body, meta, JSON-LD @graph, llms.txt line
 test("ふたり相性みくじ: owner content, meta and JSON-LD @graph", async ({ page }) => {
   await page.goto("/aisho");
-  await expect(page).toHaveTitle("相性占い｜生年月日と名前で無料の恋愛相性診断｜恋ことみくじ");
+  await expect(page).toHaveTitle("相性占い｜ニックネームで無料の恋愛相性診断（生年月日は任意）｜恋ことみくじ");
   for (const h of ["相性占いとは？", "生年月日でわかる相性", "名前だけでも相性占いできる？", "ほかの相性診断とのちがい", "ふたり相性みくじの引き方", "結果の見かた", "相性占いは当たる？", "相性が悪いと出たら", "生年月日を入れても大丈夫？", "恋ことみくじのほかの占い", "よくある質問"]) {
     await expect(page.getByRole("heading", { name: h, exact: true })).toBeVisible();
   }

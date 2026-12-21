@@ -91,7 +91,7 @@ export default function AishoContent() {
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
         description:
-          "相性占い｜ふたりの名前と生年月日で、今日の恋愛の相性を無料で診断。生まれた季節と会話・気持ち・距離のリズム、解説と次の一歩が届きます。登録不要で、名前と生年月日は端末の外に出ません。",
+          "相性占い｜ふたりのニックネーム（生年月日は任意）で、今日の恋愛の相性を無料で診断。生まれた季節と会話・気持ち・距離のリズム、解説と次の一歩が届きます。登録不要で、名前と生年月日は端末の外に出ません。",
         isPartOf: { "@id": "https://koimikujido.com/#website" },
       },
       {
