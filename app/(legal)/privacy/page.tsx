@@ -173,6 +173,10 @@ export default function PrivacyPage() {
         運営者は、法令にもとづく場合を除き、利用者の同意なく個人情報を第三者に提供しません。結果ページは、そのURLを知っている人なら誰でも見られます。ニックネームを見られたくない場合は、ぼかしモードをご利用ください。公開された投稿も、誰でも見られます。
       </p>
 
+      {/* TODO(legal review): section 5 needs legal review before launch.
+          The text below says 「次の安全管理措置」 but the measures themselves
+          are not listed here (section 6 is a separate list). Do not publish
+          revised legal wording for this section without that review. */}
       <h2>5. 外部のサービスへの保存と、外国での取り扱い</h2>
       <ul>
         <li>
