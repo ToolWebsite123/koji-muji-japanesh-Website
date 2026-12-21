@@ -18,6 +18,7 @@ export const TOOLS: ToolItem[] = [
   { href: "/tarot", title: "恋愛タロット", text: "大アルカナ22枚。1枚引きと、相手の気持ちをみる3枚引き。", tag: "タロット" },
   { href: "/tanjoubi", title: "誕生日占い", text: "誕生日の月と日だけで、12星座の恋愛の傾向と相性表。", tag: "診断" },
   { href: "/omikuji-junban", title: "おみくじ順番", text: "大吉・吉・中吉・小吉・末吉の順番と意味、凶の結び方を解説。", tag: "読む" },
+  { href: "/jinja", title: "縁結び神社", text: "恋愛おみくじが引ける神社と、参拝の作法を公式情報で紹介。", tag: "読む" },
   { href: "/kotoba", title: "恋みくじの言葉", text: "すべての恋みくじの言葉を、運勢と恋の状況で探せます。", tag: "読む" },
 ];
 
@@ -28,5 +29,5 @@ export const TOOL_GROUPS: { title: string; hrefs: string[] }[] = [
   { title: "今日引く恋みくじ", hrefs: ["/draw", "/kataomoi", "/fukuen"] },
   { title: "ふたり・診断", hrefs: ["/aisho", "/signs", "/love-type", "/soulmate", "/tarot", "/tanjoubi"] },
   { title: "特別な日・印刷", hrefs: ["/shinnen", "/season", "/print"] },
-  { title: "読む・記録", hrefs: ["/words", "/omikuji-junban", "/kotoba", "/collection"] },
+  { title: "読む・記録", hrefs: ["/words", "/omikuji-junban", "/jinja", "/kotoba", "/collection"] },
 ];

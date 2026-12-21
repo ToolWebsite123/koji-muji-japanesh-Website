@@ -28,6 +28,7 @@ export const menuNav = [
   { href: "/tarot", label: "恋愛タロット" },
   { href: "/tanjoubi", label: "誕生日占い" },
   { href: "/omikuji-junban", label: "おみくじ順番" },
+  { href: "/jinja", label: "縁結び神社" },
   { href: "/kotoba", label: "恋みくじの言葉" },
   { href: "/collection", label: "恋みくじ図鑑" },
   { href: "/diary", label: "恋日記" },
