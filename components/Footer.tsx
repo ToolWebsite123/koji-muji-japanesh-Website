@@ -17,6 +17,9 @@ const toolNav = [
   { href: "/soulmate", label: "運命の人占い" },
   { href: "/kataomoi", label: "片思い占い" },
   { href: "/fukuen", label: "復縁占い" },
+  { href: "/season", label: "季節の恋みくじ" },
+  { href: "/print", label: "印刷できる恋みくじ" },
+  { href: "/worry", label: "恋の悩みガイド" },
   { href: "/calendar", label: "大安カレンダー" },
 ] as const;
 

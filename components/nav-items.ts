@@ -18,6 +18,11 @@ export const headerNav = [
 
 // The rest of the menu (phones and tablets)
 export const menuNav = [
+  { href: "/love-type", label: "恋愛タイプ診断" },
+  { href: "/soulmate", label: "ソウルメイト診断" },
+  { href: "/season", label: "季節の恋みくじ" },
+  { href: "/print", label: "印刷できる恋みくじ" },
+  { href: "/worry", label: "恋の悩みガイド" },
   { href: "/post", label: "みんなの恋の声" },
   { href: "/words", label: "恋の言葉辞典" },
   { href: "/kotoba", label: "恋みくじの言葉" },
