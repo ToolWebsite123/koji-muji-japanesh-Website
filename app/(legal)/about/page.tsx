@@ -44,6 +44,17 @@ export default function AboutPage() {
       </ul>
 
       <h2>運営者</h2>
+      <p>
+        {SITE_NAME}は、{OPERATOR.name}が{OPERATOR.country}
+        から運営しています。恋みくじの言葉や解説を用意し、内容を確認しているのは
+        {/* TODO(owner): fill in who writes/checks the messages; no name is
+            recorded in the code yet, so none is invented here. */}
+        【TODO：作成者・確認者を記入】です。ご連絡は
+        <Link href="/contact" prefetch={false}>
+          お問い合わせフォーム
+        </Link>
+        からお願いします。
+      </p>
       <table>
         <tbody>
           <tr>
@@ -53,6 +64,14 @@ export default function AboutPage() {
           <tr>
             <th scope="row">運営者</th>
             <td>{OPERATOR.name}</td>
+          </tr>
+          <tr>
+            <th scope="row">運営国</th>
+            <td>{OPERATOR.country}</td>
+          </tr>
+          <tr>
+            <th scope="row">メッセージの作成・確認</th>
+            <td>【TODO：作成者・確認者を記入】</td>
           </tr>
           <tr>
             <th scope="row">開設</th>
