@@ -69,33 +69,50 @@ describe("恋みくじの言葉 (/kotoba)", () => {
     expect(kotobaHref({ q: "笑顔" })).toBe("/kotoba?q=%E7%AC%91%E9%A1%94");
   });
 
-  it("JSON-LD: BreadcrumbList + Article + Organization once, no invented dates", () => {
+  it("JSON-LD: BreadcrumbList + CreativeWork + Organization once, dateModified is the visible update date", () => {
     for (const f of FORTUNES) {
       const ld = JSON.parse(JSON.stringify(kotobaJsonLd(f, "/og/default.png")));
-      const [breadcrumb, article, organization] = ld["@graph"];
+      const [breadcrumb, work, organization] = ld["@graph"];
       expect(breadcrumb["@type"]).toBe("BreadcrumbList");
       expect(breadcrumb.itemListElement.map((i: { position: number }) => i.position)).toEqual([1, 2, 3, 4]);
       expect(breadcrumb.itemListElement[0]).toMatchObject({ name: "ホーム", item: "https://koimikujido.com/" });
       expect(breadcrumb.itemListElement[1]).toMatchObject({ name: "恋みくじの言葉", item: "https://koimikujido.com/kotoba" });
       expect(breadcrumb.itemListElement[2].item).toBe(`https://koimikujido.com/kotoba?kikkyo=${f.kikkyo}`);
       expect(breadcrumb.itemListElement[3]).toMatchObject({ name: kotobaLine(f), item: `https://koimikujido.com/kotoba/${f.id}` });
-      expect(article["@type"]).toBe("Article");
-      expect(article.headline).toBe(kotobaTitle(f));
-      expect(article.description).toBe(kotobaDescription(f));
-      expect(article.url).toBe(`https://koimikujido.com/kotoba/${f.id}`);
-      expect(article.image).toBe("https://koimikujido.com/og/default.png");
-      expect(article).not.toHaveProperty("datePublished");
-      expect(article).not.toHaveProperty("dateModified");
+      expect(work["@type"]).toBe("CreativeWork");
+      expect(work.name).toBe(kotobaLine(f));
+      expect(work.genre).toBe(breadcrumb.itemListElement[2].name);
+      expect(work.about.length).toBeGreaterThan(0);
+      for (const a of work.about) expect(a["@type"]).toBe("Thing");
+      expect(work.description).toBe(kotobaDescription(f));
+      expect(work.url).toBe(`https://koimikujido.com/kotoba/${f.id}`);
+      expect(work.image).toBe("https://koimikujido.com/og/default.png");
+      expect(work).not.toHaveProperty("datePublished");
+      expect(work.dateModified).toBe("2026-12-21");
       // Group B item 6: author/publisher reference the Organization by @id
       // only; the full definition appears exactly once in the same graph.
-      expect(article.author).toEqual({ "@id": "https://koimikujido.com/#organization" });
-      expect(article.publisher).toEqual({ "@id": "https://koimikujido.com/#organization" });
+      expect(work.author).toEqual({ "@id": "https://koimikujido.com/#organization" });
+      expect(work.publisher).toEqual({ "@id": "https://koimikujido.com/#organization" });
       expect(ld["@graph"].filter((n: { "@type": string }) => n["@type"] === "Organization")).toHaveLength(1);
       expect(organization).toMatchObject({
         "@type": "Organization",
         "@id": "https://koimikujido.com/#organization",
         name: "恋ことみくじ",
       });
+    }
+  });
+
+  it("similar 5: same-situation messages come first", () => {
+    for (const f of FORTUNES) {
+      const s = similarKotoba(f, 5);
+      expect(s).toHaveLength(5);
+      expect(s.map((x) => x.id)).not.toContain(f.id);
+      if (f.tags.status?.length) {
+        const shared = s.map((x) => (x.tags.status ?? []).some((t) => f.tags.status!.includes(t)));
+        // every same-situation result precedes any non-sharing one
+        expect(shared.join(",")).not.toMatch(/false.*true/);
+        expect(shared[0]).toBe(true);
+      }
     }
   });
 

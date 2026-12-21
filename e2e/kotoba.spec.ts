@@ -27,7 +27,7 @@ test.describe("恋みくじの言葉", () => {
     await expect(page).toHaveURL(/\/kotoba\/f\d+$/);
     await expect(page.getByRole("heading", { name: "解説" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "次の一歩" })).toBeVisible();
-    await expect(page.getByRole("region", { name: "似ている言葉" }).getByRole("link")).toHaveCount(3);
+    await expect(page.getByRole("region", { name: "似ている言葉" }).getByRole("link")).toHaveCount(5);
     await expect(page.getByRole("link", { name: "恋みくじをひく" })).toHaveAttribute("href", "/draw");
   });
 
@@ -47,11 +47,23 @@ test.describe("恋みくじの言葉", () => {
     await page.goto("/kotoba/f001");
     await expect(page).toHaveTitle(/^「目が合う回数は 偶然だけじゃない 今日は笑顔でいて」｜大吉の恋みくじの言葉｜恋ことみくじ$/);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/kotoba/f001`);
-    // message pages are noindex,follow (KOTOBA_INDEXABLE=false, owner latest 2026-12-21)
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
+    // message pages are indexable (owner change 2026-12-21 cancelled the
+    // Group A noindex; KOTOBA_INDEXABLE=true): no robots meta at all
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    // large card image at the top (existing OG image) with descriptive alt
+    const card = page.getByRole("img", { name: /大吉の恋みくじの言葉「目が合う回数は.*」のカード画像/ });
+    await expect(card).toBeVisible();
+    await expect(card).toHaveAttribute("src", /\/og\/f001-/);
+    // visible tags: level + situation + everyone, linking filtered lists
+    const tags = page.getByRole("region", { name: "この言葉のタグ" });
+    await expect(tags.getByRole("link", { name: "大吉" })).toHaveAttribute("href", "/kotoba?kikkyo=daikichi");
+    await expect(tags.getByRole("link", { name: "片思い中" })).toHaveAttribute("href", "/kotoba?status=kataomoi");
+    await expect(tags.getByRole("link", { name: "性別を問わず・みんなへ" })).toHaveAttribute("href", "/kotoba");
+    await expect(page.getByRole("button", { name: "この言葉をシェアする" })).toBeVisible();
+    await expect(page.getByText("最終更新日：2026年12月21日")).toBeVisible();
     expect((await page.locator('meta[name="description"]').getAttribute("content"))!.length).toBeGreaterThan(30);
     await expect(page.locator("h1")).toHaveCount(1);
-    // BreadcrumbList + Article JSON-LD (existing breadcrumb/title/description, no invented dates)
+    // BreadcrumbList + CreativeWork JSON-LD (Group C: name=message, genre=level, about=situations, dateModified=visible update date)
     for (const id of ["f001", "f200", "f427"]) {
       await page.goto(`/kotoba/${id}`);
       const ld = await page.evaluate(() => {
@@ -60,7 +72,7 @@ test.describe("恋みくじの言葉", () => {
       });
       expect(ld["@graph"].map((n: { "@type": string }) => n["@type"])).toEqual([
         "BreadcrumbList",
-        "Article",
+        "CreativeWork",
         "Organization",
       ]);
       // Group B item 6: author/publisher are @id references; definition once
@@ -75,10 +87,12 @@ test.describe("恋みくじの言葉", () => {
       await expect(crumbs).toContainText(ld["@graph"][0].itemListElement[3].name);
       expect(ld["@graph"][0].itemListElement[3].name).not.toContain("の恋みくじの言葉");
       expect(ld["@graph"][1].url).toBe(`${SITE_URL}/kotoba/${id}`);
-      expect(ld["@graph"][1].headline).toContain("の恋みくじの言葉");
+      expect(ld["@graph"][1].name).toBe(ld["@graph"][0].itemListElement[3].name);
+      expect(ld["@graph"][1].genre).toBe(ld["@graph"][0].itemListElement[2].name);
+      expect(ld["@graph"][1].about.length).toBeGreaterThan(0);
       expect(ld["@graph"][1].datePublished).toBeUndefined();
-      expect(ld["@graph"][1].dateModified).toBeUndefined();
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
+      expect(ld["@graph"][1].dateModified).toBe("2026-12-21");
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     }
     expect((await request.get("/kotoba/f9999")).status()).toBe(404);
   });
@@ -98,15 +112,15 @@ test.describe("恋みくじの言葉", () => {
     }
   });
 
-  test("sitemap lists the kotoba index but no message pages (KOTOBA_INDEXABLE=false), never a personal result", async ({ request }) => {
+  test("sitemap lists the kotoba index and all 427 message pages (KOTOBA_INDEXABLE=true), never a personal result", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     expect(xml).toContain(`<loc>${SITE_URL}/kotoba</loc>`);
-    expect(xml).not.toContain(`<loc>${SITE_URL}/kotoba/f001</loc>`);
-    expect(xml).not.toContain(`<loc>${SITE_URL}/kotoba/f427</loc>`);
-    expect((xml.match(/\/kotoba\/f\d+<\/loc>/g) ?? []).length).toBe(0);
+    expect(xml).toContain(`<loc>${SITE_URL}/kotoba/f001</loc>`);
+    expect(xml).toContain(`<loc>${SITE_URL}/kotoba/f427</loc>`);
+    expect((xml.match(/\/kotoba\/f\d+<\/loc>/g) ?? []).length).toBe(427);
     const llms = await (await request.get("/llms.txt")).text();
     expect(llms).toContain("koimikujido.com/kotoba)");
-    expect(llms).not.toContain("koimikujido.com/kotoba/f");
+    expect(llms).toContain("/kotoba/f001〜/kotoba/f427");
     // lastmod on every URL, real content dates (audit issue 7)
     const urlCount = (xml.match(/<url>/g) ?? []).length;
     const lastmods = [...xml.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)].map((m) => m[1]);

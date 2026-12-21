@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import DrawStartLink from "@/components/DrawStartLink";
 import KikkyoIcon from "@/components/KikkyoIcon";
+import KotobaShareButton from "@/components/KotobaShareButton";
+import UpdatedDate from "@/components/UpdatedDate";
 import Kotori from "@/components/Kotori";
 import WaxSeal from "@/components/WaxSeal";
 import { KIKKYO_ACCENT, KIKKYO_BADGE, KIKKYO_LABEL } from "@/lib/kikkyo";
@@ -44,7 +46,8 @@ export default async function KotobaPage({ params }: Props) {
   const f = getKotoba((await params).id);
   if (!f) notFound();
   const statuses = kotobaStatuses(f);
-  const similar = similarKotoba(f);
+  const similar = similarKotoba(f, 5);
+  const cardImage = OG_IMAGES[f.id] ?? OG_DEFAULT;
   const level = KIKKYO_LABEL[f.kikkyo];
 
   return (
@@ -76,6 +79,19 @@ export default async function KotobaPage({ params }: Props) {
         </ol>
       </nav>
 
+      {/* Large card image: the same pre-made OG image (result level +
+          message) used for sharing, shown at the top of the page. */}
+      <figure className="overflow-hidden rounded-card-lg border border-line shadow-md">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static OG PNG, no image optimizer on Workers */}
+        <img
+          src={cardImage}
+          width={1200}
+          height={630}
+          alt={`${level}の恋みくじの言葉「${kotobaLine(f)}」のカード画像`}
+          className="block h-auto w-full"
+        />
+      </figure>
+
       <article
         aria-labelledby="kotoba-title"
         className={`letter-paper ${f.kikkyo === "daidaikichi" ? "letter-paper-gold" : ""} relative flex flex-col gap-5 overflow-hidden rounded-card-lg border border-line px-6 pt-7 pb-6 shadow-md`}
@@ -103,6 +119,49 @@ export default async function KotobaPage({ params }: Props) {
           <Kotori mood="happy" carry="none" className="h-9 w-11" />
         </p>
       </article>
+
+      <section aria-labelledby="tags" className="flex flex-col gap-3">
+        <h2 id="tags" className="text-lg font-extrabold">この言葉のタグ</h2>
+        <ul className="flex flex-wrap gap-2">
+          <li>
+            <Link
+              href={kotobaHref({ kikkyo: f.kikkyo })}
+              className="tap inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 text-sm font-bold text-primary-text hover:bg-soft"
+            >
+              <KikkyoIcon kikkyo={f.kikkyo} className="h-4 w-4" />
+              {level}
+            </Link>
+          </li>
+          {statuses.map((st) => (
+            <li key={st.id}>
+              <Link
+                href={kotobaHref({ status: st.id })}
+                className="tap inline-flex items-center rounded-full border border-line bg-surface px-4 text-sm text-primary-text hover:bg-soft"
+              >
+                {st.label}
+              </Link>
+            </li>
+          ))}
+          {statuses.length === 0 && (
+            <li>
+              <Link
+                href="/kotoba"
+                className="tap inline-flex items-center rounded-full border border-line bg-surface px-4 text-sm text-primary-text hover:bg-soft"
+              >
+                どんな恋の状況にも
+              </Link>
+            </li>
+          )}
+          <li>
+            <Link
+              href="/kotoba"
+              className="tap inline-flex items-center rounded-full border border-line bg-surface px-4 text-sm text-primary-text hover:bg-soft"
+            >
+              性別を問わず・みんなへ
+            </Link>
+          </li>
+        </ul>
+      </section>
 
       {f.kaisetsu && f.kaisetsu.length > 0 && (
         <section aria-labelledby="kaisetsu" className="flex flex-col gap-2 rounded-card border border-line bg-surface p-5">
@@ -165,10 +224,13 @@ export default async function KotobaPage({ params }: Props) {
         >
           恋みくじをひく
         </DrawStartLink>
+        <KotobaShareButton title={`${kotobaTitle(f)}｜${SITE_NAME}`} text={`${level}の恋みくじ「${kotobaLine(f)}」`} />
         <Link href="/kotoba" className="tap flex items-center text-sm text-primary-text underline-offset-4 hover:underline">
           ほかの言葉を見る
         </Link>
       </div>
+
+      <UpdatedDate page="kotoba" />
     </div>
   );
 }

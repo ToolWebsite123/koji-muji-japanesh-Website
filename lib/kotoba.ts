@@ -5,6 +5,7 @@ import { FORTUNES, type Fortune } from "./fortunes";
 import { KIKKYO_LABEL, KIKKYO_ORDER, type Kikkyo, isKikkyo } from "./kikkyo";
 import { normalizeForCheck } from "./ng-words";
 import { LOVE_STATUSES } from "./profile";
+import { CONTENT_UPDATED } from "./content-dates";
 import { absoluteUrl, organizationNode, organizationRef } from "./seo";
 
 export const KOTOBA_PAGE_SIZE = 24;
@@ -41,7 +42,7 @@ export function kotobaDescription(f: Fortune): string {
   return base.length > 110 ? `${base.slice(0, 109)}…` : base;
 }
 
-// 3 similar messages: shared love situations count most, then the same level, then a
+// Similar messages (page shows 5): shared love situations count most, then the same level, then a
 // neighbor level. Ties keep the data order, so the result is the same on every request.
 export function similarKotoba(f: Fortune, max = 3): Fortune[] {
   const mine = new Set(f.tags.status ?? []);
@@ -105,14 +106,18 @@ export function statusLabel(id: string): string | undefined {
 
 export const KOTOBA_IDS = FORTUNES.map((f) => f.id);
 
-// Structured data for one message page: the breadcrumb shown on the page
-// (ホーム > 恋みくじの言葉 > 吉凶 > the short message itself, not the full
-// page title — Group C item 28) plus an Article
-// whose headline/description/image are the page's existing title,
-// description and share image. No datePublished/dateModified: when each
-// message was written is not recorded, so no date is invented.
+// Structured data for one message page (Group C): the breadcrumb shown on
+// the page (ホーム > 恋みくじの言葉 > 吉凶 > the short message itself, not
+// the full page title) plus a CreativeWork for the fortune message —
+// name is the message, genre the fortune level, about the love
+// situations it fits (or every situation when untagged). dateModified is
+// the visible 最終更新日 (lib/content-dates.ts, the date these detail
+// pages last changed); no datePublished, when each message was written
+// is not recorded. Publisher/author reference the one Organization by
+// @id; its definition appears exactly once in the same graph (Group B).
 export function kotobaJsonLd(f: Fortune, imagePath: string) {
   const url = absoluteUrl(`/kotoba/${f.id}`);
+  const statuses = kotobaStatuses(f);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -131,14 +136,21 @@ export function kotobaJsonLd(f: Fortune, imagePath: string) {
         ],
       },
       {
-        "@type": "Article",
-        "@id": `${url}#article`,
+        "@type": "CreativeWork",
+        "@id": `${url}#message`,
+        name: kotobaLine(f),
         headline: kotobaTitle(f),
         description: kotobaDescription(f),
+        genre: KIKKYO_LABEL[f.kikkyo],
+        about:
+          statuses.length > 0
+            ? statuses.map((s) => ({ "@type": "Thing", name: s.label }))
+            : [{ "@type": "Thing", name: "どんな恋の状況にも" }],
         inLanguage: "ja",
         url,
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
         image: absoluteUrl(imagePath),
+        dateModified: CONTENT_UPDATED.kotoba,
         author: organizationRef(),
         publisher: organizationRef(),
         isPartOf: { "@id": absoluteUrl("/#website") },

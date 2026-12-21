@@ -12,8 +12,8 @@ export const dynamic = "force-static";
 export function GET(): Response {
   const pages = [
     ...INDEXED_PAGES,
-    // Fortune-message pages: content last changed 2026-12-18 (git history
-    // of app/kotoba/[id]/page.tsx; data/fortunes.json itself 2026-12-17).
+    // Fortune-message pages: detail pages improved 2026-12-21 (Group C:
+    // card image, tags, share, CreativeWork JSON-LD).
     // Love-type pair pages: 36 unordered pairs, content written 2026-12-21
     // (lib/love-type-pairs.ts). Titles target 恋愛タイプ相性, never 相性占い.
     ...LOVE_TYPE_PAIRS.map((pair) => ({
@@ -23,7 +23,7 @@ export function GET(): Response {
       lastModified: "2026-12-21",
     })),
     ...(KOTOBA_INDEXABLE
-      ? KOTOBA_IDS.map((id) => ({ path: `/kotoba/${id}`, priority: 0.5, changeFrequency: "yearly" as const, lastModified: "2026-12-18" }))
+      ? KOTOBA_IDS.map((id) => ({ path: `/kotoba/${id}`, priority: 0.5, changeFrequency: "yearly" as const, lastModified: "2026-12-21" }))
       : []),
   ];
   const urls = pages

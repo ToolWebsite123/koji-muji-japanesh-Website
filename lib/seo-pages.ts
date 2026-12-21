@@ -6,16 +6,19 @@
 // history of the page/content files, checked 2026-12-20). It is NOT
 // auto-updated: when a page's content changes, update its date by hand.
 // Never put a guessed or future date here.
-// Indexing switches (Group A item 1). While false, the pages are
-// noindex,follow and stay out of sitemap.xml and llms.txt. Owner's latest
-// call (2026-12-21) turned both OFF again:
+// Indexing switches. While false, the pages are noindex,follow and stay
+// out of sitemap.xml and llms.txt. Owner change (2026-12-21, Group C):
+// the Group A noindex is CANCELLED — both are ON again (indexable, in
+// sitemap.xml and llms.txt). Only /kotoba filter variants
+// (?status= / ?kikkyo= / ?q=) stay noindex; plain ?page=N keeps a
+// self-referencing canonical (app/kotoba/KotobaIndex.tsx).
 // - KOTOBA_INDEXABLE: the 427 /kotoba/f001-f427 message pages
 //   (the /kotoba list itself stays indexable either way)
 // - WORRY_INDEXABLE: /worry and its 7 theme pages
 // Flip to true (and redeploy) to make them indexable again; the metadata,
 // sitemap and llms.txt all read these flags.
-export const KOTOBA_INDEXABLE = false;
-export const WORRY_INDEXABLE = false;
+export const KOTOBA_INDEXABLE = true;
+export const WORRY_INDEXABLE = true;
 
 const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "daily" | "weekly" | "monthly" | "yearly"; lastModified: string }[] = [
   { path: "/", priority: 1, changeFrequency: "daily", lastModified: "2026-12-21" },
@@ -45,14 +48,14 @@ const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "dai
   { path: "/voice", priority: 0.5, changeFrequency: "weekly", lastModified: "2026-12-20" },
   // Worry guides: support/guide angle only, they do not target the main
   // tool keywords 片思い占い (/kataomoi) or 復縁占い (/fukuen).
-  { path: "/worry", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-20" },
-  { path: "/worry/kataomoi", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-20" },
-  { path: "/worry/henshin-machi", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-20" },
-  { path: "/worry/kokuhaku", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-20" },
-  { path: "/worry/koukaichu", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-20" },
-  { path: "/worry/shitsuren", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-20" },
-  { path: "/worry/fukuen", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-20" },
-  { path: "/worry/deai", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-20" },
+  { path: "/worry", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-21" },
+  { path: "/worry/kataomoi", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-21" },
+  { path: "/worry/henshin-machi", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-21" },
+  { path: "/worry/kokuhaku", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-21" },
+  { path: "/worry/koukaichu", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-21" },
+  { path: "/worry/shitsuren", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-21" },
+  { path: "/worry/fukuen", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-21" },
+  { path: "/worry/deai", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-21" },
   { path: "/about-mikuji", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-18" },
   { path: "/faq", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-17" },
   { path: "/about", priority: 0.4, changeFrequency: "yearly", lastModified: "2026-12-20" },

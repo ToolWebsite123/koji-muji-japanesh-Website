@@ -1,8 +1,10 @@
 // GET /llms.txt — plain-text site summary for AI crawlers (owner's doc, section 9).
-// /draw is deliberately not listed (it is noindex); worry pages are listed
-// only while WORRY_INDEXABLE (lib/seo-pages.ts).
+// /draw is deliberately not listed (it is noindex). Owner change
+// 2026-12-21 (Group C) cancelled the kotoba/worry noindex: the 427
+// /kotoba/f001-f427 detail pages and the worry guides are listed while
+// KOTOBA_INDEXABLE / WORRY_INDEXABLE (lib/seo-pages.ts).
 
-import { WORRY_INDEXABLE } from "@/lib/seo-pages";
+import { KOTOBA_INDEXABLE, WORRY_INDEXABLE } from "@/lib/seo-pages";
 
 export const dynamic = "force-static";
 
@@ -57,7 +59,13 @@ const BODY_TAIL = `- [みんなの恋の声](https://koimikujido.com/post): 名�
 - [免責事項・困ったときの相談先](https://koimikujido.com/disclaimer): 結果の受け止めかたと、つらいときの相談窓口の案内
 `;
 
-const BODY = BODY_HEAD + (WORRY_INDEXABLE ? WORRY_LINES : "") + BODY_TAIL;
+// The 427 message detail pages (/kotoba/f001 to /kotoba/f427), one line
+// for the set: each page has the card image, 解説, 次の一歩, tags and
+// similar messages for that fortune.
+const KOTOBA_LINES = `- [恋みくじの言葉の詳細ページ（427ページ）](https://koimikujido.com/kotoba): 427通りの言葉それぞれのページ（/kotoba/f001〜/kotoba/f427）。運勢のカード画像、解説、次の一歩、恋の状況タグ、似ている言葉つき
+`;
+
+const BODY = BODY_HEAD + (KOTOBA_INDEXABLE ? KOTOBA_LINES : "") + (WORRY_INDEXABLE ? WORRY_LINES : "") + BODY_TAIL;
 
 export function GET(): Response {
   return new Response(BODY, {
