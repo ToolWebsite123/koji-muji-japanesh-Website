@@ -59,15 +59,19 @@ export default async function KotobaPage({ params }: Props) {
       <nav aria-label="パンくずリスト" className="text-xs text-muted">
         <ol className="flex flex-wrap items-center gap-1">
           <li>
-            <Link href="/" className="underline-offset-4 hover:underline">ホーム</Link>
+            <Link href="/" className="inline-flex min-h-6 items-center underline-offset-4 hover:underline">ホーム</Link>
           </li>
           <li aria-hidden="true">›</li>
           <li>
-            <Link href="/kotoba" className="underline-offset-4 hover:underline">恋みくじの言葉</Link>
+            <Link href="/kotoba" className="inline-flex min-h-6 items-center underline-offset-4 hover:underline">恋みくじの言葉</Link>
           </li>
           <li aria-hidden="true">›</li>
           <li>
-            <Link href={kotobaHref({ kikkyo: f.kikkyo })} className="underline-offset-4 hover:underline">{level}</Link>
+            <Link href={kotobaHref({ kikkyo: f.kikkyo })} className="inline-flex min-h-6 items-center underline-offset-4 hover:underline">{level}</Link>
+          </li>
+          <li aria-hidden="true">›</li>
+          <li aria-current="page" className="inline-flex min-h-6 items-center font-bold text-ink/80">
+            {kotobaLine(f)}
           </li>
         </ol>
       </nav>

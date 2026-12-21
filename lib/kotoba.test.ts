@@ -8,6 +8,7 @@ import {
   kotobaDescription,
   kotobaHref,
   kotobaJsonLd,
+  kotobaLine,
   kotobaStatuses,
   kotobaTitle,
   parseKotobaFilter,
@@ -77,7 +78,7 @@ describe("恋みくじの言葉 (/kotoba)", () => {
       expect(breadcrumb.itemListElement[0]).toMatchObject({ name: "ホーム", item: "https://koimikujido.com/" });
       expect(breadcrumb.itemListElement[1]).toMatchObject({ name: "恋みくじの言葉", item: "https://koimikujido.com/kotoba" });
       expect(breadcrumb.itemListElement[2].item).toBe(`https://koimikujido.com/kotoba?kikkyo=${f.kikkyo}`);
-      expect(breadcrumb.itemListElement[3]).toMatchObject({ name: kotobaTitle(f), item: `https://koimikujido.com/kotoba/${f.id}` });
+      expect(breadcrumb.itemListElement[3]).toMatchObject({ name: kotobaLine(f), item: `https://koimikujido.com/kotoba/${f.id}` });
       expect(article["@type"]).toBe("Article");
       expect(article.headline).toBe(kotobaTitle(f));
       expect(article.description).toBe(kotobaDescription(f));

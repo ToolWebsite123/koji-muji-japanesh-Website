@@ -57,6 +57,11 @@ test.describe("恋みくじの言葉", () => {
       expect(ld["@graph"].map((n: { "@type": string }) => n["@type"])).toEqual(["BreadcrumbList", "Article"]);
       expect(ld["@graph"][0].itemListElement).toHaveLength(4);
       expect(ld["@graph"][0].itemListElement[3].item).toBe(`${SITE_URL}/kotoba/${id}`);
+      // Visible breadcrumb matches the JSON-LD; last item is the short
+      // message only, not the full page title (Group C item 28)
+      const crumbs = page.getByRole("navigation", { name: "パンくずリスト" });
+      await expect(crumbs).toContainText(ld["@graph"][0].itemListElement[3].name);
+      expect(ld["@graph"][0].itemListElement[3].name).not.toContain("の恋みくじの言葉");
       expect(ld["@graph"][1].url).toBe(`${SITE_URL}/kotoba/${id}`);
       expect(ld["@graph"][1].headline).toContain("の恋みくじの言葉");
       expect(ld["@graph"][1].datePublished).toBeUndefined();

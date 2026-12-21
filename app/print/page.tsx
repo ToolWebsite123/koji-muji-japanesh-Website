@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { Suspense } from "react";
 import PrintContent from "@/components/PrintContent";
 import { OG_PAGES } from "@/lib/og-manifest";
@@ -29,6 +30,9 @@ export function generateMetadata(): Metadata {
 export default function PrintPage() {
   return (
     <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-6 px-4 py-6 md:px-8 print:block print:max-w-none print:p-0">
+      <div className="print:hidden">
+        <Breadcrumbs items={[{ name: "恋ことみくじ", href: "/" }, { name: "おみくじ手作り" }]} />
+      </div>
       <header className="flex flex-col items-center gap-3 text-center print:hidden">
         <h1 className="font-display text-3xl font-extrabold tracking-wide md:text-4xl">
           <span className="mb-1 block text-base tracking-[0.35em] text-primary-text md:text-lg">おみくじ手作り</span>

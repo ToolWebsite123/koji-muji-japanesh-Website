@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import CalendarContent from "@/components/CalendarContent";
 import DrawStartLink from "@/components/DrawStartLink";
 import { CalendarIcon, OmikujiIcon } from "@/components/icons";
@@ -28,6 +29,7 @@ export default function CalendarPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-4 py-6 md:px-8">
+      <Breadcrumbs items={[{ name: "恋ことみくじ", href: "/" }, { name: "大安・六曜カレンダー" }]} />
       <header className="flex flex-col items-center gap-3 text-center">
         <p className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-1 text-sm text-muted-2">
           <CalendarIcon className="h-4 w-4 text-primary" />

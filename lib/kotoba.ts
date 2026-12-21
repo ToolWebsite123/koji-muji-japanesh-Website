@@ -107,7 +107,8 @@ export function statusLabel(id: string): string | undefined {
 export const KOTOBA_IDS = FORTUNES.map((f) => f.id);
 
 // Structured data for one message page: the breadcrumb shown on the page
-// (ホーム > 恋みくじの言葉 > 吉凶) plus this page itself, and an Article
+// (ホーム > 恋みくじの言葉 > 吉凶 > the short message itself, not the full
+// page title — Group C item 28) plus an Article
 // whose headline/description/image are the page's existing title,
 // description and share image. No datePublished/dateModified: when each
 // message was written is not recorded, so no date is invented.
@@ -135,7 +136,7 @@ export function kotobaJsonLd(f: Fortune, imagePath: string) {
             name: KIKKYO_LABEL[f.kikkyo],
             item: absoluteUrl(kotobaHref({ kikkyo: f.kikkyo })),
           },
-          { "@type": "ListItem", position: 4, name: kotobaTitle(f), item: url },
+          { "@type": "ListItem", position: 4, name: kotobaLine(f), item: url },
         ],
       },
       {

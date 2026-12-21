@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import Link from "next/link";
 import Kotori from "@/components/Kotori";
 import { absoluteUrl, withSeo } from "@/lib/seo";
@@ -45,6 +46,7 @@ export default function ToolsPage() {
 
   return (
     <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-6">
+      <Breadcrumbs items={[{ name: "恋ことみくじ", href: "/" }, { name: "占い・診断いちらん" }]} />
       <script
         type="application/ld+json"
         // Static content from lib/tools.ts only (no user input)
