@@ -24,7 +24,7 @@ export type AnalyticsEventMap = {
   kaisetsu_open: { fortune_id: string };
   // birthday is only "yes"/"no" (whether the optional birthdays were used) — never the dates
   aisho_complete: { rank: string; birthday: "yes" | "no" };
-  ugc_submit: { kind: "voice" | "post" };
+  ugc_submit: { kind: "voice" | "post" | "kotoba" };
 };
 
 export type AnalyticsEventName = keyof AnalyticsEventMap;

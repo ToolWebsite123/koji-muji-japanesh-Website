@@ -21,7 +21,7 @@ const btn = "tap rounded-full border border-line bg-bg px-4 py-2 text-sm font-bo
 // 確認待ちに戻す and 報告を解除 stay as smaller secondary actions.
 // みんなの声 also gets a 状況 (status) select and every item a short
 // reply. IPs and device keys are never shown here.
-export default function AdminActions({ kind, item }: { kind: "voice" | "post"; item: Item }) {
+export default function AdminActions({ kind, item }: { kind: "voice" | "post" | "kotoba"; item: Item }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [reply, setReply] = useState(item.reply);
@@ -71,6 +71,11 @@ export default function AdminActions({ kind, item }: { kind: "voice" | "post"; i
             確認待ちに戻す
           </button>
         )}
+        {kind === "kotoba" && (
+          <button type="button" disabled={busy} onClick={() => act("clear_nickname")} className={btn}>
+            ニックネームを消す
+          </button>
+        )}
         {item.reports > 0 && (
           <button type="button" disabled={busy} onClick={() => act("clear_reports")} className={btn}>
             報告を解除
@@ -94,6 +99,7 @@ export default function AdminActions({ kind, item }: { kind: "voice" | "post"; i
           </select>
         </label>
       )}
+      {kind !== "kotoba" && (
       <form
         className="flex gap-2"
         onSubmit={(e) => {
@@ -113,6 +119,7 @@ export default function AdminActions({ kind, item }: { kind: "voice" | "post"; i
           返信を保存
         </button>
       </form>
+      )}
       {error && (
         <p role="alert" className="text-sm error-text">
           {error}

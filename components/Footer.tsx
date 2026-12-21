@@ -5,7 +5,9 @@ import Kotori from "./Kotori";
 // Named class in app/globals.css (same styles, far fewer HTML bytes per link)
 const linkClass = "footer-link";
 
-// Slim footer (owner request 2026-12-20): only the main tools and site info,
+// Slim footer (owner request 2026-12-20; Group D item 5 adds history,
+// post-a-fortune, approved fortunes and all-tools to the info row):
+// only the main tools and site info,
 // including the legal pages /external and /disclaimer in the small info row
 // (audit issue 5: they must stay one click away from every page).
 // Every other page stays reachable from the header, /tools and in-page links.
@@ -28,6 +30,10 @@ const toolNav = [
 ] as const;
 
 const infoNav = [
+  { href: "/tools", label: "すべてのツール" },
+  { href: "/history", label: "恋みくじ履歴" },
+  { href: "/post?tab=fortune", label: "恋ことばを投稿" },
+  { href: "/kotoba#minna-no-kotoba", label: "みんなの恋ことば" },
   { href: "/faq", label: "よくある質問" },
   { href: "/about-mikuji", label: "恋ことみくじのしくみ" },
   { href: "/contact", label: "お問い合わせ" },

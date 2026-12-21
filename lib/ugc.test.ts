@@ -17,8 +17,20 @@ describe("ugcCleanupSql (privacy policy retention)", () => {
   });
 
   it("unlinks the device id after 90 days and removes likes/reports of deleted items", () => {
-    const unlink = list.filter((s) => s.sql.startsWith("UPDATE"));
-    expect(unlink.map((s) => s.binds[0])).toEqual([now - UGC_DEVICE_KEEP_DAYS * day, now - UGC_DEVICE_KEEP_DAYS * day]);
-    expect(list.filter((s) => /NOT IN/.test(s.sql))).toHaveLength(4);
+    const unlink = list.filter((s) => s.sql.startsWith("UPDATE") && s.sql.includes("device_key"));
+    expect(unlink.map((s) => s.binds[0])).toEqual([
+      now - UGC_DEVICE_KEEP_DAYS * day,
+      now - UGC_DEVICE_KEEP_DAYS * day,
+      now - UGC_DEVICE_KEEP_DAYS * day,
+    ]);
+    expect(list.filter((s) => /NOT IN/.test(s.sql))).toHaveLength(5);
+    // user_fortunes: rejected/care 30d, stale pending 90d, ip_hash cleared 30d
+    const uf = list.filter((s) => s.sql.includes("user_fortunes") && !/NOT IN/.test(s.sql));
+    expect(uf.map((s) => s.binds[0])).toEqual([
+      now - UGC_REJECTED_KEEP_DAYS * day,
+      now - UGC_DEVICE_KEEP_DAYS * day,
+      now - UGC_DEVICE_KEEP_DAYS * day,
+      now - UGC_REJECTED_KEEP_DAYS * day,
+    ]);
   });
 });

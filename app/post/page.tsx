@@ -10,6 +10,7 @@ import { withSeo } from "@/lib/seo";
 import { turnstileSiteKey } from "@/lib/turnstile";
 import { getViewerKey } from "@/lib/viewer";
 import PostForm from "./PostForm";
+import UserFortuneForm from "./UserFortuneForm";
 
 export async function generateMetadata(): Promise<Metadata> {
   // No public posts yet -> noindex,follow (an empty board is thin content);
@@ -32,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export const dynamic = "force-dynamic";
 
-type Props = { searchParams: Promise<{ sort?: string; page?: string }> };
+type Props = { searchParams: Promise<{ sort?: string; page?: string; tab?: string }> };
 
 const postHref = (sort: PostSort, page: number) => {
   const q = new URLSearchParams();
@@ -44,6 +45,10 @@ const postHref = (sort: PostSort, page: number) => {
 
 export default async function PostPage({ searchParams }: Props) {
   const params = await searchParams;
+  // Two distinct tabs: 恋の声 (the original posts, default) and
+  // みんなの恋ことば (fortune messages, ?tab=fortune). Existing post
+  // URLs and behaviour are unchanged.
+  const tab = params.tab === "fortune" ? "fortune" : "post";
   const sort = parsePostSort(params.sort);
   const page = parsePostPage(params.page);
   const viewer = await getViewerKey((await headers()).get("cookie"));
@@ -52,7 +57,7 @@ export default async function PostPage({ searchParams }: Props) {
   // The public list is cached for 60 s (lib/post-list.ts): approved posts
   // only, nothing personal. Your own pending posts and your 「わかる」
   // marks are read fresh below and are never cached.
-  const [{ posts, hasNext }, mine] = await Promise.all([
+  const [{ posts, hasNext }, mine, myFortunes] = await Promise.all([
     getPublicPostPage(sort, page, async () => {
       const { results } = await db
         .prepare(
@@ -68,6 +73,14 @@ export default async function PostPage({ searchParams }: Props) {
       ? db
           .prepare(
             "SELECT id, body, moderation FROM posts WHERE device_key = ? AND care = 0 AND moderation != 'approved' AND created_at > ? ORDER BY created_at DESC LIMIT 5",
+          )
+          .bind(viewer, Date.now() - 30 * 86_400_000)
+          .all<{ id: number; body: string; moderation: string }>()
+      : Promise.resolve({ results: [] as { id: number; body: string; moderation: string }[] }),
+    viewer && tab === "fortune"
+      ? db
+          .prepare(
+            "SELECT id, body, moderation FROM user_fortunes WHERE device_key = ? AND care = 0 AND moderation != 'approved' AND created_at > ? ORDER BY created_at DESC LIMIT 5",
           )
           .bind(viewer, Date.now() - 30 * 86_400_000)
           .all<{ id: number; body: string; moderation: string }>()
@@ -95,15 +108,63 @@ export default async function PostPage({ searchParams }: Props) {
       <link rel="preconnect" href="https://challenges.cloudflare.com" />
       <div className="mx-auto flex max-w-[640px] flex-col gap-8 px-4 py-6">
       <header className="flex flex-col gap-2 text-center">
-        <h1 className="text-2xl font-extrabold">みんなの恋の声</h1>
-        <p className="-mt-1 font-display text-sm font-bold text-primary-text">恋のポストカード</p>
+        <h1 className="text-2xl font-extrabold">{tab === "fortune" ? "みんなの恋ことばを投稿" : "みんなの恋の声"}</h1>
+        <p className="-mt-1 font-display text-sm font-bold text-primary-text">{tab === "fortune" ? "あなたの言葉が、だれかの恋みくじに" : "恋のポストカード"}</p>
         <p className="text-sm text-muted">
-          名前を出さずに、恋のうれしかったこと・せつなかったことを書ける場所です。
-          <br />
-          読んで「わかる」と思ったら、そっと押してあげてください。
+          {tab === "fortune" ? (
+            <>
+              自分で考えた短い恋の言葉を送れます。運営者が確認して承認した言葉だけが、
+              <Link href="/kotoba#minna-no-kotoba" className="font-bold text-primary-text underline underline-offset-4">
+                みんなの恋ことば
+              </Link>
+              に公開されます。
+            </>
+          ) : (
+            <>
+              名前を出さずに、恋のうれしかったこと・せつなかったことを書ける場所です。
+              <br />
+              読んで「わかる」と思ったら、そっと押してあげてください。
+            </>
+          )}
         </p>
       </header>
 
+      <nav aria-label="投稿の種類" className="flex justify-center gap-2">
+        <Link href="/post" className={chip(tab === "post")} aria-current={tab === "post" ? "page" : undefined} prefetch={false}>
+          恋の声を書く
+        </Link>
+        <Link href="/post?tab=fortune" className={chip(tab === "fortune")} aria-current={tab === "fortune" ? "page" : undefined} prefetch={false}>
+          恋ことばを投稿
+        </Link>
+      </nav>
+
+      {tab === "fortune" ? (
+        <section aria-labelledby="fortune-form-heading" className="flex flex-col gap-3">
+          <h2 id="fortune-form-heading" className="text-lg font-extrabold">
+            恋ことばを書く
+          </h2>
+          {myFortunes.results.length > 0 && (
+            <div className="rounded-card-sm bg-soft p-3 text-sm">
+              <p className="font-bold">あなたが送った恋ことば</p>
+              <ul className="mt-1 flex flex-col gap-1">
+                {myFortunes.results.map((m) => (
+                  <li key={m.id} className="flex justify-between gap-2">
+                    <span className="min-w-0 truncate">{m.body.replace(/\n/g, " ")}</span>
+                    <span className="shrink-0 text-xs text-muted">{m.moderation === "pending" ? "確認中" : "今回は掲載を見送りました"}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <UserFortuneForm siteKey={turnstileSiteKey()} />
+          <p className="text-center text-sm">
+            <Link href="/kotoba#minna-no-kotoba" className="font-bold text-primary-text underline underline-offset-4">
+              承認されたみんなの恋ことばを見る
+            </Link>
+          </p>
+        </section>
+      ) : (
+      <>
       <section aria-labelledby="post-form-heading" className="flex flex-col gap-3">
         <h2 id="post-form-heading" className="text-lg font-extrabold">
           恋の声を書く
@@ -212,6 +273,8 @@ export default async function PostPage({ searchParams }: Props) {
           </nav>
         )}
       </section>
+      </>
+      )}
       </div>
     </>
   );

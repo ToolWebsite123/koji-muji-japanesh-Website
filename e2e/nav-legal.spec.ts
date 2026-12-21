@@ -70,13 +70,14 @@ test("home content, tool cards and footer links", async ({ page }) => {
   for (const href of [
     "/draw", "/aisho", "/signs", "/love-type", "/soulmate", "/kataomoi", "/fukuen", "/season", "/print", "/worry", "/calendar",
     "/tarot", "/tanjoubi", "/jinja", "/omikuji-junban",
+    "/tools", "/history", "/post?tab=fortune", "/kotoba#minna-no-kotoba",
     "/faq", "/about-mikuji", "/contact", "/about", "/terms", "/privacy", "/external", "/disclaimer",
   ]) {
     await expect(footer.locator(`a[href="${href}"]`).first()).toBeVisible();
   }
   // guide pages left the footer; they stay reachable from header/tools
   // (season/print/worry are in the footer since Group B item 17)
-  for (const href of ["/shinnen", "/words", "/kotoba", "/collection", "/diary", "/history", "/post", "/voice"]) {
+  for (const href of ["/shinnen", "/words", "/collection", "/diary", "/voice"]) {
     await expect(footer.locator(`a[href="${href}"]`)).toHaveCount(0);
   }
   await expect(footer.getByText("© 2026 恋ことみくじ")).toBeVisible();
@@ -89,7 +90,7 @@ test("home content, tool cards and footer links", async ({ page }) => {
 
 test("privacy, terms, external and FAQ describe posts, likes, reports, Turnstile and admin", async ({ page }) => {
   await page.goto("/privacy");
-  await expect(page.getByRole("heading", { name: "(4) みんなの声・みんなの恋の声への投稿" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "(4) みんなの声・みんなの恋の声・みんなの恋ことばへの投稿" })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Cloudflare Turnstile/ })).toBeVisible();
   // Cloudflare Access was dropped for a code-protected admin door (batch 3)
   await expect(page.getByText("管理用の秘密鍵", { exact: false })).toBeVisible();

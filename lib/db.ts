@@ -139,6 +139,28 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS idx_voices_popular ON voices(moderation, hidden, likes DESC, created_at DESC)`,
   `CREATE INDEX IF NOT EXISTS idx_voices_category ON voices(moderation, hidden, category, likes DESC, created_at DESC)`,
   `CREATE INDEX IF NOT EXISTS idx_voices_born ON voices(moderation, hidden, stage, reviewed_at DESC)`,
+  // 0013: みんなの恋ことば (user-submitted fortunes, owner approval first)
+  `CREATE TABLE IF NOT EXISTS user_fortunes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  body TEXT NOT NULL,
+  body_hash TEXT NOT NULL,
+  nickname TEXT NOT NULL DEFAULT '',
+  level TEXT NOT NULL,
+  situations TEXT NOT NULL DEFAULT '[]',
+  audience TEXT NOT NULL DEFAULT 'everyone',
+  guarantee_flag INTEGER NOT NULL DEFAULT 0,
+  moderation TEXT NOT NULL DEFAULT 'pending',
+  hidden INTEGER NOT NULL DEFAULT 0,
+  care INTEGER NOT NULL DEFAULT 0,
+  reports INTEGER NOT NULL DEFAULT 0,
+  device_key TEXT NOT NULL,
+  ip_hash TEXT,
+  created_at INTEGER NOT NULL,
+  reviewed_at INTEGER
+)`,
+  `CREATE INDEX IF NOT EXISTS idx_user_fortunes_public ON user_fortunes(moderation, hidden, created_at DESC)`,
+  `CREATE INDEX IF NOT EXISTS idx_user_fortunes_device ON user_fortunes(device_key, created_at)`,
+  `CREATE INDEX IF NOT EXISTS idx_user_fortunes_hash ON user_fortunes(body_hash)`,
   `CREATE TABLE IF NOT EXISTS reports (
   kind TEXT NOT NULL,
   item_id INTEGER NOT NULL,

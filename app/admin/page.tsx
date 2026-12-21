@@ -5,6 +5,8 @@ import { isAdminPage } from "@/lib/admin";
 import { getDb } from "@/lib/db";
 import { CONTACT_KINDS } from "@/lib/contact";
 import { categoryLabel, MODERATION_LABEL, type Moderation, stageLabel } from "@/lib/ugc";
+import { KIKKYO_LABEL, isKikkyo } from "@/lib/kikkyo";
+import { parseUserFortuneSituations, userFortuneGenderSuitLabel, userFortuneSituationLabel } from "@/lib/user-fortune";
 import AdminActions from "./AdminActions";
 import LogoutButton from "./LogoutButton";
 import ContactActions from "./ContactActions";
@@ -24,6 +26,7 @@ export const dynamic = "force-dynamic";
 const TABS = [
   { id: "post", label: "恋の声" },
   { id: "voice", label: "みんなの声" },
+  { id: "fortune", label: "みんなの恋ことば" },
   { id: "reported", label: "通報" },
   { id: "contact", label: "お問い合わせ" },
 ] as const;
@@ -45,7 +48,7 @@ const CONTACT_VIEWS = [
 // device_key is deliberately never selected: IPs and device keys are
 // never shown in the admin.
 type Row = {
-  kind: "voice" | "post";
+  kind: "voice" | "post" | "kotoba";
   id: number;
   title: string | null;
   body: string;
@@ -59,12 +62,18 @@ type Row = {
   hidden: number;
   care: number;
   created_at: number;
+  level: string | null;
+  situations: string | null;
+  gender_suit: string | null;
+  guarantee_flag: number;
 };
 
 const VOICE_COLUMNS =
-  "'voice' AS kind, id, title, body, nickname, category, stage, moderation, reply, likes, reports, hidden, 0 AS care, created_at";
+  "'voice' AS kind, id, title, body, nickname, category, stage, moderation, reply, likes, reports, hidden, 0 AS care, created_at, NULL AS level, NULL AS situations, NULL AS gender_suit, 0 AS guarantee_flag";
 const POST_COLUMNS =
-  "'post' AS kind, id, NULL AS title, body, nickname, NULL AS category, NULL AS stage, moderation, reply, likes, reports, hidden, care, created_at";
+  "'post' AS kind, id, NULL AS title, body, nickname, NULL AS category, NULL AS stage, moderation, reply, likes, reports, hidden, care, created_at, NULL AS level, NULL AS situations, NULL AS gender_suit, 0 AS guarantee_flag";
+const FORTUNE_COLUMNS =
+  "'kotoba' AS kind, id, NULL AS title, body, nickname, NULL AS category, NULL AS stage, moderation, '' AS reply, 0 AS likes, reports, hidden, care, created_at, level, situations, audience AS gender_suit, guarantee_flag";
 
 type ContactRow = {
   id: number;
@@ -77,7 +86,7 @@ type ContactRow = {
 };
 
 const contactKindLabel = (id: string) => CONTACT_KINDS.find((k) => k.id === id)?.label ?? id;
-const kindLabel = (kind: "voice" | "post") => (kind === "post" ? "恋の声" : "みんなの声");
+const kindLabel = (kind: Row["kind"]) => (kind === "post" ? "恋の声" : kind === "kotoba" ? "恋ことば" : "みんなの声");
 
 type Props = { searchParams: Promise<{ tab?: string; kind?: string; view?: string }> };
 
@@ -86,7 +95,7 @@ export default async function AdminPage({ searchParams }: Props) {
   const sp = await searchParams;
   // Older links used ?kind=voice|post|contact&view=reported; keep them working.
   const tab: Tab =
-    sp.tab === "post" || sp.tab === "voice" || sp.tab === "reported" || sp.tab === "contact"
+    sp.tab === "post" || sp.tab === "voice" || sp.tab === "fortune" || sp.tab === "reported" || sp.tab === "contact"
       ? sp.tab
       : sp.kind === "contact"
         ? "contact"
@@ -107,6 +116,8 @@ export default async function AdminPage({ searchParams }: Props) {
                SELECT ${VOICE_COLUMNS} FROM voices WHERE reports > 0
                UNION ALL
                SELECT ${POST_COLUMNS} FROM posts WHERE reports > 0
+               UNION ALL
+               SELECT ${FORTUNE_COLUMNS} FROM user_fortunes WHERE reports > 0
              ) ORDER BY created_at DESC LIMIT 100`,
           )
           .all<Row>()
@@ -114,7 +125,7 @@ export default async function AdminPage({ searchParams }: Props) {
         ? Promise.resolve({ results: [] as Row[] })
         : db
             .prepare(
-              `SELECT ${tab === "voice" ? VOICE_COLUMNS : POST_COLUMNS} FROM ${tab === "voice" ? "voices" : "posts"} WHERE ${view.where} ORDER BY created_at DESC LIMIT 100`,
+              `SELECT ${tab === "voice" ? VOICE_COLUMNS : tab === "fortune" ? FORTUNE_COLUMNS : POST_COLUMNS} FROM ${tab === "voice" ? "voices" : tab === "fortune" ? "user_fortunes" : "posts"} WHERE ${view.where} ORDER BY created_at DESC LIMIT 100`,
             )
             .all<Row>();
   const [{ results: rows }, { results: contacts }, counts] = await Promise.all([
@@ -131,11 +142,13 @@ export default async function AdminPage({ searchParams }: Props) {
         `SELECT
           (SELECT COUNT(*) FROM posts WHERE moderation = 'pending') AS pp,
           (SELECT COUNT(*) FROM voices WHERE moderation = 'pending') AS vp,
+          (SELECT COUNT(*) FROM user_fortunes WHERE moderation = 'pending') AS fp,
           (SELECT COUNT(*) FROM voices WHERE reports > 0) +
-          (SELECT COUNT(*) FROM posts WHERE reports > 0) AS reported,
+          (SELECT COUNT(*) FROM posts WHERE reports > 0) +
+          (SELECT COUNT(*) FROM user_fortunes WHERE reports > 0) AS reported,
           (SELECT COUNT(*) FROM contacts WHERE status = 'new') AS cn`,
       )
-      .first<{ pp: number; vp: number; reported: number; cn: number }>(),
+      .first<{ pp: number; vp: number; fp: number; reported: number; cn: number }>(),
   ]);
 
   const tabClass = (active: boolean) =>
@@ -145,6 +158,8 @@ export default async function AdminPage({ searchParams }: Props) {
       ? `確認待ち ${counts?.pp ?? 0}`
       : id === "voice"
         ? `確認待ち ${counts?.vp ?? 0}`
+        : id === "fortune"
+          ? `確認待ち ${counts?.fp ?? 0}`
         : id === "reported"
           ? `${counts?.reported ?? 0}件`
           : `未読 ${counts?.cn ?? 0}`;
@@ -229,6 +244,17 @@ export default async function AdminPage({ searchParams }: Props) {
                 {r.stage && <span className="rounded-full bg-soft px-2 py-0.5">{stageLabel(r.stage)}</span>}
                 {r.hidden === 1 && <span className="rounded-full bg-dark-card px-2 py-0.5 text-white">非表示</span>}
                 {r.care === 1 && <span className="rounded-full bg-primary px-2 py-0.5 text-white">要配慮（公開不可）</span>}
+                {r.kind === "kotoba" && r.level && isKikkyo(r.level) && (
+                  <span className="rounded-full bg-soft px-2 py-0.5">{KIKKYO_LABEL[r.level]}</span>
+                )}
+                {r.kind === "kotoba" && (
+                  <span className="rounded-full bg-soft px-2 py-0.5">
+                    {(parseUserFortuneSituations(r.situations ?? "[]") ?? []).map(userFortuneSituationLabel).join("・") || "どんな恋の状況にも"}
+                    {" / "}
+                    {userFortuneGenderSuitLabel(r.gender_suit ?? "everyone")}
+                  </span>
+                )}
+                {r.guarantee_flag === 1 && <span className="rounded-full bg-primary px-2 py-0.5 text-white">約束っぽい言葉・要確認</span>}
                 <span className="text-muted">
                   ♡{r.likes}・報告{r.reports}・{new Date(r.created_at).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" })}
                 </span>

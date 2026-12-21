@@ -1,6 +1,6 @@
 // Shared names and labels for みんなの声ボード (voices) and みんなの恋の声 (posts).
 
-export type UgcKind = "voice" | "post";
+export type UgcKind = "voice" | "post" | "kotoba";
 export type Moderation = "pending" | "approved" | "rejected";
 
 export const VOICE_CATEGORIES = [
@@ -53,6 +53,14 @@ export function ugcCleanupSql(now: number): { sql: string; binds: number[] }[] {
     { sql: "DELETE FROM post_likes WHERE post_id NOT IN (SELECT id FROM posts)", binds: [] },
     { sql: "DELETE FROM reports WHERE kind = 'voice' AND item_id NOT IN (SELECT id FROM voices)", binds: [] },
     { sql: "DELETE FROM reports WHERE kind = 'post' AND item_id NOT IN (SELECT id FROM posts)", binds: [] },
+    // みんなの恋ことば (0013): rejected/care deleted after 30 days like posts;
+    // never-reviewed pending after 90 days so the queue cannot hold data
+    // forever; device link cleared after 90 days, ip_hash after 30 days.
+    { sql: "DELETE FROM user_fortunes WHERE (moderation = 'rejected' OR care = 1) AND created_at < ?", binds: [rejected] },
+    { sql: "DELETE FROM user_fortunes WHERE moderation = 'pending' AND created_at < ?", binds: [device] },
+    { sql: "UPDATE user_fortunes SET device_key = '' WHERE device_key <> '' AND created_at < ?", binds: [device] },
+    { sql: "UPDATE user_fortunes SET ip_hash = NULL WHERE ip_hash IS NOT NULL AND created_at < ?", binds: [rejected] },
+    { sql: "DELETE FROM reports WHERE kind = 'kotoba' AND item_id NOT IN (SELECT id FROM user_fortunes)", binds: [] },
   ];
 }
 
@@ -77,4 +85,10 @@ export const REPORT_REASONS = [
   { id: "mean", label: "ひどい言葉・悪口" },
   { id: "spam", label: "宣伝・スパム" },
   { id: "other", label: "その他" },
+] as const;
+// みんなの恋ことば also takes a copyright report (copied lyrics/quotes);
+// /post and /voice keep their original 4 reasons.
+export const REPORT_REASONS_KOTOBA = [
+  ...REPORT_REASONS,
+  { id: "copyright", label: "著作権のある文章のコピー" },
 ] as const;

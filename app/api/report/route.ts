@@ -5,13 +5,14 @@ import * as z from "zod/mini";
 import { getDb } from "@/lib/db";
 import { invalidatePostListCache } from "@/lib/post-list";
 import { invalidateVoiceListCache } from "@/lib/voice-list";
-import { REPORT_REASONS, REPORTS_TO_HIDE } from "@/lib/ugc";
+import { REPORT_REASONS_KOTOBA, REPORTS_TO_HIDE } from "@/lib/ugc";
+import { invalidateUserFortuneCache } from "@/lib/user-fortune-list";
 import { deviceKey, json, sameOrigin } from "@/lib/ugc-server";
 
 const Input = z.object({
-  kind: z.enum(["voice", "post"]),
+  kind: z.enum(["voice", "post", "kotoba"]),
   id: z.number().check(z.int(), z.positive()),
-  reason: z.enum(REPORT_REASONS.map((r) => r.id) as [string, ...string[]]),
+  reason: z.enum(REPORT_REASONS_KOTOBA.map((r) => r.id) as [string, ...string[]]),
 });
 
 export async function POST(request: Request): Promise<Response> {
@@ -27,7 +28,8 @@ export async function POST(request: Request): Promise<Response> {
   const device = await deviceKey(request);
   if (!device) return json({ ok: false, error: "server" }, 500);
   const { kind, id, reason } = p.data;
-  const table = kind === "voice" ? "voices" : "posts";
+  if (reason === "copyright" && kind !== "kotoba") return json({ ok: false, error: "bad_request" }, 400);
+  const table = kind === "voice" ? "voices" : kind === "kotoba" ? "user_fortunes" : "posts";
 
   try {
     const db = await getDb();
@@ -45,6 +47,7 @@ export async function POST(request: Request): Promise<Response> {
       // A report can auto-hide the item; drop it from the cached list too
       if (kind === "post") invalidatePostListCache();
       if (kind === "voice") invalidateVoiceListCache();
+      if (kind === "kotoba") invalidateUserFortuneCache();
     }
     return json({ ok: true }, 200, device.setCookie);
   } catch (err) {

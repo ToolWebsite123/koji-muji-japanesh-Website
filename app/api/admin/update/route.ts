@@ -10,13 +10,14 @@ import { isAdminRequest } from "@/lib/admin";
 import { getDb } from "@/lib/db";
 import { invalidatePostListCache } from "@/lib/post-list";
 import { invalidateVoiceListCache } from "@/lib/voice-list";
+import { invalidateUserFortuneCache } from "@/lib/user-fortune-list";
 import { isVoiceStage, REPLY_MAX } from "@/lib/ugc";
 import { clearSimilarCache } from "@/lib/ugc-server";
 
 const Input = z.object({
-  kind: z.enum(["voice", "post", "contact"]),
+  kind: z.enum(["voice", "post", "kotoba", "contact"]),
   id: z.number().check(z.int(), z.positive()),
-  action: z.enum(["approve", "reject", "pending", "hide", "unhide", "clear_reports", "stage", "reply", "read", "unread", "delete"]),
+  action: z.enum(["approve", "reject", "pending", "hide", "unhide", "clear_reports", "stage", "reply", "read", "unread", "delete", "clear_nickname"]),
   stage: z.optional(z.string()),
   reply: z.optional(z.string().check(z.maxLength(REPLY_MAX))),
 });
@@ -49,7 +50,7 @@ export async function POST(request: Request): Promise<Response> {
   if ((kind === "contact" && ugcOnly) || (kind !== "contact" && contactOnly)) {
     return json({ ok: false, error: "bad_request" }, 400);
   }
-  const table = kind === "voice" ? "voices" : "posts";
+  const table = kind === "voice" ? "voices" : kind === "kotoba" ? "user_fortunes" : "posts";
   const now = Date.now();
 
   let sql: string;
@@ -60,7 +61,7 @@ export async function POST(request: Request): Promise<Response> {
     case "pending":
       // 公開 also unhides, so one tap always makes the item public.
       // Posts with words of serious distress can never be made public.
-      sql = `UPDATE ${table} SET moderation = ?, reviewed_at = ?${action === "approve" ? ", hidden = 0" : ""} WHERE id = ?${kind === "post" && action === "approve" ? " AND care = 0" : ""}`;
+      sql = `UPDATE ${table} SET moderation = ?, reviewed_at = ?${action === "approve" ? ", hidden = 0" : ""} WHERE id = ?${(kind === "post" || kind === "kotoba") && action === "approve" ? " AND care = 0" : ""}`;
       args = [action === "approve" ? "approved" : action === "reject" ? "rejected" : "pending", now, id];
       break;
     case "hide":
@@ -79,8 +80,16 @@ export async function POST(request: Request): Promise<Response> {
       args = [p.data.stage, id];
       break;
     case "reply":
+      if (kind === "kotoba") return json({ ok: false, error: "bad_request" }, 400);
       sql = `UPDATE ${table} SET reply = ? WHERE id = ?`;
       args = [(p.data.reply ?? "").trim(), id];
+      break;
+    case "clear_nickname":
+      // Message is fine but the nickname looks like a real name/school:
+      // clear only the nickname, never edit the user's words.
+      if (kind !== "kotoba") return json({ ok: false, error: "bad_request" }, 400);
+      sql = "UPDATE user_fortunes SET nickname = '' WHERE id = ?";
+      args = [id];
       break;
     case "read":
     case "unread":
@@ -98,11 +107,12 @@ export async function POST(request: Request): Promise<Response> {
     let changes: number;
     if (action === "delete" && kind !== "contact") {
       // Remove the item with its likes and reports, so nothing is orphaned
+      // (user fortunes have no likes table, only reports)
       const likeTable = kind === "voice" ? "voice_likes" : "post_likes";
       const idColumn = kind === "voice" ? "voice_id" : "post_id";
       const results = await db.batch([
         db.prepare(sql).bind(...args),
-        db.prepare(`DELETE FROM ${likeTable} WHERE ${idColumn} = ?`).bind(id),
+        ...(kind === "kotoba" ? [] : [db.prepare(`DELETE FROM ${likeTable} WHERE ${idColumn} = ?`).bind(id)]),
         db.prepare("DELETE FROM reports WHERE kind = ? AND item_id = ?").bind(kind, id),
       ]);
       changes = results[0].meta.changes;
@@ -115,6 +125,7 @@ export async function POST(request: Request): Promise<Response> {
     // instead of waiting out their 60 s cache (lib/post-list.ts, lib/voice-list.ts)
     if (kind === "post") invalidatePostListCache();
     if (kind === "voice") invalidateVoiceListCache();
+    if (kind === "kotoba") invalidateUserFortuneCache();
     return json({ ok: true });
   } catch (err) {
     console.error("admin update failed", err);

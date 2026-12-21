@@ -75,12 +75,16 @@ const PUBLIC_PAGES = new Set([
   // Static metadata routes
   "/llms.txt",
   "/robots.txt",
-  "/sitemap.xml",
+  // /sitemap.xml is dynamic since Group D (approved user fortunes are
+  // appended from D1); the route sets its own short cache header.
 ]);
 
 export function isPublicStaticPage(pathname: string): boolean {
   if (PUBLIC_PAGES.has(pathname)) return true;
-  // /kotoba/[id] (427 prerendered messages) and /worry/[slug] (themes)
+  // /kotoba/[id] (427 prerendered messages) and /worry/[slug] (themes).
+  // /kotoba/u<id> user messages are dynamic (approved/hidden without a
+  // redeploy) and must never be edge-cached as static pages.
+  if (/^\/kotoba\/u\d+$/.test(pathname)) return false;
   return /^\/(kotoba|worry)\/[^/]+$/.test(pathname);
 }
 

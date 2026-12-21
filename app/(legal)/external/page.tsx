@@ -25,7 +25,7 @@ const TAGS: Tag[] = [
     policy: "https://policies.google.com/privacy",
   },
   {
-    name: "Cloudflare Turnstile（みんなの声ボード・みんなの恋の声の投稿フォームと、お問い合わせフォームのみ）",
+    name: "Cloudflare Turnstile（みんなの声ボード・みんなの恋の声・みんなの恋ことばの投稿フォームと、お問い合わせフォームのみ）",
     company: "Cloudflare, Inc.",
     data: "IPアドレス、ブラウザの種類や設定などの端末の情報、ページ上での操作に関する情報",
     purpose: "ロボットによる大量投稿や迷惑な送信を防ぐため",

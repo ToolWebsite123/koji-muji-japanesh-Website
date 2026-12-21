@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ApprovedUserFortunes from "./ApprovedUserFortunes";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import KikkyoIcon from "@/components/KikkyoIcon";
 import { KIKKYO_ACCENT, KIKKYO_LABEL, KIKKYO_ORDER } from "@/lib/kikkyo";
@@ -146,6 +147,8 @@ export default function KotobaView({ filter }: { filter: KotobaFilter }) {
           )}
         </nav>
       )}
+
+      <ApprovedUserFortunes />
     </div>
   );
 }

@@ -62,7 +62,6 @@ describe("public page cache headers", () => {
       "/offline",
       "/llms.txt",
       "/robots.txt",
-      "/sitemap.xml",
     ]) {
       expect(pageCacheControl(path), path).toBe(PUBLIC_PAGE_CACHE_CONTROL);
       expect(isPublicStaticPage(path), path).toBe(true);
@@ -89,6 +88,8 @@ describe("public page cache headers", () => {
       "/api/draw",
       "/api/print",
       "/kotoba/f001/extra",
+      "/kotoba/u1",
+      "/sitemap.xml",
       "/worry/a/b",
       "/no-such-page",
     ]) {

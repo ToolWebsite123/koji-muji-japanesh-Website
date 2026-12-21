@@ -14,20 +14,36 @@ import { OG_DEFAULT, OG_IMAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import { KOTOBA_INDEXABLE } from "@/lib/seo-pages";
 import { SITE_NAME } from "@/lib/site";
+import { parseUserFortuneId, userFortuneHref } from "@/lib/user-fortune";
+import { getApprovedUserFortune } from "@/lib/user-fortune-list";
+import UserKotobaPage, { userKotobaDescription, userKotobaTitle } from "../UserKotobaPage";
 
 type Props = { params: Promise<{ id: string }> };
 
-// All 427 message pages are prerendered at build time and edge-cached;
-// an id outside the list is a plain 404, never a per-request render.
-export const dynamic = "force-static";
-export const dynamicParams = false;
+// The 427 bundled message pages are prerendered at build time and
+// edge-cached. Approved user messages (/kotoba/u<id>, Group D item 4)
+// arrive without a redeploy, so those ids render on demand from the
+// 60 s cached D1 lookup (lib/user-fortune-list.ts) and are excluded
+// from the public edge-cache headers (lib/cache-headers.ts). Any other
+// id is a plain 404 without touching D1.
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return FORTUNES.map((f) => ({ id: f.id }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const f = getKotoba((await params).id);
+  const segment = (await params).id;
+  const userId = parseUserFortuneId(segment);
+  if (userId !== null) {
+    const uf = await getApprovedUserFortune(userId).catch(() => null);
+    if (!uf) return { title: `ページが見つかりません｜${SITE_NAME}`, robots: { index: false, follow: false } };
+    return withSeo(userFortuneHref(uf.id), {
+      title: `${userKotobaTitle(uf)}｜${SITE_NAME}`,
+      description: userKotobaDescription(uf),
+    });
+  }
+  const f = getKotoba(segment);
   if (!f) return { title: `ページが見つかりません｜${SITE_NAME}`, robots: { index: false, follow: false } };
   // Same pre-made share image as the result page for this fortune, on SITE_URL
   return withSeo(
@@ -43,7 +59,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 // One public page per fortune message (the same words anyone can draw). Personal results stay noindex.
 export default async function KotobaPage({ params }: Props) {
-  const f = getKotoba((await params).id);
+  const segment = (await params).id;
+  const userId = parseUserFortuneId(segment);
+  if (userId !== null) {
+    const uf = await getApprovedUserFortune(userId).catch(() => null);
+    if (!uf) notFound();
+    return <UserKotobaPage fortune={uf} />;
+  }
+  const f = getKotoba(segment);
   if (!f) notFound();
   const statuses = kotobaStatuses(f);
   const similar = similarKotoba(f, 5);

@@ -50,6 +50,7 @@ const WORRY_LINES = `- [恋の悩みガイド（いまの気持ちに寄りそ�
 `;
 
 const BODY_TAIL = `- [みんなの恋の声](https://koimikujido.com/post): 名前を出さずに恋のうれしかったこと・せつなかったことを書ける場所。掲載は確認後に承認されたものだけ
+- [みんなの恋ことば](https://koimikujido.com/kotoba#minna-no-kotoba): 読者が投稿した短い恋の言葉のうち、運営者が確認して承認したものだけを公開する一覧。言葉ごとのページ（/kotoba/u<番号>）つき。投稿は https://koimikujido.com/post?tab=fortune から
 - [みんなの声ボード](https://koimikujido.com/voice): 「こんな機能がほしい」など恋ことみくじへの要望を送れる場所。掲載は確認後に承認されたものだけ
 - [運営者情報](https://koimikujido.com/about): 恋ことみくじを運営している人と連絡先の案内
 - [お問い合わせ](https://koimikujido.com/contact): 不具合の報告や削除・訂正の依頼などの問い合わせフォーム

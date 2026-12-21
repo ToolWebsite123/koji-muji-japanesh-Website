@@ -20,6 +20,9 @@ export const RATE_LIMITS = {
   backup: { limit: 20, windowMs: 60 * 60 * 1000 },
   // Backup codes are the brute-force target: much tighter
   restore: { limit: 10, windowMs: 10 * 60 * 1000 },
+  // みんなの恋ことば submissions: generous for shared school/family IPs,
+  // stops cookie-rotation floods the per-device limit cannot see
+  "user-fortune": { limit: 10, windowMs: 60 * 60 * 1000 },
 } as const;
 
 export type RateBucket = keyof typeof RATE_LIMITS;
@@ -33,10 +36,16 @@ export function clientIp(request: Request): string {
   return "unknown";
 }
 
-export async function rateLimitKey(bucket: string, ip: string): Promise<string> {
+// Truncated SHA-256 of an IP: the only form an IP is ever stored in
+// (rate_limits keys, user_fortunes.ip_hash). The raw IP is never stored.
+export async function ipHash(ip: string): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
   const hex = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
-  return `${bucket}:${hex.slice(0, 32)}`;
+  return hex.slice(0, 32);
+}
+
+export async function rateLimitKey(bucket: string, ip: string): Promise<string> {
+  return `${bucket}:${await ipHash(ip)}`;
 }
 
 // Pure window logic, mirrored by the SQL in checkRateLimit (unit-tested).

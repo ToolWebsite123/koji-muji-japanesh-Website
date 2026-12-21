@@ -32,7 +32,7 @@ const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "dai
   { path: "/tarot", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-21" },
   { path: "/tanjoubi", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-21" },
   { path: "/jinja", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-21" },
-  { path: "/kotoba", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-18" },
+  { path: "/kotoba", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-21" },
   { path: "/shinnen", priority: 0.7, changeFrequency: "yearly", lastModified: "2026-12-20" },
   { path: "/print", priority: 0.6, changeFrequency: "yearly", lastModified: "2026-12-20" },
   { path: "/love-type", priority: 0.7, changeFrequency: "yearly", lastModified: "2026-12-21" },
@@ -44,7 +44,7 @@ const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "dai
   { path: "/fukuen", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-20" },
   { path: "/tools", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-20" },
   { path: "/season", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-21" },
-  { path: "/post", priority: 0.6, changeFrequency: "daily", lastModified: "2026-12-20" },
+  { path: "/post", priority: 0.6, changeFrequency: "daily", lastModified: "2026-12-21" },
   { path: "/voice", priority: 0.5, changeFrequency: "weekly", lastModified: "2026-12-20" },
   // Worry guides: support/guide angle only, they do not target the main
   // tool keywords 片思い占い (/kataomoi) or 復縁占い (/fukuen).
@@ -57,11 +57,11 @@ const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "dai
   { path: "/worry/fukuen", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-21" },
   { path: "/worry/deai", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-21" },
   { path: "/about-mikuji", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-18" },
-  { path: "/faq", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-17" },
+  { path: "/faq", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-21" },
   { path: "/about", priority: 0.4, changeFrequency: "yearly", lastModified: "2026-12-20" },
   { path: "/contact", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-12-10" },
-  { path: "/terms", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-20" },
-  { path: "/privacy", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-20" },
+  { path: "/terms", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-21" },
+  { path: "/privacy", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-21" },
   { path: "/external", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-10" },
   { path: "/disclaimer", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-21" },
 ];

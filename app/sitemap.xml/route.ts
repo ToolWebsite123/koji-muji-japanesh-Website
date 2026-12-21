@@ -6,10 +6,21 @@ import { KOTOBA_IDS } from "@/lib/kotoba";
 import { LOVE_TYPE_PAIRS, pairHref } from "@/lib/love-type-pairs";
 import { absoluteUrl, INDEXED_PAGES } from "@/lib/seo";
 import { KOTOBA_INDEXABLE } from "@/lib/seo-pages";
+import { userFortuneHref } from "@/lib/user-fortune";
+import { getApprovedUserFortuneSitemap } from "@/lib/user-fortune-list";
 
-export const dynamic = "force-static";
+// Dynamic since Group D: approved みんなの恋ことば pages (/kotoba/u<id>)
+// are appended from D1 through the 60 s cached lookup. If D1 is
+// unreachable the static pages are still served.
+export const dynamic = "force-dynamic";
 
-export function GET(): Response {
+export async function GET(): Promise<Response> {
+  let userFortunes: { id: number; lastModified: string }[] = [];
+  try {
+    userFortunes = await getApprovedUserFortuneSitemap();
+  } catch (err) {
+    console.error("sitemap user fortunes failed", err);
+  }
   const pages = [
     ...INDEXED_PAGES,
     // Fortune-message pages: detail pages improved 2026-12-21 (Group C:
@@ -25,6 +36,13 @@ export function GET(): Response {
     ...(KOTOBA_INDEXABLE
       ? KOTOBA_IDS.map((id) => ({ path: `/kotoba/${id}`, priority: 0.5, changeFrequency: "yearly" as const, lastModified: "2026-12-21" }))
       : []),
+    // Approved user fortunes only (pending/rejected/hidden never listed)
+    ...userFortunes.map((f) => ({
+      path: userFortuneHref(f.id),
+      priority: 0.4,
+      changeFrequency: "monthly" as const,
+      lastModified: f.lastModified,
+    })),
   ];
   const urls = pages
     .map(
@@ -34,6 +52,6 @@ export function GET(): Response {
     .join("\n");
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
   return new Response(xml, {
-    headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+    headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=60, s-maxage=60" },
   });
 }
