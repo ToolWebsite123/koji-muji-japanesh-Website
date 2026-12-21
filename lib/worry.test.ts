@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LOVE_STATUSES } from "./profile";
 import { INDEXED_PAGES, WORRY_INDEXABLE } from "./seo-pages";
-import { getWorryTheme, WORRY_THEMES } from "./worry";
+import { getWorryTheme, WORRY_THEMES, worryTextLength } from "./worry";
 
 describe("worry themes", () => {
   it("slugs are unique and every statusId is a real draw status", () => {
@@ -34,6 +34,22 @@ describe("worry themes", () => {
     }
     expect(getWorryTheme("kataomoi")?.mainPage?.href).toBe("/kataomoi");
     expect(getWorryTheme("fukuen")?.mainPage?.href).toBe("/fukuen");
+  });
+
+  it("every theme page carries >= 1200 Japanese chars and 4 FAQs, no main-keyword targeting in the new text", () => {
+    for (const t of WORRY_THEMES) {
+      expect(worryTextLength(t), t.slug).toBeGreaterThanOrEqual(1200);
+      expect(t.faqs, t.slug).toHaveLength(4);
+      expect(t.feelingsText.length, t.slug).toBeGreaterThanOrEqual(2);
+      expect(t.advice.length, t.slug).toBeGreaterThanOrEqual(2);
+      const fresh = [...t.feelingsText, ...t.advice, ...t.faqs.flatMap((f) => [f.q, f.a])].join("");
+      expect(fresh, t.slug).not.toContain("片思い占い");
+      expect(fresh, t.slug).not.toContain("復縁占い");
+      for (const f of t.faqs) {
+        expect(f.q.length).toBeGreaterThan(5);
+        expect(f.a.length).toBeGreaterThan(40);
+      }
+    }
   });
 
   it("worry guides are in the sitemap list only while WORRY_INDEXABLE", () => {
