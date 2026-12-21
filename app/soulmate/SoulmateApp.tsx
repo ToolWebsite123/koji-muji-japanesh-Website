@@ -18,7 +18,8 @@ function personError(p: Person): string | null {
   if (charCount(p.name.trim()) > SOULMATE_NAME_MAX) return `ニックネームは${SOULMATE_NAME_MAX}文字以内で入力してください。`;
   const ng = checkNickname(p.name);
   if (ng) return NICKNAME_ERROR_TEXT[ng];
-  if (!isValidBirthday({ month: Number(p.month), day: Number(p.day) })) return "誕生日（月と日）を選んでください。";
+  if (!p.month || !p.day) return "誕生日（月と日）を選んでください。";
+  if (!isValidBirthday({ month: Number(p.month), day: Number(p.day) })) return "その日付はありません。";
   return null;
 }
 

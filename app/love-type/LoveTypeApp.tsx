@@ -13,7 +13,9 @@ const btn =
 
 // 12 questions → one of 8 types. Answers never leave the device; only the type id is kept.
 export default function LoveTypeApp() {
-  const [answers, setAnswers] = useState<Side[]>([]);
+  // Step is separate from answers: 「前の質問にもどる」 keeps every answer
+  const [answers, setAnswers] = useState<(Side | null)[]>(() => LOVE_QUESTIONS.map(() => null));
+  const [step, setStep] = useState(0);
   const [result, setResult] = useState<LoveType | null>(null);
   const [busy, setBusy] = useState(false);
   const [imgError, setImgError] = useState(false);
@@ -29,18 +31,20 @@ export default function LoveTypeApp() {
   }, []);
 
   function answer(side: Side) {
-    const next = [...answers, side];
-    if (next.length < LOVE_QUESTIONS.length) {
-      setAnswers(next);
+    const next = answers.map((a, i) => (i === step ? side : a));
+    setAnswers(next);
+    if (step < LOVE_QUESTIONS.length - 1) {
+      setStep(step + 1);
       return;
     }
-    const t = loveTypeOf(next);
+    const t = loveTypeOf(next as Side[]);
     try {
       localStorage.setItem(LOVE_TYPE_STORE, t.id);
     } catch {
       // not saved
     }
-    setAnswers([]);
+    setAnswers(LOVE_QUESTIONS.map(() => null));
+    setStep(0);
     setResult(t);
     window.scrollTo({ top: 0 });
   }
@@ -51,7 +55,8 @@ export default function LoveTypeApp() {
     } catch {
       // nothing saved
     }
-    setAnswers([]);
+    setAnswers(LOVE_QUESTIONS.map(() => null));
+    setStep(0);
     setResult(null);
   }
 
@@ -141,7 +146,7 @@ export default function LoveTypeApp() {
     );
   }
 
-  const i = answers.length;
+  const i = step;
   const q = LOVE_QUESTIONS[i];
   return (
     <section aria-labelledby="q-text" className="flex flex-col gap-5 rounded-card-lg border border-line bg-surface p-6">
@@ -169,8 +174,8 @@ export default function LoveTypeApp() {
         ))}
       </div>
       {i > 0 && (
-        <button type="button" onClick={() => setAnswers(answers.slice(0, -1))} className="tap self-start text-sm text-primary-text underline-offset-4 hover:underline">
-          ひとつ前の質問にもどる
+        <button type="button" onClick={() => setStep(i - 1)} className="tap self-start text-sm text-primary-text underline-offset-4 hover:underline">
+          前の質問にもどる
         </button>
       )}
     </section>

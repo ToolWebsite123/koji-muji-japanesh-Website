@@ -27,6 +27,7 @@ test("脈ありサインチェック: 10 questions, back button, result with adv
   page.on("request", (r) => requests.push(r.url()));
 
   await expect(page.getByText("質問 1 / 10")).toBeVisible();
+  await expect(page.getByRole("button", { name: "前の質問にもどる" })).toHaveCount(0);
   // Question text is a <p> (not a heading) inside an aria-live region;
   // the page has exactly the 14 content <h2>s.
   const h2ids = await page.evaluate(() => [...document.querySelectorAll("h2")].map((h) => h.id));
@@ -39,7 +40,7 @@ test("脈ありサインチェック: 10 questions, back button, result with adv
   expect(await q.evaluate((el) => el.parentElement?.getAttribute("aria-live"))).toBe("polite");
   await page.getByRole("button", { name: "はい" }).click();
   await expect(page.getByText("質問 2 / 10")).toBeVisible();
-  await page.getByRole("button", { name: "ひとつ前に戻る" }).click();
+  await page.getByRole("button", { name: "前の質問にもどる" }).click();
   await expect(page.getByText("質問 1 / 10")).toBeVisible();
   // 7 yes, 3 no -> "いい空気が育っています"
   for (let i = 0; i < 10; i++) await page.getByRole("button", { name: i < 7 ? "はい" : "いいえ" }).click();

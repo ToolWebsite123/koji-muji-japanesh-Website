@@ -54,7 +54,7 @@ test("ソウルメイト診断: errors, score, same result again, inputs stay on
   await b.getByLabel("誕生月").selectOption("2");
   await b.getByLabel("誕生日").selectOption("30");
   await page.getByRole("button", { name: "ソウルメイト度をみる" }).click();
-  await expect(page.getByText("誕生日（月と日）を選んでください。")).toBeVisible();
+  await expect(page.getByText("その日付はありません。")).toBeVisible();
   await b.getByLabel("誕生日").selectOption("14");
   await page.getByRole("button", { name: "ソウルメイト度をみる" }).click();
 

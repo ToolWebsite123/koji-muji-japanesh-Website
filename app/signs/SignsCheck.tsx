@@ -7,9 +7,21 @@ import { SIGN_QUESTIONS, signResult } from "@/lib/signs";
 const btn = "tap rounded-full border px-6 py-3 font-bold";
 
 export default function SignsCheck() {
-  const [answers, setAnswers] = useState<boolean[]>([]);
-  const step = answers.length;
+  // Step is separate from answers: 「前の質問にもどる」 keeps every answer,
+  // and re-answering one question does not erase the later ones.
+  const [answers, setAnswers] = useState<(boolean | null)[]>(() => SIGN_QUESTIONS.map(() => null));
+  const [step, setStep] = useState(0);
   const done = step >= SIGN_QUESTIONS.length;
+
+  function answer(value: boolean) {
+    setAnswers(answers.map((a, i) => (i === step ? value : a)));
+    setStep(step + 1);
+  }
+
+  function restart() {
+    setAnswers(SIGN_QUESTIONS.map(() => null));
+    setStep(0);
+  }
   const heading = useRef<HTMLElement>(null);
 
   // Move focus to the new question / result for keyboard and screen reader users
@@ -18,7 +30,7 @@ export default function SignsCheck() {
   }, [step]);
 
   if (done) {
-    const yes = answers.filter(Boolean).length;
+    const yes = answers.filter((a) => a === true).length;
     const r = signResult(yes);
     return (
       <div className="flex flex-col gap-5">
@@ -44,7 +56,7 @@ export default function SignsCheck() {
           </ul>
         </section>
         <div className="grid grid-cols-2 gap-3">
-          <button type="button" onClick={() => setAnswers([])} className={`${btn} border-line bg-surface text-sm`}>
+          <button type="button" onClick={restart} className={`${btn} border-line bg-surface text-sm`}>
             もう一度チェック
           </button>
           <Link href="/aisho" prefetch={false} className={`${btn} border-primary bg-primary text-center text-sm text-white no-underline`}>
@@ -78,16 +90,16 @@ export default function SignsCheck() {
         </p>
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <button type="button" onClick={() => setAnswers([...answers, true])} className={`${btn} border-primary bg-primary text-white`}>
+        <button type="button" onClick={() => answer(true)} className={`${btn} border-primary bg-primary text-white`}>
           はい
         </button>
-        <button type="button" onClick={() => setAnswers([...answers, false])} className={`${btn} border-line bg-bg text-ink`}>
+        <button type="button" onClick={() => answer(false)} className={`${btn} border-line bg-bg text-ink`}>
           いいえ
         </button>
       </div>
       {step > 0 && (
-        <button type="button" onClick={() => setAnswers(answers.slice(0, -1))} className="tap self-start text-sm text-muted underline">
-          ひとつ前に戻る
+        <button type="button" onClick={() => setStep(step - 1)} className="tap self-start text-sm text-muted underline">
+          前の質問にもどる
         </button>
       )}
     </section>

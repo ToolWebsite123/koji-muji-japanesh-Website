@@ -33,7 +33,7 @@ test("恋愛タイプ診断: answer 12 questions, see a type, reload keeps it, r
   await expect(quiz.getByText("質問 1 / 12")).toBeVisible();
   await quiz.getByRole("button", { name: "自分から話しかけてみる" }).click();
   await expect(page.getByText("質問 2 / 12")).toBeVisible();
-  await page.getByRole("button", { name: "ひとつ前の質問にもどる" }).click();
+  await page.getByRole("button", { name: "前の質問にもどる" }).click();
   await expect(page.getByText("質問 1 / 12")).toBeVisible();
   // all first answers → ひだまりことり
   for (let i = 0; i < 12; i++) {
