@@ -43,6 +43,8 @@ test.describe("恋みくじの言葉", () => {
     await page.goto("/kotoba/f001");
     await expect(page).toHaveTitle(/^「目が合う回数は 偶然だけじゃない 今日は笑顔でいて」｜大吉の恋みくじの言葉｜恋ことみくじ$/);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/kotoba/f001`);
+    // message pages are noindex,follow while KOTOBA_INDEXABLE is false
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex, follow/);
     expect((await page.locator('meta[name="description"]').getAttribute("content"))!.length).toBeGreaterThan(30);
     await expect(page.locator("h1")).toHaveCount(1);
     // BreadcrumbList + Article JSON-LD (existing breadcrumb/title/description, no invented dates)
@@ -63,18 +65,26 @@ test.describe("恋みくじの言葉", () => {
     expect((await request.get("/kotoba/f9999")).status()).toBe(404);
   });
 
-  test("sitemap lists every message page and never a personal result", async ({ request }) => {
+  test("?page=N has a self-referencing canonical; ?q= is noindex,follow", async ({ page }) => {
+    await page.goto("/kotoba?page=2");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/kotoba?page=2`);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await page.goto("/kotoba?q=偶然");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex, follow/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/kotoba`);
+  });
+
+  test("sitemap lists the kotoba index, no message pages (KOTOBA_INDEXABLE=false), never a personal result", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     expect(xml).toContain(`<loc>${SITE_URL}/kotoba</loc>`);
-    expect(xml).toContain(`<loc>${SITE_URL}/kotoba/f001</loc>`);
-    expect(xml).toContain(`<loc>${SITE_URL}/kotoba/f427</loc>`);
+    expect(xml).not.toContain(`<loc>${SITE_URL}/kotoba/f001</loc>`);
+    expect(xml).not.toContain(`<loc>${SITE_URL}/kotoba/f427</loc>`);
     // lastmod on every URL, real content dates (audit issue 7)
     const urlCount = (xml.match(/<url>/g) ?? []).length;
     const lastmods = [...xml.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)].map((m) => m[1]);
     expect(lastmods).toHaveLength(urlCount);
     for (const d of lastmods) expect(d <= new Date().toISOString().slice(0, 10)).toBe(true);
     expect(xml).toContain(`<loc>${SITE_URL}/contact</loc>\n    <lastmod>2026-12-10</lastmod>`);
-    expect(xml).toContain(`<loc>${SITE_URL}/kotoba/f001</loc>\n    <lastmod>2026-12-18</lastmod>`);
     expect(xml).not.toContain(`${SITE_URL}/result`);
     expect(xml).not.toContain(`${SITE_URL}/draw`);
     const robots = await (await request.get("/robots.txt")).text();

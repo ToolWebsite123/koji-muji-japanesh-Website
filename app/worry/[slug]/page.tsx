@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Kotori from "@/components/Kotori";
 import { OmikujiIcon } from "@/components/icons";
 import { withSeo } from "@/lib/seo";
+import { WORRY_INDEXABLE } from "@/lib/seo-pages";
 import { getWorryTheme, WORRY_THEMES } from "@/lib/worry";
 
 // One guidance page per love situation, each with its own guide-angle
@@ -24,7 +25,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const theme = getWorryTheme(slug);
   if (!theme) return {};
-  return withSeo(`/worry/${theme.slug}`, { title: theme.metaTitle, description: theme.metaDescription });
+  return withSeo(`/worry/${theme.slug}`, {
+    title: theme.metaTitle,
+    description: theme.metaDescription,
+    ...(WORRY_INDEXABLE ? {} : { robots: { index: false, follow: true } }),
+  });
 }
 
 export default async function WorryThemePage({ params }: { params: Promise<{ slug: string }> }) {

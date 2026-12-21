@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Kotori from "@/components/Kotori";
 import { withSeo } from "@/lib/seo";
+import { WORRY_INDEXABLE } from "@/lib/seo-pages";
 import { WORRY_THEMES } from "@/lib/worry";
 
 // Prerendered once at build time and edge-cached (public Cache-Control
@@ -16,6 +17,7 @@ export function generateMetadata(): Metadata {
     title: "恋の悩みガイド｜いまの気持ちに寄りそう言葉｜恋ことみくじ",
     description:
       "片思い、返信待ち、告白の迷い、交際中、失恋、出会い……いまの恋の状況に合わせた読みものと、やさしい小さな一歩をまとめました。占いの前に気持ちを整えたい日のガイドです。",
+    ...(WORRY_INDEXABLE ? {} : { robots: { index: false, follow: true } }),
   });
 }
 export default function WorryIndexPage() {

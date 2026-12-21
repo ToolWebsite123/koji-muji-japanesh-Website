@@ -10,6 +10,7 @@ import { FORTUNES } from "@/lib/fortunes";
 import { getKotoba, kotobaDescription, kotobaHref, kotobaJsonLd, kotobaLine, kotobaStatuses, kotobaTitle, similarKotoba } from "@/lib/kotoba";
 import { OG_DEFAULT, OG_IMAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
+import { KOTOBA_INDEXABLE } from "@/lib/seo-pages";
 import { SITE_NAME } from "@/lib/site";
 
 type Props = { params: Promise<{ id: string }> };
@@ -29,7 +30,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Same pre-made share image as the result page for this fortune, on SITE_URL
   return withSeo(
     `/kotoba/${f.id}`,
-    { title: `${kotobaTitle(f)}｜${SITE_NAME}`, description: kotobaDescription(f) },
+    {
+      title: `${kotobaTitle(f)}｜${SITE_NAME}`,
+      description: kotobaDescription(f),
+      ...(KOTOBA_INDEXABLE ? {} : { robots: { index: false, follow: true } }),
+    },
     OG_IMAGES[f.id] ?? OG_DEFAULT,
   );
 }

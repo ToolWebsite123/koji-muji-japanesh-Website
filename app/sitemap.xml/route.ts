@@ -1,8 +1,10 @@
-// GET /sitemap.xml — the indexable pages (lib/seo-pages.ts) plus one page per fortune message
-// (/kotoba/[id]). Absolute URLs from SITE_URL. Personal pages (/result, /draw, ...) are never listed.
+// GET /sitemap.xml — the indexable pages (lib/seo-pages.ts) plus, only while
+// KOTOBA_INDEXABLE is true, one page per fortune message (/kotoba/[id]).
+// Absolute URLs from SITE_URL. Personal pages (/result, /draw, ...) are never listed.
 
 import { KOTOBA_IDS } from "@/lib/kotoba";
 import { absoluteUrl, INDEXED_PAGES } from "@/lib/seo";
+import { KOTOBA_INDEXABLE } from "@/lib/seo-pages";
 
 export const dynamic = "force-static";
 
@@ -11,7 +13,9 @@ export function GET(): Response {
     ...INDEXED_PAGES,
     // Fortune-message pages: content last changed 2026-12-18 (git history
     // of app/kotoba/[id]/page.tsx; data/fortunes.json itself 2026-12-17).
-    ...KOTOBA_IDS.map((id) => ({ path: `/kotoba/${id}`, priority: 0.5, changeFrequency: "yearly" as const, lastModified: "2026-12-18" })),
+    ...(KOTOBA_INDEXABLE
+      ? KOTOBA_IDS.map((id) => ({ path: `/kotoba/${id}`, priority: 0.5, changeFrequency: "yearly" as const, lastModified: "2026-12-18" }))
+      : []),
   ];
   const urls = pages
     .map(

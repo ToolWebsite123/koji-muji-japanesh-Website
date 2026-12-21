@@ -11,10 +11,23 @@ import { turnstileSiteKey } from "@/lib/turnstile";
 import { getViewerKey } from "@/lib/viewer";
 import PostForm from "./PostForm";
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
+  // No public posts yet -> noindex,follow (an empty board is thin content);
+  // as soon as one approved post exists the page becomes indexable again.
+  let publicCount = 0;
+  try {
+    const db = await getDb();
+    const row = await db
+      .prepare("SELECT COUNT(*) AS c FROM posts WHERE moderation = 'approved' AND hidden = 0 AND care = 0")
+      .first<{ c: number }>();
+    publicCount = row?.c ?? 0;
+  } catch {
+    publicCount = 0;
+  }
   return withSeo("/post", {
     title: "みんなの恋の声｜恋ことみくじ",
     description: "名前を出さずに、恋のうれしかったこと・せつなかったことを書ける場所です。「わかる」で気持ちを分けあえます。",
+    ...(publicCount > 0 ? {} : { robots: { index: false, follow: true } }),
   });
 }
 export const dynamic = "force-dynamic";

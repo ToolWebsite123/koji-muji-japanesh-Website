@@ -6,7 +6,17 @@
 // history of the page/content files, checked 2026-12-20). It is NOT
 // auto-updated: when a page's content changes, update its date by hand.
 // Never put a guessed or future date here.
-export const INDEXED_PAGES: { path: string; priority: number; changeFrequency: "daily" | "weekly" | "monthly" | "yearly"; lastModified: string }[] = [
+// Indexing switches (Group A item 7). While false, the pages are
+// noindex,follow and stay out of sitemap.xml and llms.txt:
+// - KOTOBA_INDEXABLE: the 427 /kotoba/f001-f427 message pages
+//   (the /kotoba list itself stays indexable either way)
+// - WORRY_INDEXABLE: /worry and its 7 theme pages
+// Flip to true (and redeploy) to make them indexable again; the metadata,
+// sitemap and llms.txt all read these flags.
+export const KOTOBA_INDEXABLE = false;
+export const WORRY_INDEXABLE = false;
+
+const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "daily" | "weekly" | "monthly" | "yearly"; lastModified: string }[] = [
   { path: "/", priority: 1, changeFrequency: "daily", lastModified: "2026-12-20" },
   { path: "/calendar", priority: 0.8, changeFrequency: "daily", lastModified: "2026-12-20" },
   { path: "/aisho", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-20" },
@@ -42,3 +52,7 @@ export const INDEXED_PAGES: { path: string; priority: number; changeFrequency: "
   { path: "/external", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-10" },
   { path: "/disclaimer", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-20" },
 ];
+
+export const INDEXED_PAGES = ALL_INDEXED_PAGES.filter(
+  (p) => WORRY_INDEXABLE || (p.path !== "/worry" && !p.path.startsWith("/worry/")),
+);

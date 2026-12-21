@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { INDEXED_PAGES } from "./seo-pages";
+import { INDEXED_PAGES, KOTOBA_INDEXABLE, WORRY_INDEXABLE } from "./seo-pages";
 
 describe("indexed pages / sitemap lastmod", () => {
   it("paths are unique and every lastModified is a real past date", () => {
@@ -12,5 +12,11 @@ describe("indexed pages / sitemap lastmod", () => {
       // never a future/invented date
       expect(d.getTime(), p.path).toBeLessThanOrEqual(Date.now());
     }
+  });
+  it("kotoba/worry indexing flags default false and worry stays out of the sitemap list", () => {
+    expect(KOTOBA_INDEXABLE).toBe(false);
+    expect(WORRY_INDEXABLE).toBe(false);
+    expect(INDEXED_PAGES.some((p) => p.path === "/worry" || p.path.startsWith("/worry/"))).toBe(false);
+    expect(INDEXED_PAGES.some((p) => p.path === "/kotoba")).toBe(true);
   });
 });

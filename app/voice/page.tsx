@@ -20,10 +20,23 @@ import { categoryLabel, isVoiceCategory, stageLabel, VOICE_CATEGORIES } from "@/
 import { getViewerKey } from "@/lib/viewer";
 import VoiceForm from "./VoiceForm";
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
+  // No public voices yet -> noindex,follow (an empty board is thin content);
+  // as soon as one approved voice exists the page becomes indexable again.
+  let publicCount = 0;
+  try {
+    const db = await getDb();
+    const row = await db
+      .prepare("SELECT COUNT(*) AS c FROM voices WHERE moderation = 'approved' AND hidden = 0")
+      .first<{ c: number }>();
+    publicCount = row?.c ?? 0;
+  } catch {
+    publicCount = 0;
+  }
   return withSeo("/voice", {
     title: "みんなの声ボード｜恋ことみくじ",
     description: "「こんな機能がほしい」「ここが使いにくい」など、恋ことみくじへの声を送れる場所です。みんなの声から新しい機能が生まれます。",
+    ...(publicCount > 0 ? {} : { robots: { index: false, follow: true } }),
   });
 }
 export const dynamic = "force-dynamic";
