@@ -27,9 +27,16 @@ const files = walk(join(assets, "_next", "static"))
   .map((f) => `/${relative(assets, f).split("\\").join("/")}`)
   .toSorted();
 
-// fonts.css keeps its name, so its content is part of the version
-const version = createHash("sha256").update(files.join("\n")).update(readFileSync(join(assets, "fonts", "fonts.css"))).digest("hex").slice(0, 10);
+// fonts.css keeps its name, so its content is part of the version.
+// sw.js itself is part of the version too: a worker-logic-only change
+// (e.g. the NO_CACHE list) must bump the static cache name, not reuse it.
 let sw = readFileSync(swPath, "utf8");
+const version = createHash("sha256")
+  .update(files.join("\n"))
+  .update(readFileSync(join(assets, "fonts", "fonts.css")))
+  .update(sw)
+  .digest("hex")
+  .slice(0, 10);
 sw = sw
   .replace('const VERSION = "dev";', `const VERSION = "${version}";`)
   .replace("const PRECACHE = [];", `const PRECACHE = ${JSON.stringify(files)};`);

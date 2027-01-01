@@ -239,7 +239,7 @@ function Backup({ entries, onRestored }: { entries: HistoryEntry[]; onRestored: 
             maxLength={12}
             placeholder="例：K7M2-P9QX"
             aria-describedby="restore-msg"
-            className="tap min-w-0 flex-1 rounded-card-sm border border-line bg-surface px-4 py-3 font-mono text-base uppercase tracking-wider text-ink placeholder:font-sans placeholder:normal-case placeholder:tracking-normal placeholder:text-muted"
+            className="tap min-w-0 flex-1 rounded-card-sm border border-field-line bg-surface px-4 py-3 font-mono text-base uppercase tracking-wider text-ink placeholder:font-sans placeholder:normal-case placeholder:tracking-normal placeholder:text-muted"
           />
           <button type="submit" disabled={restoring} className={`${secondaryBtn} shrink-0`}>
             {restoring ? "復元中…" : "復元する"}

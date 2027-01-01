@@ -60,7 +60,7 @@ export default function KotobaView({ filter }: { filter: KotobaFilter }) {
           type="search"
           defaultValue={filter.q}
           placeholder="言葉でさがす（例：笑顔）"
-          className="tap min-w-0 flex-1 rounded-full border border-line bg-surface px-5 text-base text-ink placeholder:text-muted"
+          className="tap min-w-0 flex-1 rounded-full border border-field-line bg-surface px-5 text-base text-ink placeholder:text-muted"
         />
         <button type="submit" className="tap shrink-0 rounded-full bg-primary px-6 font-bold text-white hover:bg-primary-dark">
           さがす

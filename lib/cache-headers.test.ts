@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { isPublicStaticPage, pageCacheControl, PUBLIC_PAGE_CACHE_CONTROL, staticCacheControl } from "./cache-headers";
 
@@ -24,6 +26,13 @@ describe("static cache headers", () => {
     }
   });
 
+  it("guide-step images are kept for a year (not immutable, fixed names)", () => {
+    for (const path of ["/guide-steps/aisho-1.jpg", "/guide-steps/aisho-1-desktop.jpg"]) {
+      expect(staticCacheControl(path), path).toBe("public, max-age=31536000");
+    }
+    expect(staticCacheControl("/guide-steps/evil.js")).toBeNull();
+  });
+
   it("other files get no static-file header", () => {
     expect(staticCacheControl("/fonts/evil.js")).toBeNull();
     expect(staticCacheControl("/og/nested/x.png")).toBeNull();
@@ -36,16 +45,34 @@ describe("public page cache headers", () => {
       "/",
       "/calendar",
       "/aisho",
+      "/aisho/gogyo",
+      "/aisho/seimei",
+      "/aisho/kyusei",
+      "/aisho/suuhi",
       "/signs",
+      "/signs/line",
+      "/signs/shokuba",
       "/love-type",
+      "/love-type/aisho",
+      "/love-type/aisho/hidamari-hidamari",
       "/soulmate",
       "/kataomoi",
       "/fukuen",
+      "/enkyori",
+      "/ketsueki",
+      "/tarot",
+      "/tanjoubi",
+      "/jinja",
+      "/omikuji-junban",
       "/shinnen",
       "/season",
       "/print",
       "/words",
       "/tools",
+      "/guide",
+      "/news",
+      "/column",
+      "/column/kekka-no-mikata",
       "/kotoba",
       "/kotoba/f001",
       "/kotoba/f427",
@@ -60,7 +87,6 @@ describe("public page cache headers", () => {
       "/privacy",
       "/terms",
       "/offline",
-      "/llms.txt",
       "/robots.txt",
     ]) {
       expect(pageCacheControl(path), path).toBe(PUBLIC_PAGE_CACHE_CONTROL);
@@ -80,6 +106,8 @@ describe("public page cache headers", () => {
       "/pair/token",
       "/post",
       "/voice",
+      "/seiza",
+      "/llms.txt",
       "/history",
       "/collection",
       "/diary",
@@ -90,11 +118,47 @@ describe("public page cache headers", () => {
       "/kotoba/f001/extra",
       "/kotoba/u1",
       "/sitemap.xml",
+      "/sitemap-pages.xml",
+      "/sitemap-kotoba.xml",
       "/worry/a/b",
+      "/column/a/b",
+      "/love-type/aisho/a/b",
+      "/aisho/gogyo/extra",
+      "/ema",
       "/no-such-page",
     ]) {
       expect(pageCacheControl(path), path).toBeNull();
       expect(isPublicStaticPage(path), path).toBe(false);
+    }
+  });
+
+  // H2 sync guard: every force-static page/route in app/ must be in the
+  // public cache list, so a new static page cannot silently miss the
+  // edge cache again. Dynamic segments get a sample value.
+  it("every force-static route in app/ is public-cacheable", () => {
+    const routes: string[] = [];
+    const walk = (dir: string) => {
+      for (const e of readdirSync(dir, { withFileTypes: true })) {
+        const p = join(dir, e.name);
+        if (e.isDirectory()) walk(p);
+        else if (e.name === "page.tsx" || e.name === "route.ts") {
+          if (!readFileSync(p, "utf8").includes('dynamic = "force-static"')) continue;
+          const route =
+            "/" +
+            dir
+              .replace(/^app\/?/, "")
+              .split("/")
+              .filter((s) => s && !s.startsWith("("))
+              .map((s) => (s.startsWith("[") ? "f001" : s))
+              .join("/");
+          routes.push(route === "/" ? "/" : route.replace(/\/$/, ""));
+        }
+      }
+    };
+    walk("app");
+    expect(routes.length).toBeGreaterThan(40);
+    for (const route of routes) {
+      expect(isPublicStaticPage(route), route).toBe(true);
     }
   });
 });

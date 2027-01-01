@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import * as z from "zod/mini";
 import { getDb } from "@/lib/db";
 import { checkRateLimit, rateLimitedResponse } from "@/lib/rate-limit";
-import { json, sameOrigin } from "@/lib/ugc-server";
+import { json, maybeCleanupUgc, sameOrigin } from "@/lib/ugc-server";
 
 // Web Push opt-in storage. Sending needs VAPID keys set by the owner
 // (VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY secrets); without them this
@@ -32,8 +32,12 @@ export async function POST(request: Request): Promise<Response> {
     const db = await getDb();
     const rate = await checkRateLimit(db, "push", request);
     if (!rate.ok) return rateLimitedResponse(rate.retryAfterSec);
-    await db.prepare("INSERT INTO push_subscriptions (endpoint,p256dh,auth,hour,created_at) VALUES (?,?,?,?,?) ON CONFLICT(endpoint) DO UPDATE SET p256dh=excluded.p256dh, auth=excluded.auth, hour=excluded.hour")
-      .bind(p.data.endpoint, p.data.keys.p256dh, p.data.keys.auth, hour, Date.now()).run();
+    const now = Date.now();
+    // updated_at is the retention clock (lib/retention.ts): re-registering
+    // or the client's periodic refresh keeps a live subscription alive.
+    await db.prepare("INSERT INTO push_subscriptions (endpoint,p256dh,auth,hour,created_at,updated_at) VALUES (?,?,?,?,?,?) ON CONFLICT(endpoint) DO UPDATE SET p256dh=excluded.p256dh, auth=excluded.auth, hour=excluded.hour, updated_at=excluded.updated_at")
+      .bind(p.data.endpoint, p.data.keys.p256dh, p.data.keys.auth, hour, now, now).run();
+    await maybeCleanupUgc(db, now);
     return json({ ok: true, hour });
   } catch {
     return json({ ok: false, error: "server" }, 500);

@@ -29,7 +29,7 @@ import { formatJaDate, fortuneDay } from "@/lib/time";
 
 // { me, partner, meBirthday, partnerBirthday } — this device only, never sent
 const STORE = "koikoto:aisho:v1";
-const field = "tap w-full rounded-card-sm border border-line bg-surface px-4 py-3 text-base text-ink placeholder:text-muted";
+const field = "tap w-full rounded-card-sm border border-field-line bg-surface px-4 py-3 text-base text-ink placeholder:text-muted";
 const btn =
   "tap flex items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 py-3 text-sm font-bold text-ink hover:bg-soft disabled:opacity-60";
 

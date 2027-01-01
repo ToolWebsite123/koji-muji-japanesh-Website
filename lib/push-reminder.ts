@@ -20,6 +20,12 @@ export const MORNING_HOURS_JST = [7, 8, 9] as const;
 export type MorningHourJst = (typeof MORNING_HOURS_JST)[number];
 export const DEFAULT_MORNING_HOUR_JST: MorningHourJst = 8;
 export const PUSH_HOUR_KEY = "koikoto:push-hour:v1";
+export const PUSH_REFRESH_KEY = "koikoto:push-refresh:v1";
+// The server deletes a subscription at most 1 year after its last
+// registration/refresh (lib/retention.ts, privacy policy §3), so a live
+// subscription re-registers itself about weekly when the reminder
+// section is shown. A failed refresh changes nothing on the device.
+export const PUSH_REFRESH_AFTER_MS = 7 * 86_400_000;
 export const DEFAULT_PUSH_ENDPOINT = "/api/push";
 
 export function isMorningHourJst(v: unknown): v is MorningHourJst {
@@ -126,6 +132,9 @@ export type PushDeps = {
   fetchFn?: typeof fetch;
   saveHour?: (hour: MorningHourJst) => void;
   clearHour?: () => void;
+  readRefreshAt?: () => number;
+  saveRefreshAt?: (at: number) => void;
+  now?: () => number;
 };
 
 export type PushFailure =
@@ -223,7 +232,55 @@ export async function subscribeToMorningPush(opts: {
   }
 
   (deps.saveHour ?? saveHour)(hourJst);
+  (deps.saveRefreshAt ?? saveRefreshAt)((deps.now ?? Date.now)());
   return { ok: true, hourJst };
+}
+
+function readRefreshAt(): number {
+  try {
+    return Number(localStorage.getItem(PUSH_REFRESH_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+function saveRefreshAt(at: number) {
+  try {
+    localStorage.setItem(PUSH_REFRESH_KEY, String(at));
+  } catch {
+    // storage blocked: the next visit simply refreshes again
+  }
+}
+
+// Re-register a live subscription so its server-side retention clock
+// (1 year from last refresh) does not expire under an active subscriber.
+// Throttled to about weekly; never unsubscribes on failure, unlike a
+// fresh registration. Returns true only when the server accepted.
+export async function refreshPushSubscription(opts: {
+  endpoint?: string;
+  deps?: PushDeps;
+} = {}): Promise<boolean> {
+  const deps = opts.deps ?? {};
+  const now = (deps.now ?? Date.now)();
+  if (now - (deps.readRefreshAt ?? readRefreshAt)() < PUSH_REFRESH_AFTER_MS) return false;
+  const subscription = await getCurrentSubscription(deps);
+  if (!subscription) return false;
+  try {
+    const res = await (deps.fetchFn ?? fetch)(opts.endpoint ?? DEFAULT_PUSH_ENDPOINT, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        endpoint: subscription.endpoint,
+        keys: (subscription.toJSON() as { keys?: unknown }).keys,
+        hour: readSavedHour(),
+      }),
+    });
+    if (!res.ok) return false;
+  } catch {
+    return false;
+  }
+  (deps.saveRefreshAt ?? saveRefreshAt)(now);
+  return true;
 }
 
 export async function unsubscribeFromPush(opts: {

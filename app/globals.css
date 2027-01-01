@@ -4,7 +4,7 @@
  * Design tokens from PRD Section 11.
  * Tailwind v4 turns every --color-*, --font-*, --radius-* below into utilities:
  *   bg-bg, text-ink, bg-primary, text-primary-dark, text-primary-text,
- *   bg-soft, border-line, text-muted, text-muted-2, bg-gold, text-on-gold,
+ *   bg-soft, border-line, border-field-line, text-muted, text-muted-2, bg-gold, text-on-gold,
  *   bg-dark-card, font-sans, font-display, rounded-card-sm, rounded-card, rounded-card-lg
  * Dark mode (F10) overrides these variables for both system preference and manual toggle.
  */
@@ -25,6 +25,7 @@
   --color-muted: #5e4b4f; /* Small details */
   --color-muted-2: #6b3a44; /* Small details (warmer) */
   --color-line: #e3d4c3; /* Card borders */
+  --color-field-line: #9c7c5c; /* Form field borders: >=3:1 on bg/surface (line was 1.31:1, audit Low) */
   --color-surface: #ffffff; /* Card surface on top of bg */
   --color-focus: #590d22; /* Keyboard focus ring */
   --color-error: #a4133c; /* Form errors: distinct from wine headings, >= 4.5:1 on surface */
@@ -88,6 +89,7 @@
       --color-muted: #d4c3c7;
       --color-muted-2: #e6c7cf;
       --color-line: #3d2029;
+      --color-field-line: #8a5a68; /* >=3:1 on dark bg/surface */
       --color-surface: #1c0e14;
     }
   }
@@ -106,6 +108,7 @@
     --color-muted: #d4c3c7;
     --color-muted-2: #e6c7cf;
     --color-line: #3d2029;
+    --color-field-line: #8a5a68; /* >=3:1 on dark bg/surface */
     --color-surface: #1c0e14;
   }
 

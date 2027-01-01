@@ -6,21 +6,29 @@ import GuideSteps from "@/components/GuideSteps";
 import FaqList from "@/components/FaqList";
 import { Section } from "@/components/HomeContent";
 import Kotori from "@/components/Kotori";
+import UpdatedDate from "@/components/UpdatedDate";
 import { SEIZA_DISCLAIMER } from "@/lib/daily-seiza";
 import { OG_PAGES } from "@/lib/og-manifest";
-import { withSeo } from "@/lib/seo";
+import { CONTENT_UPDATED } from "@/lib/content-dates";
+import { toolPageJsonLd, withSeo } from "@/lib/seo";
 import { STAR_SIGNS } from "@/lib/tanjoubi";
+import { fortuneDay } from "@/lib/time";
 
-export const dynamic = "force-static";
+// Dynamic (audit Medium): the server renders today's ranking — 1位
+// included — into the first HTML, so it is readable without JavaScript
+// and citable by AI crawlers. A prerendered/edge-cached copy would bake
+// in the build day instead, so /seiza must stay out of the public
+// edge-cache list (lib/cache-headers.ts PUBLIC_PAGES).
+export const dynamic = "force-dynamic";
 
-// Main keyword 星座占い / 今日の恋愛運 (Phase D). The ranking itself is
-// computed in the browser from the fortune day, so this static page never
-// bakes in the build date.
+const DESCRIPTION =
+  "星座占いは、12星座の今日の恋愛運を1位から12位までランキングで読める無料の占いです。自分の星座を選ぶと、今日の読みものと小さな一歩、ラッキーカラーが分かります。登録不要です。";
+
+// Main keyword 星座占い / 今日の恋愛運 (Phase D).
 export function generateMetadata(): Metadata {
   return withSeo("/seiza", {
     title: "星座占い｜12星座・今日の恋愛運ランキング｜恋ことみくじ",
-    description:
-      "星座占いは、12星座の今日の恋愛運を1位から12位までランキングで読める無料の占いです。自分の星座を選ぶと、今日の読みものと小さな一歩、ラッキーカラーが分かります。登録不要です。",
+    description: DESCRIPTION,
   }, OG_PAGES["seiza"]);
 }
 
@@ -44,9 +52,24 @@ const FAQ = [
 ];
 
 export default function SeizaPage() {
+  const jsonLd = toolPageJsonLd({
+    path: "/seiza",
+    name: "星座占い｜12星座・今日の恋愛運ランキング",
+    description: DESCRIPTION,
+    dateModified: CONTENT_UPDATED.seiza,
+    breadcrumb: [
+      { name: "恋ことみくじ", path: "/" },
+      { name: "星座占い（今日の恋愛運）", path: "/seiza" },
+    ],
+    faq: FAQ,
+  });
   return (
     <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-4 py-6 md:px-8">
       <Breadcrumbs items={[{ name: "恋ことみくじ", href: "/" }, { name: "星座占い（今日の恋愛運）" }]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <header className="flex flex-col items-center gap-3 text-center">
         <Kotori mood="smile" carry="letter" className="h-16 w-20" />
         <h1 className="font-display text-3xl font-extrabold tracking-wide md:text-4xl">
@@ -58,7 +81,7 @@ export default function SeizaPage() {
         </p>
       </header>
 
-      <DailySeiza />
+      <DailySeiza initialDay={fortuneDay()} />
 
       <GuideSteps slug="tanjoubi-seiza" />
 
@@ -111,6 +134,7 @@ export default function SeizaPage() {
         <Section id="faq" title="よくある質問">
           <FaqList items={FAQ} />
         </Section>
+        <UpdatedDate page="seiza" />
       </div>
     </div>
   );

@@ -65,12 +65,12 @@ export default function EmaApp({ siteKey }: { siteKey: string }) {
         <form onSubmit={submit} className="mt-4 flex flex-col gap-4">
           <label className="flex flex-col gap-1 font-bold">願いごと
             <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={3} maxLength={300}
-              placeholder="例：気になる人と、もっと自然に話せますように" className="tap rounded-card-sm border border-line bg-bg px-4 py-3 font-normal" />
+              placeholder="例：気になる人と、もっと自然に話せますように" className="tap rounded-card-sm border border-field-line bg-bg px-4 py-3 font-normal" />
             <span className="text-right text-xs font-normal text-muted">{emaLength(body)}/{EMA_MAX}</span>
           </label>
           <label className="flex flex-col gap-1 font-bold">ニックネーム（任意）
             <input value={nickname} onChange={(e) => setNickname(e.target.value)} maxLength={40} placeholder="空らんなら「ひみつ」"
-              className="tap rounded-card-sm border border-line bg-bg px-4 py-3 font-normal" />
+              className="tap rounded-card-sm border border-field-line bg-bg px-4 py-3 font-normal" />
           </label>
           <label className="tap flex cursor-pointer items-start gap-3 text-sm">
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 h-5 w-5 accent-primary" />

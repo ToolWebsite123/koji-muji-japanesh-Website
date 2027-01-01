@@ -6,10 +6,12 @@ import {
   adminLoginIp,
   checkAdminLoginBlock,
   checkRateLimit,
+  checkReadRateLimit,
   clearAdminLoginFailures,
   clientIp,
   nextCount,
   RATE_LIMITS,
+  READ_RATE_LIMITS,
   rateLimitKey,
   recordAdminLoginFailure,
 } from "./rate-limit";
@@ -89,6 +91,45 @@ describe("rate limit", () => {
     const local = new Request("http://localhost:5180/api/draw", { method: "POST" });
     for (let i = 0; i < RATE_LIMITS.draw.limit + 5; i++) {
       expect(await checkRateLimit(db, "draw", local, Date.now(), () => 1)).toEqual({ ok: true });
+    }
+  });
+
+  it("like and report buckets exist and limit per IP (audit H7)", async () => {
+    expect(RATE_LIMITS.like.limit).toBeGreaterThan(0);
+    expect(RATE_LIMITS.report.limit).toBeGreaterThan(0);
+    const db = fakeDb();
+    const now = 1_700_000_000_000;
+    for (const bucket of ["like", "report"] as const) {
+      const { limit } = RATE_LIMITS[bucket];
+      for (let i = 0; i < limit; i++) {
+        expect(await checkRateLimit(db, bucket, req("203.0.113.20"), now + i, () => 1)).toEqual({ ok: true });
+      }
+      const blocked = await checkRateLimit(db, bucket, req("203.0.113.20"), now + limit, () => 1);
+      expect(blocked.ok, bucket).toBe(false);
+      // Buckets are independent: the other bucket/IP still passes
+      expect(await checkRateLimit(db, bucket, req("203.0.113.21"), now + limit, () => 1)).toEqual({ ok: true });
+    }
+  });
+
+  it("read limiter (print/stats/similar): per IP and bucket, resets, localhost exempt", () => {
+    const now = 1_700_000_100_000;
+    const get = (ip: string) =>
+      new Request("https://koimikujido.com/api/print", { headers: { "cf-connecting-ip": ip } });
+    for (const bucket of ["print", "stats", "similar"] as const) {
+      const { limit, windowMs } = READ_RATE_LIMITS[bucket];
+      for (let i = 0; i < limit; i++) {
+        expect(checkReadRateLimit(bucket, get("203.0.113.30"), now + i), bucket).toEqual({ ok: true });
+      }
+      const blocked = checkReadRateLimit(bucket, get("203.0.113.30"), now + limit);
+      expect(blocked.ok, bucket).toBe(false);
+      if (!blocked.ok) expect(blocked.retryAfterSec).toBeGreaterThan(0);
+      // Another IP is unaffected, and the window resets
+      expect(checkReadRateLimit(bucket, get("203.0.113.31"), now + limit)).toEqual({ ok: true });
+      expect(checkReadRateLimit(bucket, get("203.0.113.30"), now + windowMs + 1)).toEqual({ ok: true });
+    }
+    const local = new Request("http://localhost:5180/api/stats/today");
+    for (let i = 0; i < READ_RATE_LIMITS.stats.limit + 5; i++) {
+      expect(checkReadRateLimit("stats", local, now + i)).toEqual({ ok: true });
     }
   });
 

@@ -23,7 +23,7 @@ export default function BottomNav() {
                 // No prefetch: each prefetch is a Worker request (free plan: 100k/day)
                 prefetch={false}
                 aria-current={active ? "page" : undefined}
-                className={`flex h-16 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
+                className={`flex h-16 flex-col items-center justify-center gap-0.5 text-xs font-medium transition-colors ${
                   active ? "text-primary-text" : "text-muted"
                 }`}
               >

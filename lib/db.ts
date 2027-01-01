@@ -197,6 +197,8 @@ const SCHEMA = [
 const ADDED_COLUMNS: { table: string; column: string; type: string }[] = [
   { table: "draws", column: "user_key", type: "TEXT" }, // 0006
   { table: "user_fortunes", column: "in_pool", type: "INTEGER NOT NULL DEFAULT 0" }, // 0014
+  { table: "contacts", column: "read_at", type: "INTEGER" }, // 0015 retention
+  { table: "push_subscriptions", column: "updated_at", type: "INTEGER" }, // 0015 retention
 ];
 
 // Indexes that need the added columns above
@@ -235,6 +237,12 @@ async function ensureSchema(db: D1Database): Promise<void> {
     }
   }
   await db.batch(AFTER_COLUMNS.map((sql) => db.prepare(sql)));
+  // 0015 backfill: contacts marked read before read_at existed get their
+  // creation time, so the 1-year retention clock (lib/retention.ts) also
+  // covers them instead of keeping them forever. Idempotent.
+  await db
+    .prepare("UPDATE contacts SET read_at = created_at WHERE status = 'read' AND read_at IS NULL")
+    .run();
 }
 
 let schemaReady: Promise<unknown> | null = null;

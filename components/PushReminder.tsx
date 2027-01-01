@@ -13,6 +13,7 @@ import {
   currentPushAvailability,
   getCurrentSubscription,
   readSavedHour,
+  refreshPushSubscription,
   subscribeToMorningPush,
   unsubscribeFromPush,
   type MorningHourJst,
@@ -51,11 +52,14 @@ export default function PushReminder({
     setAvailability(currentPushAvailability(vapidPublicKey));
     getCurrentSubscription().then((sub) => {
       if (alive) setSubscribed(sub !== null);
+      // Keep a live subscription inside its 1-year server retention
+      // (throttled weekly inside refreshPushSubscription).
+      if (sub) void refreshPushSubscription({ endpoint });
     });
     return () => {
       alive = false;
     };
-  }, [vapidPublicKey]);
+  }, [vapidPublicKey, endpoint]);
 
   async function register() {
     if (busy) return;

@@ -7,7 +7,11 @@ describe("content dates (最終更新日 / dateModified)", () => {
       expect(iso, page).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(Number.isNaN(Date.parse(iso)), page).toBe(false);
     }
-    expect(Object.keys(CONTENT_UPDATED)).toHaveLength(25);
+    expect(Object.keys(CONTENT_UPDATED)).toHaveLength(30);
+    // Audit H1: seiza + the 4 aisho methods, written 2027-01-01
+    for (const page of ["seiza", "aisho-gogyo", "aisho-seimei", "aisho-kyusei", "aisho-suuhi"] as const) {
+      expect(CONTENT_UPDATED[page], page).toBe("2027-01-01");
+    }
   });
 
   it("formats for display", () => {

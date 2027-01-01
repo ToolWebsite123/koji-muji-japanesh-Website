@@ -61,6 +61,13 @@ export function ugcCleanupSql(now: number): { sql: string; binds: number[] }[] {
     { sql: "UPDATE user_fortunes SET device_key = '' WHERE device_key <> '' AND created_at < ?", binds: [device] },
     { sql: "UPDATE user_fortunes SET ip_hash = NULL WHERE ip_hash IS NOT NULL AND created_at < ?", binds: [rejected] },
     { sql: "DELETE FROM reports WHERE kind = 'kotoba' AND item_id NOT IN (SELECT id FROM user_fortunes)", binds: [] },
+    // 恋の絵馬 (0014): same retention as the other posts — rejected/care
+    // deleted after 30 days, never-reviewed pending after 90 days, the
+    // device link cleared after 90 days (privacy policy §3).
+    { sql: "DELETE FROM ema_wishes WHERE (moderation = 'rejected' OR care = 1) AND created_at < ?", binds: [rejected] },
+    { sql: "DELETE FROM ema_wishes WHERE moderation = 'pending' AND created_at < ?", binds: [device] },
+    { sql: "UPDATE ema_wishes SET device_key = '' WHERE device_key <> '' AND created_at < ?", binds: [device] },
+    { sql: "DELETE FROM reports WHERE kind = 'ema' AND item_id NOT IN (SELECT id FROM ema_wishes)", binds: [] },
   ];
 }
 

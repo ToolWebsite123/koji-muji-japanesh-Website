@@ -5,19 +5,23 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
 import { Section } from "@/components/HomeContent";
 import Kotori from "@/components/Kotori";
+import UpdatedDate from "@/components/UpdatedDate";
 import { AISHO_METHODS, aishoMethodMeta } from "@/lib/aisho-methods";
-import { withSeo } from "@/lib/seo";
+import { CONTENT_UPDATED } from "@/lib/content-dates";
+import { toolPageJsonLd, withSeo } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 const META = aishoMethodMeta("gogyo");
 
+const DESCRIPTION =
+  "五行相性は、ふたりの生年月日から木・火・土・金・水の五行を出し、相生・比和・相剋で相性の目安%を読む無料診断です。登録不要で、生年月日は送信も保存もされません。";
+
 // Main keyword 五行相性 (Phase D).
 export function generateMetadata(): Metadata {
   return withSeo(META.path, {
     title: "五行相性｜生年月日で見る木・火・土・金・水の相性%｜恋ことみくじ",
-    description:
-      "五行相性は、ふたりの生年月日から木・火・土・金・水の五行を出し、相生・比和・相剋で相性の目安%を読む無料診断です。登録不要で、生年月日は送信も保存もされません。",
+    description: DESCRIPTION,
   });
 }
 
@@ -41,6 +45,18 @@ const FAQ = [
 ];
 
 export default function GogyoPage() {
+  const jsonLd = toolPageJsonLd({
+    path: META.path,
+    name: "五行相性",
+    description: DESCRIPTION,
+    dateModified: CONTENT_UPDATED["aisho-gogyo"],
+    breadcrumb: [
+      { name: "恋ことみくじ", path: "/" },
+      { name: "ふたり相性みくじ（相性占い）", path: "/aisho" },
+      { name: "五行相性", path: META.path },
+    ],
+    faq: FAQ,
+  });
   return (
     <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-4 py-6 md:px-8">
       <Breadcrumbs
@@ -49,6 +65,10 @@ export default function GogyoPage() {
           { name: "ふたり相性みくじ（相性占い）", href: "/aisho" },
           { name: "五行相性" },
         ]}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <header className="flex flex-col items-center gap-3 text-center">
         <Kotori mood="smile" carry="letter" className="h-16 w-20" />
@@ -97,6 +117,7 @@ export default function GogyoPage() {
         <Section id="faq" title="よくある質問">
           <FaqList items={FAQ} />
         </Section>
+        <UpdatedDate page="aisho-gogyo" />
       </div>
     </div>
   );

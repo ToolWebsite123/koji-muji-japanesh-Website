@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { OG_DEFAULT } from "./og-manifest";
-import { ORGANIZATION_ID, ogImage, organizationNode, organizationRef, withSeo } from "./seo";
+import { ORGANIZATION_ID, ogImage, organizationNode, organizationRef, toolPageJsonLd, withSeo } from "./seo";
 import { SITE_URL } from "./site-url";
 
 describe("withSeo (static, request-free)", () => {
@@ -34,5 +34,43 @@ describe("Organization JSON-LD entity (Group B item 6)", () => {
       logo: "https://koimikujido.com/icons/icon-512.png",
       contactPoint: { "@type": "ContactPoint", url: "https://koimikujido.com/contact" },
     });
+  });
+});
+
+describe("toolPageJsonLd (audit H1: seiza + aisho methods)", () => {
+  it("Breadcrumb + WebApplication + FAQPage + one Organization, FAQ text exact", () => {
+    const faq = [{ q: "無料ですか？", a: "はい、無料です。" }];
+    const ld = toolPageJsonLd({
+      path: "/seiza",
+      name: "星座占い｜12星座・今日の恋愛運ランキング",
+      description: "説明",
+      dateModified: "2027-01-01",
+      breadcrumb: [
+        { name: "恋ことみくじ", path: "/" },
+        { name: "星座占い（今日の恋愛運）", path: "/seiza" },
+      ],
+      faq,
+    });
+    const graph = ld["@graph"] as Record<string, unknown>[];
+    expect(graph.map((n) => n["@type"])).toEqual(["BreadcrumbList", "WebApplication", "FAQPage", "Organization"]);
+    expect(graph[0].itemListElement).toEqual([
+      { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido.com/" },
+      { "@type": "ListItem", position: 2, name: "星座占い（今日の恋愛運）", item: "https://koimikujido.com/seiza" },
+    ]);
+    const app = graph[1];
+    expect(app["@id"]).toBe("https://koimikujido.com/seiza#app");
+    expect(app.url).toBe("https://koimikujido.com/seiza");
+    expect(app.applicationCategory).toBe("LifestyleApplication");
+    expect(app.operatingSystem).toBe("Web");
+    expect(app.inLanguage).toBe("ja");
+    expect(app.isAccessibleForFree).toBe(true);
+    expect(app.offers).toEqual({ "@type": "Offer", price: "0", priceCurrency: "JPY" });
+    expect(app.dateModified).toBe("2027-01-01");
+    expect(app.author).toEqual({ "@id": "https://koimikujido.com/#organization" });
+    expect(app.isPartOf).toEqual({ "@id": "https://koimikujido.com/#website" });
+    expect(graph[2].mainEntity).toEqual([
+      { "@type": "Question", name: "無料ですか？", acceptedAnswer: { "@type": "Answer", text: "はい、無料です。" } },
+    ]);
+    expect(graph.filter((n) => n["@type"] === "Organization")).toHaveLength(1);
   });
 });

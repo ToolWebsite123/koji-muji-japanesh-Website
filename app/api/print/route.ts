@@ -7,8 +7,11 @@
 
 import { FORTUNES } from "@/lib/fortunes";
 import { clampCount, newPrintSeed, parseSeed, pickPrintSlips } from "@/lib/print";
+import { checkReadRateLimit, rateLimitedResponse } from "@/lib/rate-limit";
 
 export function GET(request: Request): Response {
+  const rate = checkReadRateLimit("print", request);
+  if (!rate.ok) return rateLimitedResponse(rate.retryAfterSec);
   const q = new URL(request.url).searchParams;
   const n = clampCount(q.get("n"));
   const seed = parseSeed(q.get("s"));

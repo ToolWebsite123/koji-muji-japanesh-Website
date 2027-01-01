@@ -6,7 +6,7 @@ import * as z from "zod/mini";
 import { CONTACT_KINDS, CONTACT_LIMITS, isEmail } from "@/lib/contact";
 import { getDb } from "@/lib/db";
 import { checkTurnstile } from "@/lib/turnstile";
-import { sameOrigin } from "@/lib/ugc-server";
+import { maybeCleanupUgc, sameOrigin } from "@/lib/ugc-server";
 
 const L = CONTACT_LIMITS;
 
@@ -56,10 +56,12 @@ export async function POST(request: Request): Promise<Response> {
 
   try {
     const db = await getDb();
+    const now = Date.now();
     await db
       .prepare("INSERT INTO contacts (kind, name, email, message, created_at) VALUES (?, ?, ?, ?, ?)")
-      .bind(d.kind, name, email, message, Date.now())
+      .bind(d.kind, name, email, message, now)
       .run();
+    await maybeCleanupUgc(db, now);
     return json({ ok: true });
   } catch (err) {
     console.error("contact failed", err);

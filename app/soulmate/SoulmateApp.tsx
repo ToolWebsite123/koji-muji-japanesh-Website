@@ -9,7 +9,7 @@ import { ELEMENT_LABEL, isValidBirthday, SOULMATE_NAME_MAX, SOULMATE_STORE, soul
 type Person = { name: string; month: string; day: string };
 const EMPTY: Person = { name: "", month: "", day: "" };
 
-const field = "tap w-full rounded-card-sm border border-line bg-bg px-3";
+const field = "tap w-full rounded-card-sm border border-field-line bg-bg px-3";
 const btn =
   "tap flex items-center justify-center gap-2 rounded-full border border-line bg-surface px-5 text-sm font-bold text-primary-text hover:bg-soft";
 

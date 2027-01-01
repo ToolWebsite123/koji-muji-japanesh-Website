@@ -4,7 +4,8 @@ import { env } from "cloudflare:workers";
 import { getDb } from "./db";
 import { invalidatePostListCache } from "./post-list";
 import { invalidateVoiceListCache } from "./voice-list";
-import { ugcCleanupSql } from "./ugc";
+import { checkRateLimit, rateLimitedResponse } from "./rate-limit";
+import { retentionCleanupSql } from "./retention";
 import { anonKeyCookie, newAnonKey, readAnonKey } from "./user-key";
 
 export function json(body: unknown, status = 200, setCookie?: string | null): Response {
@@ -52,13 +53,15 @@ export function clearSimilarCache(): void {
   similarCache = null;
 }
 
-// About 1 new post in 50 also cleans up old UGC (see ugcCleanupSql). Never blocks a post.
+// About 1 write in 50 also cleans up expired rows (see
+// lib/retention.ts: UGC + ema + contacts + push, per the privacy
+// policy). Never blocks the write that triggered it.
 export async function maybeCleanupUgc(db: D1Database, now: number, random = Math.random): Promise<void> {
   if (random() >= 0.02) return;
   try {
-    await db.batch(ugcCleanupSql(now).map(({ sql, binds }) => db.prepare(sql).bind(...binds)));
+    await db.batch(retentionCleanupSql(now).map(({ sql, binds }) => db.prepare(sql).bind(...binds)));
   } catch (err) {
-    console.error("ugc cleanup failed", err);
+    console.error("retention cleanup failed", err);
   }
 }
 
@@ -83,6 +86,8 @@ export async function toggleLike(request: Request, kind: "voice" | "post"): Prom
 
   try {
     const db = await getDb();
+    const rate = await checkRateLimit(db, "like", request);
+    if (!rate.ok) return rateLimitedResponse(rate.retryAfterSec, device.setCookie);
     const item = await db
       .prepare(`SELECT id FROM ${t.items} WHERE id = ? AND moderation = 'approved' AND hidden = 0${t.extra}`)
       .bind(id)

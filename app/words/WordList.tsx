@@ -39,7 +39,7 @@ export default function WordList({ words }: { words: LoveWord[] }) {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="例：きどく、大安"
-          className="tap w-full rounded-full border border-line bg-surface px-4 py-3 text-base text-ink placeholder:text-muted"
+          className="tap w-full rounded-full border border-field-line bg-surface px-4 py-3 text-base text-ink placeholder:text-muted"
         />
       </div>
       <div role="group" aria-label="カテゴリ" className="flex flex-wrap gap-2">

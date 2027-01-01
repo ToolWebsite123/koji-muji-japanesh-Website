@@ -153,7 +153,7 @@ export default function PrintStudio() {
             onChange={(e) => setValue(e.target.value)}
             aria-invalid={!!formError}
             aria-describedby={formError ? "print-n-error" : undefined}
-            className="tap w-28 rounded-card-sm border border-line bg-bg px-3 text-lg"
+            className="tap w-28 rounded-card-sm border border-field-line bg-bg px-3 text-lg"
           />
           <button
             type="submit"

@@ -25,14 +25,15 @@ export default function Home() {
 
   return (
     <>
-      <link rel="preload" as="image" href="/images/hero-home.webp" imageSrcSet="/images/hero-home-900.webp 900w, /images/hero-home.webp 1600w" imageSizes="100vw" fetchPriority="high" />
+      {/* Mobile sizes is capped at 45vw on purpose: the hero is a soft illustration under a gradient, so ~1.4x DPR is enough and a high-DPR phone picks the 600w/42KB variant instead of the 1600w/223KB file (audit H10, mobile LCP). Desktop keeps 100vw, unchanged. */}
+      <link rel="preload" as="image" href="/images/hero-home.webp" imageSrcSet="/images/hero-home-600.webp 600w, /images/hero-home-900.webp 900w, /images/hero-home.webp 1600w" imageSizes="(max-width: 767px) 45vw, 100vw" fetchPriority="high" />
       {/* Hero: generated shrine omikuji-box illustration, text over a gradient on the left */}
       <section aria-labelledby="hero-title" className="night-tokens relative overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element -- static hero art, srcSet sized by hand */}
         <img
           src="/images/hero-home.webp"
-          srcSet="/images/hero-home-900.webp 900w, /images/hero-home.webp 1600w"
-          sizes="100vw"
+          srcSet="/images/hero-home-600.webp 600w, /images/hero-home-900.webp 900w, /images/hero-home.webp 1600w"
+          sizes="(max-width: 767px) 45vw, 100vw"
           width={1600}
           height={761}
           alt="おみくじ箱の中から、光るみくじ紙を持って顔を出すことりのイラスト"

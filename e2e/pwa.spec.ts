@@ -31,7 +31,7 @@ test.describe("G7 PWA", () => {
     expect(icoBody.readUInt16LE(4)).toBe(3); // 16/32/48 px images
   });
 
-  test("offline: visited pages still open, others show /offline", async ({ page, context }) => {
+  test("offline: visited public pages still open, personal pages are never saved", async ({ page, context }) => {
     await page.goto("/calendar");
     // Wait until the service worker controls the page
     await page.evaluate(async () => {
@@ -40,17 +40,26 @@ test.describe("G7 PWA", () => {
         await new Promise((r) => navigator.serviceWorker.addEventListener("controllerchange", r, { once: true }));
       }
     });
-    // Visit once while online so the page is saved
+    // Visit a public page once while online so it is saved
+    await page.goto("/calendar");
+    await expect
+      .poll(() => page.evaluate(async () => !!(await caches.match("/calendar", { ignoreVary: true, ignoreSearch: true }))), { timeout: 10_000 })
+      .toBe(true);
+    // Personal pages (audit C4) must not be saved: visit one, then check
+    // no copy exists in any cache
     await page.goto("/history");
     await expect(page.getByRole("heading", { name: "恋みくじの履歴" })).toBeVisible();
-    // The worker saves the copy in the background: wait until it is really there
-    await expect
-      .poll(() => page.evaluate(async () => !!(await caches.match("/history", { ignoreVary: true, ignoreSearch: true }))), { timeout: 10_000 })
-      .toBe(true);
+    await page.waitForTimeout(500);
+    expect(
+      await page.evaluate(async () => !!(await caches.match("/history", { ignoreVary: true, ignoreSearch: true }))),
+    ).toBe(false);
 
     await context.setOffline(true);
+    await page.goto("/calendar");
+    await expect(page.getByRole("heading", { name: "いまはオフラインです" })).toHaveCount(0);
+    // The personal page has no saved copy, so offline shows /offline
     await page.goto("/history");
-    await expect(page.getByRole("heading", { name: "恋みくじの履歴" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "いまはオフラインです" })).toBeVisible();
 
     await page.goto("/faq");
     await expect(page.getByRole("heading", { name: "いまはオフラインです" })).toBeVisible();
@@ -77,9 +86,11 @@ test.describe("G7 PWA", () => {
     await expect
       .poll(() => page.evaluate(async () => !!(await caches.match("/", { ignoreVary: true, ignoreSearch: true }))), { timeout: 10_000 })
       .toBe(true);
-    // The saved copy lives in the unversioned pages cache
+    // The saved copy lives in the pages cache (renamed once in audit C4
+    // so old personal-page copies were dropped; not versioned per deploy)
     const cacheNames = await page.evaluate(async () => caches.keys());
-    expect(cacheNames).toContain("kk-pages");
+    expect(cacheNames).toContain("kk-pages-v2");
+    expect(cacheNames).not.toContain("kk-pages");
 
     await context.setOffline(true);
     await page.goto("/");

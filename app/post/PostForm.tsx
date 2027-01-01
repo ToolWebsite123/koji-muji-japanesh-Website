@@ -10,7 +10,7 @@ import { NICKNAME_INPUT_MAX_LENGTH } from "@/lib/profile";
 import { BODY_MAX, POST_MIN, POSTS_PER_DAY } from "@/lib/ugc";
 import { checkUgcText, needsCare, UGC_ERROR_TEXT, type UgcTextError } from "@/lib/ugc-check";
 
-const field = "tap w-full rounded-card-sm border border-line bg-surface px-4 py-3 text-base text-ink placeholder:text-muted";
+const field = "tap w-full rounded-card-sm border border-field-line bg-surface px-4 py-3 text-base text-ink placeholder:text-muted";
 const len = (s: string) => [...s.trim()].length;
 
 const SERVER_ERROR: Record<string, string> = {

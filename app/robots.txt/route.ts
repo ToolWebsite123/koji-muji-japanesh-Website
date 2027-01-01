@@ -1,12 +1,12 @@
-// GET /robots.txt — admin and API are not for search engines. Sitemap URL from SITE_URL.
+// GET /robots.txt — body in lib/robots-txt.ts (admin/API disallow,
+// /kotoba?q= faceted-search rule, sitemap URL from SITE_URL).
 
-import { absoluteUrl } from "@/lib/seo";
+import { buildRobotsTxt } from "@/lib/robots-txt";
 
 export const dynamic = "force-static";
 
 export function GET(): Response {
-  const body = ["User-agent: *", "Allow: /", "Disallow: /admin", "Disallow: /api/", "", `Sitemap: ${absoluteUrl("/sitemap.xml")}`, ""].join("\n");
-  return new Response(body, {
+  return new Response(buildRobotsTxt(), {
     headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
   });
 }

@@ -77,7 +77,7 @@ export default function DiaryNote({ day, slug }: { day: string; slug: string }) 
           setSaved(false);
         }}
         placeholder="例：自分からおはようを送れた"
-        className="tap rounded-card-sm border border-line bg-bg px-3 py-2"
+        className="tap rounded-card-sm border border-field-line bg-bg px-3 py-2"
       />
 
       <div className="flex items-center gap-3">
@@ -88,7 +88,7 @@ export default function DiaryNote({ day, slug }: { day: string; slug: string }) 
         >
           {saved ? "保存しました" : "日記に残す"}
         </button>
-        <Link href="/diary" prefetch={false} className="text-sm font-bold text-primary-text underline">
+        <Link href="/diary" prefetch={false} className="tap inline-flex items-center text-sm font-bold text-primary-text underline">
           恋日記を見る
         </Link>
       </div>

@@ -2,7 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 import {
   isMorningHourJst,
   isValidVapidPublicKey,
+  PUSH_REFRESH_AFTER_MS,
   pushAvailability,
+  refreshPushSubscription,
   subscribeToMorningPush,
   unsubscribeFromPush,
   urlBase64ToUint8Array,
@@ -165,6 +167,44 @@ describe("push reminder: unsubscribe", () => {
       },
     });
     expect(result).toEqual({ ok: false, reason: "server", status: 404, localRemoved: true });
+  });
+
+  it("refresh re-registers a live subscription weekly, never unsubscribes on failure", async () => {
+    const sub = fakeSubscription();
+    const now = 1_800_000_000_000;
+    const fetchFn = vi.fn(async () => new Response("{}", { status: 200 }));
+    const saveRefreshAt = vi.fn();
+    const deps = {
+      supported: true,
+      getRegistration: async () => ({
+        pushManager: { subscribe: vi.fn(), getSubscription: async () => sub },
+      }),
+      fetchFn: fetchFn as unknown as typeof fetch,
+      readRefreshAt: () => now - PUSH_REFRESH_AFTER_MS - 1,
+      saveRefreshAt,
+      now: () => now,
+    };
+    expect(await refreshPushSubscription({ deps })).toBe(true);
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+    expect(saveRefreshAt).toHaveBeenCalledWith(now);
+    expect(sub.unsubscribe).not.toHaveBeenCalled();
+
+    // Throttled: a refresh inside the week does not call the server
+    fetchFn.mockClear();
+    expect(
+      await refreshPushSubscription({ deps: { ...deps, readRefreshAt: () => now - 1000 } }),
+    ).toBe(false);
+    expect(fetchFn).not.toHaveBeenCalled();
+
+    // Server failure: subscription stays, no refresh time saved
+    saveRefreshAt.mockClear();
+    const failing = {
+      ...deps,
+      fetchFn: vi.fn(async () => new Response("no", { status: 503 })) as unknown as typeof fetch,
+    };
+    expect(await refreshPushSubscription({ deps: failing })).toBe(false);
+    expect(sub.unsubscribe).not.toHaveBeenCalled();
+    expect(saveRefreshAt).not.toHaveBeenCalled();
   });
 
   it("no subscription is already off, not an error", async () => {

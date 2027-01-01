@@ -145,10 +145,10 @@ export default function DiaryView() {
                     <time dateTime={day}>{formatJaDate(day)}</time>のわたしより
                   </p>
                   <div className="flex gap-4 text-sm">
-                    <Link href={`/result/${e.slug}`} prefetch={false} className="font-bold text-primary-text underline">
+                    <Link href={`/result/${e.slug}`} prefetch={false} className="tap inline-flex items-center font-bold text-primary-text underline">
                       その日の恋みくじ
                     </Link>
-                    <button type="button" onClick={() => remove(day)} className="text-muted underline">
+                    <button type="button" onClick={() => remove(day)} className="tap inline-flex items-center justify-center text-muted underline">
                       消す
                     </button>
                   </div>

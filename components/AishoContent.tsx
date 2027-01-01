@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AISHO_METHODS } from "@/lib/aisho-methods";
 import { CONTENT_UPDATED } from "@/lib/content-dates";
 import UpdatedDate from "./UpdatedDate";
 import { Bullets, Section } from "./HomeContent";
@@ -196,6 +197,32 @@ export default function AishoContent() {
           </tbody>
         </table>
         <p>生まれ持った相性をくわしく調べたいときは九星気学や四柱推命、毎日気軽にふたりの今日を見たいときはふたり相性みくじ、と使い分けるのがおすすめです。</p>
+      </Section>
+
+      <Section id="hoka-no-mikata" title="ほかの相性の見方（五行・姓名・九星・数秘）">
+        <p>
+          恋ことみくじでは、ふたり相性みくじのほかに、4つの見方でも相性の目安%が無料で読めます。どれも登録不要で、入力した名前と生年月日は端末の中だけで使われ、送信も保存もされません。気になる見方を選んでみてください。
+        </p>
+        <ul className="grid gap-3 md:grid-cols-2">
+          {AISHO_METHODS.map((m) => (
+            <li key={m.id} className="rounded-card border border-line bg-surface p-4 leading-7">
+              <p>
+                <Link href={m.path} prefetch={false} className={linkCls}>
+                  {m.name}
+                </Link>
+                <span className="text-sm text-muted">（使う情報：{m.inputLabel}）</span>
+              </p>
+              <p className="text-sm leading-7">{m.howItWorks}</p>
+            </li>
+          ))}
+        </ul>
+        <p>
+          血液型で見たいときは
+          <Link href="/ketsueki" prefetch={false} className={linkCls}>
+            血液型相性
+          </Link>
+          も無料で使えます。
+        </p>
       </Section>
 
       <Section id="hikikata" title="ふたり相性みくじの引き方">

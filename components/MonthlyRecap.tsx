@@ -92,7 +92,7 @@ export default function MonthlyRecap() {
             <select
               value={month}
               onChange={(e) => setMonth(e.target.value)}
-              className="tap rounded-full border border-line bg-surface px-3 py-2 font-bold text-ink"
+              className="tap rounded-full border border-field-line bg-surface px-3 py-2 font-bold text-ink"
             >
               {months.map((m) => (
                 <option key={m} value={m}>

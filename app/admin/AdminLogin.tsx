@@ -54,7 +54,7 @@ export default function AdminLogin() {
             autoComplete="current-password"
             value={secret}
             onChange={(e) => setSecret(e.target.value)}
-            className="tap rounded-card-sm border border-line bg-bg px-4 py-3 font-normal text-ink"
+            className="tap rounded-card-sm border border-field-line bg-bg px-4 py-3 font-normal text-ink"
           />
         </label>
         <p role="alert" className="min-h-5 text-sm font-bold text-error">

@@ -86,18 +86,18 @@ export default function UserKotobaPage({ fortune: f }: { fortune: PublicUserFort
       <nav aria-label="パンくずリスト" className="text-xs text-muted">
         <ol className="flex flex-wrap items-center gap-1">
           <li>
-            <Link href="/" className="inline-flex min-h-6 items-center underline-offset-4 hover:underline">ホーム</Link>
+            <Link href="/" className="tap inline-flex items-center underline-offset-4 hover:underline">ホーム</Link>
           </li>
           <li aria-hidden="true">›</li>
           <li>
-            <Link href="/kotoba" className="inline-flex min-h-6 items-center underline-offset-4 hover:underline">恋みくじの言葉</Link>
+            <Link href="/kotoba" className="tap inline-flex items-center underline-offset-4 hover:underline">恋みくじの言葉</Link>
           </li>
           <li aria-hidden="true">›</li>
           <li>
-            <Link href="/kotoba#minna-no-kotoba" className="inline-flex min-h-6 items-center underline-offset-4 hover:underline">みんなの恋ことば</Link>
+            <Link href="/kotoba#minna-no-kotoba" className="tap inline-flex items-center underline-offset-4 hover:underline">みんなの恋ことば</Link>
           </li>
           <li aria-hidden="true">›</li>
-          <li aria-current="page" className="inline-flex min-h-6 items-center font-bold text-ink/80">
+          <li aria-current="page" className="tap inline-flex items-center font-bold text-ink/80">
             {userFortuneLine(f.body)}
           </li>
         </ol>

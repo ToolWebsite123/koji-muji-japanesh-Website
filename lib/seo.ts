@@ -65,3 +65,57 @@ export function organizationNode() {
     contactPoint: { "@type": "ContactPoint", url: absoluteUrl("/contact") },
   };
 }
+
+// One @graph for a free tool page (audit H1 pattern): BreadcrumbList
+// matching the visible breadcrumbs, WebApplication for the tool itself,
+// FAQPage built from the SAME faq array the page renders visibly (so the
+// schema text can never drift from the visible text), and the one
+// Organization node. `description` is the page's meta description,
+// `dateModified` its lib/content-dates.ts entry.
+export function toolPageJsonLd(opts: {
+  path: string;
+  name: string;
+  description: string;
+  dateModified: string;
+  breadcrumb: readonly { name: string; path: string }[];
+  faq: readonly { q: string; a: string }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: opts.breadcrumb.map((item, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: item.name,
+          item: absoluteUrl(item.path),
+        })),
+      },
+      {
+        "@type": "WebApplication",
+        "@id": absoluteUrl(`${opts.path}#app`),
+        name: opts.name,
+        url: absoluteUrl(opts.path),
+        description: opts.description,
+        applicationCategory: "LifestyleApplication",
+        operatingSystem: "Web",
+        inLanguage: "ja",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
+        dateModified: opts.dateModified,
+        author: organizationRef(),
+        isPartOf: { "@id": absoluteUrl("/#website") },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: opts.faq.map(({ q, a }) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+      organizationNode(),
+    ],
+  };
+}

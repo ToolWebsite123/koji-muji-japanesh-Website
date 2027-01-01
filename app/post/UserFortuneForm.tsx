@@ -28,7 +28,7 @@ import {
   type UserFortuneGenderSuit,
 } from "@/lib/user-fortune";
 
-const field = "tap w-full rounded-card-sm border border-line bg-surface px-4 py-3 text-base text-ink placeholder:text-muted";
+const field = "tap w-full rounded-card-sm border border-field-line bg-surface px-4 py-3 text-base text-ink placeholder:text-muted";
 
 const SERVER_ERROR: Record<string, string> = {
   limit: `恋ことばは1日${USER_FORTUNES_PER_DAY}件までです。また明日（朝4時すぎ）に送ってね。`,

@@ -1,9 +1,12 @@
 "use client";
 
-// 12星座・今日の恋愛運 (Phase D): today's ranking, computed in the browser
-// from the fortune day (04:00 JST) so the prerendered page never bakes in
-// the build date. Picking your sign only highlights it on this device —
-// nothing is sent or saved.
+// 12星座・今日の恋愛運 (Phase D): today's ranking for the fortune day
+// (04:00 JST). The server passes today's fortune day as initialDay, so
+// the first HTML already carries today's 1位 and the full ranking
+// (readable without JavaScript, citable by AI crawlers — audit Medium);
+// the browser then re-checks the day on mount in case the page was
+// cached across the 04:00 reset. Picking your sign only highlights it
+// on this device — nothing is sent or saved.
 
 import { useEffect, useMemo, useState } from "react";
 import { SEIZA_DISCLAIMER, dailySeizaRanking } from "@/lib/daily-seiza";
@@ -19,8 +22,8 @@ function Stars({ stars }: { stars: number }) {
   );
 }
 
-export default function DailySeiza() {
-  const [today, setToday] = useState("");
+export default function DailySeiza({ initialDay }: { initialDay: string }) {
+  const [today, setToday] = useState(initialDay);
   const [picked, setPicked] = useState<string | null>(null);
 
   useEffect(() => {
@@ -29,12 +32,23 @@ export default function DailySeiza() {
 
   const ranking = useMemo(() => (today ? dailySeizaRanking(today) : []), [today]);
   const mine = ranking.find((e) => e.sign.id === picked) ?? null;
+  const top = ranking[0] ?? null;
 
   return (
     <section aria-labelledby="seiza-ranking" className="mx-auto flex w-full max-w-[960px] flex-col gap-5">
       <h2 id="seiza-ranking" className="text-center font-display text-xl font-extrabold">
         {today ? `${formatJaDate(today)}の恋愛運ランキング` : "今日の恋愛運ランキング"}
       </h2>
+
+      {top && (
+        <p className="mx-auto max-w-[640px] rounded-card border border-line bg-soft px-5 py-4 text-center leading-8">
+          <time dateTime={today}>{formatJaDate(today)}</time>の恋愛運1位は
+          <strong className="font-display text-lg font-extrabold text-primary-text">
+            <span aria-hidden="true">{top.sign.symbol}</span> {top.sign.name}
+          </strong>
+          （{top.sign.dates}）です。「{top.headline}」ラッキーカラーは{top.luckyColor}です。
+        </p>
+      )}
 
       <div className="flex flex-col items-center gap-2">
         <p id="seiza-pick-label" className="text-sm font-bold">

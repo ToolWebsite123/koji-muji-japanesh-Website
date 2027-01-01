@@ -63,7 +63,7 @@ export default function TanjoubiTool() {
   };
 
   const selectCls =
-    "min-h-12 rounded-card border border-line bg-bg px-4 text-lg font-bold text-ink";
+    "min-h-12 rounded-card border border-field-line bg-bg px-4 text-lg font-bold text-ink";
 
   return (
     <div className="flex w-full max-w-[960px] flex-col items-center gap-5 rounded-card border border-line bg-surface p-5 md:p-8">

@@ -85,14 +85,14 @@ export default async function WorryThemePage({ params }: { params: Promise<{ slu
       <nav aria-label="パンくずリスト" className="text-xs text-muted">
         <ol className="flex flex-wrap items-center gap-1">
           <li>
-            <Link href="/" className="inline-flex min-h-6 items-center underline-offset-4 hover:underline">ホーム</Link>
+            <Link href="/" className="tap inline-flex items-center underline-offset-4 hover:underline">ホーム</Link>
           </li>
           <li aria-hidden="true">›</li>
           <li>
-            <Link href="/worry" className="inline-flex min-h-6 items-center underline-offset-4 hover:underline">恋の悩みガイド</Link>
+            <Link href="/worry" className="tap inline-flex items-center underline-offset-4 hover:underline">恋の悩みガイド</Link>
           </li>
           <li aria-hidden="true">›</li>
-          <li aria-current="page" className="inline-flex min-h-6 items-center font-bold text-ink/80">
+          <li aria-current="page" className="tap inline-flex items-center font-bold text-ink/80">
             {theme.title}
           </li>
         </ol>

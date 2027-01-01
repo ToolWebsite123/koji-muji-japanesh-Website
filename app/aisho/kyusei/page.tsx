@@ -5,19 +5,23 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
 import { Section } from "@/components/HomeContent";
 import Kotori from "@/components/Kotori";
+import UpdatedDate from "@/components/UpdatedDate";
 import { AISHO_METHODS, KYUSEI_STARS, aishoMethodMeta } from "@/lib/aisho-methods";
-import { withSeo } from "@/lib/seo";
+import { CONTENT_UPDATED } from "@/lib/content-dates";
+import { toolPageJsonLd, withSeo } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 const META = aishoMethodMeta("kyusei");
 
+const DESCRIPTION =
+  "九星気学相性は、ふたりの生年月日から本命星（一白水星〜九紫火星）を出し、星の五行の関係で相性の目安%を読む無料診断です。登録不要で、生年月日は送信も保存もされません。";
+
 // Main keyword 九星気学相性 (Phase D).
 export function generateMetadata(): Metadata {
   return withSeo(META.path, {
     title: "九星気学相性｜本命星で見る無料の相性診断｜恋ことみくじ",
-    description:
-      "九星気学相性は、ふたりの生年月日から本命星（一白水星〜九紫火星）を出し、星の五行の関係で相性の目安%を読む無料診断です。登録不要で、生年月日は送信も保存もされません。",
+    description: DESCRIPTION,
   });
 }
 
@@ -41,6 +45,18 @@ const FAQ = [
 ];
 
 export default function KyuseiPage() {
+  const jsonLd = toolPageJsonLd({
+    path: META.path,
+    name: "九星気学相性",
+    description: DESCRIPTION,
+    dateModified: CONTENT_UPDATED["aisho-kyusei"],
+    breadcrumb: [
+      { name: "恋ことみくじ", path: "/" },
+      { name: "ふたり相性みくじ（相性占い）", path: "/aisho" },
+      { name: "九星気学相性", path: META.path },
+    ],
+    faq: FAQ,
+  });
   return (
     <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-4 py-6 md:px-8">
       <Breadcrumbs
@@ -49,6 +65,10 @@ export default function KyuseiPage() {
           { name: "ふたり相性みくじ（相性占い）", href: "/aisho" },
           { name: "九星気学相性" },
         ]}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <header className="flex flex-col items-center gap-3 text-center">
         <Kotori mood="smile" carry="letter" className="h-16 w-20" />
@@ -117,6 +137,7 @@ export default function KyuseiPage() {
         <Section id="faq" title="よくある質問">
           <FaqList items={FAQ} />
         </Section>
+        <UpdatedDate page="aisho-kyusei" />
       </div>
     </div>
   );

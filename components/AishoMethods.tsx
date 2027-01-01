@@ -20,7 +20,7 @@ import { NICKNAME_INPUT_MAX_LENGTH } from "@/lib/profile";
 import { fortuneDay } from "@/lib/time";
 
 const field =
-  "tap w-full rounded-card-sm border border-line bg-surface px-4 py-3 text-base text-ink placeholder:text-muted";
+  "tap w-full rounded-card-sm border border-field-line bg-surface px-4 py-3 text-base text-ink placeholder:text-muted";
 
 type Errors = { a?: string; b?: string };
 

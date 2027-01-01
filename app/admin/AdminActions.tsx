@@ -95,7 +95,7 @@ export default function AdminActions({ kind, item }: { kind: "voice" | "post" | 
             value={item.stage ?? "open"}
             disabled={busy}
             onChange={(e) => act("stage", { stage: e.target.value })}
-            className="tap rounded-card-sm border border-line bg-bg px-2 py-1"
+            className="tap rounded-card-sm border border-field-line bg-bg px-2 py-1"
           >
             {VOICE_STAGES.map((s) => (
               <option key={s.id} value={s.id}>
@@ -119,7 +119,7 @@ export default function AdminActions({ kind, item }: { kind: "voice" | "post" | 
           maxLength={REPLY_MAX}
           onChange={(e) => setReply(e.target.value)}
           placeholder="ひとこと返信（公開されます）"
-          className="tap min-w-0 flex-1 rounded-card-sm border border-line bg-bg px-3 py-1.5 text-sm"
+          className="tap min-w-0 flex-1 rounded-card-sm border border-field-line bg-bg px-3 py-1.5 text-sm"
         />
         <button type="submit" disabled={busy} className={btn}>
           返信を保存

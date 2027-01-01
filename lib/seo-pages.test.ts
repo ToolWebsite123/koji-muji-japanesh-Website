@@ -13,6 +13,21 @@ describe("indexed pages / sitemap lastmod", () => {
       expect(d.getTime(), p.path).toBeLessThanOrEqual(Date.now());
     }
   });
+  it("lastmod re-checked 2027-01-01 (audit H9): content changes moved, wiring-only did not", () => {
+    const byPath = new Map(INDEXED_PAGES.map((p) => [p.path, p.lastModified]));
+    // Guide-step sections / methods section / legal wording: 2027-01-01
+    for (const path of ["/calendar", "/aisho", "/signs", "/tarot", "/tanjoubi", "/love-type", "/tools", "/worry", "/about-mikuji", "/faq", "/terms", "/external", "/disclaimer", "/seiza", "/aisho/gogyo", "/aisho/seimei", "/aisho/kyusei", "/aisho/suuhi", "/guide"]) {
+      expect(byPath.get(path), path).toBe("2027-01-01");
+    }
+    // /about feature list was added 2026-12-21
+    expect(byPath.get("/about")).toBe("2026-12-21");
+    // Wiring-only since (OG image / breadcrumbs / board gate): unchanged
+    expect(byPath.get("/signs/line")).toBe("2026-12-21");
+    expect(byPath.get("/signs/shokuba")).toBe("2026-12-21");
+    expect(byPath.get("/love-type/aisho")).toBe("2026-12-21");
+    expect(byPath.get("/words")).toBe("2026-12-20");
+    expect(byPath.get("/voice")).toBe("2026-12-20");
+  });
   it("kotoba/worry indexing flags are on (owner change 2026-12-21 cancelled the noindex) and worry is in the sitemap list", () => {
     expect(KOTOBA_INDEXABLE).toBe(true);
     expect(WORRY_INDEXABLE).toBe(true);

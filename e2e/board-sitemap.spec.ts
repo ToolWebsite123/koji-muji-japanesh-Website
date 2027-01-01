@@ -6,11 +6,15 @@ import { expect, test } from "@playwright/test";
 // the test database is in, the two must agree.
 test("post/voice noindex state and sitemap listing always agree", async ({ request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
+  const llms = await (await request.get("/llms.txt")).text();
   for (const path of ["/post", "/voice"]) {
     const html = await (await request.get(path)).text();
     const noindex = /<meta[^>]+name="robots"[^>]+content="noindex/.test(html);
     const listed = sitemap.includes(`<loc>https://koimikujido.com${path}</loc>`);
     expect(listed, `${path} listed=${listed} noindex=${noindex}`).toBe(!noindex);
+    // llms.txt follows the same board gate (audit H8)
+    const inLlms = llms.includes(`](https://koimikujido.com${path}):`);
+    expect(inLlms, `${path} llms=${inLlms} noindex=${noindex}`).toBe(!noindex);
   }
 });
 

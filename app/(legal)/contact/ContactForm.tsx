@@ -100,7 +100,7 @@ export default function ContactForm({ siteKey }: { siteKey: string }) {
           id="contact-kind"
           value={kind}
           onChange={(e) => setKind(e.target.value as ContactKind)}
-          className={`${field} border-line`}
+          className={`${field} border-field-line`}
         >
           {CONTACT_KINDS.map((k) => (
             <option key={k.id} value={k.id}>
@@ -120,7 +120,7 @@ export default function ContactForm({ siteKey }: { siteKey: string }) {
           onChange={(e) => setName(e.target.value)}
           maxLength={L.name}
           autoComplete="nickname"
-          className={`${field} border-line`}
+          className={`${field} border-field-line`}
         />
       </div>
 
@@ -139,7 +139,7 @@ export default function ContactForm({ siteKey }: { siteKey: string }) {
           aria-invalid={!!errors.email}
           aria-describedby="contact-email-error"
           placeholder="例：name@example.com"
-          className={`${field} ${errors.email ? "border-primary-text" : "border-line"}`}
+          className={`${field} ${errors.email ? "border-primary-text" : "border-field-line"}`}
         />
         <p id="contact-email-error" className="min-h-5 text-sm error-text">
           {errors.email ?? ""}
@@ -157,7 +157,7 @@ export default function ContactForm({ siteKey }: { siteKey: string }) {
           rows={7}
           aria-invalid={!!errors.message}
           aria-describedby="contact-message-help contact-message-error"
-          className={`${field} min-h-40 ${errors.message ? "border-primary-text" : "border-line"}`}
+          className={`${field} min-h-40 ${errors.message ? "border-primary-text" : "border-field-line"}`}
         />
         <div className="flex justify-between gap-2 text-xs">
           <p id="contact-message-help" className="text-muted">

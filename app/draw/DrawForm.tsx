@@ -166,7 +166,7 @@ export default function DrawForm({ initialStatus }: { initialStatus?: string }) 
           aria-describedby="nickname-help nickname-error"
           placeholder="例：ゆい"
           className={`tap rounded-card-sm border bg-surface px-4 py-3 text-base text-ink placeholder:text-muted ${
-            showNicknameError ? "border-primary-text" : "border-line"
+            showNicknameError ? "border-primary-text" : "border-field-line"
           }`}
         />
         <div className="flex justify-between gap-2 text-xs">

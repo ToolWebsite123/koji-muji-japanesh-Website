@@ -1,6 +1,9 @@
 // Light per-IP rate limits for the write APIs that have no Turnstile
-// (draw / backup / restore / reaction). Same-origin is checked separately
-// (lib/ugc-server.ts `sameOrigin`).
+// (draw / backup / restore / reaction / like / report). Same-origin is
+// checked separately (lib/ugc-server.ts `sameOrigin`).
+// Read-only GET APIs (print / stats / similar) use the in-memory limiter
+// at the bottom instead: a D1-backed check would write a rate_limits row
+// on every read, burning the very write quota it is meant to protect.
 //
 // Why: without a limit, a script could rotate cookies and burn the free-tier
 // D1 write quota (and the daily 大大吉 quota), or brute-force backup codes.
@@ -25,6 +28,11 @@ export const RATE_LIMITS = {
   "user-fortune": { limit: 10, windowMs: 60 * 60 * 1000 },
   ema: { limit: 10, windowMs: 60 * 60 * 1000 },
   push: { limit: 10, windowMs: 60 * 60 * 1000 },
+  // Like toggles write a row + recount each tap; same allowance as reaction
+  like: { limit: 60, windowMs: 60 * 60 * 1000 },
+  // Reports can auto-hide a post at 3 devices, so a flood matters more;
+  // 30/hour still leaves room for a shared school/family IP
+  report: { limit: 30, windowMs: 60 * 60 * 1000 },
 } as const;
 
 export type RateBucket = keyof typeof RATE_LIMITS;
@@ -103,15 +111,59 @@ export async function checkRateLimit(
   }
 }
 
-export function rateLimitedResponse(retryAfterSec: number): Response {
+export function rateLimitedResponse(retryAfterSec: number, setCookie?: string | null): Response {
+  const headers = new Headers({
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store",
+    "Retry-After": String(retryAfterSec),
+  });
+  if (setCookie) headers.append("Set-Cookie", setCookie);
   return new Response(JSON.stringify({ ok: false, error: "rate_limited" }), {
     status: 429,
-    headers: {
-      "Content-Type": "application/json",
-      "Cache-Control": "no-store",
-      "Retry-After": String(retryAfterSec),
-    },
+    headers,
   });
+}
+
+// --- Read-only GET limiter (print / stats / similar) ----------------------
+// In-memory per Worker isolate: approximate (each isolate counts on its
+// own, counts reset when it restarts), but a flood from one IP is slowed
+// without a D1 write per read. The IP is only a transient Map key in
+// memory, never stored. Limits are generous: stats is fetched once per
+// home visit, print once per sheet, similar is debounced while typing —
+// all can share one school/family IP.
+export const READ_RATE_LIMITS = {
+  print: { limit: 120, windowMs: 60 * 1000 },
+  stats: { limit: 300, windowMs: 60 * 1000 },
+  similar: { limit: 120, windowMs: 60 * 1000 },
+} as const;
+
+export type ReadRateBucket = keyof typeof READ_RATE_LIMITS;
+
+const readHits = new Map<string, { count: number; windowStart: number }>();
+
+export function checkReadRateLimit(
+  bucket: ReadRateBucket,
+  request: Request,
+  now = Date.now(),
+): RateResult {
+  const { limit, windowMs } = READ_RATE_LIMITS[bucket];
+  // Local development and E2E: same exemption as checkRateLimit.
+  const host = new URL(request.url).hostname;
+  if (!request.headers.get("cf-connecting-ip") && (host === "localhost" || host === "127.0.0.1")) {
+    return { ok: true };
+  }
+  // Bound memory: drop expired windows once the map grows large.
+  if (readHits.size > 10_000) {
+    for (const [key, v] of readHits) {
+      if (v.windowStart <= now - windowMs) readHits.delete(key);
+    }
+  }
+  const key = `${bucket}:${clientIp(request)}`;
+  const next = nextCount(readHits.get(key) ?? null, now, windowMs);
+  readHits.set(key, next);
+  if (next.count <= limit) return { ok: true };
+  const retryAfterSec = Math.max(1, Math.ceil((next.windowStart + windowMs - now) / 1000));
+  return { ok: false, retryAfterSec };
 }
 
 // --- Admin login block ---------------------------------------------------

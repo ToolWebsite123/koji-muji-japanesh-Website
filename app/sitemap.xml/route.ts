@@ -1,6 +1,11 @@
 // GET /sitemap.xml — the indexable pages (lib/seo-pages.ts) plus, only while
 // KOTOBA_INDEXABLE is true, one page per fortune message (/kotoba/[id]).
 // Absolute URLs from SITE_URL. Personal pages (/result, /draw, ...) are never listed.
+// This is the ONE sitemap (audit H9): the orphan sub-sitemaps
+// (/sitemap-pages.xml, /sitemap-kotoba.xml, /sitemap-love-type.xml)
+// duplicated this list without being referenced by robots.txt or an
+// index, so they were removed — ~518 URLs is far under the 50,000
+// limit; split again only if the site outgrows one file.
 
 import { filterBoardPages, getBoardPublicCounts } from "@/lib/board-indexing";
 import { KOTOBA_IDS } from "@/lib/kotoba";

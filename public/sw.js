@@ -9,15 +9,30 @@
 // Both lines are filled in by scripts/sw-precache.mjs after each build
 const VERSION = "dev";
 const PRECACHE = [];
-// The pages cache is NOT versioned: it must survive deploys, otherwise every
-// deploy wipes the saved home page and one failed request shows /offline.
-// Only the static cache is versioned, because built file names change.
-const PAGES = "kk-pages";
+// The pages cache is NOT versioned per deploy: it must survive deploys,
+// otherwise every deploy wipes the saved home page and one failed request
+// shows /offline. Only the static cache is versioned, because built file
+// names change. (kk-pages -> kk-pages-v2 was a one-time rename, 2027-01-01
+// audit C4: the old cache could hold saved copies of personal pages, so
+// activate deletes it whole instead of trying to pick entries out.)
+const PAGES = "kk-pages-v2";
 const STATIC = `kk-static-${VERSION}`;
 const OFFLINE_URL = "/offline";
 const PAGES_MAX = 40;
-// Never keep a copy of these pages (they redirect or change per request)
-const NO_CACHE_PAGES = ["/draw", "/admin", "/api/", "/post"];
+// Never keep a copy of these pages: they redirect, change per request, or
+// are personal (a result, history, diary, collection or pair page can show
+// a nickname / result that must not stay on a shared device).
+const NO_CACHE_PAGES = [
+  "/draw",
+  "/admin",
+  "/api/",
+  "/post",
+  "/result",
+  "/history",
+  "/diary",
+  "/collection",
+  "/pair",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -51,6 +66,18 @@ self.addEventListener("activate", (event) => {
     (async () => {
       const keep = [PAGES, STATIC];
       for (const key of await caches.keys()) if (!keep.includes(key)) await caches.delete(key);
+      // Purge any saved copy of a NO_CACHE page (e.g. saved by an older
+      // worker before a path joined the list), so personal pages never
+      // linger in the pages cache after an update.
+      try {
+        const pages = await caches.open(PAGES);
+        for (const req of await pages.keys()) {
+          const { pathname } = new URL(req.url);
+          if (NO_CACHE_PAGES.some((p) => pathname.startsWith(p))) await pages.delete(req);
+        }
+      } catch {
+        // Cache unavailable: nothing saved to purge.
+      }
       await self.clients.claim();
     })(),
   );
@@ -123,7 +150,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(networkFirstPage(request));
     return;
   }
-  if (/^\/(_next\/static|fonts|icons|og)\//.test(url.pathname) || url.pathname === "/favicon.svg") {
+  if (/^\/(_next\/static|fonts|icons|og|guide-steps)\//.test(url.pathname) || url.pathname === "/favicon.svg") {
     event.respondWith(cacheFirst(request));
   }
 });

@@ -8,7 +8,7 @@ import { checkRateLimit, rateLimitedResponse } from "@/lib/rate-limit";
 import { fortuneDayStartMs } from "@/lib/time";
 import { checkTurnstile } from "@/lib/turnstile";
 import { checkUgcText, needsCare } from "@/lib/ugc-check";
-import { deviceKey, json, sameOrigin } from "@/lib/ugc-server";
+import { deviceKey, json, maybeCleanupUgc, sameOrigin } from "@/lib/ugc-server";
 
 const Input = z.object({
   body: z.string().check(z.maxLength(1000)),
@@ -57,8 +57,10 @@ export async function POST(request: Request): Promise<Response> {
     const since = fortuneDayStartMs();
     const count = await db.prepare("SELECT COUNT(*) AS n FROM ema_wishes WHERE device_key=? AND created_at>=?").bind(device.key, since).first<{ n: number }>();
     if ((count?.n ?? 0) >= EMA_PER_DAY) return json({ ok: false, error: "daily_limit" }, 429);
+    const now = Date.now();
     await db.prepare("INSERT INTO ema_wishes (body,nickname,hidden,care,device_key,created_at) VALUES (?,?,?,?,?,?)")
-      .bind(body, nickname, care ? 1 : 0, care ? 1 : 0, device.key, Date.now()).run();
+      .bind(body, nickname, care ? 1 : 0, care ? 1 : 0, device.key, now).run();
+    await maybeCleanupUgc(db, now);
     return json({ ok: true, care }, 200, device.setCookie);
   } catch {
     return json({ ok: false, error: "server" }, 500);

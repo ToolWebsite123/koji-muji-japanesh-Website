@@ -3,6 +3,7 @@
 
 import * as z from "zod/mini";
 import { getDb } from "@/lib/db";
+import { checkRateLimit, rateLimitedResponse } from "@/lib/rate-limit";
 import { invalidatePostListCache } from "@/lib/post-list";
 import { invalidateVoiceListCache } from "@/lib/voice-list";
 import { REPORT_REASONS_KOTOBA, REPORTS_TO_HIDE } from "@/lib/ugc";
@@ -33,6 +34,8 @@ export async function POST(request: Request): Promise<Response> {
 
   try {
     const db = await getDb();
+    const rate = await checkRateLimit(db, "report", request);
+    if (!rate.ok) return rateLimitedResponse(rate.retryAfterSec, device.setCookie);
     const item = await db.prepare(`SELECT id FROM ${table} WHERE id = ? AND moderation = 'approved'`).bind(id).first();
     if (!item) return json({ ok: false, error: "not_found" }, 404, device.setCookie);
     const added = await db

@@ -101,8 +101,13 @@ export async function POST(request: Request): Promise<Response> {
       break;
     case "read":
     case "unread":
-      sql = "UPDATE contacts SET status = ? WHERE id = ?";
-      args = [action === "read" ? "read" : "new", id];
+      // read_at starts the privacy-policy retention clock (deleted within
+      // 1 year after handling ends, lib/retention.ts); unread clears it.
+      sql =
+        action === "read"
+          ? "UPDATE contacts SET status = 'read', read_at = ? WHERE id = ?"
+          : "UPDATE contacts SET status = 'new', read_at = NULL WHERE id = ?";
+      args = action === "read" ? [now, id] : [id];
       break;
     case "delete":
       sql = kind === "contact" ? "DELETE FROM contacts WHERE id = ?" : `DELETE FROM ${table} WHERE id = ?`;

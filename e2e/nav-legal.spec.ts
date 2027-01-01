@@ -57,9 +57,12 @@ test("home content, tool cards and footer links", async ({ page }) => {
   expect(llms.headers()["content-type"]).toContain("text/plain");
   const llmsText = await llms.text();
   expect(llmsText).toContain("# 恋ことみくじ");
-  // every indexed page is listed in llms.txt (audit issue 14)
+  // every indexed page is listed in llms.txt (audit issue 14), except
+  // the board pages /post and /voice, which are gated on a public item
+  // exactly like sitemap.xml (audit H8; agreement pinned in
+  // e2e/board-sitemap.spec.ts)
   for (const p of INDEXED_PAGES) {
-    if (p.path === "/") continue;
+    if (p.path === "/" || p.path === "/post" || p.path === "/voice") continue;
     expect(llmsText, p.path).toContain(`https://koimikujido.com${p.path})`);
   }
   // footer: slim (owner request) — main tools + site info only, two compact rows
