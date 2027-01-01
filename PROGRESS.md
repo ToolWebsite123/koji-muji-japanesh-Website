@@ -786,3 +786,8 @@ Presenting as an option only. If approved messages could one day be drawn as rea
 - /aisho stale wording fixed: FAQ + rhythm note now say 相性% 58〜99% shows as a 目安 (matches aishoPercent bands), instead of claiming no % is shown. FAQ JSON-LD follows the same constant.
 - Footer copyright year is auto current year (client CopyrightYear component, updates after hydration so prerendered HTML never goes stale); e2e nav-legal expects current year.
 - npm run check 306/306 pass.
+
+## Responsive guide videos (2027-01-01, local only, not pushed)
+- Owner order: desktop par desktop jaisi video, mobile par mobile jaisi. Each of the 11 guide slugs now has two cuts: mobile 720x1280 9:16 (<slug>.mp4, existing) and desktop 1280x720 16:9 (<slug>-desktop.mp4, new, 158-368KB, 11s, desktop screenshots + Japanese caption steps, wine/gold caption bar, slight pan) with matching posters (<slug>-desktop.jpg).
+- components/GuideVideo.tsx GuideVideoPlayer renders both cuts: mobile visible below md, desktop visible at md+, hidden one display:none, both preload="none" + poster + Japanese captions track, so nothing downloads until tap. Used on each tool page section and /guide cards.
+- Verified: npm run check 306/306; E2E guide-videos 4/4 --workers=1 (mobile 9:16 visible/desktop hidden on 12 pages, desktop 16:9 visible/mobile hidden, /guide 11 visible pairs per width); screenshots screens/responsive-videos/ home/aisho/guide 375+1280 light, overflow 0, visible video src correct per width; all 22 video files + 22 posters HTTP 200 on local dev. Console error only dev-mode React eval CSP note, not app code. Not pushed/deployed; production not verified.

@@ -4,6 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { absoluteUrl, withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 import { GUIDE_VIDEOS } from "@/lib/guide-videos";
+import { GuideVideoPlayer } from "@/components/GuideVideo";
 
 export const dynamic = "force-static";
 
@@ -58,17 +59,14 @@ export default function GuidePage() {
         {GUIDES.map((g) => (
           <li key={g.slug} className="flex flex-col gap-3 rounded-card-lg border border-line bg-surface p-4">
             <h2 className="font-display text-lg font-bold">{g.title}</h2>
-            <video
-              className="mx-auto aspect-[9/16] w-full max-w-[320px] rounded-card bg-black"
-              controls
-              playsInline
-              preload="none"
-              poster={`/videos/posters/${g.slug}.jpg`}
-              aria-label={`${g.title}の使い方動画`}
-            >
-              <source src={`/videos/${g.slug}.mp4`} type="video/mp4" />
-              <track kind="captions" srcLang="ja" label="日本語" src={`/videos/captions/${g.slug}.vtt`} />
-            </video>
+            <div className="flex justify-center">
+              <GuideVideoPlayer
+                slug={g.slug}
+                title={g.title}
+                mobileClassName="max-w-[320px]"
+                desktopClassName="max-w-full"
+              />
+            </div>
             <ol className="flex flex-col gap-1 text-sm leading-6 text-muted">
               {g.steps.map((s, i) => (
                 <li key={s}>{i + 1}. {s}</li>

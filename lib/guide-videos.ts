@@ -1,7 +1,8 @@
 // Short how-to videos (2027-01-01). One video per main page: each video
 // lives on its own page (components/GuideVideo.tsx) and all of them are
 // also collected on /guide. Files: public/videos/<slug>.mp4 with a poster
-// and Japanese captions beside them.
+// and Japanese captions beside them. Each slug has two cuts: mobile
+// 720x1280 (<slug>.mp4) and desktop 1280x720 (<slug>-desktop.mp4).
 export const GUIDE_VIDEOS = [
   { slug: "home-draw", title: "恋みくじのひき方", href: "/draw", steps: ["ホームで「恋みくじをひく」をタップ", "ニックネームと恋の状況を選ぶ", "札を選んで、今日の言葉を受け取る"] },
   { slug: "aisho", title: "相性みくじの使い方", href: "/aisho", steps: ["ふたりのニックネームを入れる", "恋の状況を選ぶ", "相性％とアドバイスを読む"] },
