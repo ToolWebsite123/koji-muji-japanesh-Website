@@ -5,6 +5,7 @@ import AishoContent from "@/components/AishoContent";
 import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import AishoApp from "./AishoApp";
+import GuideVideo from "@/components/GuideVideo";
 
 // Prerendered once at build time and edge-cached (public Cache-Control
 // from middleware / lib/cache-headers.ts); nothing personal on this page.
@@ -41,6 +42,7 @@ export default function AishoPage() {
           <Link key={href} href={href} prefetch={false} className="tap rounded-full border border-line bg-surface px-4 py-2 text-sm font-bold">{label}</Link>
         ))}
       </nav>
+      <GuideVideo slug="aisho" />
       <AishoContent />
     </div>
   );

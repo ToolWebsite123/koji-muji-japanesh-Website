@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import TarotContent, { TAROT_DESCRIPTION, TAROT_TITLE } from "@/components/TarotContent";
 import TarotTool from "@/components/TarotTool";
+import GuideVideo from "@/components/GuideVideo";
 import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 
@@ -36,6 +37,7 @@ export default function TarotPage() {
         </div>
         <TarotTool />
       </header>
+      <GuideVideo slug="tarot" />
       <TarotContent />
     </div>
   );

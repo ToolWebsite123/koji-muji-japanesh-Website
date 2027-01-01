@@ -5,6 +5,7 @@ import type { SeasonMessage } from "@/lib/season";
 import { type CatalogItem, textHash } from "@/lib/progress";
 import Kotori from "@/components/Kotori";
 import CollectionGrid from "./CollectionGrid";
+import GuideVideo from "@/components/GuideVideo";
 
 // Personal page: stays dynamic and uncached (private, no-store), never
 // prerendered or edge-cached like the public pages.
@@ -48,6 +49,7 @@ export default function CollectionPage() {
         </p>
       </header>
       <CollectionGrid catalog={CATALOG} />
+      <GuideVideo slug="collection-history" />
     </div>
   );
 }

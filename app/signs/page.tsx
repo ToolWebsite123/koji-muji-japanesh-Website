@@ -4,6 +4,7 @@ import SignsContent from "@/components/SignsContent";
 import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import SignsCheck from "./SignsCheck";
+import GuideVideo from "@/components/GuideVideo";
 
 // Prerendered once at build time and edge-cached (public Cache-Control
 // from middleware / lib/cache-headers.ts); nothing personal on this page.
@@ -40,6 +41,7 @@ export default function SignsPage() {
       <div className="mx-auto w-full max-w-[560px]">
         <SignsCheck />
       </div>
+      <GuideVideo slug="signs" />
       <SignsContent />
     </div>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Kotori from "@/components/Kotori";
+import GuideVideo from "@/components/GuideVideo";
 import { COLUMNS, COLUMN_HUB } from "@/lib/columns";
 import { OG_PAGES } from "@/lib/og-manifest";
 import { absoluteUrl, withSeo } from "@/lib/seo";
@@ -57,6 +58,7 @@ export default function ColumnHubPage() {
         <h1 className="font-display text-3xl font-extrabold tracking-wide">{COLUMN_HUB.title}</h1>
         <p className="max-w-[960px] text-sm leading-7 text-muted">{COLUMN_HUB.lead}</p>
       </header>
+      <GuideVideo slug="column" />
       {CATEGORIES.map((category) => (
         <section key={category} aria-labelledby={`column-${category}`} className="mx-auto w-full max-w-[960px]">
           <h2 id={`column-${category}`} className="font-display text-lg font-extrabold">

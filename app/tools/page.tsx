@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Link from "next/link";
 import Kotori from "@/components/Kotori";
+import GuideVideo from "@/components/GuideVideo";
 import { OG_PAGES } from "@/lib/og-manifest";
 import { absoluteUrl, withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
@@ -62,6 +63,7 @@ export default function ToolsPage() {
           どれも無料・登録なしで、ぜんぶの機能が使えます。
         </p>
       </header>
+      <GuideVideo slug="tools" />
       {TOOL_GROUPS.map((group) => (
         <section key={group.title} aria-labelledby={`tools-${group.title}`} className="flex flex-col gap-3">
           <h2 id={`tools-${group.title}`} className="font-display text-lg font-extrabold">

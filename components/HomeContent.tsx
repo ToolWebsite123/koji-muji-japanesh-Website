@@ -8,6 +8,7 @@ import { organizationNode, organizationRef } from "@/lib/seo";
 import FaqList from "./FaqList";
 import ContentImage from "./ContentImage";
 import EveryoneStats from "./EveryoneStats";
+import GuideVideo from "./GuideVideo";
 import { NEWS } from "@/lib/news";
 
 // Home page body supplied by the owner (2026-12-18), checked against the code:
@@ -205,26 +206,6 @@ export default function HomeContent() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      <EveryoneStats />
-
-      <Section id="oshirase" title="お知らせ">
-        <ul className="flex flex-col gap-2">
-          {NEWS.slice(0, 3).map((n) => (
-            <li key={n.date + n.title} className="flex flex-wrap items-baseline gap-x-3 text-sm">
-              <time dateTime={n.date} className="shrink-0 tabular-nums text-muted">{n.date.replaceAll("-", "/")}</time>
-              {n.href ? (
-                <Link href={n.href} prefetch={false} className="font-bold text-primary-text underline underline-offset-4">{n.title}</Link>
-              ) : (
-                <span className="font-bold">{n.title}</span>
-              )}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-2 text-sm">
-          <Link href="/news" prefetch={false} className="font-bold text-primary-text underline underline-offset-4">お知らせ一覧を見る</Link>
-        </p>
-      </Section>
-
       <Section id="koimikuji-toha" title="恋みくじとは？">
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
           <div className="flex min-w-0 flex-1 flex-col gap-4">
@@ -307,6 +288,7 @@ export default function HomeContent() {
           ))}
         </ol>
         <p>人に画面を見られたくないときは「ぼかしモード」をオンにすると、ニックネームと恋の状況がぼかされます。</p>
+        <GuideVideo slug="home-draw" />
       </Section>
 
       <Section id="unsei" title="運勢の種類と出る確率">
@@ -474,6 +456,26 @@ export default function HomeContent() {
             "結果は楽しむためのもので、未来を約束するものではありません。",
           ]}
         />
+      </Section>
+
+      <EveryoneStats />
+
+      <Section id="oshirase" title="お知らせ">
+        <ul className="flex flex-col gap-2">
+          {NEWS.slice(0, 3).map((n) => (
+            <li key={n.date + n.title} className="flex flex-wrap items-baseline gap-x-3 text-sm">
+              <time dateTime={n.date} className="shrink-0 tabular-nums text-muted">{n.date.replaceAll("-", "/")}</time>
+              {n.href ? (
+                <Link href={n.href} prefetch={false} className="font-bold text-primary-text underline underline-offset-4">{n.title}</Link>
+              ) : (
+                <span className="font-bold">{n.title}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 text-sm">
+          <Link href="/news" prefetch={false} className="font-bold text-primary-text underline underline-offset-4">お知らせ一覧を見る</Link>
+        </p>
       </Section>
 
       <Section id="faq" title="よくある質問">

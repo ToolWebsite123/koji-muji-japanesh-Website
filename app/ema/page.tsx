@@ -5,6 +5,7 @@ import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import { turnstileSiteKey } from "@/lib/turnstile";
 import EmaApp from "./EmaApp";
+import GuideVideo from "@/components/GuideVideo";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +29,7 @@ export default function EmaPage() {
         <p className="max-w-[960px] leading-8 text-ink/90">恋の願いごとを絵馬に書いて、みんなの絵馬と並べて飾る場所です。書いた絵馬は運営が確認してから公開されます。</p>
       </header>
       <EmaApp siteKey={turnstileSiteKey()} />
+      <GuideVideo slug="ema" />
     </div>
   );
 }

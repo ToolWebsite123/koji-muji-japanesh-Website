@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import TanjoubiContent, { TANJOUBI_DESCRIPTION, TANJOUBI_TITLE } from "@/components/TanjoubiContent";
 import TanjoubiTool from "@/components/TanjoubiTool";
+import GuideVideo from "@/components/GuideVideo";
 import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 
@@ -36,6 +37,7 @@ export default function TanjoubiPage() {
         </div>
         <TanjoubiTool />
       </header>
+      <GuideVideo slug="tanjoubi-seiza" />
       <TanjoubiContent />
     </div>
   );

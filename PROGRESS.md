@@ -5,6 +5,11 @@ Rules: no push/deploy without the owner's clear "go" (push to main = live deploy
 Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, dev server at 375px + dark mode.
 
 
+## 2027-01-01 home order + videos on their own pages (local only, not pushed)
+- Owner: home pehle jaisa, har video usi page mein. みんなの今日の結果 + お知らせ moved from right after hero to just before FAQ; hero is followed by 恋みくじとは？ again (old order restored).
+- Each guide video now also sits on its own page below the tool (components/GuideVideo.tsx, preload=none + poster + captions, 3 steps): home-draw on home 引き方 section + /draw, aisho, signs, love-type, calendar, tarot, tanjoubi-seiza on /tanjoubi + /seiza, column, ema, collection-history on /collection, tools. /guide kept, now reads shared lib/guide-videos.ts.
+- npm check 306/306, e2e guide-videos 3/3, screenshots screens/home-videos/ (home/aisho/ema/tools 375+1280, overflow 0; ema console error is sandbox Turnstile tunnel only).
+
 ## 2027-01-01 guide videos (local only, not pushed)
 - 11 short vertical videos (720x1280, 11s each) in public/videos/ with posters + Japanese VTT captions: home-draw, aisho, signs, love-type, calendar, tarot, tanjoubi-seiza, column, ema, collection-history, tools. Made with ffmpeg from 375px screenshots, 3-step Japanese captions, no fake claims.
 - New /guide page lists every video (preload=none, poster, controls, playsInline) with title + 3 steps + link; footer link + sitemap entry added. npm check 306/306, guide 375/1280 screenshots overflow 0 (screens/guide-videos/).

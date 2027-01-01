@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { DRAW_COOKIE, getTodaySlug } from "@/lib/results";
 import { getViewerKey } from "@/lib/viewer";
 import DrawForm from "./DrawForm";
+import GuideVideo from "@/components/GuideVideo";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +34,7 @@ export default async function DrawPage({ searchParams }: { searchParams: Promise
         </p>
       </header>
       <DrawForm initialStatus={status} />
+      <GuideVideo slug="home-draw" />
     </div>
   );
 }
