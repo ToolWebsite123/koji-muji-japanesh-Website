@@ -41,7 +41,7 @@ test.describe("kataomoi page", () => {
     const sitemap = await (await request.get("/sitemap.xml")).text();
     expect(sitemap).toContain("/kataomoi");
     const llms = await (await request.get("/llms.txt")).text();
-    expect(llms).toContain("https://koimikujido.com/kataomoi");
+    expect(llms).toContain("https://koimikujido-omikujido.com/kataomoi");
   });
 
   test("internal links: signs, aisho, worry guide and tools hub", async ({ page }) => {

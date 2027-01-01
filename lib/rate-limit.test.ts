@@ -45,9 +45,9 @@ function fakeDb() {
 }
 
 const req = (ip: string) =>
-  new Request("https://koimikujido.com/api/backup/restore", {
+  new Request("https://koimikujido-omikujido.com/api/backup/restore", {
     method: "POST",
-    headers: { "cf-connecting-ip": ip, Origin: "https://koimikujido.com" },
+    headers: { "cf-connecting-ip": ip, Origin: "https://koimikujido-omikujido.com" },
   });
 
 describe("rate limit", () => {
@@ -114,7 +114,7 @@ describe("rate limit", () => {
   it("read limiter (print/stats/similar): per IP and bucket, resets, localhost exempt", () => {
     const now = 1_700_000_100_000;
     const get = (ip: string) =>
-      new Request("https://koimikujido.com/api/print", { headers: { "cf-connecting-ip": ip } });
+      new Request("https://koimikujido-omikujido.com/api/print", { headers: { "cf-connecting-ip": ip } });
     for (const bucket of ["print", "stats", "similar"] as const) {
       const { limit, windowMs } = READ_RATE_LIMITS[bucket];
       for (let i = 0; i < limit; i++) {
@@ -145,9 +145,9 @@ describe("rate limit", () => {
 
 describe("admin login block", () => {
   const loginReq = (ip: string) =>
-    new Request("https://koimikujido.com/api/admin/login", {
+    new Request("https://koimikujido-omikujido.com/api/admin/login", {
       method: "POST",
-      headers: { "cf-connecting-ip": ip, Origin: "https://koimikujido.com" },
+      headers: { "cf-connecting-ip": ip, Origin: "https://koimikujido-omikujido.com" },
     });
 
   it("five wrong tries block the IP for 15 minutes; the block does not extend", async () => {
@@ -195,7 +195,7 @@ describe("admin login block", () => {
   });
 
   it("trusts only the Cloudflare IP; localhost is exempt, other headerless requests share one bucket", () => {
-    const spoofed = new Request("https://koimikujido.com/api/admin/login", {
+    const spoofed = new Request("https://koimikujido-omikujido.com/api/admin/login", {
       method: "POST",
       headers: { "x-forwarded-for": "198.51.100.1" },
     });

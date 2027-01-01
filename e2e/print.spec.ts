@@ -70,7 +70,7 @@ test("/print without a query is indexable and loads slips only on generate", asy
   await expect(kekka).toContainText("大凶");
   await expect(kekka).toContainText("8%");
   const llms = await page.request.get("/llms.txt");
-  expect(await llms.text()).toContain("[おみくじ手作り（印刷できる恋みくじ）](https://koimikujido.com/print)");
+  expect(await llms.text()).toContain("[おみくじ手作り（印刷できる恋みくじ）](https://koimikujido-omikujido.com/print)");
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   // No slips in the first HTML: the preview waits for 「この枚数でつくる」
   await expect(page.locator(".print-slip")).toHaveCount(0);

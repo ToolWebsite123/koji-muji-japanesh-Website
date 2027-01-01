@@ -83,22 +83,22 @@ export default function KataomoiContent() {
       {
         "@type": "WebApplication",
         dateModified: CONTENT_UPDATED["kataomoi"],
-        "@id": "https://koimikujido.com/kataomoi#app",
+        "@id": "https://koimikujido-omikujido.com/kataomoi#app",
         name: "片思い占い（片思い中の恋みくじ）",
-        url: "https://koimikujido.com/kataomoi",
+        url: "https://koimikujido-omikujido.com/kataomoi",
         applicationCategory: "LifestyleApplication",
         operatingSystem: "Web",
         inLanguage: "ja",
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
         description: DESCRIPTION,
-        isPartOf: { "@id": "https://koimikujido.com/#website" },
+        isPartOf: { "@id": "https://koimikujido-omikujido.com/#website" },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido.com/" },
-          { "@type": "ListItem", position: 2, name: "片思い占い", item: "https://koimikujido.com/kataomoi" },
+          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido-omikujido.com/" },
+          { "@type": "ListItem", position: 2, name: "片思い占い", item: "https://koimikujido-omikujido.com/kataomoi" },
         ],
       },
       {

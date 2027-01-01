@@ -80,29 +80,29 @@ export default function WordsContent() {
       {
         "@type": "WebPage",
         dateModified: CONTENT_UPDATED["words"],
-        "@id": "https://koimikujido.com/words#page",
+        "@id": "https://koimikujido-omikujido.com/words#page",
         name: "恋愛用語 37語の意味をやさしく解説",
-        url: "https://koimikujido.com/words",
+        url: "https://koimikujido-omikujido.com/words",
         inLanguage: "ja",
-        isPartOf: { "@id": "https://koimikujido.com/#website" },
+        isPartOf: { "@id": "https://koimikujido-omikujido.com/#website" },
         description: DESCRIPTION,
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido.com/" },
-          { "@type": "ListItem", position: 2, name: "恋愛用語", item: "https://koimikujido.com/words" },
+          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido-omikujido.com/" },
+          { "@type": "ListItem", position: 2, name: "恋愛用語", item: "https://koimikujido-omikujido.com/words" },
         ],
       },
       {
         "@type": "DefinedTermSet",
         name: `恋愛用語${LOVE_WORDS.length}語`,
-        url: "https://koimikujido.com/words",
+        url: "https://koimikujido-omikujido.com/words",
         hasDefinedTerm: LOVE_WORDS.map((w) => ({
           "@type": "DefinedTerm",
           name: w.word,
           description: w.meaning,
-          url: `https://koimikujido.com/words#${w.id}`,
+          url: `https://koimikujido-omikujido.com/words#${w.id}`,
         })),
       },
       {

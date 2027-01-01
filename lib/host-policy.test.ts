@@ -16,7 +16,7 @@ describe("host policy (workers.dev noindex; domain redirects prepared, off)", ()
   });
 
   it("the real domain (and local dev) get no X-Robots-Tag and no redirect", () => {
-    for (const host of ["koimikujido.com", "www.koimikujido.com", "localhost", "127.0.0.1"]) {
+    for (const host of ["koimikujido-omikujido.com", "www.koimikujido-omikujido.com", "localhost", "127.0.0.1"]) {
       expect(hostPolicy(host, "/", "")).toEqual({ xRobotsTag: null, redirectTo: null });
     }
   });
@@ -26,8 +26,8 @@ describe("host policy (workers.dev noindex; domain redirects prepared, off)", ()
     for (const host of [
       "workers.dev.evil.example",
       "evilworkers.dev",
-      "koimikujido.com.evil.example",
-      "notkoimikujido.com",
+      "koimikujido-omikujido.com.evil.example",
+      "notkoimikujido-omikujido.com",
     ]) {
       expect(hostPolicy(host, "/", "").xRobotsTag, host).toBeNull();
     }
@@ -40,11 +40,11 @@ describe("host policy (workers.dev noindex; domain redirects prepared, off)", ()
 
   it("when enabled, workers.dev and www 301 to the bare domain, same path + query", () => {
     expect(hostPolicy("a.b.workers.dev", "/kotoba/f001", "?page=2", true).redirectTo).toBe(
-      "https://koimikujido.com/kotoba/f001?page=2",
+      "https://koimikujido-omikujido.com/kotoba/f001?page=2",
     );
-    expect(hostPolicy("www.koimikujido.com", "/draw", "", true).redirectTo).toBe(
-      "https://koimikujido.com/draw",
+    expect(hostPolicy("www.koimikujido-omikujido.com", "/draw", "", true).redirectTo).toBe(
+      "https://koimikujido-omikujido.com/draw",
     );
-    expect(hostPolicy("koimikujido.com", "/draw", "", true).redirectTo).toBeNull();
+    expect(hostPolicy("koimikujido-omikujido.com", "/draw", "", true).redirectTo).toBeNull();
   });
 });

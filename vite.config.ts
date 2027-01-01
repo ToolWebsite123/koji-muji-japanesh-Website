@@ -9,11 +9,11 @@ import { staticAssetsAdapter } from "@vinext/cloudflare/cache/static-assets-adap
 const stateDir = process.env.KOI_STATE_DIR;
 
 export default defineConfig({
-  // E2E only: lets a test send `Host: koimikujido.com` to check /admin as in
+  // E2E only: lets a test send `Host: koimikujido-omikujido.com` to check /admin as in
   // production, and the live workers.dev host to check og:image stays on
   // SITE_URL (the canonical domain) whatever host serves the page
   preview: stateDir
-    ? { allowedHosts: ["koimikujido.com", "koji-muji-japanesh-website.counternumber139.workers.dev"] }
+    ? { allowedHosts: ["koimikujido-omikujido.com", "koji-muji-japanesh-website.counternumber139.workers.dev"] }
     : undefined,
   plugins: [
     vinext({

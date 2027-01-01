@@ -34,7 +34,7 @@ export default function EnkyoriContent() {
       {
         "@type": "WebPage",
         name: "遠距離恋愛占い",
-        url: "https://koimikujido.com/enkyori",
+        url: "https://koimikujido-omikujido.com/enkyori",
         inLanguage: "ja",
         dateModified: CONTENT_UPDATED.enkyori,
         author: organizationRef(),

@@ -137,5 +137,5 @@ test("ふたり相性みくじ: owner content, meta and JSON-LD @graph", async (
   expect(graph[3].mainEntity).toHaveLength(8);
   const llms = await page.request.get("/llms.txt");
   expect(llms.status()).toBe(200);
-  expect(await llms.text()).toContain("- [ふたり相性みくじ（相性占い）](https://koimikujido.com/aisho)");
+  expect(await llms.text()).toContain("- [ふたり相性みくじ（相性占い）](https://koimikujido-omikujido.com/aisho)");
 });

@@ -94,9 +94,9 @@ export default function SignsContent() {
       {
         "@type": "WebApplication",
         dateModified: CONTENT_UPDATED["signs"],
-        "@id": "https://koimikujido.com/signs#app",
+        "@id": "https://koimikujido-omikujido.com/signs#app",
         name: "脈あり診断（脈ありサインチェック）",
-        url: "https://koimikujido.com/signs",
+        url: "https://koimikujido-omikujido.com/signs",
         applicationCategory: "LifestyleApplication",
         operatingSystem: "Web",
         inLanguage: "ja",
@@ -104,13 +104,13 @@ export default function SignsContent() {
         offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
         description:
           "脈あり診断を10問の「はい・いいえ」で無料チェック。答えはどこにも送られません。脈ありサインと脈なしサイン、男性・女性の違い、LINEの見かた、脈なしから脈ありへの一歩までやさしく解説します。",
-        isPartOf: { "@id": "https://koimikujido.com/#website" },
+        isPartOf: { "@id": "https://koimikujido-omikujido.com/#website" },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido.com/" },
-          { "@type": "ListItem", position: 2, name: "脈ありサインチェック", item: "https://koimikujido.com/signs" },
+          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido-omikujido.com/" },
+          { "@type": "ListItem", position: 2, name: "脈ありサインチェック", item: "https://koimikujido-omikujido.com/signs" },
         ],
       },
       {

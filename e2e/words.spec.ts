@@ -33,7 +33,7 @@ test("恋愛用語: list, search (kana-insensitive), category filter, anchor, li
   expect(graph[3].mainEntity).toHaveLength(8);
   await expect(page.locator("section:has(> h2#faq) details")).toHaveCount(8);
   const llms = await page.request.get("/llms.txt");
-  expect(await llms.text()).toContain("[恋愛用語（恋の言葉辞典）](https://koimikujido.com/words)");
+  expect(await llms.text()).toContain("[恋愛用語（恋の言葉辞典）](https://koimikujido-omikujido.com/words)");
 
   await page.waitForFunction(() => Object.keys(document.querySelector("#words-q")!).some((k) => k.startsWith("__react")));
   const list = page.locator('dl[aria-label="言葉の一覧"] dd').filter({ hasText: /^ヒント/ });

@@ -78,7 +78,7 @@ test.describe("worry-theme guidance", () => {
       expect(xml).toContain(`${SITE_URL}/worry/${theme.slug}</loc>`);
     }
     const llms = await (await request.get("/llms.txt")).text();
-    expect(llms).toContain("koimikujido.com/worry)");
-    expect(llms).not.toContain("koimikujido.com/draw");
+    expect(llms).toContain("koimikujido-omikujido.com/worry)");
+    expect(llms).not.toContain("koimikujido-omikujido.com/draw");
   });
 });

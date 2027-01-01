@@ -44,12 +44,12 @@ export default function AboutMikujiPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            "@id": "https://koimikujido.com/about-mikuji#page",
+            "@id": "https://koimikujido-omikujido.com/about-mikuji#page",
             name: "恋ことみくじのしくみ",
-            url: "https://koimikujido.com/about-mikuji",
+            url: "https://koimikujido-omikujido.com/about-mikuji",
             inLanguage: "ja",
             dateModified: CONTENT_UPDATED["about-mikuji"],
-            isPartOf: { "@id": "https://koimikujido.com/#website" },
+            isPartOf: { "@id": "https://koimikujido-omikujido.com/#website" },
           }).replace(/</g, "\\u003c"),
         }}
       />

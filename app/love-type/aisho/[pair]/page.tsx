@@ -50,7 +50,7 @@ export default async function LoveTypePairPage({ params }: Props) {
   const typeA = loveTypeById(pair.a)!;
   const typeB = loveTypeById(pair.b)!;
   const pairName = `${typeA.name}×${typeB.name}`;
-  const url = `https://koimikujido.com${pairHref(pair)}`;
+  const url = `https://koimikujido-omikujido.com${pairHref(pair)}`;
   const related = LOVE_TYPE_PAIRS.filter(
     (p) => p !== pair && (p.a === pair.a || p.b === pair.a || p.a === pair.b || p.b === pair.b),
   ).slice(0, 4);
@@ -82,9 +82,9 @@ export default async function LoveTypePairPage({ params }: Props) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido.com/" },
-          { "@type": "ListItem", position: 2, name: "恋愛タイプ診断", item: "https://koimikujido.com/love-type" },
-          { "@type": "ListItem", position: 3, name: "恋愛タイプ相性", item: "https://koimikujido.com/love-type/aisho" },
+          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido-omikujido.com/" },
+          { "@type": "ListItem", position: 2, name: "恋愛タイプ診断", item: "https://koimikujido-omikujido.com/love-type" },
+          { "@type": "ListItem", position: 3, name: "恋愛タイプ相性", item: "https://koimikujido-omikujido.com/love-type/aisho" },
           { "@type": "ListItem", position: 4, name: pairName, item: url },
         ],
       },
@@ -100,7 +100,7 @@ export default async function LoveTypePairPage({ params }: Props) {
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
         description: pairDescription(pair),
-        isPartOf: { "@id": "https://koimikujido.com/#website" },
+        isPartOf: { "@id": "https://koimikujido-omikujido.com/#website" },
       },
       {
         "@type": "FAQPage",

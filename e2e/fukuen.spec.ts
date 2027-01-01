@@ -43,7 +43,7 @@ test.describe("fukuen page", () => {
     const sitemap = await (await request.get("/sitemap.xml")).text();
     expect(sitemap).toContain("/fukuen");
     const llms = await (await request.get("/llms.txt")).text();
-    expect(llms).toContain("https://koimikujido.com/fukuen");
+    expect(llms).toContain("https://koimikujido-omikujido.com/fukuen");
   });
 
   test("internal links: worry guides, aisho and tools hub", async ({ page }) => {

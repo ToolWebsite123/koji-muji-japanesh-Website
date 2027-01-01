@@ -76,9 +76,9 @@ test.describe("恋みくじの言葉", () => {
         "Organization",
       ]);
       // Group B item 6: author/publisher are @id references; definition once
-      expect(ld["@graph"][1].author).toEqual({ "@id": "https://koimikujido.com/#organization" });
-      expect(ld["@graph"][1].publisher).toEqual({ "@id": "https://koimikujido.com/#organization" });
-      expect(ld["@graph"][2]["@id"]).toBe("https://koimikujido.com/#organization");
+      expect(ld["@graph"][1].author).toEqual({ "@id": "https://koimikujido-omikujido.com/#organization" });
+      expect(ld["@graph"][1].publisher).toEqual({ "@id": "https://koimikujido-omikujido.com/#organization" });
+      expect(ld["@graph"][2]["@id"]).toBe("https://koimikujido-omikujido.com/#organization");
       expect(ld["@graph"][0].itemListElement).toHaveLength(4);
       expect(ld["@graph"][0].itemListElement[3].item).toBe(`${SITE_URL}/kotoba/${id}`);
       // Visible breadcrumb matches the JSON-LD; last item is the short
@@ -119,7 +119,7 @@ test.describe("恋みくじの言葉", () => {
     expect(xml).toContain(`<loc>${SITE_URL}/kotoba/f427</loc>`);
     expect((xml.match(/\/kotoba\/f\d+<\/loc>/g) ?? []).length).toBe(427);
     const llms = await (await request.get("/llms.txt")).text();
-    expect(llms).toContain("koimikujido.com/kotoba)");
+    expect(llms).toContain("koimikujido-omikujido.com/kotoba)");
     expect(llms).toContain("/kotoba/f001〜/kotoba/f427");
     // lastmod on every URL, real content dates (audit issue 7)
     const urlCount = (xml.match(/<url>/g) ?? []).length;

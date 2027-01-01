@@ -24,15 +24,15 @@ describe("withSeo (static, request-free)", () => {
 
 describe("Organization JSON-LD entity (Group B item 6)", () => {
   it("one @id, referenced by @id only, defined once with the full object", () => {
-    expect(ORGANIZATION_ID).toBe("https://koimikujido.com/#organization");
-    expect(organizationRef()).toEqual({ "@id": "https://koimikujido.com/#organization" });
+    expect(ORGANIZATION_ID).toBe("https://koimikujido-omikujido.com/#organization");
+    expect(organizationRef()).toEqual({ "@id": "https://koimikujido-omikujido.com/#organization" });
     expect(organizationNode()).toEqual({
       "@type": "Organization",
-      "@id": "https://koimikujido.com/#organization",
+      "@id": "https://koimikujido-omikujido.com/#organization",
       name: "恋ことみくじ",
-      url: "https://koimikujido.com/",
-      logo: "https://koimikujido.com/icons/icon-512.png",
-      contactPoint: { "@type": "ContactPoint", url: "https://koimikujido.com/contact" },
+      url: "https://koimikujido-omikujido.com/",
+      logo: "https://koimikujido-omikujido.com/icons/icon-512.png",
+      contactPoint: { "@type": "ContactPoint", url: "https://koimikujido-omikujido.com/contact" },
     });
   });
 });
@@ -54,20 +54,20 @@ describe("toolPageJsonLd (audit H1: seiza + aisho methods)", () => {
     const graph = ld["@graph"] as Record<string, unknown>[];
     expect(graph.map((n) => n["@type"])).toEqual(["BreadcrumbList", "WebApplication", "FAQPage", "Organization", "WebSite"]);
     expect(graph[0].itemListElement).toEqual([
-      { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido.com/" },
-      { "@type": "ListItem", position: 2, name: "星座占い（今日の恋愛運）", item: "https://koimikujido.com/seiza" },
+      { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido-omikujido.com/" },
+      { "@type": "ListItem", position: 2, name: "星座占い（今日の恋愛運）", item: "https://koimikujido-omikujido.com/seiza" },
     ]);
     const app = graph[1];
-    expect(app["@id"]).toBe("https://koimikujido.com/seiza#app");
-    expect(app.url).toBe("https://koimikujido.com/seiza");
+    expect(app["@id"]).toBe("https://koimikujido-omikujido.com/seiza#app");
+    expect(app.url).toBe("https://koimikujido-omikujido.com/seiza");
     expect(app.applicationCategory).toBe("LifestyleApplication");
     expect(app.operatingSystem).toBe("Web");
     expect(app.inLanguage).toBe("ja");
     expect(app.isAccessibleForFree).toBe(true);
     expect(app.offers).toEqual({ "@type": "Offer", price: "0", priceCurrency: "JPY" });
     expect(app.dateModified).toBe("2027-01-01");
-    expect(app.author).toEqual({ "@id": "https://koimikujido.com/#organization" });
-    expect(app.isPartOf).toEqual({ "@id": "https://koimikujido.com/#website" });
+    expect(app.author).toEqual({ "@id": "https://koimikujido-omikujido.com/#organization" });
+    expect(app.isPartOf).toEqual({ "@id": "https://koimikujido-omikujido.com/#website" });
     expect(graph[2].mainEntity).toEqual([
       { "@type": "Question", name: "無料ですか？", acceptedAnswer: { "@type": "Answer", text: "はい、無料です。" } },
     ]);
@@ -88,15 +88,15 @@ describe("webPageJsonLd (audit M2: legal/hub pages)", () => {
     });
     const graph = ld["@graph"] as Record<string, unknown>[];
     expect(graph.map((n) => n["@type"])).toEqual(["WebPage", "BreadcrumbList", "Organization", "WebSite"]);
-    expect(graph[0]["@id"]).toBe("https://koimikujido.com/privacy#webpage");
-    expect(graph[0].url).toBe("https://koimikujido.com/privacy");
+    expect(graph[0]["@id"]).toBe("https://koimikujido-omikujido.com/privacy#webpage");
+    expect(graph[0].url).toBe("https://koimikujido-omikujido.com/privacy");
     expect(graph[0].inLanguage).toBe("ja");
-    expect(graph[0].publisher).toEqual({ "@id": "https://koimikujido.com/#organization" });
-    expect(graph[0].breadcrumb).toEqual({ "@id": "https://koimikujido.com/privacy#breadcrumb" });
-    expect(graph[1]["@id"]).toBe("https://koimikujido.com/privacy#breadcrumb");
+    expect(graph[0].publisher).toEqual({ "@id": "https://koimikujido-omikujido.com/#organization" });
+    expect(graph[0].breadcrumb).toEqual({ "@id": "https://koimikujido-omikujido.com/privacy#breadcrumb" });
+    expect(graph[1]["@id"]).toBe("https://koimikujido-omikujido.com/privacy#breadcrumb");
     expect(graph[1].itemListElement).toEqual([
-      { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido.com/" },
-      { "@type": "ListItem", position: 2, name: "プライバシーポリシー", item: "https://koimikujido.com/privacy" },
+      { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido-omikujido.com/" },
+      { "@type": "ListItem", position: 2, name: "プライバシーポリシー", item: "https://koimikujido-omikujido.com/privacy" },
     ]);
     const serialized = JSON.stringify(ld);
     expect(serialized).not.toContain("aggregateRating");

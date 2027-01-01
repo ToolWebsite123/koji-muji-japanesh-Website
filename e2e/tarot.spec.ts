@@ -60,9 +60,9 @@ test("恋愛タロット: title, one H1, H2 ids, 1枚/3枚 draw flows, 22 cards,
     "FAQPage",
     "Organization",
   ]);
-  expect(graph[1].author).toEqual({ "@id": "https://koimikujido.com/#organization" });
-  expect(graph[1].publisher).toEqual({ "@id": "https://koimikujido.com/#organization" });
-  expect(graph[3]["@id"]).toBe("https://koimikujido.com/#organization");
+  expect(graph[1].author).toEqual({ "@id": "https://koimikujido-omikujido.com/#organization" });
+  expect(graph[1].publisher).toEqual({ "@id": "https://koimikujido-omikujido.com/#organization" });
+  expect(graph[3]["@id"]).toBe("https://koimikujido-omikujido.com/#organization");
   expect(graph[1].dateModified).toBe("2026-12-21");
   const visibleFaq = await page.locator("section:has(> h2#faq) details").evaluateAll((els) =>
     els.map((el) => ({
@@ -86,7 +86,7 @@ test("恋愛タロット: title, one H1, H2 ids, 1枚/3枚 draw flows, 22 cards,
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("/tarot");
   const llms = await (await request.get("/llms.txt")).text();
-  expect(llms).toContain("[恋愛タロット（片思い・相手の気持ち）](https://koimikujido.com/tarot):");
+  expect(llms).toContain("[恋愛タロット（片思い・相手の気持ち）](https://koimikujido-omikujido.com/tarot):");
   await page.goto("/tools");
   await expect(page.locator('main a[href="/tarot"]')).toHaveCount(1);
   await page.setViewportSize({ width: 375, height: 812 });

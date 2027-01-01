@@ -7,9 +7,9 @@
 - GitHub `main` is connected to Cloudflare Workers Builds:
   **every push to `main` deploys the live site automatically.**
   Never push without the owner's clear "go".
-- The real domain `koimikujido.com` is **not connected yet** — the owner
+- The real domain `koimikujido-omikujido.com` is **not connected yet** — the owner
   connects it last, at launch. Until then `SITE_URL` in `lib/site-url.ts`
-  already points at `https://koimikujido.com`, so canonical/sitemap URLs
+  already points at `https://koimikujido-omikujido.com`, so canonical/sitemap URLs
   name the future domain while the site answers on workers.dev.
 - No user login is ever added. `/admin` is the owner's single door,
   protected in code by the `ADMIN_SECRET` Worker secret (no Cloudflare
@@ -39,19 +39,19 @@
 
 ## Domain (LAST step, only on the owner's "go")
 
-- [ ] Cloudflare dashboard → Add a domain → `koimikujido.com` → **Free** plan.
+- [ ] Cloudflare dashboard → Add a domain → `koimikujido-omikujido.com` → **Free** plan.
 - [ ] At the domain registrar, replace the nameservers with the two that
       Cloudflare shows. Wait for "Active".
 - [ ] `SITE_URL` in `lib/site-url.ts` is the only place with the address.
       Check that it is right.
 - [ ] Add to `defineWorker({ ... })` in `cloudflare.config.ts`:
-      `domains: ["koimikujido.com"], workersDev: false, previewUrls: false`
+      `domains: ["koimikujido-omikujido.com"], workersDev: false, previewUrls: false`
       (the last two close the extra `*.workers.dev` addresses).
 - [ ] Push only after the owner's clear "go" — the push is the deploy.
 
 ## Turnstile (bot check on /voice, /post and /contact)
 
-- [ ] Dashboard → Turnstile → Add widget → hostnames `koimikujido.com` and
+- [ ] Dashboard → Turnstile → Add widget → hostnames `koimikujido-omikujido.com` and
       the workers.dev address while it is in use, mode Managed.
 - [ ] Site key (public): set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` in
       `.env.production.local` before the build. Without it the public test
@@ -93,7 +93,7 @@ loads only after consent; empty is fine).
 ## After the domain is connected
 
 - [ ] `/`, `/draw`, a result page, `/voice`, `/post`, `/contact` open
-      without errors on `koimikujido.com`.
+      without errors on `koimikujido-omikujido.com`.
 - [ ] `/admin` in a private window is a plain 404; `/admin/login` shows only the password box.
 - [ ] Send one real message through each form; then approve or delete it
       in `/admin` (contact messages are in the お問い合わせ tab).

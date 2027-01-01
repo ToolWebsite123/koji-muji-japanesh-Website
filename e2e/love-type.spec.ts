@@ -27,7 +27,7 @@ test("恋愛タイプ診断: answer 12 questions, see a type, reload keeps it, r
   expect(ld["@graph"][3].itemListElement).toHaveLength(8);
   expect(ld["@graph"][4].mainEntity).toHaveLength(8);
   const llms = await page.request.get("/llms.txt");
-  expect(await llms.text()).toContain("[恋愛タイプ診断](https://koimikujido.com/love-type)");
+  expect(await llms.text()).toContain("[恋愛タイプ診断](https://koimikujido-omikujido.com/love-type)");
 
   const quiz = page.getByRole("region", { name: "気になる人ができたら？" });
   // question is a <p aria-live="polite">, not a heading (Group A item 2)

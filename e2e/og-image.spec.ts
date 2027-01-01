@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 // the canonical domain, whatever host serves the page: that is what lets
 // every public page be prerendered once and edge-cached. The image file
 // itself is still served by this host at the same path.
-const SITE_URL = "https://koimikujido.com";
+const SITE_URL = "https://koimikujido-omikujido.com";
 const WORKERS_HOST = "koji-muji-japanesh-website.counternumber139.workers.dev";
 
 // Raw request with a chosen Host header (a browser will not send one)

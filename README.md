@@ -7,7 +7,7 @@ Everything is free: no login, no accounts, nothing locked or paid.
 Teen-safe, all fortune text and design are original.
 
 Live test address: https://koji-muji-japanesh-website.counternumber139.workers.dev
-The real domain `koimikujido.com` is connected last, at launch (see DEPLOY.md).
+The real domain `koimikujido-omikujido.com` is connected last, at launch (see DEPLOY.md).
 
 ## Stack
 

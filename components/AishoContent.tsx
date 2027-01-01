@@ -86,9 +86,9 @@ export default function AishoContent() {
       {
         "@type": "WebApplication",
         dateModified: CONTENT_UPDATED["aisho"],
-        "@id": "https://koimikujido.com/aisho#app",
+        "@id": "https://koimikujido-omikujido.com/aisho#app",
         name: "ふたり相性みくじ",
-        url: "https://koimikujido.com/aisho",
+        url: "https://koimikujido-omikujido.com/aisho",
         applicationCategory: "LifestyleApplication",
         operatingSystem: "Web",
         inLanguage: "ja",
@@ -96,13 +96,13 @@ export default function AishoContent() {
         offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
         description:
           "相性占い｜ふたりのニックネーム（生年月日は任意）で、今日の恋愛の相性を無料で診断。生まれた季節と会話・気持ち・距離のリズム、解説と次の一歩が届きます。登録不要で、名前と生年月日は端末の外に出ません。",
-        isPartOf: { "@id": "https://koimikujido.com/#website" },
+        isPartOf: { "@id": "https://koimikujido-omikujido.com/#website" },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido.com/" },
-          { "@type": "ListItem", position: 2, name: "ふたり相性みくじ（相性占い）", item: "https://koimikujido.com/aisho" },
+          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido-omikujido.com/" },
+          { "@type": "ListItem", position: 2, name: "ふたり相性みくじ（相性占い）", item: "https://koimikujido-omikujido.com/aisho" },
         ],
       },
       {

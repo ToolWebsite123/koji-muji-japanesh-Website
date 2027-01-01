@@ -12,7 +12,7 @@ import { SECURITY_HEADERS } from "@/lib/security-headers";
 //
 // Host policy (lib/host-policy.ts): *.workers.dev responses also get
 // X-Robots-Tag: noindex, nofollow so the preview copy is never indexed;
-// koimikujido.com never does. The workers.dev -> domain and www -> bare
+// koimikujido-omikujido.com never does. The workers.dev -> domain and www -> bare
 // 301s are prepared there behind DOMAIN_REDIRECTS_ENABLED (currently
 // false: prepared, NOT enabled, until the domain is connected).
 //

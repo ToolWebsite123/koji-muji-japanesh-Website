@@ -26,11 +26,11 @@ describe("checkTurnstile", () => {
   const at = (url: string) => ({ url, headers: new Headers() });
   it("the public test secret works only on localhost", async () => {
     expect(await checkTurnstile(at("http://localhost:5173/api/voice"), DUMMY_TOKEN, TEST_SECRET)).toBe(true);
-    expect(await checkTurnstile(at("https://koimikujido.com/api/voice"), DUMMY_TOKEN, TEST_SECRET)).toBe(false);
+    expect(await checkTurnstile(at("https://koimikujido-omikujido.com/api/voice"), DUMMY_TOKEN, TEST_SECRET)).toBe(false);
   });
   it("real secret: Cloudflare decides, the dummy token is not special", async () => {
     const no = (async () => new Response(JSON.stringify({ success: false }))) as unknown as typeof fetch;
-    expect(await checkTurnstile(at("https://koimikujido.com/api/voice"), DUMMY_TOKEN, "real", no)).toBe(false);
+    expect(await checkTurnstile(at("https://koimikujido-omikujido.com/api/voice"), DUMMY_TOKEN, "real", no)).toBe(false);
   });
 });
 

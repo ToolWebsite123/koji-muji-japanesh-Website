@@ -54,12 +54,12 @@ describe("admin secret door", () => {
   it("adminAllowed reads only the signed session cookie", async () => {
     const session = await createAdminSession(SECRET);
     const withCookie = {
-      url: "https://koimikujido.com/admin",
+      url: "https://koimikujido-omikujido.com/admin",
       headers: new Headers({ cookie: `${ADMIN_COOKIE}=${session}` }),
     };
     expect(await adminAllowed(withCookie, SECRET)).toBe(true);
     const forged = {
-      url: "https://koimikujido.com/admin",
+      url: "https://koimikujido-omikujido.com/admin",
       headers: new Headers({ cookie: `${ADMIN_COOKIE}=forged`, "Cf-Access-Jwt-Assertion": "a.b.c" }),
     };
     expect(await adminAllowed(forged, SECRET)).toBe(false);

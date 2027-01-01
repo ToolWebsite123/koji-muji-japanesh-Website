@@ -2,4 +2,4 @@
 // sitemap, absolute links and share images (og:image / twitter:image, which
 // are static on this domain so pages can be prerendered and cached).
 // Change it here only (never hard-code the domain).
-export const SITE_URL = "https://koimikujido.com";
+export const SITE_URL = "https://koimikujido-omikujido.com";

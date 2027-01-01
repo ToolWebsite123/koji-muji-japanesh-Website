@@ -87,22 +87,22 @@ export default function SeasonContent() {
       {
         "@type": "WebApplication",
         dateModified: CONTENT_UPDATED["season"],
-        "@id": "https://koimikujido.com/season#app",
+        "@id": "https://koimikujido-omikujido.com/season#app",
         name: "季節の恋みくじ",
-        url: "https://koimikujido.com/season",
+        url: "https://koimikujido-omikujido.com/season",
         applicationCategory: "LifestyleApplication",
         operatingSystem: "Web",
         inLanguage: "ja",
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
         description: DESCRIPTION,
-        isPartOf: { "@id": "https://koimikujido.com/#website" },
+        isPartOf: { "@id": "https://koimikujido-omikujido.com/#website" },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido.com/" },
-          { "@type": "ListItem", position: 2, name: "季節の恋みくじ", item: "https://koimikujido.com/season" },
+          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido-omikujido.com/" },
+          { "@type": "ListItem", position: 2, name: "季節の恋みくじ", item: "https://koimikujido-omikujido.com/season" },
         ],
       },
       {

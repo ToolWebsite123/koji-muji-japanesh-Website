@@ -82,19 +82,19 @@ export default function CalendarContent() {
       {
         "@type": "WebPage",
         dateModified: CONTENT_UPDATED["calendar"],
-        "@id": "https://koimikujido.com/calendar#page",
+        "@id": "https://koimikujido-omikujido.com/calendar#page",
         name: "大安カレンダー",
-        url: "https://koimikujido.com/calendar",
+        url: "https://koimikujido-omikujido.com/calendar",
         inLanguage: "ja",
         description:
           "大安カレンダー｜今日の六曜と次の大安まであと何日かがひと目でわかる六曜カレンダー。今月と来月の大安一覧、大安とは何か、六曜の意味と決まり方、大安の告白やデートの考え方までまとめました。",
-        isPartOf: { "@id": "https://koimikujido.com/#website" },
+        isPartOf: { "@id": "https://koimikujido-omikujido.com/#website" },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido.com/" },
-          { "@type": "ListItem", position: 2, name: "大安・六曜カレンダー", item: "https://koimikujido.com/calendar" },
+          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido-omikujido.com/" },
+          { "@type": "ListItem", position: 2, name: "大安・六曜カレンダー", item: "https://koimikujido-omikujido.com/calendar" },
         ],
       },
       {

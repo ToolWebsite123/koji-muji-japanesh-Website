@@ -35,7 +35,7 @@ export default function KetsuekiContent() {
       {
         "@type": "WebPage",
         name: "血液型相性",
-        url: "https://koimikujido.com/ketsueki",
+        url: "https://koimikujido-omikujido.com/ketsueki",
         inLanguage: "ja",
         dateModified: CONTENT_UPDATED.ketsueki,
         author: organizationRef(),

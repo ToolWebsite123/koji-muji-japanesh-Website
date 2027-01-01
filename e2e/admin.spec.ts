@@ -215,7 +215,7 @@ function ask(baseURL: string, method: string, path: string, headers: Record<stri
   const { port } = new URL(baseURL);
   return new Promise<{ status: number; text: string }>((resolve, reject) => {
     const req = http.request(
-      { host: "localhost", port, path, method, headers: { Host: "koimikujido.com", "Content-Length": Buffer.byteLength(body), ...headers } },
+      { host: "localhost", port, path, method, headers: { Host: "koimikujido-omikujido.com", "Content-Length": Buffer.byteLength(body), ...headers } },
       (res) => {
         let text = "";
         res.setEncoding("utf8");
@@ -248,7 +248,7 @@ test("production host: /admin is a plain 404 and /api/admin is closed without a 
         baseURL!,
         "POST",
         path,
-        { "Content-Type": "application/json", Origin: "https://koimikujido.com", ...extra },
+        { "Content-Type": "application/json", Origin: "https://koimikujido-omikujido.com", ...extra },
         JSON.stringify({ kind: "voice", id: 1, action: "approve" }),
       );
       expect(api.status, `${path} ${JSON.stringify(extra)}`).toBe(404);

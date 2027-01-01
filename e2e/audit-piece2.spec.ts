@@ -20,7 +20,7 @@ test("H1: seiza + aisho methods carry Breadcrumb/WebApplication/FAQPage JSON-LD,
     }
     expect(types.filter((t: string) => t === "Organization"), path).toHaveLength(1);
     const app = graph.find((n: { "@type": string }) => n["@type"] === "WebApplication");
-    expect(app.url, path).toBe(`https://koimikujido.com${path}`);
+    expect(app.url, path).toBe(`https://koimikujido-omikujido.com${path}`);
     expect(app.dateModified, path).toBe("2027-01-01");
     expect(app.offers, path).toEqual({ "@type": "Offer", price: "0", priceCurrency: "JPY" });
     // FAQ schema text is exactly the visible FAQ text
@@ -68,16 +68,16 @@ test("H8: llms.txt has sections, /guide and all 6 column articles", async ({ req
   for (const section of ["## 恋みくじ・占い・診断", "## 相性診断", "## 読みもの・ガイド", "## みんなの場所", "## サイト情報"]) {
     expect(body, section).toContain(section);
   }
-  expect(body).toContain("](https://koimikujido.com/guide):");
+  expect(body).toContain("](https://koimikujido-omikujido.com/guide):");
   for (const slug of ["valentine-kokuhaku", "white-day-okaeshi", "tanabata-negai", "natsu-matsuri-kokuhaku", "sotsugyo-kokuhaku", "kekka-no-mikata"]) {
-    expect(body, slug).toContain(`](https://koimikujido.com/column/${slug}):`);
+    expect(body, slug).toContain(`](https://koimikujido-omikujido.com/column/${slug}):`);
   }
 });
 
 test("H9: one sitemap only, robots blocks /kotoba?q= variants", async ({ request }) => {
   const main = await (await request.get("/sitemap.xml")).text();
   for (const path of ["/guide", "/column/valentine-kokuhaku", "/seiza", "/aisho/gogyo", "/kotoba/f001", "/kotoba/f427"]) {
-    expect(main, path).toContain(`<loc>https://koimikujido.com${path}</loc>`);
+    expect(main, path).toContain(`<loc>https://koimikujido-omikujido.com${path}</loc>`);
   }
   expect(main).toContain("/love-type/aisho/");
   for (const file of ["/sitemap-pages.xml", "/sitemap-kotoba.xml", "/sitemap-love-type.xml"]) {
@@ -86,6 +86,6 @@ test("H9: one sitemap only, robots blocks /kotoba?q= variants", async ({ request
   }
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Disallow: /kotoba?*q=");
-  expect(robots).toContain("Sitemap: https://koimikujido.com/sitemap.xml");
+  expect(robots).toContain("Sitemap: https://koimikujido-omikujido.com/sitemap.xml");
   expect(robots).not.toContain("sitemap-pages");
 });
