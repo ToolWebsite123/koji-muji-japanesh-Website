@@ -38,6 +38,7 @@ const toolNav = [
 const infoNav = [
   { href: "/tools", label: "すべてのツール" },
   { href: "/news", label: "お知らせ" },
+  { href: "/guide", label: "使い方ガイド" },
   { href: "/history", label: "恋みくじ履歴" },
   { href: "/post?tab=fortune", label: "恋ことばを投稿" },
   { href: "/kotoba#minna-no-kotoba", label: "みんなの恋ことば" },

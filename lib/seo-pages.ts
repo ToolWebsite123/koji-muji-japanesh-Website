@@ -44,6 +44,7 @@ const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "dai
   { path: "/fukuen", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-20" },
   { path: "/enkyori", priority: 0.7, changeFrequency: "monthly", lastModified: "2027-01-01" },
   { path: "/ketsueki", priority: 0.7, changeFrequency: "monthly", lastModified: "2027-01-01" },
+  { path: "/guide", priority: 0.6, changeFrequency: "monthly", lastModified: "2027-01-01" },
   { path: "/news", priority: 0.5, changeFrequency: "weekly", lastModified: "2027-01-01" },
   { path: "/column", priority: 0.7, changeFrequency: "monthly", lastModified: "2027-01-01" },
   { path: "/column/valentine-kokuhaku", priority: 0.6, changeFrequency: "monthly", lastModified: "2027-01-01" },

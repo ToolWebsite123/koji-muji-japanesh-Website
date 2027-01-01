@@ -4,6 +4,11 @@ If context is lost, continue from the first unchecked task below.
 Rules: no push/deploy without the owner's clear "go" (push to main = live deploy via Cloudflare Workers Builds; live test address https://koji-muji-japanesh-website.counternumber139.workers.dev), no paid services, no secrets in git, no login work, domain koimikujido.com is connected LAST, SEO later (owner, 2026-12-17).
 Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, dev server at 375px + dark mode.
 
+
+## 2027-01-01 guide videos (local only, not pushed)
+- 11 short vertical videos (720x1280, 11s each) in public/videos/ with posters + Japanese VTT captions: home-draw, aisho, signs, love-type, calendar, tarot, tanjoubi-seiza, column, ema, collection-history, tools. Made with ffmpeg from 375px screenshots, 3-step Japanese captions, no fake claims.
+- New /guide page lists every video (preload=none, poster, controls, playsInline) with title + 3 steps + link; footer link + sitemap entry added. npm check 306/306, guide 375/1280 screenshots overflow 0 (screens/guide-videos/).
+
 ## Owner decision (2026-12-08): NO login, NO locked content
 - No login of any kind: no /login, /me, Auth.js, LINE/Google/Apple sign-in, accounts or sessions. G2 is dropped.
 - Nothing is gated: every fortune, page and feature is free for everyone. 図鑑 shows unseen fortunes as 「まだ出会っていない」, never behind login, payment or ads.
