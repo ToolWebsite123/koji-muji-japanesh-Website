@@ -9,6 +9,7 @@ import { CONTENT_UPDATED } from "@/lib/content-dates";
 import { loveTypeById } from "@/lib/love-type";
 import { LOVE_TYPE_PAIRS, pairBySlug, pairHref, pairSlug, type LoveTypePair } from "@/lib/love-type-pairs";
 import { SITE_NAME } from "@/lib/site";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 
 type Props = { params: Promise<{ pair: string }> };
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return withSeo(pairHref(pair), {
     title: pairTitle(pair),
     description: pairDescription(pair),
-  });
+  }, OG_PAGES[`love-type-pair-${pairSlug(pair)}`]);
 }
 
 const linkCls = "font-bold text-primary-text underline underline-offset-4";

@@ -2,8 +2,8 @@
 // step images lagao). One guide per main page: 3 real screenshots with a
 // big arrow + number circle + Japanese caption baked in, shown on its
 // own page (components/GuideSteps.tsx) and collected on /guide. Files:
-// public/guide-steps/<slug>-<step>.jpg (mobile) and
-// <slug>-<step>-desktop.jpg (desktop). Regenerate with
+// public/guide-steps/<slug>-<step>.webp (mobile) and
+// <slug>-<step>-desktop.webp (desktop). Regenerate with
 // scripts/gen-guide-steps.mjs against a running preview server.
 export const GUIDE_STEPS = [
   { slug: "home-draw", title: "恋みくじのひき方", href: "/draw", steps: ["「恋みくじをひく」をタップ", "ニックネームと恋の状況を選ぶ", "札を選んで、みくじをひく"] },

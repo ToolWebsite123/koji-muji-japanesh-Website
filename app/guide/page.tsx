@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { absoluteUrl, withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 import { GUIDE_STEPS } from "@/lib/guide-steps";
@@ -13,7 +14,7 @@ export function generateMetadata(): Metadata {
     title: `使い方ガイド｜画像でわかる恋みくじの遊び方｜${SITE_NAME}`,
     description:
       "恋ことみくじの使い方を、矢印つきの画像で紹介します。恋みくじのひき方、相性診断、タロット、絵馬など、各ページの使い方を3ステップで確認できます。",
-  });
+  }, OG_PAGES["guide"]);
 }
 
 const GUIDES = GUIDE_STEPS;
@@ -52,7 +53,7 @@ export default function GuidePage() {
       <header className="flex flex-col items-center gap-2 text-center">
         <h1 className="font-display text-3xl font-extrabold tracking-wide">使い方ガイド</h1>
         <p className="max-w-[960px] text-sm leading-7 text-muted">
-          各ページの使い方を、矢印つきの画像3ステップで紹介します。矢印の先をタップ・入力するだけです。
+          恋ことみくじの使い方ガイドは、恋みくじのひき方や相性診断、タロット、絵馬など、各ページの使い方を矢印つきの画像3ステップで紹介するページです。どの占い・診断も無料で、登録なしに使えます。矢印の先をタップ・入力するだけです。
         </p>
       </header>
       <ul className="mx-auto flex w-full max-w-[1080px] flex-col gap-6">

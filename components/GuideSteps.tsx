@@ -16,10 +16,10 @@ export function GuideStepImages({ slug, title, steps }: {
       {steps.map((step, i) => (
         <li key={step} className="flex flex-col items-center gap-2">
           <picture className="w-full max-w-[400px] sm:max-w-none">
-            <source media="(min-width: 768px)" srcSet={`/guide-steps/${slug}-${i + 1}-desktop.jpg`} />
+            <source media="(min-width: 768px)" srcSet={`/guide-steps/${slug}-${i + 1}-desktop.webp`} />
             {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain img */}
             <img
-              src={`/guide-steps/${slug}-${i + 1}.jpg`}
+              src={`/guide-steps/${slug}-${i + 1}.webp`}
               alt={`${title} ステップ${i + 1}：${step}`}
               width={780}
               height={1520}

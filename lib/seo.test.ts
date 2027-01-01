@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { OG_DEFAULT } from "./og-manifest";
-import { ORGANIZATION_ID, ogImage, organizationNode, organizationRef, toolPageJsonLd, withSeo } from "./seo";
+import { ORGANIZATION_ID, ogImage, organizationNode, organizationRef, toolPageJsonLd, webPageJsonLd, withSeo } from "./seo";
 import { SITE_URL } from "./site-url";
 
 describe("withSeo (static, request-free)", () => {
@@ -71,6 +71,36 @@ describe("toolPageJsonLd (audit H1: seiza + aisho methods)", () => {
     expect(graph[2].mainEntity).toEqual([
       { "@type": "Question", name: "無料ですか？", acceptedAnswer: { "@type": "Answer", text: "はい、無料です。" } },
     ]);
+    expect(graph.filter((n) => n["@type"] === "Organization")).toHaveLength(1);
+  });
+});
+
+describe("webPageJsonLd (audit M2: legal/hub pages)", () => {
+  it("WebPage + BreadcrumbList + one Organization, no rating/author person/sameAs", () => {
+    const ld = webPageJsonLd({
+      path: "/privacy",
+      name: "プライバシーポリシー｜恋ことみくじ",
+      description: "説明",
+      breadcrumb: [
+        { name: "恋ことみくじ", path: "/" },
+        { name: "プライバシーポリシー", path: "/privacy" },
+      ],
+    });
+    const graph = ld["@graph"] as Record<string, unknown>[];
+    expect(graph.map((n) => n["@type"])).toEqual(["WebPage", "BreadcrumbList", "Organization"]);
+    expect(graph[0]["@id"]).toBe("https://koimikujido.com/privacy#webpage");
+    expect(graph[0].url).toBe("https://koimikujido.com/privacy");
+    expect(graph[0].inLanguage).toBe("ja");
+    expect(graph[0].publisher).toEqual({ "@id": "https://koimikujido.com/#organization" });
+    expect(graph[0].breadcrumb).toEqual({ "@id": "https://koimikujido.com/privacy#breadcrumb" });
+    expect(graph[1]["@id"]).toBe("https://koimikujido.com/privacy#breadcrumb");
+    expect(graph[1].itemListElement).toEqual([
+      { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido.com/" },
+      { "@type": "ListItem", position: 2, name: "プライバシーポリシー", item: "https://koimikujido.com/privacy" },
+    ]);
+    const serialized = JSON.stringify(ld);
+    expect(serialized).not.toContain("aggregateRating");
+    expect(serialized).not.toContain("sameAs");
     expect(graph.filter((n) => n["@type"] === "Organization")).toHaveLength(1);
   });
 });

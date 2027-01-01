@@ -10,6 +10,7 @@ import WaxSeal from "@/components/WaxSeal";
 import { KIKKYO_ACCENT, KIKKYO_BADGE, KIKKYO_LABEL } from "@/lib/kikkyo";
 import { FORTUNES } from "@/lib/fortunes";
 import { getKotoba, kotobaDescription, kotobaHref, kotobaJsonLd, kotobaLine, kotobaStatuses, kotobaTitle, similarKotoba } from "@/lib/kotoba";
+import { kotobaAbout } from "@/lib/kotoba-about";
 import { OG_DEFAULT, OG_IMAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import { KOTOBA_INDEXABLE } from "@/lib/seo-pages";
@@ -72,6 +73,7 @@ export default async function KotobaPage({ params }: Props) {
   const similar = similarKotoba(f, 5);
   const cardImage = OG_IMAGES[f.id] ?? OG_DEFAULT;
   const level = KIKKYO_LABEL[f.kikkyo];
+  const about = kotobaAbout(f);
 
   return (
     <div className="mx-auto flex max-w-[640px] flex-col gap-6 px-4 py-6">
@@ -198,6 +200,23 @@ export default async function KotobaPage({ params }: Props) {
       <section aria-labelledby="next-step" className="flex flex-col gap-2 rounded-card border border-line bg-soft p-5">
         <h2 id="next-step" className="text-lg font-extrabold">次の一歩</h2>
         <p className="text-sm">{f.next_step}</p>
+      </section>
+
+      <section aria-labelledby="about" className="flex flex-col gap-2 rounded-card border border-line bg-surface p-5">
+        <h2 id="about" className="text-lg font-extrabold">この言葉について</h2>
+        {about.paragraphs.map((paragraph) => (
+          <p key={paragraph} className="text-sm leading-7">{paragraph}</p>
+        ))}
+        {about.statusNotes.length > 0 && (
+          <ul className="flex flex-col gap-2">
+            {about.statusNotes.map((note) => (
+              <li key={note.label} className="rounded-card-sm bg-soft p-3 text-sm leading-7">
+                <span className="mr-2 font-bold">{note.label}のあなたへ</span>
+                {note.text}
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section aria-labelledby="status" className="flex flex-col gap-3">

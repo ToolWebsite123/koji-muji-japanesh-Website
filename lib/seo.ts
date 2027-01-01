@@ -66,6 +66,49 @@ export function organizationNode() {
   };
 }
 
+export function breadcrumbList(items: readonly { name: string; path: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+// One @graph for a plain content/hub/legal page (audit M2): WebPage +
+// BreadcrumbList matching the visible breadcrumbs + the one Organization
+// node. No author person, rating or review is claimed — the publisher is
+// the Organization, referenced by @id like everywhere else.
+export function webPageJsonLd(opts: {
+  path: string;
+  name: string;
+  description: string;
+  breadcrumb: readonly { name: string; path: string }[];
+}) {
+  const url = absoluteUrl(opts.path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: opts.name,
+        description: opts.description,
+        inLanguage: "ja",
+        isPartOf: { "@id": absoluteUrl("/#website") },
+        publisher: organizationRef(),
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      { "@id": `${url}#breadcrumb`, ...breadcrumbList(opts.breadcrumb) },
+      organizationNode(),
+    ],
+  };
+}
+
 // One @graph for a free tool page (audit H1 pattern): BreadcrumbList
 // matching the visible breadcrumbs, WebApplication for the tool itself,
 // FAQPage built from the SAME faq array the page renders visibly (so the
@@ -83,15 +126,7 @@ export function toolPageJsonLd(opts: {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: opts.breadcrumb.map((item, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          name: item.name,
-          item: absoluteUrl(item.path),
-        })),
-      },
+      breadcrumbList(opts.breadcrumb),
       {
         "@type": "WebApplication",
         "@id": absoluteUrl(`${opts.path}#app`),

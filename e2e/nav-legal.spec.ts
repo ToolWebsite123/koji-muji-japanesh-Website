@@ -93,7 +93,7 @@ test("home content, tool cards and footer links", async ({ page }) => {
 
 test("privacy, terms, external and FAQ describe posts, likes, reports, Turnstile and admin", async ({ page }) => {
   await page.goto("/privacy");
-  await expect(page.getByRole("heading", { name: "(4) みんなの声・みんなの恋の声・みんなの恋ことばへの投稿" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "(4) みんなの声・みんなの恋の声・みんなの恋ことば・恋の絵馬への投稿" })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Cloudflare Turnstile/ })).toBeVisible();
   // Cloudflare Access was dropped for a code-protected admin door (batch 3)
   await expect(page.getByText("管理用の秘密鍵", { exact: false })).toBeVisible();

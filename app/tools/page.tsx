@@ -57,10 +57,8 @@ export default function ToolsPage() {
       <header className="flex flex-col items-center gap-2 text-center">
         <Kotori mood="happy" carry="letter" className="h-16 w-20" />
         <h1 className="text-2xl font-extrabold">占い・診断いちらん</h1>
-        <p className="text-sm text-muted">
-          恋ことみくじで遊べる、すべての占い・診断です。
-          <br />
-          どれも無料・登録なしで、ぜんぶの機能が使えます。
+        <p className="max-w-[720px] text-sm leading-7 text-muted">
+          恋ことみくじの占い・診断いちらんは、一日ひとつの恋みくじをはじめ、相性診断、恋愛タイプ診断、タロット、血液型相性など{TOOLS.length}の占い・診断をまとめたページです。どれも無料で、登録やログインなしにそのまま使えます。気になるものから、気分に合わせて選んでください。
         </p>
       </header>
       <GuideSteps slug="tools" />

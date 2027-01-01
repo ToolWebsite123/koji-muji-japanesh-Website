@@ -6,7 +6,8 @@ import WaxSeal from "@/components/WaxSeal";
 import ReportButton from "@/components/ugc/ReportButton";
 import { boardIndexable, getBoardPublicCounts } from "@/lib/board-indexing";
 import { getDb } from "@/lib/db";
-import { withSeo } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { webPageJsonLd, withSeo } from "@/lib/seo";
 import {
   getPublicVoicePage,
   parseVoicePage,
@@ -117,6 +118,17 @@ export default async function VoicePage({ searchParams }: Props) {
       {/* The form loads Turnstile from Cloudflare after hydration; warming the
           connection up front saves that TLS handshake from the submit path */}
       <link rel="preconnect" href="https://challenges.cloudflare.com" />
+      <JsonLd
+        data={webPageJsonLd({
+          path: "/voice",
+          name: "みんなの声ボード｜恋ことみくじ",
+          description: "「こんな機能がほしい」「ここが使いにくい」など、恋ことみくじへの声を送れる場所です。みんなの声から新しい機能が生まれます。",
+          breadcrumb: [
+            { name: "恋ことみくじ", path: "/" },
+            { name: "みんなの声ボード", path: "/voice" },
+          ],
+        })}
+      />
       <div className="mx-auto flex max-w-[640px] flex-col gap-8 px-4 py-6">
       <header className="flex flex-col gap-2 text-center">
         <h1 className="text-2xl font-extrabold">みんなの声ボード</h1>

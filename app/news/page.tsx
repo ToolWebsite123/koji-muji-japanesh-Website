@@ -3,6 +3,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Kotori from "@/components/Kotori";
 import { NEWS } from "@/lib/news";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { absoluteUrl, withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 
@@ -13,7 +14,7 @@ export function generateMetadata(): Metadata {
     title: `お知らせ｜新しい占い・機能の追加情報｜${SITE_NAME}`,
     description:
       "恋ことみくじのお知らせ一覧です。新しい占い・診断の追加や、機能の変更を新しい順にまとめています。すべて無料・登録なしで使えます。",
-  });
+  }, OG_PAGES["news"]);
 }
 
 export default function NewsPage() {
@@ -51,7 +52,7 @@ export default function NewsPage() {
         <Kotori mood="happy" carry="letter" className="h-16 w-20" />
         <h1 className="font-display text-3xl font-extrabold tracking-wide">お知らせ</h1>
         <p className="max-w-[960px] text-sm leading-7 text-muted">
-          新しい占い・診断の追加や、機能の変更をお知らせします。新しい順です。
+          恋ことみくじのお知らせは、新しい占い・診断の追加や機能の変更を、新しい順にまとめた一覧です。追加された機能もすべて無料で、登録なしに使えます。
         </p>
       </header>
       <ul className="mx-auto flex w-full max-w-[960px] flex-col gap-4">

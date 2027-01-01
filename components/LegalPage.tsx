@@ -1,12 +1,19 @@
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { LEGAL_UPDATED } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { webPageJsonLd } from "@/lib/seo";
+import { LEGAL_UPDATED, SITE_NAME } from "@/lib/site";
 
-// Shared frame for legal and help pages (PRD F8)
+// Shared frame for legal and help pages (PRD F8). When `path` and
+// `description` are given (the page's own canonical path and meta
+// description), the page also carries WebPage + BreadcrumbList JSON-LD
+// matching the visible breadcrumbs (audit M2).
 export default function LegalPage({
   title,
   lead,
   showUpdated = true,
   updated,
+  path,
+  description,
   children,
 }: {
   title: string;
@@ -14,10 +21,25 @@ export default function LegalPage({
   showUpdated?: boolean;
   // Explicit 最終更新日 (formatted); defaults to the legal-pages date
   updated?: string;
+  path?: string;
+  description?: string;
   children: React.ReactNode;
 }) {
   return (
     <article className="mx-auto flex w-full max-w-[1920px] flex-col px-4 py-8 md:px-8">
+      {path && description && (
+        <JsonLd
+          data={webPageJsonLd({
+            path,
+            name: `${title}｜${SITE_NAME}`,
+            description,
+            breadcrumb: [
+              { name: SITE_NAME, path: "/" },
+              { name: title, path },
+            ],
+          })}
+        />
+      )}
       <Breadcrumbs items={[{ name: "恋ことみくじ", href: "/" }, { name: title }]} className="mb-4" />
       <header className="flex max-w-[880px] flex-col gap-2 border-b border-line pb-5">
         <h1 className="text-2xl font-extrabold">{title}</h1>

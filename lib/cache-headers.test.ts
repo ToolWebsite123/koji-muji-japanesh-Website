@@ -27,7 +27,7 @@ describe("static cache headers", () => {
   });
 
   it("guide-step images are kept for a year (not immutable, fixed names)", () => {
-    for (const path of ["/guide-steps/aisho-1.jpg", "/guide-steps/aisho-1-desktop.jpg"]) {
+    for (const path of ["/guide-steps/aisho-1.webp", "/guide-steps/aisho-1-desktop.webp"]) {
       expect(staticCacheControl(path), path).toBe("public, max-age=31536000");
     }
     expect(staticCacheControl("/guide-steps/evil.js")).toBeNull();

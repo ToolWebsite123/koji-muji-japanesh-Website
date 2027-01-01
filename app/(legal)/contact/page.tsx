@@ -22,6 +22,8 @@ export default function ContactPage() {
       title="お問い合わせ"
       lead="ご質問、不具合の報告、結果ページの削除のご依頼などはこちらからどうぞ。"
       showUpdated={false}
+      path="/contact"
+      description={`${SITE_NAME}へのご質問・不具合の報告・削除のご依頼はこちらから。`}
     >
       <p>
         送信の前に、<Link href="/faq" prefetch={false}>よくある質問</Link>

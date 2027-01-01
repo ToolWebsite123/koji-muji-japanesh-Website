@@ -7,7 +7,8 @@ import ReportButton from "@/components/ugc/ReportButton";
 import { boardIndexable, getBoardPublicCounts } from "@/lib/board-indexing";
 import { getDb } from "@/lib/db";
 import { getPublicPostPage, parsePostPage, parsePostSort, POST_PAGE_SIZE, type PostSort } from "@/lib/post-list";
-import { withSeo } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { webPageJsonLd, withSeo } from "@/lib/seo";
 import { turnstileSiteKey } from "@/lib/turnstile";
 import { getViewerKey } from "@/lib/viewer";
 import PostForm from "./PostForm";
@@ -100,6 +101,17 @@ export default async function PostPage({ searchParams }: Props) {
       {/* The form loads Turnstile from Cloudflare after hydration; warming the
           connection up front saves that TLS handshake from the submit path */}
       <link rel="preconnect" href="https://challenges.cloudflare.com" />
+      <JsonLd
+        data={webPageJsonLd({
+          path: "/post",
+          name: "みんなの恋の声｜恋ことみくじ",
+          description: "名前を出さずに、恋のうれしかったこと・せつなかったことを書ける場所です。「わかる」で気持ちを分けあえます。",
+          breadcrumb: [
+            { name: "恋ことみくじ", path: "/" },
+            { name: "みんなの恋の声", path: "/post" },
+          ],
+        })}
+      />
       <div className="mx-auto flex max-w-[640px] flex-col gap-8 px-4 py-6">
       <header className="flex flex-col gap-2 text-center">
         <h1 className="text-2xl font-extrabold">{tab === "fortune" ? "みんなの恋ことばを投稿" : "みんなの恋の声"}</h1>

@@ -17,7 +17,7 @@ export const metadata: Metadata = withSeo("/terms", {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="利用規約" updated="2026年12月21日">
+    <LegalPage title="利用規約" updated="2026年12月21日" path="/terms" description={`${SITE_NAME}をご利用いただく際のルールです。`}>
       <p>
         この利用規約（以下「本規約」）は、{OPERATOR.name}（以下「運営者」）が提供するウェブサイト「{SITE_NAME}
         」（以下「本サービス」）の利用条件を定めるものです。本サービスを利用した時点で、本規約に同意したものとみなします。

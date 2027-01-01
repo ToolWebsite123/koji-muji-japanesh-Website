@@ -6,6 +6,7 @@ import Kotori from "@/components/Kotori";
 import UpdatedDate from "@/components/UpdatedDate";
 import { CONTENT_UPDATED } from "@/lib/content-dates";
 import { OmikujiIcon } from "@/components/icons";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { absoluteUrl, organizationNode, organizationRef, withSeo } from "@/lib/seo";
 import { WORRY_INDEXABLE } from "@/lib/seo-pages";
 import { getWorryTheme, WORRY_THEMES } from "@/lib/worry";
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: theme.metaTitle,
     description: theme.metaDescription,
     ...(WORRY_INDEXABLE ? {} : { robots: { index: false, follow: true } }),
-  });
+  }, OG_PAGES[`worry-${theme.slug}`]);
 }
 
 export default async function WorryThemePage({ params }: { params: Promise<{ slug: string }> }) {

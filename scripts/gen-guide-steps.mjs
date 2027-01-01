@@ -2,8 +2,8 @@
 // step images lagao). For each main page: 3 real screenshots with a big
 // arrow + number circle + short Japanese caption baked in. Two cuts per
 // step: mobile 390px and desktop 1280px, so each device sees its own
-// layout. Output: public/guide-steps/<slug>-<step>.jpg (mobile) and
-// <slug>-<step>-desktop.jpg. Needs a running server (vite preview).
+// layout. Output: public/guide-steps/<slug>-<step>.webp (mobile) and
+// <slug>-<step>-desktop.webp. Needs a running server (vite preview).
 // Usage: node scripts/gen-guide-steps.mjs [baseURL] [slug ...]
 import { mkdir } from "node:fs/promises";
 import { chromium } from "@playwright/test";
@@ -199,7 +199,7 @@ for (const cut of cuts) {
       if (!ok && step.targetAlt) ok = await annotate(page, step.targetAlt, i + 1, step.caption, cut.name === "desktop");
       if (!ok) { console.log(`MISS ${cut.name} ${guide.slug}-${i + 1} target="${target}"`); failed++; continue; }
       await page.waitForTimeout(250);
-      await page.screenshot({ path: `${OUT}/${guide.slug}-${i + 1}${cut.suffix}.jpg`, type: "jpeg", quality: 82 });
+      await page.screenshot({ path: `${OUT}/${guide.slug}-${i + 1}${cut.suffix}.webp`, type: "webp", quality: 80 });
       console.log(`${cut.name} ${guide.slug}-${i + 1}`);
     }
   }

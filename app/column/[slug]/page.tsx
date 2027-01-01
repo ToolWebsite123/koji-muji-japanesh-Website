@@ -5,6 +5,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
 import Kotori from "@/components/Kotori";
 import { COLUMNS, COLUMNS_UPDATED, COLUMN_HUB, getColumn } from "@/lib/columns";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { absoluteUrl, organizationNode, organizationRef, withSeo } from "@/lib/seo";
 
 // One column per keyword (lib/columns.ts), prerendered at build time and
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return withSeo(`/column/${column.slug}`, {
     title: column.metaTitle,
     description: column.metaDescription,
-  });
+  }, OG_PAGES[`column-${column.slug}`]);
 }
 
 export default async function ColumnPage({ params }: { params: Promise<{ slug: string }> }) {

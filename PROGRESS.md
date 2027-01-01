@@ -813,3 +813,14 @@ Presenting as an option only. If approved messages could one day be drawn as rea
 - H10 hero 600w mobile variant, touch targets 44px breadcrumbs/diary, input border contrast, BottomNav 12px, ContentImage 480 srcSet.
 - Kotoba C2: KOTOBA_INDEXABLE/WORRY_INDEXABLE true hi rahe, flag ready, flip Max ka decision.
 - Verified npm run check 324/324. Screenshots screens/audit-fixes/. Not pushed.
+
+## Competitive audit fixes (2027-01-01, local only, not pushed)
+- Owner: domain baad mein, baqi kar do. Domain/operator/SNS/AdSense/push keys nahi chhue.
+- M2 schema: lib/seo.ts webPageJsonLd (WebPage+BreadcrumbList+one Organization, no rating/sameAs) + components/JsonLd.tsx; legal 6 pages (about/privacy/terms/contact/disclaimer/external via LegalPage path+description), /ema, /post, /voice, /kotoba index, /worry index (visible breadcrumbs bhi add). Test lib/seo.test.ts.
+- H5 AEO: tool pages par definition lead pehle se tha; /tools, /guide, /news ke lead ko definition paragraph banaya (free/登録なし facts).
+- M5 skeleton: EveryoneStats loading ab 2-card skeleton (aria-live sr-only text, aria-busy, pulse reduced-motion mein global rule se band).
+- Kotoba enrichment (KOTOBA_INDEXABLE unchanged, true): har /kotoba/[id] par この言葉について section — level note + asal odds (lib/draw KIKKYO_ODDS) + usi fortune ke action_tip/lucky_color/lucky_time + kaisetsu_by_status notes (lib/kotoba-about.ts). 427/427 unique text, median added >140 chars, tests lib/kotoba-about.test.ts.
+- H3 performance: guide-steps 66 JPG -> WebP q80, 7.32MB -> 4.1MB; GuideSteps/gen script/e2e/cache test references update, alt/lazy same. Fortunes JS chunk (238KB) lazy-load NAHI kiya: page-scoped hai (kotoba/collection/shinnen/results), home entry par nahi; dynamic import static /kotoba list + no-JS search tor dega.
+- M1 OG: 53 nayi share images (guide/news/kotoba, worry 8, column 6, love-type pairs 36) scripts/gen-og.mjs PAGE_OG se, lambi titles ke liye font step-down; pages wire kiye. 2 images aankh se check, text cut nahi.
+- Pre-existing stale e2e fix: nav-legal privacy heading test current heading (・恋の絵馬入り) se match kiya.
+- Verified: npm run check 328/328 (71 files); build complete, prerender HTML mein schema/about/webp/OG/skeleton markers confirm; E2E guide-steps 4/4, kotoba+og-image+nav-legal 13 pass + 1 pre-existing stale fail (test fix ke baad re-run). Not pushed/deployed; live/CWV/real device not verified.

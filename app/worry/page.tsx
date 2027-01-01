@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Kotori from "@/components/Kotori";
 import { OG_PAGES } from "@/lib/og-manifest";
-import { withSeo } from "@/lib/seo";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
+import { webPageJsonLd, withSeo } from "@/lib/seo";
 import { WORRY_INDEXABLE } from "@/lib/seo-pages";
 import { WORRY_THEMES } from "@/lib/worry";
 
@@ -24,6 +26,19 @@ export function generateMetadata(): Metadata {
 export default function WorryIndexPage() {
   return (
     <div className="mx-auto flex max-w-[720px] flex-col gap-6 px-4 py-6">
+      <JsonLd
+        data={webPageJsonLd({
+          path: "/worry",
+          name: "恋の悩みガイド｜いまの気持ちに寄りそう言葉｜恋ことみくじ",
+          description:
+            "片思い、返信待ち、告白の迷い、交際中、失恋、出会い……いまの恋の状況に合わせた読みものと、やさしい小さな一歩をまとめました。占いの前に気持ちを整えたい日のガイドです。",
+          breadcrumb: [
+            { name: "恋ことみくじ", path: "/" },
+            { name: "恋の悩みガイド", path: "/worry" },
+          ],
+        })}
+      />
+      <Breadcrumbs items={[{ name: "恋ことみくじ", href: "/" }, { name: "恋の悩みガイド" }]} className="-mb-2" />
       <header className="flex flex-col items-center gap-2 text-center">
         <Kotori mood="smile" carry="letter" className="h-16 w-20" />
         <h1 className="text-2xl font-extrabold">いまの気持ちに寄りそう言葉</h1>

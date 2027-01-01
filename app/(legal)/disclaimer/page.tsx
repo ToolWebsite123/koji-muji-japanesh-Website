@@ -16,7 +16,7 @@ export const metadata: Metadata = withSeo("/disclaimer", {
 
 export default function DisclaimerPage() {
   return (
-    <LegalPage title="免責事項">
+    <LegalPage title="免責事項" path="/disclaimer" description={`${SITE_NAME}の恋みくじは楽しむためのものです。結果の受け止めかたや、サービスの利用についての注意点です。`}>
       <h2 id="sec-1">恋みくじは楽しむためのものです</h2>
       <p>
         {SITE_NAME}の結果やメッセージは、毎日を少し前向きに過ごすためのエンターテインメントです。恋愛の結果や未来の出来事を予言・保証するものではありません。

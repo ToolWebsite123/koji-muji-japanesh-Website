@@ -28,7 +28,7 @@ test.describe("arrow step images on their own pages", () => {
     expect(at("恋みくじとは？")).toBeGreaterThanOrEqual(0);
     expect(at("恋みくじとは？")).toBeLessThan(at("お知らせ"));
     expect(at("お知らせ")).toBeLessThan(at("よくある質問"));
-    await expect(page.locator('img[src="/guide-steps/home-draw-1.jpg"]')).toHaveCount(1);
+    await expect(page.locator('img[src="/guide-steps/home-draw-1.webp"]')).toHaveCount(1);
     await expect(page.locator("video")).toHaveCount(0);
   });
 
@@ -37,10 +37,10 @@ test.describe("arrow step images on their own pages", () => {
     for (const [path, slug] of PAGES) {
       await page.goto(path);
       for (let i = 1; i <= 3; i++) {
-        const img = page.locator(`img[src="/guide-steps/${slug}-${i}.jpg"]`);
+        const img = page.locator(`img[src="/guide-steps/${slug}-${i}.webp"]`);
         await expect(img, `${path} step ${i}`).toHaveCount(1);
         await expect(img, `${path} step ${i}`).toHaveAttribute("loading", "lazy");
-        const source = page.locator(`source[srcset="/guide-steps/${slug}-${i}-desktop.jpg"]`);
+        const source = page.locator(`source[srcset="/guide-steps/${slug}-${i}-desktop.webp"]`);
         await expect(source, `${path} step ${i} desktop source`).toHaveCount(1);
       }
       await expect(page.locator("video"), path).toHaveCount(0);
@@ -51,11 +51,11 @@ test.describe("arrow step images on their own pages", () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     for (const [path, slug] of PAGES.slice(0, 4)) {
       await page.goto(path);
-      const img = page.locator(`img[src="/guide-steps/${slug}-1.jpg"]`);
+      const img = page.locator(`img[src="/guide-steps/${slug}-1.webp"]`);
       await img.scrollIntoViewIfNeeded();
       await expect
         .poll(async () => img.evaluate((el: HTMLImageElement) => el.currentSrc), { timeout: 15_000 })
-        .toContain(`/guide-steps/${slug}-1-desktop.jpg`);
+        .toContain(`/guide-steps/${slug}-1-desktop.webp`);
     }
   });
 
