@@ -771,3 +771,8 @@ Presenting as an option only. If approved messages could one day be drawn as rea
 - Verified: npm run check pass (66 files/306 tests); E2E phase-b-e 7/7 --workers=1; build complete; screenshots screens/phase-b-e/ (gitignored) 13 pages x 375/1280 x light/dark = 52, all 200, overflow 0, console errors 0 except sandbox Turnstile tunnel failure; eyeballed column/seiza/ema/result/history light+dark.
 - Not pushed/deployed. Not verified: production/live, real Safari/devices, real push delivery (needs VAPID + sender), stamp/recap canvas pixel-perfect on real phones, pool adoption with real approved lines in production.
 - 2027-01-01 PUSHED LIVE on Max go (985887f..b170ab0: mobile tables + Phase A + B-E). Live verified workers.dev: /, /draw, /column + 6 columns, /seiza, /ema, /aisho + gogyo/seimei/kyusei/suuhi, /news, /enkyori, /ketsueki, /tools, /tanjoubi, /history, /collection, /worry/enkyori all 200; sitemap 517 URLs; home markers みんなの今日の結果/お知らせ/大大吉 present; /admin 404 unauth (by design), /admin/login 200; x-robots noindex on workers.dev (until domain). Sandbox Playwright cannot reach live (ERR_TUNNEL), so live mobile overflow/console not verified from sandbox — local screenshots overflow 0. Web Push still needs VAPID keys; SNS/operator info pending owner; domain koimikujido.com not bought yet.
+
+## Small fixes (2027-01-01, local only, not pushed)
+- /aisho stale wording fixed: FAQ + rhythm note now say 相性% 58〜99% shows as a 目安 (matches aishoPercent bands), instead of claiming no % is shown. FAQ JSON-LD follows the same constant.
+- Footer copyright year is auto current year (client CopyrightYear component, updates after hydration so prerendered HTML never goes stale); e2e nav-legal expects current year.
+- npm run check 306/306 pass.
