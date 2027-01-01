@@ -19,6 +19,8 @@ const toolNav = [
   { href: "/soulmate", label: "運命の人占い" },
   { href: "/kataomoi", label: "片思い占い" },
   { href: "/fukuen", label: "復縁占い" },
+  { href: "/enkyori", label: "遠距離恋愛占い" },
+  { href: "/ketsueki", label: "血液型相性" },
   { href: "/season", label: "季節の恋みくじ" },
   { href: "/print", label: "印刷できる恋みくじ" },
   { href: "/worry", label: "恋の悩みガイド" },
@@ -31,6 +33,7 @@ const toolNav = [
 
 const infoNav = [
   { href: "/tools", label: "すべてのツール" },
+  { href: "/news", label: "お知らせ" },
   { href: "/history", label: "恋みくじ履歴" },
   { href: "/post?tab=fortune", label: "恋ことばを投稿" },
   { href: "/kotoba#minna-no-kotoba", label: "みんなの恋ことば" },

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { FORTUNES } from "@/lib/fortunes";
+import seasonData from "@/data/season-fortunes.json";
+import type { SeasonMessage } from "@/lib/season";
 import { type CatalogItem, textHash } from "@/lib/progress";
 import Kotori from "@/components/Kotori";
 import CollectionGrid from "./CollectionGrid";
@@ -17,12 +19,22 @@ export const metadata: Metadata = {
 
 // Built once per deploy. Only ids, 吉凶 and a text fingerprint are sent:
 // the words of fortunes you have not drawn yet stay a surprise.
-const CATALOG: CatalogItem[] = FORTUNES.map((f) => ({
-  id: f.id,
-  k: f.kikkyo,
-  seasonal: Boolean(f.season_start),
-  h: textHash(f.text),
-}));
+const CATALOG: CatalogItem[] = [
+  ...FORTUNES.map((f) => ({
+    id: f.id,
+    k: f.kikkyo,
+    seasonal: Boolean(f.season_start),
+    h: textHash(f.text),
+  })),
+  // Hook B: the 50 seasonal messages are part of the 図鑑 too. Their ids
+  // (xmas01, sakura01, ...) never collide with the 427 daily fortunes.
+  ...(seasonData as SeasonMessage[]).map((m) => ({
+    id: m.id,
+    k: m.kikkyo,
+    seasonal: true,
+    h: textHash(m.text),
+  })),
+];
 
 export default function CollectionPage() {
   return (

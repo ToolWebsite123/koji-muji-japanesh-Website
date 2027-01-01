@@ -4,6 +4,7 @@ import {
   collectionStats,
   emptyProgress,
   parseProgress,
+  recordCollected,
   recordDraw,
   syncFromHistory,
   textHash,
@@ -102,5 +103,15 @@ describe("syncFromHistory", () => {
     expect(Object.keys(p.got).toSorted()).toEqual(["f001", "f002"]);
     // An unknown fortune still counts as a draw day for streaks
     expect(p.days).toEqual(["2026-12-01", "2026-12-02", "2026-12-03"]);
+  });
+});
+
+describe("recordCollected (seasonal, Hook B)", () => {
+  it("collects without touching draw days or streaks", () => {
+    const p = recordCollected(emptyProgress(), { ...draw("xmas01", "2026-12-24"), slug: "" });
+    expect(p.got.xmas01.s).toBe("");
+    expect(p.days).toEqual([]);
+    const again = recordCollected(p, { ...draw("xmas01", "2026-12-24"), slug: "" });
+    expect(again.got.xmas01.n).toBe(1);
   });
 });

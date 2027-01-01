@@ -14,14 +14,14 @@
 // self-referencing canonical (app/kotoba/KotobaIndex.tsx).
 // - KOTOBA_INDEXABLE: the 427 /kotoba/f001-f427 message pages
 //   (the /kotoba list itself stays indexable either way)
-// - WORRY_INDEXABLE: /worry and its 7 theme pages
+// - WORRY_INDEXABLE: /worry and its 8 theme pages
 // Flip to true (and redeploy) to make them indexable again; the metadata,
 // sitemap and llms.txt all read these flags.
 export const KOTOBA_INDEXABLE = true;
 export const WORRY_INDEXABLE = true;
 
 const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "daily" | "weekly" | "monthly" | "yearly"; lastModified: string }[] = [
-  { path: "/", priority: 1, changeFrequency: "daily", lastModified: "2026-12-21" },
+  { path: "/", priority: 1, changeFrequency: "daily", lastModified: "2027-01-01" },
   { path: "/calendar", priority: 0.8, changeFrequency: "daily", lastModified: "2026-12-20" },
   { path: "/aisho", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-20" },
   { path: "/signs", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-21" },
@@ -42,6 +42,9 @@ const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "dai
   { path: "/soulmate", priority: 0.7, changeFrequency: "yearly", lastModified: "2026-12-20" },
   { path: "/kataomoi", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-20" },
   { path: "/fukuen", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-20" },
+  { path: "/enkyori", priority: 0.7, changeFrequency: "monthly", lastModified: "2027-01-01" },
+  { path: "/ketsueki", priority: 0.7, changeFrequency: "monthly", lastModified: "2027-01-01" },
+  { path: "/news", priority: 0.5, changeFrequency: "weekly", lastModified: "2027-01-01" },
   { path: "/tools", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-20" },
   { path: "/season", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-21" },
   { path: "/post", priority: 0.6, changeFrequency: "daily", lastModified: "2026-12-21" },
@@ -56,6 +59,7 @@ const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "dai
   { path: "/worry/shitsuren", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-21" },
   { path: "/worry/fukuen", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-21" },
   { path: "/worry/deai", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-21" },
+  { path: "/worry/enkyori", priority: 0.5, changeFrequency: "monthly", lastModified: "2027-01-01" },
   { path: "/about-mikuji", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-18" },
   { path: "/faq", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-21" },
   { path: "/about", priority: 0.4, changeFrequency: "yearly", lastModified: "2026-12-20" },

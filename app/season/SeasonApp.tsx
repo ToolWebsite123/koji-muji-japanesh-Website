@@ -6,6 +6,7 @@ import Kotori from "@/components/Kotori";
 import { KIKKYO_LABEL } from "@/lib/kikkyo";
 import { pickSeasonMessage, SEASON_STORE, SEASONS, type SeasonId, type SeasonMessage } from "@/lib/season";
 import { fortuneDay } from "@/lib/time";
+import { loadProgress, recordCollected, saveProgress } from "@/lib/progress";
 
 type Saved = { seed: number; drawn: Partial<Record<SeasonId, string>> };
 
@@ -71,7 +72,15 @@ export default function SeasonApp({ season, messages }: { season: SeasonId; mess
 
   useEffect(() => {
     const saved = readSaved();
-    if (saved?.drawn[season] === fortuneDay()) setMsg(pickSeasonMessage(messages, saved.seed, fortuneDay()));
+    if (!saved?.drawn[season]) return;
+    // Backfill the 図鑑 with the last seasonal message this device drew
+    // (Hook B): the stored seed + day rebuild the exact same message.
+    const lastDay = saved.drawn[season] as string;
+    const last = pickSeasonMessage(messages, saved.seed, lastDay);
+    saveProgress(
+      recordCollected(loadProgress(), { fid: last.id, kikkyo: last.kikkyo, lines: last.text, day: lastDay, slug: "" }),
+    );
+    if (lastDay === fortuneDay()) setMsg(last);
   }, [season, messages]);
 
   function draw() {
@@ -83,7 +92,13 @@ export default function SeasonApp({ season, messages }: { season: SeasonId; mess
     } catch {
       // not saved
     }
-    setMsg(pickSeasonMessage(messages, saved.seed, day));
+    const picked = pickSeasonMessage(messages, saved.seed, day);
+    // Hook B: seasonal messages are collected in the 図鑑 (device only,
+    // streak untouched — that is for the daily 恋みくじ).
+    saveProgress(
+      recordCollected(loadProgress(), { fid: picked.id, kikkyo: picked.kikkyo, lines: picked.text, day, slug: "" }),
+    );
+    setMsg(picked);
   }
 
   return (
@@ -123,7 +138,7 @@ export default function SeasonApp({ season, messages }: { season: SeasonId; mess
               {msg.next}
             </p>
           </div>
-          <p className="text-xs opacity-90">また明日、ちがう言葉が届きます。</p>
+          <p className="text-xs opacity-90">この言葉は恋みくじ図鑑にしまわれました。また明日、ちがう言葉が届きます。</p>
         </div>
       )}
     </div>

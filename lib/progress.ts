@@ -64,8 +64,10 @@ export function parseProgress(raw: unknown): Progress {
   return p;
 }
 
-// Adds one draw. Safe to call again for the same result (page reloads).
-export function recordDraw(p: Progress, r: DrawRecord): Progress {
+// Adds one collected message without touching draw days/streaks.
+// Used for seasonal messages (Hook B): they belong in the 図鑑, but the
+// streak is for the daily 恋みくじ only.
+export function recordCollected(p: Progress, r: DrawRecord): Progress {
   const got = { ...p.got };
   const old = got[r.fid];
   if (!old) {
@@ -76,8 +78,14 @@ export function recordDraw(p: Progress, r: DrawRecord): Progress {
     // Older draw found later (e.g. restored from a backup)
     got[r.fid] = { ...old, d: r.day, n: old.n + 1 };
   }
-  const days = p.days.includes(r.day) ? p.days : [...p.days, r.day].toSorted().slice(-DAYS_MAX);
-  return { ...p, got, days };
+  return { ...p, got };
+}
+
+// Adds one daily draw. Safe to call again for the same result (page reloads).
+export function recordDraw(p: Progress, r: DrawRecord): Progress {
+  const next = recordCollected(p, r);
+  const days = next.days.includes(r.day) ? next.days : [...next.days, r.day].toSorted().slice(-DAYS_MAX);
+  return { ...next, days };
 }
 
 // Short text fingerprint, used to find the fortune id of old history entries

@@ -1,16 +1,16 @@
-// GET /api/stats/today — "今日ひかれた恋みくじ" counter (PRD G1, Section 12).
-// Cached for 60 seconds in memory and by browsers / the CDN.
+// GET /api/stats/today — real aggregate counts for the home page:
+// today + this month totals, 吉凶 mix, 大大吉 remaining (Hook A + D).
+// Aggregate numbers only. Cached 60 seconds in memory and by browsers/CDN.
 
-import { getTodayDrawCount } from "@/lib/stats";
-import { fortuneDay } from "@/lib/time";
+import { getPublicStats } from "@/lib/stats";
 
 export async function GET(): Promise<Response> {
-  const draws = await getTodayDrawCount();
-  return new Response(JSON.stringify({ day: fortuneDay(), draws }), {
-    status: draws === null ? 503 : 200,
+  const stats = await getPublicStats();
+  return new Response(JSON.stringify(stats ?? { draws: null }), {
+    status: stats === null ? 503 : 200,
     headers: {
       "Content-Type": "application/json",
-      "Cache-Control": draws === null ? "no-store" : "public, max-age=60",
+      "Cache-Control": stats === null ? "no-store" : "public, max-age=60",
     },
   });
 }

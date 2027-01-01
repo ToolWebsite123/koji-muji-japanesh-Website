@@ -3,6 +3,8 @@ import { expect, test } from "@playwright/test";
 
 type F = { id: string; kikkyo: string; text: string[] };
 const FORTUNES = JSON.parse(readFileSync("data/fortunes.json", "utf8")) as F[];
+const SEASON = JSON.parse(readFileSync("data/season-fortunes.json", "utf8")) as F[];
+const TOTAL = FORTUNES.length + SEASON.length; // 427 daily + 50 seasonal (Hook B)
 
 const PROFILE = {
   nickname: "",
@@ -20,7 +22,7 @@ test.describe("G4 図鑑", () => {
   test("empty collection shows unseen cards (not locked) and a draw button", async ({ page }) => {
     await page.goto("/collection");
     await expect(page.getByRole("heading", { name: "恋みくじ図鑑" })).toBeVisible();
-    await expect(page.getByText(`/ ${FORTUNES.length}`, { exact: true })).toBeVisible();
+    await expect(page.getByText(`/ ${TOTAL}`, { exact: true })).toBeVisible();
     // Cards come a page at a time (48), with a button for the rest
     await expect(page.getByText("まだ出会っていない", { exact: true })).toHaveCount(48);
     await expect(page.getByRole("button", { name: /もっと見る/ })).toBeVisible();
@@ -50,7 +52,7 @@ test.describe("G4 図鑑", () => {
     const progress = page.getByRole("progressbar", { name: "図鑑の達成率" });
     await expect(progress).toBeVisible();
     // The progress card counts today's fortune + the old one (unless the same)
-    await expect(page.locator('section[aria-label="集めた数"] p').first()).toContainText(/^[12] \/ 427/);
+    await expect(page.locator('section[aria-label="集めた数"] p').first()).toContainText(/^[12] \/ 477/);
 
     // The old entry was matched by its text
     await expect(page.getByRole("link", { name: new RegExp(old.text[0]) })).toBeVisible();

@@ -28,6 +28,8 @@ export const CONTENT_UPDATED = {
   "love-type-aisho": "2026-12-21",
   kotoba: "2026-12-21",
   worry: "2026-12-21",
+  enkyori: "2027-01-01",
+  ketsueki: "2027-01-01",
 } as const;
 
 export type ContentPage = keyof typeof CONTENT_UPDATED;

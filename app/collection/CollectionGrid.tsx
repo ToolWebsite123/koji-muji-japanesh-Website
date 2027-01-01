@@ -127,7 +127,7 @@ export default function CollectionGrid({ catalog }: { catalog: CatalogItem[] }) 
             return (
               <li key={c.id}>
                 <Link
-                  href={`/result/${got.s}`}
+                  href={got.s ? `/result/${got.s}` : "/season"}
                   prefetch={false}
                   className="letter-paper flex min-h-36 h-full flex-col gap-2 rounded-card-sm border border-line p-3 shadow-sm transition-transform hover:-translate-y-0.5"
                   style={{ borderTop: `4px solid ${KIKKYO_ACCENT[c.k]}` }}

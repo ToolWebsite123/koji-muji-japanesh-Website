@@ -16,6 +16,8 @@ export const TOOLS: ToolItem[] = [
   { href: "/print", title: "印刷できる恋みくじ", text: "文化祭やイベントに。10〜100枚をA4で印刷できます。", tag: "印刷" },
   { href: "/kataomoi", title: "片思い占い", text: "片思い中で引く恋みくじ。今日の言葉と次の一歩が届きます。", tag: "毎日" },
   { href: "/fukuen", title: "復縁占い", text: "復縁したいで引く恋みくじ。今日の言葉と次の一歩が届きます。", tag: "毎日" },
+  { href: "/enkyori", title: "遠距離恋愛占い", text: "遠距離恋愛中で引く恋みくじ。会えない日の言葉と次の一歩が届きます。", tag: "毎日" },
+  { href: "/ketsueki", title: "血液型相性", text: "ふたりの血液型を選ぶだけ。全10ペアの相性の読みもの。", tag: "診断" },
   { href: "/collection", title: "恋みくじ図鑑", text: "出会った恋みくじと、つづけて引いた日数を記録。", tag: "記録" },
   { href: "/words", title: "恋の言葉辞典", text: "片思い・脈あり・既読スルーなど、恋の言葉をやさしく解説。", tag: "読む" },
   { href: "/tarot", title: "恋愛タロット", text: "大アルカナ22枚。1枚引きと、相手の気持ちをみる3枚引き。", tag: "タロット" },
@@ -29,8 +31,8 @@ export const TOOLS: ToolItem[] = [
 // (asserted in lib/tools.test.ts), so the H2 structure never drifts
 // from the card list.
 export const TOOL_GROUPS: { title: string; hrefs: string[] }[] = [
-  { title: "今日引く恋みくじ", hrefs: ["/draw", "/kataomoi", "/fukuen"] },
-  { title: "ふたり・診断", hrefs: ["/aisho", "/signs", "/signs/line", "/signs/shokuba", "/love-type", "/love-type/aisho", "/soulmate", "/tarot", "/tanjoubi"] },
+  { title: "今日引く恋みくじ", hrefs: ["/draw", "/kataomoi", "/fukuen", "/enkyori"] },
+  { title: "ふたり・診断", hrefs: ["/aisho", "/signs", "/signs/line", "/signs/shokuba", "/love-type", "/love-type/aisho", "/soulmate", "/tarot", "/tanjoubi", "/ketsueki"] },
   { title: "特別な日・印刷", hrefs: ["/shinnen", "/season", "/print"] },
   { title: "読む・記録", hrefs: ["/words", "/omikuji-junban", "/jinja", "/kotoba", "/collection"] },
 ];

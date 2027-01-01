@@ -16,7 +16,7 @@ describe("indexed pages / sitemap lastmod", () => {
   it("kotoba/worry indexing flags are on (owner change 2026-12-21 cancelled the noindex) and worry is in the sitemap list", () => {
     expect(KOTOBA_INDEXABLE).toBe(true);
     expect(WORRY_INDEXABLE).toBe(true);
-    expect(INDEXED_PAGES.filter((p) => p.path === "/worry" || p.path.startsWith("/worry/"))).toHaveLength(8);
+    expect(INDEXED_PAGES.filter((p) => p.path === "/worry" || p.path.startsWith("/worry/"))).toHaveLength(9);
     expect(INDEXED_PAGES.some((p) => p.path === "/kotoba")).toBe(true);
   });
 });
