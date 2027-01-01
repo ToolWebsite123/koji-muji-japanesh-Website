@@ -161,6 +161,27 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS idx_user_fortunes_public ON user_fortunes(moderation, hidden, created_at DESC)`,
   `CREATE INDEX IF NOT EXISTS idx_user_fortunes_device ON user_fortunes(device_key, created_at)`,
   `CREATE INDEX IF NOT EXISTS idx_user_fortunes_hash ON user_fortunes(body_hash)`,
+  `CREATE TABLE IF NOT EXISTS ema_wishes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  body TEXT NOT NULL,
+  nickname TEXT NOT NULL DEFAULT '',
+  moderation TEXT NOT NULL DEFAULT 'pending',
+  hidden INTEGER NOT NULL DEFAULT 0,
+  care INTEGER NOT NULL DEFAULT 0,
+  reports INTEGER NOT NULL DEFAULT 0,
+  device_key TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  reviewed_at INTEGER
+)`,
+  `CREATE INDEX IF NOT EXISTS idx_ema_public ON ema_wishes(moderation, hidden, created_at DESC)`,
+  `CREATE INDEX IF NOT EXISTS idx_ema_device ON ema_wishes(device_key, created_at)`,
+  `CREATE TABLE IF NOT EXISTS push_subscriptions (
+  endpoint TEXT PRIMARY KEY,
+  p256dh TEXT NOT NULL,
+  auth TEXT NOT NULL,
+  hour INTEGER NOT NULL DEFAULT 7,
+  created_at INTEGER NOT NULL
+)`,
   `CREATE TABLE IF NOT EXISTS reports (
   kind TEXT NOT NULL,
   item_id INTEGER NOT NULL,
@@ -175,6 +196,7 @@ const SCHEMA = [
 // SQLite has no "ADD COLUMN IF NOT EXISTS", so each is added only when missing.
 const ADDED_COLUMNS: { table: string; column: string; type: string }[] = [
   { table: "draws", column: "user_key", type: "TEXT" }, // 0006
+  { table: "user_fortunes", column: "in_pool", type: "INTEGER NOT NULL DEFAULT 0" }, // 0014
 ];
 
 // Indexes that need the added columns above

@@ -9,6 +9,7 @@ import {
   SEASON_LABEL,
   aishoAxes,
   aishoFor,
+  aishoPercent,
   aishoNameError,
   birthdayError,
   formatBirthdayJa,
@@ -241,6 +242,7 @@ export default function AishoApp() {
           >
             {AISHO_RANK_LABEL[r.rank]}
           </p>
+          <p className="text-sm text-muted">相性% <span className="font-display text-3xl font-extrabold text-primary-text">{aishoPercent(shown.me, shown.partner, shown.day, shown.birthdays)}%</span>（目安です）</p>
           <h2 className="text-lg font-bold text-primary-text">{r.title}</h2>
           <div className="flex flex-col gap-1 text-2xl font-bold">
             {r.lines.map((l) => (

@@ -127,3 +127,24 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(cacheFirst(request));
   }
 });
+
+// Morning reminder (Hook E): only shown when the owner sends a push to
+// opted-in subscriptions; night sending is blocked server-side.
+self.addEventListener("push", (event) => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch { data = {}; }
+  const title = data.title || "恋ことみくじ";
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: data.body || "今日の恋みくじをひいてみませんか。",
+      icon: "/icons/icon-192.png",
+      badge: "/icons/icon-192.png",
+      data: { url: data.url || "/draw" },
+    }),
+  );
+});
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || "/draw";
+  event.waitUntil(clients.openWindow(url));
+});

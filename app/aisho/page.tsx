@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AishoContent from "@/components/AishoContent";
 import { OG_PAGES } from "@/lib/og-manifest";
@@ -35,6 +36,11 @@ export default function AishoPage() {
       <div className="mx-auto w-full max-w-[560px]">
         <AishoApp />
       </div>
+      <nav aria-label="ほかの相性の見方" className="mx-auto flex w-full max-w-[960px] flex-wrap justify-center gap-2">
+        {[["/aisho/gogyo","五行相性"],["/aisho/seimei","姓名相性"],["/aisho/kyusei","九星相性"],["/aisho/suuhi","数秘相性"],["/ketsueki","血液型相性"]].map(([href,label])=>(
+          <Link key={href} href={href} prefetch={false} className="tap rounded-full border border-line bg-surface px-4 py-2 text-sm font-bold">{label}</Link>
+        ))}
+      </nav>
       <AishoContent />
     </div>
   );

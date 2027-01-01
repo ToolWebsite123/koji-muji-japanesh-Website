@@ -37,6 +37,13 @@ const BODY_HEAD = `# 恋ことみくじ
 - [恋ことみくじのしくみ（確率とデータの扱い）](https://koimikujido.com/about-mikuji): 運勢の出る確率、大安の日のルール、入力データの扱いの説明
 - [大安・六曜カレンダー](https://koimikujido.com/calendar): 今日の六曜と今月の大安、一粒万倍日・天赦日がわかる無料カレンダー
 - [よくある質問](https://koimikujido.com/faq): 使いかた、1日に引ける回数、大大吉、履歴の引き継ぎなどの質問と答え
+- [今日の星座恋愛運](https://koimikujido.com/seiza): 12星座の今日の恋愛運ランキング。日付で決まり、毎日変わる。目安として楽しむもの
+- [五行相性](https://koimikujido.com/aisho/gogyo): 生まれ年から見る五行の相性診断。入力は端末の中だけ
+- [姓名相性](https://koimikujido.com/aisho/seimei): ふたりの名前の響きで見る相性診断。入力は端末の中だけ
+- [九星相性](https://koimikujido.com/aisho/kyusei): 生まれ年から見る九星気学の相性診断。入力は端末の中だけ
+- [数秘相性](https://koimikujido.com/aisho/suuhi): 誕生日の数字で見る数秘術の相性診断。入力は端末の中だけ
+- [恋のコラム](https://koimikujido.com/column): バレンタイン・ホワイトデー・七夕・夏祭り・卒業の季節コラムと、結果の見かたの解説
+- [恋の絵馬](https://koimikujido.com/ema): 恋の願いごとを書ける絵馬壁。運営が確認して承認したものだけ公開
 - [占い・診断いちらん](https://koimikujido.com/tools): 恋みくじ・相性みくじ・恋愛タイプ診断・ソウルメイト診断など、すべての占い・診断とツールのまとめ。すべて無料・登録なし
 `;
 

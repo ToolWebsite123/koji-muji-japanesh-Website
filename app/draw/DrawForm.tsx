@@ -26,12 +26,12 @@ import {
 const STORAGE_KEY = "koikoto:profile:v1";
 
 // Ask the server for today's fortune (runs while ことり is flying in)
-async function requestDraw(profile: Profile): Promise<DrawResponse> {
+async function requestDraw(profile: Profile, slip: number | null): Promise<DrawResponse> {
   try {
     const res = await fetch("/api/draw", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(profile),
+      body: JSON.stringify(slip ? { ...profile, slip } : profile),
     });
     return (await res.json()) as DrawResponse;
   } catch {
@@ -68,6 +68,7 @@ export default function DrawForm({ initialStatus }: { initialStatus?: string }) 
   // must never put nickname/gender/age in the URL (form is method=post too).
   const [hydrated, setHydrated] = useState(false);
   const [systemReduced, setSystemReduced] = useState(false);
+  const [slip, setSlip] = useState<number | null>(null);
 
   // Restore previous answers and settings after the page loads
   useEffect(() => {
@@ -123,7 +124,7 @@ export default function DrawForm({ initialStatus }: { initialStatus?: string }) 
     setDrawn(null);
     setOpened(null);
     setPhase("drawing");
-    void requestDraw(clean).then((r) => {
+    void requestDraw(clean, slip).then((r) => {
       if (r.ok) {
         setDrawn({ slug: r.slug, kikkyo: r.kikkyo });
         return;
@@ -237,6 +238,16 @@ export default function DrawForm({ initialStatus }: { initialStatus?: string }) 
         onChange={(v) => set("status", v)}
         columns={2}
       />
+
+      <fieldset className="flex flex-col gap-2">
+        <legend className="font-bold">札を自分で選ぶ<span className="ml-2 text-xs font-normal text-muted">任意・選ばなければおまかせ</span></legend>
+        <div className="grid grid-cols-4 gap-2 sm:grid-cols-6" role="group" aria-label="札を選ぶ">
+          {Array.from({length:12},(_,i)=>i+1).map((n)=>(
+            <button key={n} type="button" aria-pressed={slip===n} onClick={()=>setSlip(slip===n?null:n)} className={`tap min-h-14 rounded-card-sm border px-2 py-3 font-display font-bold ${slip===n?"border-primary bg-soft text-primary-text":"border-line bg-surface"}`}>{n}番</button>
+          ))}
+        </div>
+        <p className="text-xs text-muted" aria-live="polite">{slip ? `${slip}番の札を選びました。運勢の確率は変わりません。` : "気になる札があれば選んでね。運勢の確率は変わりません。"}</p>
+      </fieldset>
 
       {/* Blur mode: hides nickname and status on the result screen (F5) */}
       <div className="rounded-card border border-line bg-soft p-4">

@@ -4,6 +4,7 @@ import LegalPage from "@/components/LegalPage";
 import { CONTENT_UPDATED, formatContentDate } from "@/lib/content-dates";
 import { KIKKYO_ODDS } from "@/lib/draw";
 import { MESSAGE_ORIGIN } from "@/lib/message-origin";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 import { REPORTS_TO_HIDE } from "@/lib/ugc";
@@ -16,7 +17,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = withSeo("/faq", {
   title: `よくある質問｜${SITE_NAME}`,
   description: `${SITE_NAME}の使いかた、1日にひける回数、大大吉、履歴の引き継ぎなど、よくある質問にお答えします。`,
-});
+}, OG_PAGES["faq"]);
 
 // `a` is plain text (also used for Google's FAQ structured data); `extra` adds links on the page only
 const FAQ: { q: string; a: string; extra?: React.ReactNode }[] = [

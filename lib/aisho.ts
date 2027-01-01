@@ -375,3 +375,16 @@ export function aishoNameError(name: string): "empty" | "too_long" | null {
   if (charCount(t) > AISHO_NAME_MAX) return "too_long";
   return null;
 }
+
+// 相性% (Phase D): gentle deterministic band by rank, 目安 only.
+export function aishoPercent(a: string, b: string, day: string, birthdays?: AishoBirthdays): number {
+  const r = aishoFor(a, b, day, birthdays);
+  const bands: Record<AishoRank, [number, number]> = {
+    daikichi: [90, 99], chukichi: [82, 91], kichi: [74, 85], shokichi: [66, 77], suekichi: [58, 69],
+  };
+  const [low, high] = bands[r.rank];
+  let h = 0x811c9dc5;
+  const key = `${pairKey(a, b)}:${day}`;
+  for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return low + ((h >>> 0) % (high - low + 1));
+}

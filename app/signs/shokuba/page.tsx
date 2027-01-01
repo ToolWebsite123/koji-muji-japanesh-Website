@@ -3,6 +3,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import SignsShokubaContent, { SIGNS_SHOKUBA_DESCRIPTION, SIGNS_SHOKUBA_TITLE } from "@/components/SignsShokubaContent";
 import SignsVariantCheck from "@/components/SignsVariantCheck";
 import { SHOKUBA_SIGNS } from "@/lib/signs-variants";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 
 // Prerendered once at build time and edge-cached; the check runs only in
@@ -13,7 +14,7 @@ export function generateMetadata(): Metadata {
   return withSeo("/signs/shokuba", {
     title: SIGNS_SHOKUBA_TITLE,
     description: SIGNS_SHOKUBA_DESCRIPTION,
-  });
+  }, OG_PAGES["signs-shokuba"]);
 }
 
 export default function SignsShokubaPage() {

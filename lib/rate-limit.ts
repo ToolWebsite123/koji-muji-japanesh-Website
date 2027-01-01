@@ -23,6 +23,8 @@ export const RATE_LIMITS = {
   // みんなの恋ことば submissions: generous for shared school/family IPs,
   // stops cookie-rotation floods the per-device limit cannot see
   "user-fortune": { limit: 10, windowMs: 60 * 60 * 1000 },
+  ema: { limit: 10, windowMs: 60 * 60 * 1000 },
+  push: { limit: 10, windowMs: 60 * 60 * 1000 },
 } as const;
 
 export type RateBucket = keyof typeof RATE_LIMITS;

@@ -42,6 +42,10 @@ export default function KotobaView({ filter }: { filter: KotobaFilter }) {
           運勢と恋の状況でしぼりこめます。
         </p>
       </header>
+      <div className="flex flex-col gap-3 leading-8 text-ink/90">
+        <p>ここは、恋ことみくじの言葉の図書館です。大大吉から大凶まで、すべての恋文を運勢と恋の状況で探せます。気になる言葉を開くと、解説と次の一歩、似た言葉も読めます。</p>
+        <p>今日の結果を待たずに読みたい日や、前に出会った言葉を探したい日にどうぞ。読者が投稿し、運営が承認した「みんなの恋ことば」もこのページの下に並びます。</p>
+      </div>
 
       <form method="get" action="/kotoba" role="search" className="flex gap-2">
         {filter.kikkyo && <input type="hidden" name="kikkyo" value={filter.kikkyo} />}

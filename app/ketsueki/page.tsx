@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import KetsuekiContent from "@/components/KetsuekiContent";
 import Kotori from "@/components/Kotori";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import KetsuekiTool from "./KetsuekiTool";
 
@@ -13,7 +14,7 @@ export function generateMetadata(): Metadata {
     title: "血液型相性｜ふたりの血液型で見る無料診断｜恋ことみくじ",
     description:
       "血液型相性は、ふたりの血液型を選ぶだけで読める無料の相性診断です。A型・B型・O型・AB型の全10ペアの読みものつき。登録不要で、選んだ血液型は送信されません。",
-  });
+  }, OG_PAGES["ketsueki"]);
 }
 
 export default function KetsuekiPage() {

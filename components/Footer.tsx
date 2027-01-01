@@ -29,6 +29,9 @@ const toolNav = [
   { href: "/tanjoubi", label: "誕生日占い" },
   { href: "/jinja", label: "縁結び神社" },
   { href: "/omikuji-junban", label: "おみくじ順番" },
+  { href: "/seiza", label: "今日の星座恋愛運" },
+  { href: "/column", label: "恋のコラム" },
+  { href: "/ema", label: "恋の絵馬" },
 ] as const;
 
 const infoNav = [

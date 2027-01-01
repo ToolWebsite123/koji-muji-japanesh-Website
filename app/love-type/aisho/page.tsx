@@ -4,6 +4,7 @@ import LoveTypeAishoHubContent, {
   LOVE_TYPE_AISHO_DESCRIPTION,
   LOVE_TYPE_AISHO_TITLE,
 } from "@/components/LoveTypeAishoHubContent";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 
 // Prerendered once at build time and edge-cached; guide content only.
@@ -13,7 +14,7 @@ export function generateMetadata(): Metadata {
   return withSeo("/love-type/aisho", {
     title: LOVE_TYPE_AISHO_TITLE,
     description: LOVE_TYPE_AISHO_DESCRIPTION,
-  });
+  }, OG_PAGES["love-type-aisho"]);
 }
 
 export default function LoveTypeAishoPage() {

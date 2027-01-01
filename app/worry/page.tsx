@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Kotori from "@/components/Kotori";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import { WORRY_INDEXABLE } from "@/lib/seo-pages";
 import { WORRY_THEMES } from "@/lib/worry";
@@ -18,7 +19,7 @@ export function generateMetadata(): Metadata {
     description:
       "片思い、返信待ち、告白の迷い、交際中、失恋、出会い……いまの恋の状況に合わせた読みものと、やさしい小さな一歩をまとめました。占いの前に気持ちを整えたい日のガイドです。",
     ...(WORRY_INDEXABLE ? {} : { robots: { index: false, follow: true } }),
-  });
+  }, OG_PAGES["worry"]);
 }
 export default function WorryIndexPage() {
   return (
@@ -32,6 +33,10 @@ export default function WorryIndexPage() {
           やさしい読みものと小さな一歩をまとめました。
         </p>
       </header>
+      <div className="flex flex-col gap-3 leading-8 text-ink/90">
+        <p>気持ちが揺れる日は、占いの結果だけで決めようとすると、かえって不安が大きくなることがあります。恋の悩みガイドは、片思いや返信待ち、告白の迷いなど、いまの状況ごとに気持ちを整理するための読みものです。</p>
+        <p>それぞれのページには、よくある気持ちの動きと、今日できる小さな一歩をまとめました。読み終えたら、恋みくじを一日にひとつ引いて、言葉をそっと受け取ってみてください。</p>
+      </div>
       <ul className="grid gap-3 sm:grid-cols-2">
         {WORRY_THEMES.map((t) => (
           <li key={t.slug}>

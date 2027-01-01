@@ -44,6 +44,7 @@ const DrawInput = z.object({
   relation: z.string().check(z.maxLength(32)),
   status: z.string().check(z.maxLength(32)),
   blur: z.boolean(),
+  slip: z.optional(z.number()),
 });
 
 export type DrawResponse =
@@ -157,8 +158,28 @@ export async function POST(request: Request): Promise<Response> {
     }
 
     // 6. Tags filter, skip the last 30 days, random pick
-    const fortune = selectFortune({ fortunes: FORTUNES, profile, day, kikkyo, recentIds, random: secureRandom });
-    if (!fortune) throw new Error(`No fortune found for ${kikkyo}`);
+    const bundled = selectFortune({ fortunes: FORTUNES, profile, day, kikkyo, recentIds, random: secureRandom, slip: parsed.data.slip });
+    if (!bundled) throw new Error(`No fortune found for ${kikkyo}`);
+    // Phase E: adopted user lines (owner-approved + in_pool) may appear.
+    // 15% chance when a matching one exists; never care/hidden/pending.
+    let fortuneId = bundled.id;
+    if (secureRandom() < 0.15) {
+      try {
+        const pool = await db
+          .prepare(
+            `SELECT id FROM user_fortunes
+             WHERE moderation='approved' AND hidden=0 AND care=0 AND in_pool=1 AND level=?
+               AND (situations='[]' OR situations LIKE ?)
+             ORDER BY RANDOM() LIMIT 1`,
+          )
+          .bind(kikkyo, `%"${profile.status}"%`)
+          .first<{ id: number }>();
+        if (pool && !recentIds.includes(`u${pool.id}`)) fortuneId = `u${pool.id}`;
+      } catch {
+        // pool is optional; bundled fortune still works
+      }
+    }
+    const fortune = { ...bundled, id: fortuneId };
 
     // 7. Save, count, set cookie. The UNIQUE (user_key, draw_date) index stops
     // a second draw even if two requests arrive at the same time.

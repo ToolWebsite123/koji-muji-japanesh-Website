@@ -14,6 +14,9 @@ export const WALLPAPER_THEMES = [
   { id: "night", label: "夜空" },
   { id: "letter", label: "恋文" },
   { id: "sakura", label: "さくら" },
+  { id: "wine", label: "ワイン" },
+  { id: "gold", label: "ゴールド" },
+  { id: "mint", label: "ミント" },
 ] as const;
 export type WallpaperTheme = (typeof WALLPAPER_THEMES)[number]["id"];
 
@@ -312,6 +315,9 @@ const WALLPAPER_PALETTES: Record<WallpaperTheme, WallpaperPalette> = {
     brand: C.primaryDark,
     decor: "petals",
   },
+  wine: { stops: ["#590d22", "#7a1735", "#2b1630"], ink: "#FFF8F5", sub: "#F1D3DA", frame: "rgba(226,184,107,0.6)", accent: C.gold, brand: C.gold, decor: "stars" },
+  gold: { stops: ["#FFF6DE", "#F7E3B0", "#FFF8F5"], ink: C.ink, sub: C.muted2, frame: "rgba(180,130,40,0.45)", accent: "#B48228", brand: "#8A5E14", decor: "petals" },
+  mint: { stops: ["#E8F6EF", "#D3EDE0", "#FFF8F5"], ink: C.ink, sub: "#3F6650", frame: "rgba(63,102,80,0.4)", accent: "#3F7A5C", brand: "#2F5C44", decor: "stars" },
 };
 
 function drawWallpaper(ctx: CanvasRenderingContext2D, d: ShareImageData) {
@@ -400,7 +406,7 @@ function drawWallpaper(ctx: CanvasRenderingContext2D, d: ShareImageData) {
 
 export async function makeShareImage(kind: ShareImageKind, d: ShareImageData): Promise<Blob> {
   const all = d.lines.join("") + (d.name ?? "") + d.actionTip + d.luckyColor + d.luckyTime + d.dateLabel +
-    "恋ことみくじ#今日のラッキーアクションカラータイム｜へTo.ことりより恋文あなた夜空さくら" + KIKKYO_LABEL[d.kikkyo];
+    "恋ことみくじ#今日のラッキーアクションカラータイム｜へTo.ことりより恋文あなた夜空さくらワインゴールドミント" + KIKKYO_LABEL[d.kikkyo];
   await loadFonts(all);
 
   const canvas = document.createElement("canvas");

@@ -15,9 +15,9 @@ import { isVoiceStage, REPLY_MAX } from "@/lib/ugc";
 import { clearSimilarCache } from "@/lib/ugc-server";
 
 const Input = z.object({
-  kind: z.enum(["voice", "post", "kotoba", "contact"]),
+  kind: z.enum(["voice", "post", "kotoba", "contact", "ema"]),
   id: z.number().check(z.int(), z.positive()),
-  action: z.enum(["approve", "reject", "pending", "hide", "unhide", "clear_reports", "stage", "reply", "read", "unread", "delete", "clear_nickname"]),
+  action: z.enum(["approve", "reject", "pending", "hide", "unhide", "clear_reports", "stage", "reply", "read", "unread", "delete", "clear_nickname", "pool_on", "pool_off"]),
   stage: z.optional(z.string()),
   reply: z.optional(z.string().check(z.maxLength(REPLY_MAX))),
 });
@@ -50,7 +50,7 @@ export async function POST(request: Request): Promise<Response> {
   if ((kind === "contact" && ugcOnly) || (kind !== "contact" && contactOnly)) {
     return json({ ok: false, error: "bad_request" }, 400);
   }
-  const table = kind === "voice" ? "voices" : kind === "kotoba" ? "user_fortunes" : "posts";
+  const table = kind === "voice" ? "voices" : kind === "kotoba" ? "user_fortunes" : kind === "ema" ? "ema_wishes" : "posts";
   const now = Date.now();
 
   let sql: string;
@@ -61,7 +61,7 @@ export async function POST(request: Request): Promise<Response> {
     case "pending":
       // 公開 also unhides, so one tap always makes the item public.
       // Posts with words of serious distress can never be made public.
-      sql = `UPDATE ${table} SET moderation = ?, reviewed_at = ?${action === "approve" ? ", hidden = 0" : ""} WHERE id = ?${(kind === "post" || kind === "kotoba") && action === "approve" ? " AND care = 0" : ""}`;
+      sql = `UPDATE ${table} SET moderation = ?, reviewed_at = ?${action === "approve" ? ", hidden = 0" : ""} WHERE id = ?${(kind === "post" || kind === "kotoba" || kind === "ema") && action === "approve" ? " AND care = 0" : ""}`;
       args = [action === "approve" ? "approved" : action === "reject" ? "rejected" : "pending", now, id];
       break;
     case "hide":
@@ -80,7 +80,7 @@ export async function POST(request: Request): Promise<Response> {
       args = [p.data.stage, id];
       break;
     case "reply":
-      if (kind === "kotoba") return json({ ok: false, error: "bad_request" }, 400);
+      if (kind === "kotoba" || kind === "ema") return json({ ok: false, error: "bad_request" }, 400);
       sql = `UPDATE ${table} SET reply = ? WHERE id = ?`;
       args = [(p.data.reply ?? "").trim(), id];
       break;
@@ -89,6 +89,14 @@ export async function POST(request: Request): Promise<Response> {
       // clear only the nickname, never edit the user's words.
       if (kind !== "kotoba") return json({ ok: false, error: "bad_request" }, 400);
       sql = "UPDATE user_fortunes SET nickname = '' WHERE id = ?";
+      args = [id];
+      break;
+    case "pool_on":
+    case "pool_off":
+      if (kind !== "kotoba") return json({ ok: false, error: "bad_request" }, 400);
+      sql = action === "pool_on"
+        ? "UPDATE user_fortunes SET in_pool = 1 WHERE id = ? AND moderation = 'approved' AND hidden = 0 AND care = 0"
+        : "UPDATE user_fortunes SET in_pool = 0 WHERE id = ?";
       args = [id];
       break;
     case "read":
@@ -112,7 +120,7 @@ export async function POST(request: Request): Promise<Response> {
       const idColumn = kind === "voice" ? "voice_id" : "post_id";
       const results = await db.batch([
         db.prepare(sql).bind(...args),
-        ...(kind === "kotoba" ? [] : [db.prepare(`DELETE FROM ${likeTable} WHERE ${idColumn} = ?`).bind(id)]),
+        ...(kind === "kotoba" || kind === "ema" ? [] : [db.prepare(`DELETE FROM ${likeTable} WHERE ${idColumn} = ?`).bind(id)]),
         db.prepare("DELETE FROM reports WHERE kind = ? AND item_id = ?").bind(kind, id),
       ]);
       changes = results[0].meta.changes;

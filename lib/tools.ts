@@ -24,6 +24,13 @@ export const TOOLS: ToolItem[] = [
   { href: "/tanjoubi", title: "誕生日占い", text: "誕生日の月と日だけで、12星座の恋愛の傾向と相性表。", tag: "診断" },
   { href: "/omikuji-junban", title: "おみくじ順番", text: "大吉・吉・中吉・小吉・末吉の順番と意味、凶の結び方を解説。", tag: "読む" },
   { href: "/jinja", title: "縁結び神社", text: "恋愛おみくじが引ける神社と、参拝の作法を公式情報で紹介。", tag: "読む" },
+  { href: "/seiza", title: "今日の星座恋愛運", text: "12星座の今日の恋愛運ランキング。毎日変わります。", tag: "毎日" },
+  { href: "/aisho/gogyo", title: "五行相性", text: "生まれ年から見る五行の相性。目安として楽しめます。", tag: "診断" },
+  { href: "/aisho/seimei", title: "姓名相性", text: "ふたりの名前の響きで見る相性。入力は端末の中だけ。", tag: "診断" },
+  { href: "/aisho/kyusei", title: "九星相性", text: "生まれ年から見る九星気学の相性。", tag: "診断" },
+  { href: "/aisho/suuhi", title: "数秘相性", text: "誕生日の数字で見る数秘術の相性。", tag: "診断" },
+  { href: "/column", title: "恋のコラム", text: "バレンタイン・七夕・卒業など、季節の恋の読みもの。", tag: "読む" },
+  { href: "/ema", title: "恋の絵馬", text: "願いごとを書いて飾る絵馬壁。確認後に公開されます。", tag: "記録" },
   { href: "/kotoba", title: "恋みくじの言葉", text: "すべての恋みくじの言葉を、運勢と恋の状況で探せます。", tag: "読む" },
 ];
 
@@ -31,8 +38,8 @@ export const TOOLS: ToolItem[] = [
 // (asserted in lib/tools.test.ts), so the H2 structure never drifts
 // from the card list.
 export const TOOL_GROUPS: { title: string; hrefs: string[] }[] = [
-  { title: "今日引く恋みくじ", hrefs: ["/draw", "/kataomoi", "/fukuen", "/enkyori"] },
-  { title: "ふたり・診断", hrefs: ["/aisho", "/signs", "/signs/line", "/signs/shokuba", "/love-type", "/love-type/aisho", "/soulmate", "/tarot", "/tanjoubi", "/ketsueki"] },
+  { title: "今日引く恋みくじ", hrefs: ["/draw", "/kataomoi", "/fukuen", "/enkyori", "/seiza"] },
+  { title: "ふたり・診断", hrefs: ["/aisho", "/signs", "/signs/line", "/signs/shokuba", "/love-type", "/love-type/aisho", "/soulmate", "/tarot", "/tanjoubi", "/ketsueki", "/aisho/gogyo", "/aisho/seimei", "/aisho/kyusei", "/aisho/suuhi"] },
   { title: "特別な日・印刷", hrefs: ["/shinnen", "/season", "/print"] },
-  { title: "読む・記録", hrefs: ["/words", "/omikuji-junban", "/jinja", "/kotoba", "/collection"] },
+  { title: "読む・記録", hrefs: ["/words", "/omikuji-junban", "/jinja", "/kotoba", "/collection", "/column", "/ema"] },
 ];

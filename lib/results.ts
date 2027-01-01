@@ -53,7 +53,29 @@ export async function getDraw(slug: string): Promise<DrawView | null> {
     .bind(slug)
     .first<Row>();
   if (!row) return null;
-  const fortune = getFortune(row.fortune_id);
+  let fortune = getFortune(row.fortune_id);
+  if (!fortune && /^u\d+$/.test(row.fortune_id)) {
+    // Adopted みんなの恋ことば (Phase E): owner-approved + in_pool only at
+    // draw time; the result stays readable even if later removed from pool.
+    const u = await db
+      .prepare("SELECT id, body, nickname, level FROM user_fortunes WHERE id = ?")
+      .bind(Number(row.fortune_id.slice(1)))
+      .first<{ id: number; body: string; nickname: string; level: Kikkyo }>();
+    if (u) {
+      fortune = {
+        id: `u${u.id}`,
+        kikkyo: u.level,
+        text: u.body.split("\n").filter(Boolean).slice(0, 3),
+        kaisetsu: ["みんなの恋ことばから届いた言葉です。", u.nickname ? `${u.nickname}さんが投稿し、運営が確認して採用しました。` : "投稿された言葉を、運営が確認して採用しました。"],
+        action_tip: "この言葉を、今日いちど声に出して読んでみる",
+        next_step: "心に残った一文を、恋日記に書き留める",
+        lucky_color: "さくら色",
+        lucky_time: "12時台",
+        tags: {},
+        author: "minna",
+      };
+    }
+  }
   if (!fortune) return null; // fortune was removed from the data
   return {
     slug: row.slug,

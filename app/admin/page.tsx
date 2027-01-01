@@ -10,6 +10,7 @@ import { parseUserFortuneSituations, userFortuneGenderSuitLabel, userFortuneSitu
 import AdminActions from "./AdminActions";
 import LogoutButton from "./LogoutButton";
 import ContactActions from "./ContactActions";
+import AdminAnalyticsChart from "@/components/AdminAnalyticsChart";
 
 // Owner only. Not linked anywhere, never indexed. Without a valid
 // session this is a plain 404 (the login box lives at /admin/login) —
@@ -28,6 +29,7 @@ const TABS = [
   { id: "voice", label: "みんなの声" },
   { id: "fortune", label: "みんなの恋ことば" },
   { id: "reported", label: "通報" },
+  { id: "ema", label: "恋の絵馬" },
   { id: "contact", label: "お問い合わせ" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
@@ -48,7 +50,7 @@ const CONTACT_VIEWS = [
 // device_key is deliberately never selected: IPs and device keys are
 // never shown in the admin.
 type Row = {
-  kind: "voice" | "post" | "kotoba";
+  kind: "voice" | "post" | "kotoba" | "ema";
   id: number;
   title: string | null;
   body: string;
@@ -66,14 +68,15 @@ type Row = {
   situations: string | null;
   gender_suit: string | null;
   guarantee_flag: number;
+  in_pool: number;
 };
 
 const VOICE_COLUMNS =
-  "'voice' AS kind, id, title, body, nickname, category, stage, moderation, reply, likes, reports, hidden, 0 AS care, created_at, NULL AS level, NULL AS situations, NULL AS gender_suit, 0 AS guarantee_flag";
+  "'voice' AS kind, id, title, body, nickname, category, stage, moderation, reply, likes, reports, hidden, 0 AS care, created_at, NULL AS level, NULL AS situations, NULL AS gender_suit, 0 AS guarantee_flag, 0 AS in_pool";
 const POST_COLUMNS =
-  "'post' AS kind, id, NULL AS title, body, nickname, NULL AS category, NULL AS stage, moderation, reply, likes, reports, hidden, care, created_at, NULL AS level, NULL AS situations, NULL AS gender_suit, 0 AS guarantee_flag";
+  "'post' AS kind, id, NULL AS title, body, nickname, NULL AS category, NULL AS stage, moderation, reply, likes, reports, hidden, care, created_at, NULL AS level, NULL AS situations, NULL AS gender_suit, 0 AS guarantee_flag, 0 AS in_pool";
 const FORTUNE_COLUMNS =
-  "'kotoba' AS kind, id, NULL AS title, body, nickname, NULL AS category, NULL AS stage, moderation, '' AS reply, 0 AS likes, reports, hidden, care, created_at, level, situations, audience AS gender_suit, guarantee_flag";
+  "'kotoba' AS kind, id, NULL AS title, body, nickname, NULL AS category, NULL AS stage, moderation, '' AS reply, 0 AS likes, reports, hidden, care, created_at, level, situations, audience AS gender_suit, guarantee_flag, in_pool";
 
 type ContactRow = {
   id: number;
@@ -85,8 +88,10 @@ type ContactRow = {
   created_at: number;
 };
 
+const EMA_COLUMNS =
+  "'ema' AS kind, id, NULL AS title, body, nickname, NULL AS category, NULL AS stage, moderation, '' AS reply, 0 AS likes, reports, hidden, care, created_at, NULL AS level, NULL AS situations, NULL AS gender_suit, 0 AS guarantee_flag, 0 AS in_pool";
 const contactKindLabel = (id: string) => CONTACT_KINDS.find((k) => k.id === id)?.label ?? id;
-const kindLabel = (kind: Row["kind"]) => (kind === "post" ? "恋の声" : kind === "kotoba" ? "恋ことば" : "みんなの声");
+const kindLabel = (kind: Row["kind"]) => (kind === "post" ? "恋の声" : kind === "kotoba" ? "恋ことば" : kind === "ema" ? "絵馬" : "みんなの声");
 
 type Props = { searchParams: Promise<{ tab?: string; kind?: string; view?: string }> };
 
@@ -95,7 +100,7 @@ export default async function AdminPage({ searchParams }: Props) {
   const sp = await searchParams;
   // Older links used ?kind=voice|post|contact&view=reported; keep them working.
   const tab: Tab =
-    sp.tab === "post" || sp.tab === "voice" || sp.tab === "fortune" || sp.tab === "reported" || sp.tab === "contact"
+    sp.tab === "post" || sp.tab === "voice" || sp.tab === "fortune" || sp.tab === "reported" || sp.tab === "contact" || sp.tab === "ema"
       ? sp.tab
       : sp.kind === "contact"
         ? "contact"
@@ -118,6 +123,8 @@ export default async function AdminPage({ searchParams }: Props) {
                SELECT ${POST_COLUMNS} FROM posts WHERE reports > 0
                UNION ALL
                SELECT ${FORTUNE_COLUMNS} FROM user_fortunes WHERE reports > 0
+               UNION ALL
+               SELECT ${EMA_COLUMNS} FROM ema_wishes WHERE reports > 0
              ) ORDER BY created_at DESC LIMIT 100`,
           )
           .all<Row>()
@@ -125,7 +132,7 @@ export default async function AdminPage({ searchParams }: Props) {
         ? Promise.resolve({ results: [] as Row[] })
         : db
             .prepare(
-              `SELECT ${tab === "voice" ? VOICE_COLUMNS : tab === "fortune" ? FORTUNE_COLUMNS : POST_COLUMNS} FROM ${tab === "voice" ? "voices" : tab === "fortune" ? "user_fortunes" : "posts"} WHERE ${view.where} ORDER BY created_at DESC LIMIT 100`,
+              `SELECT ${tab === "voice" ? VOICE_COLUMNS : tab === "fortune" ? FORTUNE_COLUMNS : tab === "ema" ? EMA_COLUMNS : POST_COLUMNS} FROM ${tab === "voice" ? "voices" : tab === "fortune" ? "user_fortunes" : tab === "ema" ? "ema_wishes" : "posts"} WHERE ${view.where} ORDER BY created_at DESC LIMIT 100`,
             )
             .all<Row>();
   const [{ results: rows }, { results: contacts }, counts] = await Promise.all([
@@ -145,12 +152,18 @@ export default async function AdminPage({ searchParams }: Props) {
           (SELECT COUNT(*) FROM user_fortunes WHERE moderation = 'pending') AS fp,
           (SELECT COUNT(*) FROM voices WHERE reports > 0) +
           (SELECT COUNT(*) FROM posts WHERE reports > 0) +
-          (SELECT COUNT(*) FROM user_fortunes WHERE reports > 0) AS reported,
+          (SELECT COUNT(*) FROM user_fortunes WHERE reports > 0) +
+          (SELECT COUNT(*) FROM ema_wishes WHERE reports > 0) AS reported,
+          (SELECT COUNT(*) FROM ema_wishes WHERE moderation = 'pending') AS ep,
           (SELECT COUNT(*) FROM contacts WHERE status = 'new') AS cn`,
       )
-      .first<{ pp: number; vp: number; fp: number; reported: number; cn: number }>(),
+      .first<{ pp: number; vp: number; fp: number; reported: number; cn: number; ep: number }>(),
   ]);
 
+  const { results: daily } = await db
+    .prepare("SELECT date AS day, draws AS count FROM daily_stats ORDER BY date DESC LIMIT 30")
+    .all<{ day: string; count: number }>()
+    .catch(() => ({ results: [] as { day: string; count: number }[] }));
   const tabClass = (active: boolean) =>
     `tap rounded-full border px-4 py-2 text-sm font-bold ${active ? "border-primary bg-primary text-white" : "border-line bg-surface"}`;
   const tabCount = (id: Tab) =>
@@ -160,6 +173,8 @@ export default async function AdminPage({ searchParams }: Props) {
         ? `確認待ち ${counts?.vp ?? 0}`
         : id === "fortune"
           ? `確認待ち ${counts?.fp ?? 0}`
+        : id === "ema"
+          ? `確認待ち ${counts?.ep ?? 0}`
         : id === "reported"
           ? `${counts?.reported ?? 0}件`
           : `未読 ${counts?.cn ?? 0}`;
@@ -171,6 +186,7 @@ export default async function AdminPage({ searchParams }: Props) {
         <LogoutButton />
       </div>
       <p className="text-sm text-muted">あなた専用のページです。</p>
+      <AdminAnalyticsChart data={[...daily].reverse()} title="日別の恋みくじ件数（直近30日）" />
 
       <nav aria-label="種類" className="flex flex-wrap gap-2">
         {TABS.map((t) => (
@@ -272,6 +288,7 @@ export default async function AdminPage({ searchParams }: Props) {
                   reply: r.reply,
                   reports: r.reports,
                   care: r.care === 1,
+                  inPool: r.in_pool === 1,
                 }}
               />
             </li>

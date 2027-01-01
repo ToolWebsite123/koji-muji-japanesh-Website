@@ -199,6 +199,17 @@ const PAGE_OG = [
   { slug: "jinja", title: "縁結び神社" },
   { slug: "omikuji-junban", title: "おみくじ順番" },
   { slug: "tools", title: "占い・診断いちらん" },
+  { slug: "signs-line", title: "脈ありLINEサイン" },
+  { slug: "signs-shokuba", title: "職場の脈ありサイン" },
+  { slug: "love-type-aisho", title: "恋愛タイプ相性" },
+  { slug: "worry", title: "恋の悩みガイド" },
+  { slug: "faq", title: "よくある質問" },
+  { slug: "about-mikuji", title: "恋ことみくじのしくみ" },
+  { slug: "column", title: "恋のコラム" },
+  { slug: "seiza", title: "今日の星座恋愛運" },
+  { slug: "ema", title: "恋の絵馬" },
+  { slug: "enkyori", title: "遠距離恋愛占い" },
+  { slug: "ketsueki", title: "血液型相性" },
 ];
 
 function pageImage(title) {

@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
+import { withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 
 // Prerendered once at build time and edge-cached (public Cache-Control
 // from middleware / lib/cache-headers.ts); nothing personal on this page.
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/external", {
   title: `外部送信ポリシー｜${SITE_NAME}`,
   description: `${SITE_NAME}から外部の事業者へ送信される情報についての公表です（電気通信事業法の外部送信規律）。`,
   alternates: { canonical: "/external" },
-};
+});
 
 // PRD Section 15: 電気通信事業法 外部送信規律.
 // F9 (ads + analytics) must add a row to TAGS for every new tag (GA4, AdSense, consent tool).
@@ -40,7 +41,7 @@ export default function ExternalPage() {
       updated="2026年12月21日"
       lead="電気通信事業法の外部送信規律にもとづき、利用者の端末から外部の事業者へ送信される情報を公表します。"
     >
-      <h2>1. 現在の外部送信</h2>
+      <h2 id="sec-1">1. 現在の外部送信</h2>
       {TAGS.length === 0 ? (
         <p>
           現在、本サービスには、利用者の端末から外部の事業者へ情報を自動的に送信するプログラム（アクセス解析や広告のタグなど）は設置していません。文字のフォントも本サービスのサーバーから配信しています。
@@ -82,12 +83,12 @@ export default function ExternalPage() {
         みんなの恋ことば（利用者が書いた恋みくじの言葉）の投稿フォームでも、迷惑な投稿を防ぐため Cloudflare Turnstile を使います。投稿された言葉やニックネーム自体は外部の事業者へ送信せず、本サービスのサーバーに保存します。保存する内容と保存期間は、<Link href="/privacy" prefetch={false}>プライバシーポリシー</Link>の第1項・第3項をご確認ください。
       </p>
 
-      <h2>2. シェアボタンについて</h2>
+      <h2 id="sec-2">2. シェアボタンについて</h2>
       <p>
         結果ページの「LINEで送る」「Xでポスト」は、ボタンを押したときにだけ LINE または X のページを開くリンクです。ページを開いただけで、これらの事業者に情報が送られることはありません。ボタンを押した後の情報の扱いは、各事業者のプライバシーポリシーにしたがいます。
       </p>
 
-      <h2>3. 今後の変更</h2>
+      <h2 id="sec-3">3. 今後の変更</h2>
       <p>
         アクセス解析や広告などのしくみを新しく導入するときは、導入前にこのページを更新し、送信される情報・送信先・利用目的をお知らせします。
       </p>

@@ -84,11 +84,12 @@ export type SelectInput = {
   kikkyo: Kikkyo;
   recentIds: string[];
   random: RandomFn;
+  slip?: number; // 1-12 chosen slip, rotates pick within pool
 };
 
 // Tags filter -> remove recently seen -> random pick.
 // Falls back step by step so a fortune is always found.
-export function selectFortune({ fortunes, profile, day, kikkyo, recentIds, random }: SelectInput): Fortune | null {
+export function selectFortune({ fortunes, profile, day, kikkyo, recentIds, random, slip }: SelectInput): Fortune | null {
   const sameKind = fortunes.filter((f) => f.kikkyo === kikkyo && inSeason(f, day));
   let pool = sameKind.filter((f) => matchesProfile(f, profile));
   if (pool.length === 0) pool = sameKind.filter(isForEveryone);
@@ -97,7 +98,9 @@ export function selectFortune({ fortunes, profile, day, kikkyo, recentIds, rando
   const fresh = pool.filter((f) => !recentIds.includes(f.id));
   const finalPool = fresh.length > 0 ? fresh : pool; // small pools: allow repeats
   if (finalPool.length === 0) return null;
-  return finalPool[Math.floor(random() * finalPool.length)];
+  const base = Math.floor(random() * finalPool.length);
+  const rotate = slip && slip >= 1 && slip <= 12 ? slip - 1 : 0;
+  return finalPool[(base + rotate) % finalPool.length];
 }
 
 // Keep only fortunes seen in the last 30 days (max 30 entries): [id, day][]

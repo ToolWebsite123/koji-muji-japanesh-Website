@@ -3,6 +3,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import SignsLineContent, { SIGNS_LINE_DESCRIPTION, SIGNS_LINE_TITLE } from "@/components/SignsLineContent";
 import SignsVariantCheck from "@/components/SignsVariantCheck";
 import { LINE_SIGNS } from "@/lib/signs-variants";
+import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 
 // Prerendered once at build time and edge-cached; the check runs only in
@@ -13,7 +14,7 @@ export function generateMetadata(): Metadata {
   return withSeo("/signs/line", {
     title: SIGNS_LINE_TITLE,
     description: SIGNS_LINE_DESCRIPTION,
-  });
+  }, OG_PAGES["signs-line"]);
 }
 
 export default function SignsLinePage() {

@@ -25,6 +25,8 @@ import ReactionButtons from "./ReactionButtons";
 import ResultAnalytics from "./ResultAnalytics";
 import SaveHistory from "./SaveHistory";
 import ShareButtons from "./ShareButtons";
+import ResultExtras from "@/components/ResultExtras";
+import StampShare from "@/components/StampShare";
 
 // Metadata and the page share one database read per request
 const loadDraw = cache(getDraw);
@@ -145,6 +147,11 @@ export default async function ResultPage({ params, searchParams }: Props) {
         </div>
       </dl>
 
+      <ResultExtras fortuneId={fortune.id} date={draw.day} />
+      {fortune.id.startsWith("u") && (
+        <p className="text-center text-xs font-bold text-primary-text">みんなの恋ことばから採用された言葉です</p>
+      )}
+
       {mine ? (
         <>
           <ResultAnalytics slug={slug} kikkyo={draw.kikkyo} isTaian={draw.isTaian} fortuneId={fortune.id} />
@@ -165,6 +172,7 @@ export default async function ResultPage({ params, searchParams }: Props) {
               luckyTime: fortune.lucky_time,
             }}
           />
+          <StampShare kikkyo={draw.kikkyo} dateLabel={formatJaDate(draw.day)} />
           <PairLink slug={slug} />
           <NextDrawCountdown withLinks />
         </>

@@ -12,6 +12,7 @@ type Item = {
   reply: string;
   reports: number;
   care: boolean;
+  inPool?: boolean;
 };
 
 const btn = "tap rounded-full border border-line bg-bg px-4 py-2 text-sm font-bold disabled:opacity-50";
@@ -21,7 +22,7 @@ const btn = "tap rounded-full border border-line bg-bg px-4 py-2 text-sm font-bo
 // 確認待ちに戻す and 報告を解除 stay as smaller secondary actions.
 // みんなの声 also gets a 状況 (status) select and every item a short
 // reply. IPs and device keys are never shown here.
-export default function AdminActions({ kind, item }: { kind: "voice" | "post" | "kotoba"; item: Item }) {
+export default function AdminActions({ kind, item }: { kind: "voice" | "post" | "kotoba" | "ema"; item: Item }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [reply, setReply] = useState(item.reply);
@@ -76,6 +77,11 @@ export default function AdminActions({ kind, item }: { kind: "voice" | "post" | 
             ニックネームを消す
           </button>
         )}
+        {kind === "kotoba" && item.moderation === "approved" && !item.hidden && (
+          <button type="button" disabled={busy} onClick={() => act(item.inPool ? "pool_off" : "pool_on")} className={btn}>
+            {item.inPool ? "恋みくじ採用をやめる" : "恋みくじに採用する"}
+          </button>
+        )}
         {item.reports > 0 && (
           <button type="button" disabled={busy} onClick={() => act("clear_reports")} className={btn}>
             報告を解除
@@ -99,7 +105,7 @@ export default function AdminActions({ kind, item }: { kind: "voice" | "post" | 
           </select>
         </label>
       )}
-      {kind !== "kotoba" && (
+      {kind !== "kotoba" && kind !== "ema" && (
       <form
         className="flex gap-2"
         onSubmit={(e) => {

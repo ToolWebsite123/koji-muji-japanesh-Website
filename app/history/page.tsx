@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpenIcon, ChevronRightIcon, GridIcon } from "@/components/icons";
 import HistoryList from "./HistoryList";
+import MonthlyRecap from "@/components/MonthlyRecap";
+import PushReminder from "@/components/PushReminder";
 
 // Personal page: stays dynamic and uncached (private, no-store), never
 // prerendered or edge-cached like the public pages.
@@ -39,6 +41,8 @@ export default function HistoryPage() {
         <span className="flex-1">恋日記を見る</span>
         <ChevronRightIcon className="h-5 w-5 text-muted" />
       </Link>
+      <MonthlyRecap />
+      <PushReminder />
       <HistoryList />
     </div>
   );
