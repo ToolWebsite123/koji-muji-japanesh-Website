@@ -20,7 +20,7 @@ describe("indexed pages / sitemap lastmod", () => {
       expect(byPath.get(path), path).toBe("2027-01-01");
     }
     // /about feature list was added 2026-12-21
-    expect(byPath.get("/about")).toBe("2026-12-21");
+    expect(byPath.get("/about")).toBe("2027-01-01");
     // Wiring-only since (OG image / breadcrumbs / board gate): unchanged
     expect(byPath.get("/signs/line")).toBe("2026-12-21");
     expect(byPath.get("/signs/shokuba")).toBe("2026-12-21");

@@ -76,6 +76,7 @@ const PUBLIC_PAGES = new Set([
   "/words",
   "/tools",
   "/guide",
+  "/en",
   "/news",
   "/column",
   "/kotoba",

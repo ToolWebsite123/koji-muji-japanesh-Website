@@ -244,7 +244,7 @@ export default function HomeContent() {
       </Section>
 
       <Section id="tokuchou" title="恋ことみくじの特徴">
-        <p>恋ことみくじは、引いたあとに「どう動けばいいか」まで分かる恋愛おみくじです。おもな特徴は6つあります。</p>
+        <p>恋ことみくじは、引いたあとに「どう動けばいいか」まで分かる恋愛おみくじです。おもな特徴は7つあります。</p>
         <Bullets
           items={[
             <>
@@ -264,6 +264,9 @@ export default function HomeContent() {
             </>,
             <>
               <strong>結果を画像にできる：</strong>LINEやXで送れるシェア画像と、スマホの待ち受け画像を作れます。
+            </>,
+            <>
+              <strong>ぼかしモードで安心：</strong>引く前にオンにすると、結果画面でニックネームと恋の状況がぼかされます。スクリーンショットを人に見られても安心です。
             </>,
           ]}
         />

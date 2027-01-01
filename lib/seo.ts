@@ -66,6 +66,17 @@ export function organizationNode() {
   };
 }
 
+export function websiteNode() {
+  return {
+    "@type": "WebSite",
+    "@id": absoluteUrl("/#website"),
+    name: SITE_NAME,
+    url: absoluteUrl("/"),
+    inLanguage: "ja",
+    publisher: organizationRef(),
+  };
+}
+
 export function breadcrumbList(items: readonly { name: string; path: string }[]) {
   return {
     "@type": "BreadcrumbList",
@@ -105,6 +116,7 @@ export function webPageJsonLd(opts: {
       },
       { "@id": `${url}#breadcrumb`, ...breadcrumbList(opts.breadcrumb) },
       organizationNode(),
+      websiteNode(),
     ],
   };
 }
@@ -151,6 +163,7 @@ export function toolPageJsonLd(opts: {
         })),
       },
       organizationNode(),
+      websiteNode(),
     ],
   };
 }

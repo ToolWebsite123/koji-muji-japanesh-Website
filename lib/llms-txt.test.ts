@@ -10,7 +10,7 @@ describe("llms.txt (audit H8)", () => {
       expect(body, section).toContain(section);
     }
     expect(body).toContain("- [使い方ガイド](https://koimikujido.com/guide):");
-    expect(COLUMNS).toHaveLength(6);
+    expect(COLUMNS).toHaveLength(8);
     for (const c of COLUMNS) {
       expect(body, c.slug).toContain(`](https://koimikujido.com/column/${c.slug}):`);
     }

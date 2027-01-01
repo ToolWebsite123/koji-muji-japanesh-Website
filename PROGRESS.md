@@ -5,6 +5,12 @@ Rules: no push/deploy without the owner's clear "go" (push to main = live deploy
 Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, dev server at 375px + dark mode.
 
 
+## 2027-01-01 HIGH/MEDIUM/LOW list verify + fix (local only, not pushed)
+- Already present (proof in report): FAQPage 30/30 FAQ templates, security headers CSP/XFO/HSTS/Referrer live, cookie consent before GA (ads none), PWA manifest+SW, dark default+toggle, EveryoneStats real counter.
+- Fixed: WebSite+Organization site-wide in layout + helpers, home meta 427/17 stats, blur mode in home features, About methodology section (odds), /en English explainer, Halloween + Christmas Eve columns (8 total).
+- 17 situations: no standalone pages (worry guides 8 themes cover main ones); standalone 17 would risk cannibalization/thin pages — owner decision.
+- Social accounts + operator name: owner. npm check 328/328. Screenshots not verified (dev server slow in sandbox).
+
 ## 2027-01-01 arrow step images, videos removed (local only, not pushed)
 - Owner: video sai nahi bani, sirf arrow wali step images. All guide videos deleted (public/videos/ gone, 8.6MB), GuideVideo/lib/guide-videos replaced by components/GuideSteps.tsx + lib/guide-steps.ts.
 - Each main page (home/draw, aisho, signs, love-type, calendar, tarot, tanjoubi+seiza, column, ema, collection, tools) shows 3 real screenshots with big pink arrow + ring + number circle + Japanese caption banner baked in; /guide collects all 11. Mobile sees mobile screenshot, desktop the desktop one (<picture> media switch), lazy loading.

@@ -52,7 +52,7 @@ describe("toolPageJsonLd (audit H1: seiza + aisho methods)", () => {
       faq,
     });
     const graph = ld["@graph"] as Record<string, unknown>[];
-    expect(graph.map((n) => n["@type"])).toEqual(["BreadcrumbList", "WebApplication", "FAQPage", "Organization"]);
+    expect(graph.map((n) => n["@type"])).toEqual(["BreadcrumbList", "WebApplication", "FAQPage", "Organization", "WebSite"]);
     expect(graph[0].itemListElement).toEqual([
       { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido.com/" },
       { "@type": "ListItem", position: 2, name: "星座占い（今日の恋愛運）", item: "https://koimikujido.com/seiza" },
@@ -87,7 +87,7 @@ describe("webPageJsonLd (audit M2: legal/hub pages)", () => {
       ],
     });
     const graph = ld["@graph"] as Record<string, unknown>[];
-    expect(graph.map((n) => n["@type"])).toEqual(["WebPage", "BreadcrumbList", "Organization"]);
+    expect(graph.map((n) => n["@type"])).toEqual(["WebPage", "BreadcrumbList", "Organization", "WebSite"]);
     expect(graph[0]["@id"]).toBe("https://koimikujido.com/privacy#webpage");
     expect(graph[0].url).toBe("https://koimikujido.com/privacy");
     expect(graph[0].inLanguage).toBe("ja");

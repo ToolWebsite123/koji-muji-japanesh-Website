@@ -16,7 +16,7 @@ export function generateMetadata(): Metadata {
     // entertainment, not a prediction (audit issue 15). Keywords kept.
     title: "恋みくじ｜無料の恋愛おみくじ診断｜恋ことみくじ",
     description:
-      "無料で一日ひとつ引ける恋みくじ。いまの恋の状況に合わせた言葉と解説、次の一歩が届きます。大安の日は大吉が出やすく、会員登録なしでスマホから今日の恋みくじを引けます。",
+      "無料で一日ひとつ引ける恋みくじ。427通りの言葉を17の恋の状況に合わせて届けます。解説と次の一歩つき、大安の日は大吉が出やすく、会員登録なしで引けます。",
   });
 }
 

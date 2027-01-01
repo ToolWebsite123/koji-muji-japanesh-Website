@@ -75,6 +75,7 @@ export function buildLlmsTxt(boardCounts: BoardPublicCounts): string {
 
 ## 読みもの・ガイド
 
+- [English guide](https://koimikujido.com/en): What koi-mikuji is, how the daily love fortune works, in English
 - [使い方ガイド](https://koimikujido.com/guide): 恋ことみくじの使い方を、矢印つきの画像で紹介するガイド。恋みくじのひき方、相性診断、タロット、絵馬など、各ページの使い方を3ステップで確認できる
 - [恋のコラム](https://koimikujido.com/column): バレンタイン・ホワイトデー・七夕・夏祭り・卒業の季節コラムと、結果の見かたの解説
 ${COLUMN_LINES}

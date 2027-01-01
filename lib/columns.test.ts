@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { COLUMNS, COLUMNS_UPDATED, getColumn } from "./columns";
 
 describe("COLUMNS", () => {
-  it("seasonal 5 + result-items 1, one keyword per page", () => {
-    expect(COLUMNS).toHaveLength(6);
-    expect(COLUMNS.filter((c) => c.category === "季節のコラム")).toHaveLength(5);
+  it("seasonal 7 + result-items 1, one keyword per page", () => {
+    expect(COLUMNS).toHaveLength(8);
+    expect(COLUMNS.filter((c) => c.category === "季節のコラム")).toHaveLength(7);
     expect(COLUMNS.filter((c) => c.category === "結果の読み方")).toHaveLength(1);
     // Cannibalization guard: slug, keyword, title and meta are all unique.
     for (const key of ["slug", "keyword", "title", "metaTitle", "metaDescription"] as const) {

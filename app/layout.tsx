@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import NightSky from "@/components/NightSky";
 import ServiceWorker from "@/components/ServiceWorker";
-import { ogImage } from "@/lib/seo";
+import { ogImage, organizationNode, websiteNode } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 import { THEME_COLOR, THEME_KEY } from "@/lib/theme";
 import "./globals.css";
@@ -58,6 +58,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         {/* Static snippet only (no user input): prevents theme flash before hydration */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {/* Site-wide WebSite + Organization entities (same @id everywhere) */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [websiteNode(), organizationNode()],
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
       </head>
       {/* The footer has the bottom padding that keeps it visible above the fixed BottomNav on phones */}
       <body className="flex min-h-dvh flex-col bg-bg font-sans text-ink">
