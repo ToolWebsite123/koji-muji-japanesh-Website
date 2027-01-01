@@ -3,20 +3,20 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { absoluteUrl, withSeo } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
-import { GUIDE_VIDEOS } from "@/lib/guide-videos";
-import { GuideVideoPlayer } from "@/components/GuideVideo";
+import { GUIDE_STEPS } from "@/lib/guide-steps";
+import { GuideStepImages } from "@/components/GuideSteps";
 
 export const dynamic = "force-static";
 
 export function generateMetadata(): Metadata {
   return withSeo("/guide", {
-    title: `使い方ガイド｜動画でわかる恋みくじの遊び方｜${SITE_NAME}`,
+    title: `使い方ガイド｜画像でわかる恋みくじの遊び方｜${SITE_NAME}`,
     description:
-      "恋ことみくじの使い方を短い動画で紹介します。恋みくじのひき方、相性診断、タロット、絵馬など、各ページの使い方を3ステップで確認できます。",
+      "恋ことみくじの使い方を、矢印つきの画像で紹介します。恋みくじのひき方、相性診断、タロット、絵馬など、各ページの使い方を3ステップで確認できます。",
   });
 }
 
-const GUIDES = GUIDE_VIDEOS;
+const GUIDES = GUIDE_STEPS;
 
 export default function GuidePage() {
   const jsonLd = {
@@ -52,26 +52,14 @@ export default function GuidePage() {
       <header className="flex flex-col items-center gap-2 text-center">
         <h1 className="font-display text-3xl font-extrabold tracking-wide">使い方ガイド</h1>
         <p className="max-w-[960px] text-sm leading-7 text-muted">
-          各ページの使い方を、短い動画と3ステップで紹介します。動画はタップすると再生されます。
+          各ページの使い方を、矢印つきの画像3ステップで紹介します。矢印の先をタップ・入力するだけです。
         </p>
       </header>
-      <ul className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mx-auto flex w-full max-w-[1080px] flex-col gap-6">
         {GUIDES.map((g) => (
           <li key={g.slug} className="flex flex-col gap-3 rounded-card-lg border border-line bg-surface p-4">
             <h2 className="font-display text-lg font-bold">{g.title}</h2>
-            <div className="flex justify-center">
-              <GuideVideoPlayer
-                slug={g.slug}
-                title={g.title}
-                mobileClassName="max-w-[320px]"
-                desktopClassName="max-w-full"
-              />
-            </div>
-            <ol className="flex flex-col gap-1 text-sm leading-6 text-muted">
-              {g.steps.map((s, i) => (
-                <li key={s}>{i + 1}. {s}</li>
-              ))}
-            </ol>
+            <GuideStepImages slug={g.slug} title={g.title} steps={g.steps} />
             <Link href={g.href} className="text-sm font-bold text-accent underline underline-offset-4">
               {g.title}を開く
             </Link>

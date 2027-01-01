@@ -7,7 +7,7 @@ import { TaianCountdownBox, TaianCountdownText, TodayRokuyo } from "@/components
 import { OG_PAGES } from "@/lib/og-manifest";
 import { withSeo } from "@/lib/seo";
 import CalendarView from "./CalendarView";
-import GuideVideo from "@/components/GuideVideo";
+import GuideSteps from "@/components/GuideSteps";
 
 // Prerendered once and edge-cached. Every today-dependent part (today's
 // 六曜, the 大安 countdown, CalendarView's today marker, the 大安 table) is
@@ -60,7 +60,7 @@ export default function CalendarPage() {
         <CalendarView />
       </div>
 
-      <GuideVideo slug="calendar" />
+      <GuideSteps slug="calendar" />
       <CalendarContent />
 
       <div className="mx-auto w-full max-w-[560px]">

@@ -8,7 +8,7 @@ import { organizationNode, organizationRef } from "@/lib/seo";
 import FaqList from "./FaqList";
 import ContentImage from "./ContentImage";
 import EveryoneStats from "./EveryoneStats";
-import GuideVideo from "./GuideVideo";
+import GuideSteps from "./GuideSteps";
 import { NEWS } from "@/lib/news";
 
 // Home page body supplied by the owner (2026-12-18), checked against the code:
@@ -288,7 +288,7 @@ export default function HomeContent() {
           ))}
         </ol>
         <p>人に画面を見られたくないときは「ぼかしモード」をオンにすると、ニックネームと恋の状況がぼかされます。</p>
-        <GuideVideo slug="home-draw" />
+        <GuideSteps slug="home-draw" />
       </Section>
 
       <Section id="unsei" title="運勢の種類と出る確率">

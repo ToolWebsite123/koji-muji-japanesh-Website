@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import DailySeiza from "@/components/DailySeiza";
-import GuideVideo from "@/components/GuideVideo";
+import GuideSteps from "@/components/GuideSteps";
 import FaqList from "@/components/FaqList";
 import { Section } from "@/components/HomeContent";
 import Kotori from "@/components/Kotori";
@@ -60,7 +60,7 @@ export default function SeizaPage() {
 
       <DailySeiza />
 
-      <GuideVideo slug="tanjoubi-seiza" />
+      <GuideSteps slug="tanjoubi-seiza" />
 
       <div className="flex flex-col gap-12">
         <Section id="ichiran" title="12星座の一覧">
