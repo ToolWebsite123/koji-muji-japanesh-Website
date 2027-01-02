@@ -1,22 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { DOMAIN_REDIRECTS_ENABLED, hostPolicy } from "./host-policy";
 
-describe("host policy (workers.dev noindex; domain redirects prepared, off)", () => {
-  it("redirects are not enabled yet", () => {
-    expect(DOMAIN_REDIRECTS_ENABLED).toBe(false);
+describe("host policy (domain live; redirects on)", () => {
+  it("redirects are enabled", () => {
+    expect(DOMAIN_REDIRECTS_ENABLED).toBe(true);
   });
 
-  it("workers.dev responses are noindex, nofollow and serve normally", () => {
+  it("workers.dev 301s to the bare domain", () => {
     for (const host of ["koji-muji-japanesh-website.counternumber139.workers.dev", "x.workers.dev"]) {
       expect(hostPolicy(host, "/calendar", "")).toEqual({
-        xRobotsTag: "noindex, nofollow",
-        redirectTo: null,
+        xRobotsTag: null,
+        redirectTo: "https://koimikujido-omikujido.com/calendar",
       });
     }
   });
 
   it("the real domain (and local dev) get no X-Robots-Tag and no redirect", () => {
-    for (const host of ["koimikujido-omikujido.com", "www.koimikujido-omikujido.com", "localhost", "127.0.0.1"]) {
+    for (const host of ["koimikujido-omikujido.com", "localhost", "127.0.0.1"]) {
       expect(hostPolicy(host, "/", "")).toEqual({ xRobotsTag: null, redirectTo: null });
     }
   });
@@ -32,8 +32,8 @@ describe("host policy (workers.dev noindex; domain redirects prepared, off)", ()
       expect(hostPolicy(host, "/", "").xRobotsTag, host).toBeNull();
     }
     // Case-insensitive, and the bare workers.dev host itself counts.
-    expect(hostPolicy("X.WORKERS.DEV", "/", "").xRobotsTag).toBe("noindex, nofollow");
-    expect(hostPolicy("workers.dev", "/", "").xRobotsTag).toBe("noindex, nofollow");
+    expect(hostPolicy("X.WORKERS.DEV", "/", "").redirectTo).toBe("https://koimikujido-omikujido.com/");
+    expect(hostPolicy("workers.dev", "/", "").redirectTo).toBe("https://koimikujido-omikujido.com/");
     expect(hostPolicy("KOIMIKUJIDO.COM", "/", "").xRobotsTag).toBeNull();
     expect(hostPolicy("WWW.KOIMIKUJIDO.COM", "/", "").xRobotsTag).toBeNull();
   });

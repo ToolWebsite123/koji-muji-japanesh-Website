@@ -831,3 +831,8 @@ Presenting as an option only. If approved messages could one day be drawn as rea
 - Pre-existing stale e2e fix: nav-legal privacy heading test current heading (・恋の絵馬入り) se match kiya.
 - Verified: npm run check 328/328 (71 files); build complete, prerender HTML mein schema/about/webp/OG/skeleton markers confirm; E2E guide-steps 4/4, kotoba+og-image+nav-legal 13 pass + 1 pre-existing stale fail (test fix ke baad re-run). Not pushed/deployed; live/CWV/real device not verified.
 - 2027-01-01 domain change (local only, NOT pushed): owner confirmed actual domain koimikujido-omikujido.com (Hostinger, morsecode account); replaced koimikujido.com in code/tests/docs (SITE_URL, canonical, sitemap, llms, OG, JSON-LD Organization @id, robots, host-policy). DOMAIN_REDIRECTS_ENABLED stays false until nameservers/domain live verified. Historical entries above keep old name.
+
+## 2027-01-02 performance
+- Domain live verified 200. Redirects enabled workers.dev/www -> bare (local, push pending).
+- Images recompressed guide-steps+images 5.81MB -> 4.64MB (-20%).
+- Live before: home TTFB 0.43s HTML br 26KB raw 173KB, JS ~180KB gzip, CSS 15.7KB, hero mobile 600w 42KB desktop 223KB, cache HIT static, br on.
