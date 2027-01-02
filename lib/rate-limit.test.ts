@@ -111,6 +111,23 @@ describe("rate limit", () => {
     }
   });
 
+  it("contact/voice/post buckets exist and limit per IP", async () => {
+    const db = fakeDb();
+    const now = 1_700_000_000_000;
+    for (const bucket of ["contact", "voice", "post"] as const) {
+      const { limit } = RATE_LIMITS[bucket];
+      expect(limit, bucket).toBeGreaterThan(0);
+      for (let i = 0; i < limit; i++) {
+        expect(await checkRateLimit(db, bucket, req("203.0.113.30"), now + i, () => 1)).toEqual({ ok: true });
+      }
+      const blocked = await checkRateLimit(db, bucket, req("203.0.113.30"), now + limit, () => 1);
+      expect(blocked.ok, bucket).toBe(false);
+      if (!blocked.ok) expect(blocked.retryAfterSec).toBeGreaterThan(0);
+      // A different IP is unaffected
+      expect(await checkRateLimit(db, bucket, req("203.0.113.31"), now + limit, () => 1)).toEqual({ ok: true });
+    }
+  });
+
   it("read limiter (print/stats/similar): per IP and bucket, resets, localhost exempt", () => {
     const now = 1_700_000_100_000;
     const get = (ip: string) =>

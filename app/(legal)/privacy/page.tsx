@@ -18,7 +18,7 @@ export const metadata: Metadata = withSeo("/privacy", {
 // lib/history.ts, app/draw/DrawForm.tsx). PRD Section 15: APPI.
 export default function PrivacyPage() {
   return (
-    <LegalPage title="プライバシーポリシー" updated="2027年1月1日" path="/privacy" description={`${SITE_NAME}で取得する情報と、その使いかた・保存期間についての説明です。`}>
+    <LegalPage title="プライバシーポリシー" path="/privacy" description={`${SITE_NAME}で取得する情報と、その使いかた・保存期間についての説明です。`}>
       <p>
         {OPERATOR.name}（以下「運営者」）は、「{SITE_NAME}
         」（以下「本サービス」）における利用者の情報を、個人情報の保護に関する法律（個人情報保護法）その他の法令にしたがって、次のとおり取り扱います。

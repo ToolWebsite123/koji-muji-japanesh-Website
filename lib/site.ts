@@ -13,5 +13,11 @@ export const OPERATOR = {
   established: "2026年12月",
 };
 
-// Last update of the legal pages (change when their text changes)
-export const LEGAL_UPDATED = "2026年12月20日";
+// Last content update of the legal pages (運営者情報・利用規約・
+// プライバシーポリシー・外部送信ポリシー・免責事項), ISO like
+// lib/content-dates.ts; LegalPage formats it for display. One shared
+// value so the five pages can never show five different dates again
+// (2027-01-02: they showed 2026-12-20/21 and 2027-01-01 mixed, while
+// sitemap lastModified already said 2027-01-01 — the legal wording
+// change of that day). Change this only when their text really changes.
+export const LEGAL_UPDATED = "2027-01-01";

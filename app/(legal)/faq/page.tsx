@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
-import { CONTENT_UPDATED, formatContentDate } from "@/lib/content-dates";
+import { CONTENT_UPDATED } from "@/lib/content-dates";
 import { KIKKYO_ODDS } from "@/lib/draw";
 import { MESSAGE_ORIGIN } from "@/lib/message-origin";
 import { OG_PAGES } from "@/lib/og-manifest";
@@ -147,7 +147,7 @@ export default function FaqPage() {
   };
 
   return (
-    <LegalPage title="よくある質問" updated={formatContentDate(CONTENT_UPDATED["faq"])}>
+    <LegalPage title="よくある質問" updated={CONTENT_UPDATED["faq"]}>
       <script
         type="application/ld+json"
         // Static content from this file only (no user input)

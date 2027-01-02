@@ -13,8 +13,9 @@ import { SECURITY_HEADERS } from "@/lib/security-headers";
 // Host policy (lib/host-policy.ts): *.workers.dev responses also get
 // X-Robots-Tag: noindex, nofollow so the preview copy is never indexed;
 // koimikujido-omikujido.com never does. The workers.dev -> domain and www -> bare
-// 301s are prepared there behind DOMAIN_REDIRECTS_ENABLED (currently
-// false: prepared, NOT enabled, until the domain is connected).
+// 301s live there behind DOMAIN_REDIRECTS_ENABLED (true: domain live),
+// plus the http -> https 301 for the bare domain when x-forwarded-proto
+// says the visitor arrived over plain http.
 //
 // The matcher covers favicon/icons/manifest/sw.js too, so the X-Robots-Tag
 // and the long cache headers (lib/cache-headers.ts) reach them. Only
@@ -23,7 +24,7 @@ import { SECURITY_HEADERS } from "@/lib/security-headers";
 export function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const hostname = (request.headers.get("host") ?? request.nextUrl.hostname).split(":")[0];
-  const policy = hostPolicy(hostname, pathname, request.nextUrl.search);
+  const policy = hostPolicy(hostname, pathname, request.nextUrl.search, undefined, request.headers.get("x-forwarded-proto"));
   if (policy.redirectTo) {
     const redirect = NextResponse.redirect(policy.redirectTo, 301);
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) {

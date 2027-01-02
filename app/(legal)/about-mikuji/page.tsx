@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
-import { CONTENT_UPDATED, formatContentDate } from "@/lib/content-dates";
+import { CONTENT_UPDATED } from "@/lib/content-dates";
 import { EVENT_LABELS } from "@/lib/calendar";
 import {
   DAIDAIKICHI_CHANCE,
@@ -35,7 +35,7 @@ export default function AboutMikujiPage() {
     <LegalPage
       title="恋ことみくじのしくみ"
       lead="安心して楽しんでもらえるように、結果の決まりかたやデータの扱いを、かくさずにお伝えします。"
-      updated={formatContentDate(CONTENT_UPDATED["about-mikuji"])}
+      updated={CONTENT_UPDATED["about-mikuji"]}
     >
       <script
         type="application/ld+json"

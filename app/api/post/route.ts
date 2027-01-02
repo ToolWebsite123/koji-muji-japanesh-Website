@@ -7,6 +7,7 @@ import * as z from "zod/mini";
 import { getDb } from "@/lib/db";
 import { checkNickname } from "@/lib/ng-words";
 import { charCount, NICKNAME_INPUT_MAX_LENGTH } from "@/lib/profile";
+import { checkRateLimit, rateLimitedResponse } from "@/lib/rate-limit";
 import { fortuneDayStartMs } from "@/lib/time";
 import { POST_MIN, BODY_MAX, POSTS_PER_DAY } from "@/lib/ugc";
 import { checkUgcText, needsCare } from "@/lib/ugc-check";
@@ -47,6 +48,10 @@ export async function POST(request: Request): Promise<Response> {
 
   try {
     const db = await getDb();
+    const rate = await checkRateLimit(db, "post", request);
+    // Someone in pain always gets the help lines (care branch below, with
+    // its own insert cap), even when this IP is over the rate limit
+    if (!rate.ok && !care) return rateLimitedResponse(rate.retryAfterSec, device.setCookie);
     const now = Date.now();
     const today = await db
       .prepare("SELECT COUNT(*) AS n FROM posts WHERE device_key = ? AND created_at >= ?")

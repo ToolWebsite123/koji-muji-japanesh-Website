@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Turnstile from "@/components/Turnstile";
+import ReportButton from "@/components/ugc/ReportButton";
 import { EMA_MAX, emaLength } from "@/lib/ema";
 
 type Item = { id: number; body: string; nickname: string; created_at: number };
@@ -54,6 +55,9 @@ export default function EmaApp({ siteKey }: { siteKey: string }) {
               <li key={it.id} className="rounded-card border border-line bg-soft p-5">
                 <p className="whitespace-pre-wrap break-words font-medium leading-8">{it.body}</p>
                 <p className="mt-3 text-xs text-muted">{it.nickname || "ひみつ"} ・ {new Date(it.created_at).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" })}</p>
+                <div className="mt-1 flex justify-end">
+                  <ReportButton kind="ema" id={it.id} />
+                </div>
               </li>
             ))}
           </ul>

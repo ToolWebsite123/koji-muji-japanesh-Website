@@ -1,11 +1,11 @@
 "use client";
 
-// Report a public voice / post. At 3 reports it hides until the owner checks it.
+// Report a public voice / post / ema. At 3 reports it hides until the owner checks it.
 
 import { useState } from "react";
 import { REPORT_REASONS, REPORT_REASONS_KOTOBA } from "@/lib/ugc";
 
-export default function ReportButton({ kind, id }: { kind: "voice" | "post" | "kotoba"; id: number }) {
+export default function ReportButton({ kind, id }: { kind: "voice" | "post" | "kotoba" | "ema"; id: number }) {
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");

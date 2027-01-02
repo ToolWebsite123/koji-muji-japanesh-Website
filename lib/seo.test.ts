@@ -14,6 +14,23 @@ describe("withSeo (static, request-free)", () => {
     expect(twitter.images?.[0]).toBe(`${SITE_URL}${OG_DEFAULT}`);
   });
 
+  it("keeps hreflang languages and og locale, canonical stays the page path (/en pair)", () => {
+    const languages = { ja: "/", en: "/en", "x-default": "/" };
+    const en = withSeo("/en", {
+      title: "Koi-Mikuji",
+      description: "English guide",
+      alternates: { languages },
+      openGraph: { locale: "en_US" },
+    });
+    expect(en.alternates?.canonical).toBe("/en");
+    expect(en.alternates?.languages).toEqual(languages);
+    expect((en.openGraph as { locale?: string }).locale).toBe("en_US");
+    const home = withSeo("/", { title: "恋みくじ", description: "説明", alternates: { languages } });
+    expect(home.alternates?.canonical).toBe("/");
+    expect(home.alternates?.languages).toEqual(languages);
+    expect((home.openGraph as { locale?: string }).locale).toBe("ja_JP");
+  });
+
   it("a per-page share image is absolute on SITE_URL too", () => {
     expect(ogImage("/og/f001-abc.png").url).toBe(`${SITE_URL}/og/f001-abc.png`);
     const meta = withSeo("/kotoba/f001", { title: "言葉", description: "説明" }, "/og/f001-abc.png");

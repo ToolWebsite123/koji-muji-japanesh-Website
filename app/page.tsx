@@ -17,6 +17,9 @@ export function generateMetadata(): Metadata {
     title: "恋みくじ｜無料の恋愛おみくじ診断｜恋ことみくじ",
     description:
       "無料で一日ひとつ引ける恋みくじ。427通りの言葉を17の恋の状況に合わせて届けます。解説と次の一歩つき、大安の日は大吉が出やすく、会員登録なしで引けます。",
+    // hreflang pair with the English explainer (app/en/page.tsx carries the
+    // same set; x-default is the Japanese home, the site's main language)
+    alternates: { languages: { ja: "/", en: "/en", "x-default": "/" } },
   });
 }
 

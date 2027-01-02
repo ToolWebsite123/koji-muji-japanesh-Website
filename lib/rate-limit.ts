@@ -1,5 +1,7 @@
-// Light per-IP rate limits for the write APIs that have no Turnstile
-// (draw / backup / restore / reaction / like / report). Same-origin is
+// Light per-IP rate limits for the write APIs (draw / backup / restore /
+// reaction / like / report, plus the Turnstile-backed contact / voice /
+// post / ema / user-fortune: Turnstile slows bots, this caps cookie-
+// rotation floods from one IP). Same-origin is
 // checked separately (lib/ugc-server.ts `sameOrigin`).
 // Read-only GET APIs (print / stats / similar) use the in-memory limiter
 // at the bottom instead: a D1-backed check would write a rate_limits row
@@ -27,6 +29,12 @@ export const RATE_LIMITS = {
   // stops cookie-rotation floods the per-device limit cannot see
   "user-fortune": { limit: 10, windowMs: 60 * 60 * 1000 },
   ema: { limit: 10, windowMs: 60 * 60 * 1000 },
+  // みんなの声 / 恋の声 submissions: same allowance as ema/user-fortune
+  // (per-device cap is POSTS_PER_DAY = 3; this sees cookie rotation)
+  voice: { limit: 10, windowMs: 60 * 60 * 1000 },
+  post: { limit: 10, windowMs: 60 * 60 * 1000 },
+  // お問い合わせ: no per-device cap exists, so this is the only flood guard
+  contact: { limit: 10, windowMs: 60 * 60 * 1000 },
   push: { limit: 10, windowMs: 60 * 60 * 1000 },
   // Like toggles write a row + recount each tap; same allowance as reaction
   like: { limit: 60, windowMs: 60 * 60 * 1000 },

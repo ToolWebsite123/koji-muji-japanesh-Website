@@ -15,6 +15,7 @@ const len = (s: string) => [...s.trim()].length;
 
 const SERVER_ERROR: Record<string, string> = {
   limit: `投稿は1日${POSTS_PER_DAY}件までです。また明日（朝4時すぎ）に送ってね。`,
+  rate_limited: "短い時間にたくさん送られています。少し待ってからもう一度お試しください。",
   turnstile: "確認がうまくいきませんでした。少し待ってからもう一度送ってください。",
   nickname: NICKNAME_ERROR_TEXT.ng_word,
   bad_request: "入力内容を確認してください。",

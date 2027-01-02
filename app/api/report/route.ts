@@ -1,4 +1,4 @@
-// POST /api/report — report a public voice or post (Steps 3–4).
+// POST /api/report — report a public voice, post, kotoba or ema (Steps 3–4).
 // One report per device per item. At 3 reports the item hides itself until the owner checks it.
 
 import * as z from "zod/mini";
@@ -11,7 +11,7 @@ import { invalidateUserFortuneCache } from "@/lib/user-fortune-list";
 import { deviceKey, json, sameOrigin } from "@/lib/ugc-server";
 
 const Input = z.object({
-  kind: z.enum(["voice", "post", "kotoba"]),
+  kind: z.enum(["voice", "post", "kotoba", "ema"]),
   id: z.number().check(z.int(), z.positive()),
   reason: z.enum(REPORT_REASONS_KOTOBA.map((r) => r.id) as [string, ...string[]]),
 });
@@ -30,7 +30,8 @@ export async function POST(request: Request): Promise<Response> {
   if (!device) return json({ ok: false, error: "server" }, 500);
   const { kind, id, reason } = p.data;
   if (reason === "copyright" && kind !== "kotoba") return json({ ok: false, error: "bad_request" }, 400);
-  const table = kind === "voice" ? "voices" : kind === "kotoba" ? "user_fortunes" : "posts";
+  const table =
+    kind === "voice" ? "voices" : kind === "kotoba" ? "user_fortunes" : kind === "ema" ? "ema_wishes" : "posts";
 
   try {
     const db = await getDb();
@@ -48,6 +49,7 @@ export async function POST(request: Request): Promise<Response> {
         .bind(REPORTS_TO_HIDE, id)
         .run();
       // A report can auto-hide the item; drop it from the cached list too
+      // (ema has no in-memory list cache: GET /api/ema is max-age=60 only)
       if (kind === "post") invalidatePostListCache();
       if (kind === "voice") invalidateVoiceListCache();
       if (kind === "kotoba") invalidateUserFortuneCache();

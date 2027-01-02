@@ -17,7 +17,7 @@ export const metadata: Metadata = withSeo("/about", {
 
 export default function AboutPage() {
   return (
-    <LegalPage title="運営者情報" updated="2027年1月1日" path="/about" description={`${SITE_NAME}の運営者と、サイトに込めた思いについて。`}>
+    <LegalPage title="運営者情報" path="/about" description={`${SITE_NAME}の運営者と、サイトに込めた思いについて。`}>
       <h2 id="site">サイトについて</h2>
       <p>
         {SITE_NAME}は、恋に悩んだり、少しだけ背中を押してほしかったりする日に、そっと寄りそう言葉を届ける無料の恋みくじです。

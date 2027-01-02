@@ -5,6 +5,7 @@ import { env } from "cloudflare:workers";
 import * as z from "zod/mini";
 import { CONTACT_KINDS, CONTACT_LIMITS, isEmail } from "@/lib/contact";
 import { getDb } from "@/lib/db";
+import { checkRateLimit, rateLimitedResponse } from "@/lib/rate-limit";
 import { checkTurnstile } from "@/lib/turnstile";
 import { maybeCleanupUgc, sameOrigin } from "@/lib/ugc-server";
 
@@ -56,6 +57,8 @@ export async function POST(request: Request): Promise<Response> {
 
   try {
     const db = await getDb();
+    const rate = await checkRateLimit(db, "contact", request);
+    if (!rate.ok) return rateLimitedResponse(rate.retryAfterSec);
     const now = Date.now();
     await db
       .prepare("INSERT INTO contacts (kind, name, email, message, created_at) VALUES (?, ?, ?, ?, ?)")

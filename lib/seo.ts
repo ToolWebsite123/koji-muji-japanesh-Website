@@ -17,19 +17,26 @@ export function ogImage(path: string = OG_DEFAULT) {
 
 // Adds canonical, Open Graph and X (Twitter) tags that match the page's own
 // title/description. `imagePath` is a public/og path (default: the site image).
+// A page may pass alternates.languages (hreflang) and openGraph.locale:
+// both are kept, everything else in alternates/openGraph is rebuilt here so
+// canonical and og:url can never drift from the page's own path. Only the
+// home page and /en use this (2027-01-02): hreflang needs the return link
+// on both pages or search engines ignore the pair.
 export function withSeo(
   path: string,
   meta: Metadata & { title: string; description: string },
   imagePath: string = OG_DEFAULT,
 ): Metadata {
   const image = ogImage(imagePath);
+  const languages = meta.alternates?.languages;
+  const locale = (meta.openGraph as { locale?: string } | undefined)?.locale;
   return {
     ...meta,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...(languages ? { languages } : {}) },
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
-      locale: "ja_JP",
+      locale: locale ?? "ja_JP",
       url: path,
       title: meta.title,
       description: meta.description,

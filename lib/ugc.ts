@@ -1,6 +1,6 @@
 // Shared names and labels for みんなの声ボード (voices) and みんなの恋の声 (posts).
 
-export type UgcKind = "voice" | "post" | "kotoba";
+export type UgcKind = "voice" | "post" | "kotoba" | "ema";
 export type Moderation = "pending" | "approved" | "rejected";
 
 export const VOICE_CATEGORIES = [
@@ -94,7 +94,7 @@ export const REPORT_REASONS = [
   { id: "other", label: "その他" },
 ] as const;
 // みんなの恋ことば also takes a copyright report (copied lyrics/quotes);
-// /post and /voice keep their original 4 reasons.
+// /post, /voice and /ema keep their original 4 reasons.
 export const REPORT_REASONS_KOTOBA = [
   ...REPORT_REASONS,
   { id: "copyright", label: "著作権のある文章のコピー" },

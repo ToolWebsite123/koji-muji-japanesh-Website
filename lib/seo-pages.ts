@@ -22,15 +22,16 @@
 // Flip to true (and redeploy) to make them indexable again; the metadata,
 // sitemap and llms.txt all read these flags.
 //
-// Audit C2 (2027-01-01) phased indexing: the 427 kotoba detail pages
-// are thin (median ~94 chars) and the report recommends indexing the
-// core pages first and flipping KOTOBA_INDEXABLE on later (or
-// enriching the pages first). The flag is READY for that — flipping it
-// to false noindexes the detail pages and drops them from sitemap.xml
-// and llms.txt in one change, the /kotoba list stays indexable — but
-// the value stays true until Max decides; do not flip it without her
-// word. WORRY_INDEXABLE is a separate decision, also untouched.
-export const KOTOBA_INDEXABLE = true;
+// AdSense low-value guard (2027-01-02, owner order): phased indexing ON.
+// The 427 kotoba detail pages are repetitive programmatic inventory
+// (median ~115 unique chars); presenting them as 82% of the sitemap on
+// a new domain is the site's biggest low-value-content risk. Detail
+// pages stay live for users/sharing (noindex,follow, out of sitemap and
+// llms.txt) while the /kotoba list and all core tool/content pages stay
+// indexable. Flip back only after the pages carry genuinely unique
+// value or the domain has established authority. Note: noindex alone
+// is not a guaranteed AdSense solution (AIRF 1.0 Phase 08).
+export const KOTOBA_INDEXABLE = false;
 export const WORRY_INDEXABLE = true;
 
 const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "daily" | "weekly" | "monthly" | "yearly"; lastModified: string }[] = [
@@ -55,8 +56,8 @@ const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "dai
   { path: "/soulmate", priority: 0.7, changeFrequency: "yearly", lastModified: "2026-12-20" },
   { path: "/kataomoi", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-20" },
   { path: "/fukuen", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-20" },
-  { path: "/enkyori", priority: 0.7, changeFrequency: "monthly", lastModified: "2027-01-01" },
-  { path: "/ketsueki", priority: 0.7, changeFrequency: "monthly", lastModified: "2027-01-01" },
+  { path: "/enkyori", priority: 0.7, changeFrequency: "monthly", lastModified: "2027-01-02" },
+  { path: "/ketsueki", priority: 0.7, changeFrequency: "monthly", lastModified: "2027-01-02" },
   { path: "/guide", priority: 0.6, changeFrequency: "monthly", lastModified: "2027-01-01" },
   { path: "/news", priority: 0.5, changeFrequency: "weekly", lastModified: "2027-01-01" },
   { path: "/column", priority: 0.7, changeFrequency: "monthly", lastModified: "2027-01-01" },
@@ -92,7 +93,7 @@ const ALL_INDEXED_PAGES: { path: string; priority: number; changeFrequency: "dai
   { path: "/about-mikuji", priority: 0.6, changeFrequency: "monthly", lastModified: "2027-01-01" },
   { path: "/faq", priority: 0.6, changeFrequency: "monthly", lastModified: "2027-01-01" },
   { path: "/about", priority: 0.4, changeFrequency: "yearly", lastModified: "2027-01-01" },
-  { path: "/en", priority: 0.3, changeFrequency: "yearly", lastModified: "2027-01-01" },
+  { path: "/en", priority: 0.3, changeFrequency: "yearly", lastModified: "2027-01-02" },
   { path: "/contact", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-12-10" },
   { path: "/terms", priority: 0.2, changeFrequency: "yearly", lastModified: "2027-01-01" },
   { path: "/privacy", priority: 0.2, changeFrequency: "yearly", lastModified: "2027-01-01" },

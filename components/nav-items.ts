@@ -8,11 +8,16 @@ export const mainNav = [
   { href: "/calendar", label: "カレンダー", Icon: CalendarIcon },
 ] as const;
 
-// Extra links in the header (wide screens) and first in the phone menu
+// Extra links in the header (wide screens) and first in the phone menu.
+// /ema and /shinnen live here (2027-01-02) so both are visible in the
+// desktop header nav and at the top of the phone menu, not only in the
+// footer / home cards / tools hub.
 export const headerNav = [
   { href: "/tools", label: "占い・診断" },
   { href: "/aisho", label: "相性みくじ" },
   { href: "/signs", label: "脈ありサイン" },
+  { href: "/ema", label: "恋の絵馬" },
+  { href: "/shinnen", label: "新年恋みくじ" },
   { href: "/voice", label: "みんなの声" },
 ] as const;
 

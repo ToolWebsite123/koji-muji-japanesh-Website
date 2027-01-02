@@ -6,6 +6,7 @@ import * as z from "zod/mini";
 import { getDb } from "@/lib/db";
 import { checkNickname } from "@/lib/ng-words";
 import { charCount, NICKNAME_INPUT_MAX_LENGTH } from "@/lib/profile";
+import { checkRateLimit, rateLimitedResponse } from "@/lib/rate-limit";
 import { fortuneDayStartMs } from "@/lib/time";
 import { BODY_MAX, POSTS_PER_DAY, TITLE_MAX, VOICE_CATEGORIES } from "@/lib/ugc";
 import { checkUgcText, needsCare } from "@/lib/ugc-check";
@@ -52,6 +53,8 @@ export async function POST(request: Request): Promise<Response> {
 
   try {
     const db = await getDb();
+    const rate = await checkRateLimit(db, "voice", request);
+    if (!rate.ok) return rateLimitedResponse(rate.retryAfterSec, device.setCookie);
     const now = Date.now();
     const today = await db
       .prepare("SELECT COUNT(*) AS n FROM voices WHERE device_key = ? AND created_at >= ?")

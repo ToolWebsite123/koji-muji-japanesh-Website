@@ -23,8 +23,11 @@ const COLUMN_LINES = COLUMNS.map(
   (c) => `- [${c.title}](https://koimikujido-omikujido.com/column/${c.slug}): ${c.metaDescription}`,
 ).join("\n");
 
-const KOTOBA_LINES = `- [恋みくじの言葉の詳細ページ（427ページ）](https://koimikujido-omikujido.com/kotoba): 427通りの言葉それぞれのページ（/kotoba/f001〜/kotoba/f427）。運勢のカード画像、解説、次の一歩、恋の状況タグ、似ている言葉つき
-`;
+// Detail-page note appended to the single /kotoba line below while
+// KOTOBA_INDEXABLE — never a second link to /kotoba (2027-01-02: the
+// duplicate /kotoba link was removed from public/llms.txt and here).
+const KOTOBA_DETAIL_NOTE =
+  "。427通りの言葉それぞれの詳細ページ（/kotoba/f001〜/kotoba/f427）には運勢のカード画像、解説、次の一歩、恋の状況タグ、似ている言葉つき";
 
 const WORRY_LINES = `- [恋の悩みガイド（いまの気持ちに寄りそう言葉）](https://koimikujido-omikujido.com/worry): 片思い・返信待ち・告白の迷い・交際中・失恋・出会いなど、状況別の読みものと小さな一歩
 - [片思い中のあなたへ（恋の悩みガイド）](https://koimikujido-omikujido.com/worry/kataomoi): 片思い中の気持ちに寄りそう読みもの。占いではなく気持ちを整えるためのガイド
@@ -87,8 +90,8 @@ ${COLUMN_LINES}
 - [おみくじ順番（大吉・吉・中吉・小吉・末吉の意味）](https://koimikujido-omikujido.com/omikuji-junban): おみくじの順番は全国共通ではなく神社ごとに違うこと、半吉・末小吉・平の意味、凶の結び方・持ち帰り方、恋愛・待ち人の読み方の解説
 - [縁結び神社（恋愛おみくじが引ける神社）](https://koimikujido-omikujido.com/jinja): 東京大神宮・川越氷川神社・貴船神社・恋木神社・露天神社の特徴と最寄り駅、参拝の作法を公式サイトで確かめた情報だけで紹介
 - [恋愛用語（恋の言葉辞典）](https://koimikujido-omikujido.com/words): 胸キュン・脈あり・既読スルーなど37語の意味と読み方、ヒントつき
-- [恋みくじの言葉一覧（427通り）](https://koimikujido-omikujido.com/kotoba): 恋ことみくじに入っている427の言葉を運勢と恋の状況で探せる一覧。解説と次の一歩つき
-${KOTOBA_INDEXABLE ? KOTOBA_LINES : ""}${WORRY_INDEXABLE ? WORRY_LINES : ""}- [恋ことみくじのしくみ（確率とデータの扱い）](https://koimikujido-omikujido.com/about-mikuji): 運勢の出る確率、大安の日のルール、入力データの扱いの説明
+- [恋みくじの言葉一覧（427通り）](https://koimikujido-omikujido.com/kotoba): 恋ことみくじに入っている427の言葉を運勢と恋の状況で探せる一覧。解説と次の一歩つき${KOTOBA_INDEXABLE ? KOTOBA_DETAIL_NOTE : ""}
+${WORRY_INDEXABLE ? WORRY_LINES : ""}- [恋ことみくじのしくみ（確率とデータの扱い）](https://koimikujido-omikujido.com/about-mikuji): 運勢の出る確率、大安の日のルール、入力データの扱いの説明
 - [よくある質問](https://koimikujido-omikujido.com/faq): 使いかた、1日に引ける回数、大大吉、履歴の引き継ぎなどの質問と答え
 - [お知らせ](https://koimikujido-omikujido.com/news): 新しい占い・診断の追加や機能の変更のお知らせ一覧
 
