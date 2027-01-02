@@ -91,9 +91,10 @@ const PUBLIC_PAGES = new Set([
   "/privacy",
   "/terms",
   "/offline",
-  // Static metadata routes
-  // /llms.txt is dynamic (board gate) with its own 60s cache.
+  // Static metadata routes: robots.txt prerendered route, llms.txt the
+  // static public/llms.txt file (dynamic D1 version was 1.5-2.2 s live)
   "/robots.txt",
+  "/llms.txt",
   // /sitemap.xml is dynamic since Group D (approved user fortunes are
   // appended from D1); the route sets its own short cache header.
 ]);

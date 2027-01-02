@@ -88,6 +88,7 @@ describe("public page cache headers", () => {
       "/terms",
       "/offline",
       "/robots.txt",
+      "/llms.txt",
     ]) {
       expect(pageCacheControl(path), path).toBe(PUBLIC_PAGE_CACHE_CONTROL);
       expect(isPublicStaticPage(path), path).toBe(true);
@@ -107,7 +108,6 @@ describe("public page cache headers", () => {
       "/post",
       "/voice",
       "/seiza",
-      "/llms.txt",
       "/history",
       "/collection",
       "/diary",

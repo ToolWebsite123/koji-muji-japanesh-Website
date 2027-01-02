@@ -7,7 +7,12 @@
 // - the 427 /kotoba/f001-f427 detail pages only while KOTOBA_INDEXABLE
 // - the worry guides only while WORRY_INDEXABLE (lib/seo-pages.ts)
 // - /post and /voice only while their board has a public item
-//   (lib/board-indexing.ts), so an empty noindex board is never listed
+//   (lib/board-indexing.ts), so an empty noindex board is never listed.
+//   The served file is the static public/llms.txt (empty-board counts)
+//   for speed — the dynamic D1 route took 1.5-2.2 s live and timed out
+//   PageSpeed's Agentic fetch. lib/llms-txt.test.ts pins the static file
+//   to buildLlmsTxt({ post: 0, voice: 0 }); regenerate it from there
+//   when this body changes (board lines join on that regeneration).
 // /draw is deliberately not listed (it is noindex).
 
 import { boardIndexable, type BoardPublicCounts } from "./board-indexing";
