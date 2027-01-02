@@ -13,7 +13,7 @@ export const dynamic = "force-static";
 // withSeo adds canonical + og:url/og:title/og:description + twitter tags
 export const metadata: Metadata = withSeo("/contact", {
   title: `お問い合わせ｜${SITE_NAME}`,
-  description: `${SITE_NAME}へのご質問・不具合の報告・削除のご依頼はこちらから。`,
+  description: `${SITE_NAME}へのご質問、不具合の報告、投稿の削除のご依頼はこちらから。内容を確認のうえ、運営者が順番に対応します。`,
 });
 
 export default function ContactPage() {
@@ -23,7 +23,7 @@ export default function ContactPage() {
       lead="ご質問、不具合の報告、結果ページの削除のご依頼などはこちらからどうぞ。"
       showUpdated={false}
       path="/contact"
-      description={`${SITE_NAME}へのご質問・不具合の報告・削除のご依頼はこちらから。`}
+      description={`${SITE_NAME}へのご質問、不具合の報告、投稿の削除のご依頼はこちらから。内容を確認のうえ、運営者が順番に対応します。`}
     >
       <p>
         送信の前に、<Link href="/faq" prefetch={false}>よくある質問</Link>

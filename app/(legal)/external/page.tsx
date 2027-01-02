@@ -10,7 +10,7 @@ export const dynamic = "force-static";
 
 export const metadata: Metadata = withSeo("/external", {
   title: `外部送信ポリシー｜${SITE_NAME}`,
-  description: `${SITE_NAME}から外部の事業者へ送信される情報についての公表です（電気通信事業法の外部送信規律）。`,
+  description: `${SITE_NAME}から外部の事業者へ送信される情報と、その送信先・目的についての公表です（電気通信事業法の外部送信規律にもとづきます）。`,
   alternates: { canonical: "/external" },
 });
 
@@ -40,7 +40,7 @@ export default function ExternalPage() {
       title="外部送信ポリシー"
       lead="電気通信事業法の外部送信規律にもとづき、利用者の端末から外部の事業者へ送信される情報を公表します。"
       path="/external"
-      description={`${SITE_NAME}から外部の事業者へ送信される情報についての公表です（電気通信事業法の外部送信規律）。`}
+      description={`${SITE_NAME}から外部の事業者へ送信される情報と、その送信先・目的についての公表です（電気通信事業法の外部送信規律にもとづきます）。`}
     >
       <h2 id="sec-1">1. 現在の外部送信</h2>
       {TAGS.length === 0 ? (

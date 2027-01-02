@@ -11,13 +11,13 @@ export const dynamic = "force-static";
 
 export const metadata: Metadata = withSeo("/terms", {
   title: `利用規約｜${SITE_NAME}`,
-  description: `${SITE_NAME}をご利用いただく際のルールです。`,
+  description: `${SITE_NAME}をご利用いただく際のルール（利用規約）です。占い結果の受けとめかた、投稿のルール、禁止事項などを定めています。`,
   alternates: { canonical: "/terms" },
 });
 
 export default function TermsPage() {
   return (
-    <LegalPage title="利用規約" path="/terms" description={`${SITE_NAME}をご利用いただく際のルールです。`}>
+    <LegalPage title="利用規約" path="/terms" description={`${SITE_NAME}をご利用いただく際のルール（利用規約）です。占い結果の受けとめかた、投稿のルール、禁止事項などを定めています。`}>
       <p>
         この利用規約（以下「本規約」）は、{OPERATOR.name}（以下「運営者」）が提供するウェブサイト「{SITE_NAME}
         」（以下「本サービス」）の利用条件を定めるものです。本サービスを利用した時点で、本規約に同意したものとみなします。

@@ -29,6 +29,6 @@ owner-supplied items below exist.
    cookies/personalised ads, opt-out links (Google Ads Settings / aboutads),
    and enable a Google-certified CMP for EEA/UK/Switzerland traffic.
 4. Verify in Search Console: sitemap submitted, core pages indexed, no
-   manual actions; confirm http→https and www→apex 301s live.
-5. Apply with the apex domain only; keep content publishing (columns) going
+   manual actions; confirm http→https and bare→www 301s live (www is canonical, owner decision 2027-01-02).
+5. Apply with the www domain (www.koimikujido-omikujido.com, the canonical host); keep content publishing (columns) going
    during review. Do not click own ads or ask anyone to.

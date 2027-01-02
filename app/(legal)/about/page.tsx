@@ -12,12 +12,12 @@ export const dynamic = "force-static";
 // withSeo adds canonical + og:url/og:title/og:description + twitter tags
 export const metadata: Metadata = withSeo("/about", {
   title: `運営者情報｜${SITE_NAME}`,
-  description: `${SITE_NAME}の運営者と、サイトに込めた思いについて。`,
+  description: `${SITE_NAME}の運営者情報と、無料の恋愛おみくじを届けるうえで大切にしている考え方、コンテンツの作りかたについて紹介します。`,
 });
 
 export default function AboutPage() {
   return (
-    <LegalPage title="運営者情報" path="/about" description={`${SITE_NAME}の運営者と、サイトに込めた思いについて。`}>
+    <LegalPage title="運営者情報" path="/about" description={`${SITE_NAME}の運営者情報と、無料の恋愛おみくじを届けるうえで大切にしている考え方、コンテンツの作りかたについて紹介します。`}>
       <h2 id="site">サイトについて</h2>
       <p>
         {SITE_NAME}は、恋に悩んだり、少しだけ背中を押してほしかったりする日に、そっと寄りそう言葉を届ける無料の恋みくじです。

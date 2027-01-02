@@ -11,14 +11,14 @@ export const dynamic = "force-static";
 // withSeo adds canonical + og:url/og:title/og:description + twitter tags
 export const metadata: Metadata = withSeo("/privacy", {
   title: `プライバシーポリシー｜${SITE_NAME}`,
-  description: `${SITE_NAME}で取得する情報と、その使いかた・保存期間についての説明です。`,
+  description: `${SITE_NAME}で取得する情報と、その使いかた・保存期間・第三者提供の有無についての説明です。個人情報は必要最小限にとどめます。`,
 });
 
 // Keep this page in sync with what the code really stores (lib/db.ts, lib/cookies.ts,
 // lib/history.ts, app/draw/DrawForm.tsx). PRD Section 15: APPI.
 export default function PrivacyPage() {
   return (
-    <LegalPage title="プライバシーポリシー" path="/privacy" description={`${SITE_NAME}で取得する情報と、その使いかた・保存期間についての説明です。`}>
+    <LegalPage title="プライバシーポリシー" path="/privacy" description={`${SITE_NAME}で取得する情報と、その使いかた・保存期間・第三者提供の有無についての説明です。個人情報は必要最小限にとどめます。`}>
       <p>
         {OPERATOR.name}（以下「運営者」）は、「{SITE_NAME}
         」（以下「本サービス」）における利用者の情報を、個人情報の保護に関する法律（個人情報保護法）その他の法令にしたがって、次のとおり取り扱います。
