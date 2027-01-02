@@ -49,7 +49,7 @@ describe("Organization JSON-LD entity (Group B item 6)", () => {
       name: "恋ことみくじ",
       url: "https://www.koimikujido-omikujido.com/",
       logo: "https://www.koimikujido-omikujido.com/icons/icon-512.png",
-      contactPoint: { "@type": "ContactPoint", url: "https://www.koimikujido-omikujido.com/contact" },
+      contactPoint: { "@type": "ContactPoint", email: "koimikujodo45@gmail.com", url: "https://www.koimikujido-omikujido.com/contact" },
     });
   });
 });

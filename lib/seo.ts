@@ -5,7 +5,7 @@
 
 import type { Metadata } from "next";
 import { OG_DEFAULT } from "./og-manifest";
-import { SITE_NAME } from "./site";
+import { OPERATOR, SITE_NAME } from "./site";
 import { SITE_URL } from "./site-url";
 
 export { INDEXED_PAGES } from "./seo-pages";
@@ -69,7 +69,7 @@ export function organizationNode() {
     // The real 512px icon (the manifest one); /icon-512.png does not exist.
     // No sameAs: the site has no official social accounts to list.
     logo: absoluteUrl("/icons/icon-512.png"),
-    contactPoint: { "@type": "ContactPoint", url: absoluteUrl("/contact") },
+    contactPoint: { "@type": "ContactPoint", email: OPERATOR.email, url: absoluteUrl("/contact") },
   };
 }
 

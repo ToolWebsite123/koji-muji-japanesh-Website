@@ -223,6 +223,8 @@ export default function PrivacyPage() {
       <p>
         {OPERATOR.name}
         <br />
+        <a href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a>
+        <br />
         <Link href="/contact" prefetch={false}>お問い合わせフォーム</Link>
       </p>
       <p>

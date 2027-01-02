@@ -119,7 +119,7 @@ export default function TermsPage() {
 
       <h2 id="sec-11">お問い合わせ</h2>
       <p>
-        本規約についてのご質問は、<Link href="/contact" prefetch={false}>お問い合わせフォーム</Link>からご連絡ください。
+        本規約についてのご質問は、<Link href="/contact" prefetch={false}>お問い合わせフォーム</Link>または<a href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a>からご連絡ください。
       </p>
     </LegalPage>
   );

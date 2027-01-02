@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ConsentSettingsButton } from "./ConsentAndAnalytics";
 import Kotori from "./Kotori";
 import CopyrightYear from "./CopyrightYear";
+import { OPERATOR } from "@/lib/site";
 
 // Named class in app/globals.css (same styles, far fewer HTML bytes per link)
 const linkClass = "footer-link";
@@ -117,7 +118,7 @@ export default function Footer() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-[1920px] flex-col items-center gap-0.5 px-4 py-3 text-center text-xs text-muted md:flex-row md:justify-between md:px-8 md:text-left">
           <p>結果はエンターテインメントです。未来を約束するものではありません。</p>
-          <p className="whitespace-nowrap">© <CopyrightYear /> 恋ことみくじ</p>
+          <p className="whitespace-nowrap">© <CopyrightYear /> 恋ことみくじ｜<a href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a></p>
         </div>
       </div>
     </footer>
