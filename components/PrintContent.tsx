@@ -82,22 +82,22 @@ export default function PrintContent() {
       {
         "@type": "WebApplication",
         dateModified: CONTENT_UPDATED["print"],
-        "@id": "https://koimikujido-omikujido.com/print#app",
+        "@id": "https://www.koimikujido-omikujido.com/print#app",
         name: "おみくじ手作り（印刷できる恋みくじ）",
-        url: "https://koimikujido-omikujido.com/print",
+        url: "https://www.koimikujido-omikujido.com/print",
         applicationCategory: "LifestyleApplication",
         operatingSystem: "Web",
         inLanguage: "ja",
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
         description: DESCRIPTION,
-        isPartOf: { "@id": "https://koimikujido-omikujido.com/#website" },
+        isPartOf: { "@id": "https://www.koimikujido-omikujido.com/#website" },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido-omikujido.com/" },
-          { "@type": "ListItem", position: 2, name: "おみくじ手作り", item: "https://koimikujido-omikujido.com/print" },
+          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://www.koimikujido-omikujido.com/" },
+          { "@type": "ListItem", position: 2, name: "おみくじ手作り", item: "https://www.koimikujido-omikujido.com/print" },
         ],
       },
       {

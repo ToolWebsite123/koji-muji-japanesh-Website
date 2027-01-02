@@ -155,8 +155,8 @@ export default function HomeContent() {
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://koimikujido-omikujido.com/#website",
-        url: "https://koimikujido-omikujido.com/",
+        "@id": "https://www.koimikujido-omikujido.com/#website",
+        url: "https://www.koimikujido-omikujido.com/",
         name: "恋ことみくじ",
         inLanguage: "ja",
         publisher: organizationRef(),
@@ -165,9 +165,9 @@ export default function HomeContent() {
       {
         "@type": "WebApplication",
         dateModified: CONTENT_UPDATED["home"],
-        "@id": "https://koimikujido-omikujido.com/#app",
+        "@id": "https://www.koimikujido-omikujido.com/#app",
         name: "恋ことみくじ",
-        url: "https://koimikujido-omikujido.com/",
+        url: "https://www.koimikujido-omikujido.com/",
         applicationCategory: "LifestyleApplication",
         operatingSystem: "Web",
         inLanguage: "ja",

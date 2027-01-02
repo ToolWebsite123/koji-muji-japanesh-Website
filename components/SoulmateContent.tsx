@@ -73,9 +73,9 @@ export default function SoulmateContent() {
       {
         "@type": "WebApplication",
         dateModified: CONTENT_UPDATED["soulmate"],
-        "@id": "https://koimikujido-omikujido.com/soulmate#app",
+        "@id": "https://www.koimikujido-omikujido.com/soulmate#app",
         name: "運命の人占い（ソウルメイト診断）",
-        url: "https://koimikujido-omikujido.com/soulmate",
+        url: "https://www.koimikujido-omikujido.com/soulmate",
         applicationCategory: "LifestyleApplication",
         operatingSystem: "Web",
         inLanguage: "ja",
@@ -83,13 +83,13 @@ export default function SoulmateContent() {
         offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
         description:
           "運命の人占いは、ふたりのニックネームと誕生日（月・日）だけでソウルメイト度がわかる無料のソウルメイト診断です。生まれた年は聞かず、入力は送信されません。登録不要で何度でも診断できます。",
-        isPartOf: { "@id": "https://koimikujido-omikujido.com/#website" },
+        isPartOf: { "@id": "https://www.koimikujido-omikujido.com/#website" },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido-omikujido.com/" },
-          { "@type": "ListItem", position: 2, name: "運命の人占い", item: "https://koimikujido-omikujido.com/soulmate" },
+          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://www.koimikujido-omikujido.com/" },
+          { "@type": "ListItem", position: 2, name: "運命の人占い", item: "https://www.koimikujido-omikujido.com/soulmate" },
         ],
       },
       {

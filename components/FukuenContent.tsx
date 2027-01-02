@@ -83,22 +83,22 @@ export default function FukuenContent() {
       {
         "@type": "WebApplication",
         dateModified: CONTENT_UPDATED["fukuen"],
-        "@id": "https://koimikujido-omikujido.com/fukuen#app",
+        "@id": "https://www.koimikujido-omikujido.com/fukuen#app",
         name: "復縁占い（復縁したい日の恋みくじ）",
-        url: "https://koimikujido-omikujido.com/fukuen",
+        url: "https://www.koimikujido-omikujido.com/fukuen",
         applicationCategory: "LifestyleApplication",
         operatingSystem: "Web",
         inLanguage: "ja",
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
         description: DESCRIPTION,
-        isPartOf: { "@id": "https://koimikujido-omikujido.com/#website" },
+        isPartOf: { "@id": "https://www.koimikujido-omikujido.com/#website" },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido-omikujido.com/" },
-          { "@type": "ListItem", position: 2, name: "復縁占い", item: "https://koimikujido-omikujido.com/fukuen" },
+          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://www.koimikujido-omikujido.com/" },
+          { "@type": "ListItem", position: 2, name: "復縁占い", item: "https://www.koimikujido-omikujido.com/fukuen" },
         ],
       },
       {

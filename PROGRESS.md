@@ -842,3 +842,6 @@ Presenting as an option only. If approved messages could one day be drawn as rea
 - Images recompressed guide-steps+images 5.81MB -> 4.64MB (-20%).
 - Live before: home TTFB 0.43s HTML br 26KB raw 173KB, JS ~180KB gzip, CSS 15.7KB, hero mobile 600w 42KB desktop 223KB, cache HIT static, br on.
 - llms.txt static (2027-01-02, local only, push pending): dynamic D1 board-count route (live 1.5-2.2s, PageSpeed desktop Agentic 2/3 fetch timeout) replaced by static public/llms.txt, byte-identical to live body (14,312B, H1 # 恋ことみくじ), edge header public max-age=300 s-maxage=3600 stale-while-revalidate=86400 via PUBLIC_PAGES. Test pins file = buildLlmsTxt({0,0}); /post /voice lines join only on regeneration after first approved item (sitemap/meta gate still live D1). Local preview 0.04-0.13s. Check 330/330.
+
+## 2027-01-02 www canonical (local only, NOT pushed)
+- Owner decision: www.koimikujido-omikujido.com is the main/canonical host. SITE_URL, canonical, og, sitemap, robots, llms.txt (generator + static file), JSON-LD/schema, share links all on www. Bare domain and *.workers.dev 301 to https www (same path+query); http on www/bare 301 to https www. lib/host-policy.ts CANONICAL_HOST=www, BARE_HOST added; tests updated incl. e2e admin production Host header.

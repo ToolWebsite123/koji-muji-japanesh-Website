@@ -38,10 +38,10 @@ test("home content, tool cards and footer links", async ({ page }) => {
   // Group B item 6: Organization defined once at #organization; WebSite
   // publisher references it by @id only
   const org = ld["@graph"].find((e: { "@type": string }) => e["@type"] === "Organization");
-  expect(org["@id"]).toBe("https://koimikujido-omikujido.com/#organization");
+  expect(org["@id"]).toBe("https://www.koimikujido-omikujido.com/#organization");
   expect(ld["@graph"].filter((e: { "@type": string }) => e["@type"] === "Organization")).toHaveLength(1);
   const website = ld["@graph"].find((e: { "@type": string }) => e["@type"] === "WebSite");
-  expect(website.publisher).toEqual({ "@id": "https://koimikujido-omikujido.com/#organization" });
+  expect(website.publisher).toEqual({ "@id": "https://www.koimikujido-omikujido.com/#organization" });
   const app = ld["@graph"].find((e: { "@type": string }) => e["@type"] === "WebApplication");
   expect(app.applicationCategory).toBe("LifestyleApplication");
   expect(app.operatingSystem).toBe("Web");
@@ -63,7 +63,7 @@ test("home content, tool cards and footer links", async ({ page }) => {
   // e2e/board-sitemap.spec.ts)
   for (const p of INDEXED_PAGES) {
     if (p.path === "/" || p.path === "/post" || p.path === "/voice") continue;
-    expect(llmsText, p.path).toContain(`https://koimikujido-omikujido.com${p.path})`);
+    expect(llmsText, p.path).toContain(`https://www.koimikujido-omikujido.com${p.path})`);
   }
   // footer: slim (owner request) — main tools + site info only, two compact rows
   const footer = page.locator("footer");
@@ -120,8 +120,8 @@ test("privacy, terms, external and FAQ describe posts, likes, reports, Turnstile
   }
   for (const path of ["/about", "/contact", "/privacy"]) {
     await page.goto(path);
-    await expect(page.locator('meta[property="og:url"]'), path).toHaveAttribute("content", `https://koimikujido-omikujido.com${path}`);
-    await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute("href", `https://koimikujido-omikujido.com${path}`);
+    await expect(page.locator('meta[property="og:url"]'), path).toHaveAttribute("content", `https://www.koimikujido-omikujido.com${path}`);
+    await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute("href", `https://www.koimikujido-omikujido.com${path}`);
   }
   for (const path of ["/about", "/privacy"]) {
     await page.goto(path);

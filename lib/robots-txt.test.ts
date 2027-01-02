@@ -11,7 +11,7 @@ describe("robots.txt (audit H9)", () => {
     expect(body).toContain("Disallow: /kotoba?*q=");
     expect(body).not.toContain("Disallow: /kotoba\n");
     expect(body).not.toContain("page=");
-    expect(body).toContain("Sitemap: https://koimikujido-omikujido.com/sitemap.xml");
+    expect(body).toContain("Sitemap: https://www.koimikujido-omikujido.com/sitemap.xml");
     // Sub-sitemaps were removed (audit H9), never advertised
     expect(body).not.toContain("sitemap-pages");
     expect(body).not.toContain("sitemap-kotoba");

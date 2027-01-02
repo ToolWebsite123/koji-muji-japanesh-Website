@@ -71,7 +71,7 @@ test.describe("Phase A", () => {
   test("new pages in sitemap and llms.txt", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     for (const path of ["/enkyori", "/ketsueki", "/news", "/worry/enkyori"]) {
-      expect(xml).toContain(`https://koimikujido-omikujido.com${path}</loc>`);
+      expect(xml).toContain(`https://www.koimikujido-omikujido.com${path}</loc>`);
     }
     const llms = await (await request.get("/llms.txt")).text();
     expect(llms).toContain("/enkyori");

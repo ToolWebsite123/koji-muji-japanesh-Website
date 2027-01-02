@@ -59,7 +59,7 @@ test.describe("user fortunes", () => {
     expect(work.author).toEqual({ "@type": "Person", name: "ことり好き" });
 
     const sitemap = await (await page.request.get("/sitemap.xml")).text();
-    expect(sitemap).toContain(`https://koimikujido-omikujido.com/kotoba/u${item.id}`);
+    expect(sitemap).toContain(`https://www.koimikujido-omikujido.com/kotoba/u${item.id}`);
 
     // Report with the copyright reason works; cleanup: owner deletes it
     const report = await page.request.post("/api/report", {

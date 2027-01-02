@@ -75,22 +75,22 @@ export default function ShinnenContent({ year }: { year: number }) {
       {
         "@type": "WebApplication",
         dateModified: CONTENT_UPDATED["shinnen"],
-        "@id": "https://koimikujido-omikujido.com/shinnen#app",
+        "@id": "https://www.koimikujido-omikujido.com/shinnen#app",
         name: `新年のおみくじ（${year}年 新年恋みくじ）`,
-        url: "https://koimikujido-omikujido.com/shinnen",
+        url: "https://www.koimikujido-omikujido.com/shinnen",
         applicationCategory: "LifestyleApplication",
         operatingSystem: "Web",
         inLanguage: "ja",
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
         description,
-        isPartOf: { "@id": "https://koimikujido-omikujido.com/#website" },
+        isPartOf: { "@id": "https://www.koimikujido-omikujido.com/#website" },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido-omikujido.com/" },
-          { "@type": "ListItem", position: 2, name: "新年のおみくじ", item: "https://koimikujido-omikujido.com/shinnen" },
+          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://www.koimikujido-omikujido.com/" },
+          { "@type": "ListItem", position: 2, name: "新年のおみくじ", item: "https://www.koimikujido-omikujido.com/shinnen" },
         ],
       },
       {

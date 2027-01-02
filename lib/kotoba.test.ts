@@ -75,28 +75,28 @@ describe("恋みくじの言葉 (/kotoba)", () => {
       const [breadcrumb, work, organization] = ld["@graph"];
       expect(breadcrumb["@type"]).toBe("BreadcrumbList");
       expect(breadcrumb.itemListElement.map((i: { position: number }) => i.position)).toEqual([1, 2, 3, 4]);
-      expect(breadcrumb.itemListElement[0]).toMatchObject({ name: "ホーム", item: "https://koimikujido-omikujido.com/" });
-      expect(breadcrumb.itemListElement[1]).toMatchObject({ name: "恋みくじの言葉", item: "https://koimikujido-omikujido.com/kotoba" });
-      expect(breadcrumb.itemListElement[2].item).toBe(`https://koimikujido-omikujido.com/kotoba?kikkyo=${f.kikkyo}`);
-      expect(breadcrumb.itemListElement[3]).toMatchObject({ name: kotobaLine(f), item: `https://koimikujido-omikujido.com/kotoba/${f.id}` });
+      expect(breadcrumb.itemListElement[0]).toMatchObject({ name: "ホーム", item: "https://www.koimikujido-omikujido.com/" });
+      expect(breadcrumb.itemListElement[1]).toMatchObject({ name: "恋みくじの言葉", item: "https://www.koimikujido-omikujido.com/kotoba" });
+      expect(breadcrumb.itemListElement[2].item).toBe(`https://www.koimikujido-omikujido.com/kotoba?kikkyo=${f.kikkyo}`);
+      expect(breadcrumb.itemListElement[3]).toMatchObject({ name: kotobaLine(f), item: `https://www.koimikujido-omikujido.com/kotoba/${f.id}` });
       expect(work["@type"]).toBe("CreativeWork");
       expect(work.name).toBe(kotobaLine(f));
       expect(work.genre).toBe(breadcrumb.itemListElement[2].name);
       expect(work.about.length).toBeGreaterThan(0);
       for (const a of work.about) expect(a["@type"]).toBe("Thing");
       expect(work.description).toBe(kotobaDescription(f));
-      expect(work.url).toBe(`https://koimikujido-omikujido.com/kotoba/${f.id}`);
-      expect(work.image).toBe("https://koimikujido-omikujido.com/og/default.png");
+      expect(work.url).toBe(`https://www.koimikujido-omikujido.com/kotoba/${f.id}`);
+      expect(work.image).toBe("https://www.koimikujido-omikujido.com/og/default.png");
       expect(work).not.toHaveProperty("datePublished");
       expect(work.dateModified).toBe("2026-12-21");
       // Group B item 6: author/publisher reference the Organization by @id
       // only; the full definition appears exactly once in the same graph.
-      expect(work.author).toEqual({ "@id": "https://koimikujido-omikujido.com/#organization" });
-      expect(work.publisher).toEqual({ "@id": "https://koimikujido-omikujido.com/#organization" });
+      expect(work.author).toEqual({ "@id": "https://www.koimikujido-omikujido.com/#organization" });
+      expect(work.publisher).toEqual({ "@id": "https://www.koimikujido-omikujido.com/#organization" });
       expect(ld["@graph"].filter((n: { "@type": string }) => n["@type"] === "Organization")).toHaveLength(1);
       expect(organization).toMatchObject({
         "@type": "Organization",
-        "@id": "https://koimikujido-omikujido.com/#organization",
+        "@id": "https://www.koimikujido-omikujido.com/#organization",
         name: "恋ことみくじ",
       });
     }

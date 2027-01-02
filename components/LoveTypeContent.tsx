@@ -67,9 +67,9 @@ export default function LoveTypeContent() {
       {
         "@type": "WebApplication",
         dateModified: CONTENT_UPDATED["love-type"],
-        "@id": "https://koimikujido-omikujido.com/love-type#app",
+        "@id": "https://www.koimikujido-omikujido.com/love-type#app",
         name: "恋愛タイプ診断",
-        url: "https://koimikujido-omikujido.com/love-type",
+        url: "https://www.koimikujido-omikujido.com/love-type",
         applicationCategory: "LifestyleApplication",
         operatingSystem: "Web",
         inLanguage: "ja",
@@ -77,13 +77,13 @@ export default function LoveTypeContent() {
         offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
         description:
           "恋愛タイプ診断は12問に答えるだけの無料の恋愛診断テストです。行動・言葉・距離の3つの軸から8つの恋愛タイプを判定し、恋の傾向と小さな一歩がわかります。登録不要で答えは送信されません。",
-        isPartOf: { "@id": "https://koimikujido-omikujido.com/#website" },
+        isPartOf: { "@id": "https://www.koimikujido-omikujido.com/#website" },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://koimikujido-omikujido.com/" },
-          { "@type": "ListItem", position: 2, name: "恋愛タイプ診断", item: "https://koimikujido-omikujido.com/love-type" },
+          { "@type": "ListItem", position: 1, name: "恋ことみくじ", item: "https://www.koimikujido-omikujido.com/" },
+          { "@type": "ListItem", position: 2, name: "恋愛タイプ診断", item: "https://www.koimikujido-omikujido.com/love-type" },
         ],
       },
       {

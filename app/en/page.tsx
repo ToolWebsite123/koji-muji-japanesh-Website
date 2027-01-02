@@ -81,7 +81,7 @@ export default function EnglishPage() {
       {
         "@type": "WebPage",
         name: "Koi-Mikuji: a free Japanese love fortune",
-        url: "https://koimikujido-omikujido.com/en",
+        url: "https://www.koimikujido-omikujido.com/en",
         inLanguage: "en",
         dateModified: "2027-01-02",
         author: organizationRef(),

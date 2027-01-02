@@ -41,7 +41,7 @@ test("ソウルメイト診断: errors, score, same result again, inputs stay on
   expect(graph[4].mainEntity).toHaveLength(9);
   await expect(page.locator("section:has(> h2#faq) details")).toHaveCount(9);
   const llms = await page.request.get("/llms.txt");
-  expect(await llms.text()).toContain("[運命の人占い（ソウルメイト診断）](https://koimikujido-omikujido.com/soulmate)");
+  expect(await llms.text()).toContain("[運命の人占い（ソウルメイト診断）](https://www.koimikujido-omikujido.com/soulmate)");
 
   await page.getByRole("button", { name: "ソウルメイト度をみる" }).click();
   await expect(page.getByText("ニックネームを入力してください。")).toHaveCount(2);

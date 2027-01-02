@@ -1,22 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { DOMAIN_REDIRECTS_ENABLED, hostPolicy } from "./host-policy";
 
-describe("host policy (domain live; redirects on)", () => {
+describe("host policy (www canonical; redirects on)", () => {
   it("redirects are enabled", () => {
     expect(DOMAIN_REDIRECTS_ENABLED).toBe(true);
   });
 
-  it("workers.dev 301s to the bare domain", () => {
+  it("workers.dev 301s to www", () => {
     for (const host of ["koji-muji-japanesh-website.counternumber139.workers.dev", "x.workers.dev"]) {
       expect(hostPolicy(host, "/calendar", "")).toEqual({
         xRobotsTag: null,
-        redirectTo: "https://koimikujido-omikujido.com/calendar",
+        redirectTo: "https://www.koimikujido-omikujido.com/calendar",
       });
     }
   });
 
-  it("the real domain (and local dev) get no X-Robots-Tag and no redirect", () => {
-    for (const host of ["koimikujido-omikujido.com", "localhost", "127.0.0.1"]) {
+  it("www (and local dev) get no X-Robots-Tag and no redirect", () => {
+    for (const host of ["www.koimikujido-omikujido.com", "localhost", "127.0.0.1"]) {
       expect(hostPolicy(host, "/", "")).toEqual({ xRobotsTag: null, redirectTo: null });
     }
   });
@@ -28,53 +28,53 @@ describe("host policy (domain live; redirects on)", () => {
       "evilworkers.dev",
       "koimikujido-omikujido.com.evil.example",
       "notkoimikujido-omikujido.com",
+      "www.koimikujido-omikujido.com.evil.example",
     ]) {
       expect(hostPolicy(host, "/", "").xRobotsTag, host).toBeNull();
+      expect(hostPolicy(host, "/", "").redirectTo, host).toBeNull();
     }
     // Case-insensitive, and the bare workers.dev host itself counts.
-    expect(hostPolicy("X.WORKERS.DEV", "/", "").redirectTo).toBe("https://koimikujido-omikujido.com/");
-    expect(hostPolicy("workers.dev", "/", "").redirectTo).toBe("https://koimikujido-omikujido.com/");
-    expect(hostPolicy("KOIMIKUJIDO.COM", "/", "").xRobotsTag).toBeNull();
-    expect(hostPolicy("WWW.KOIMIKUJIDO.COM", "/", "").xRobotsTag).toBeNull();
+    expect(hostPolicy("X.WORKERS.DEV", "/", "").redirectTo).toBe("https://www.koimikujido-omikujido.com/");
+    expect(hostPolicy("workers.dev", "/", "").redirectTo).toBe("https://www.koimikujido-omikujido.com/");
+    expect(hostPolicy("WWW.KOIMIKUJIDO-OMIKUJIDO.COM", "/", "").redirectTo).toBeNull();
   });
 
-  it("when enabled, workers.dev and www 301 to the bare domain, same path + query", () => {
+  it("when enabled, workers.dev and the bare domain 301 to www, same path + query", () => {
     expect(hostPolicy("a.b.workers.dev", "/kotoba/f001", "?page=2", true).redirectTo).toBe(
-      "https://koimikujido-omikujido.com/kotoba/f001?page=2",
+      "https://www.koimikujido-omikujido.com/kotoba/f001?page=2",
     );
-    expect(hostPolicy("www.koimikujido-omikujido.com", "/draw", "", true).redirectTo).toBe(
-      "https://koimikujido-omikujido.com/draw",
+    expect(hostPolicy("koimikujido-omikujido.com", "/draw", "", true).redirectTo).toBe(
+      "https://www.koimikujido-omikujido.com/draw",
     );
-    expect(hostPolicy("koimikujido-omikujido.com", "/draw", "", true).redirectTo).toBeNull();
+    expect(hostPolicy("www.koimikujido-omikujido.com", "/draw", "", true).redirectTo).toBeNull();
   });
 
-  it("http on the real domain 301s to https, same path + query", () => {
+  it("http on www or the bare domain 301s to https www, same path + query", () => {
+    expect(hostPolicy("www.koimikujido-omikujido.com", "/ema", "?page=2", true, "http").redirectTo).toBe(
+      "https://www.koimikujido-omikujido.com/ema?page=2",
+    );
     expect(hostPolicy("koimikujido-omikujido.com", "/ema", "?page=2", true, "http").redirectTo).toBe(
-      "https://koimikujido-omikujido.com/ema?page=2",
+      "https://www.koimikujido-omikujido.com/ema?page=2",
     );
     // Chained proxies send a list; the first value is the visitor's scheme
-    expect(hostPolicy("koimikujido-omikujido.com", "/", "", true, "http, https").redirectTo).toBe(
-      "https://koimikujido-omikujido.com/",
+    expect(hostPolicy("www.koimikujido-omikujido.com", "/", "", true, "http, https").redirectTo).toBe(
+      "https://www.koimikujido-omikujido.com/",
     );
-    expect(hostPolicy("KOIMIKUJIDO-OMIKUJIDO.COM", "/", "", true, "HTTP").redirectTo).toBe(
-      "https://koimikujido-omikujido.com/",
+    expect(hostPolicy("WWW.KOIMIKUJIDO-OMIKUJIDO.COM", "/", "", true, "HTTP").redirectTo).toBe(
+      "https://www.koimikujido-omikujido.com/",
     );
   });
 
-  it("https / missing proto on the real domain never redirects", () => {
+  it("https / missing proto on www never redirects", () => {
     for (const proto of ["https", "https, http", "", null]) {
-      expect(hostPolicy("koimikujido-omikujido.com", "/", "", true, proto).redirectTo).toBeNull();
+      expect(hostPolicy("www.koimikujido-omikujido.com", "/", "", true, proto).redirectTo).toBeNull();
     }
-    expect(hostPolicy("koimikujido-omikujido.com", "/", "").redirectTo).toBeNull();
+    expect(hostPolicy("www.koimikujido-omikujido.com", "/", "").redirectTo).toBeNull();
   });
 
-  it("http proto does not change workers.dev / www / local behaviour", () => {
-    // Still the existing canonical 301 (already https), not a same-host one
+  it("http proto does not change workers.dev / local behaviour", () => {
     expect(hostPolicy("x.workers.dev", "/draw", "", true, "http").redirectTo).toBe(
-      "https://koimikujido-omikujido.com/draw",
-    );
-    expect(hostPolicy("www.koimikujido-omikujido.com", "/draw", "", true, "http").redirectTo).toBe(
-      "https://koimikujido-omikujido.com/draw",
+      "https://www.koimikujido-omikujido.com/draw",
     );
     // Local dev and lookalikes are never upgraded
     for (const host of ["localhost", "127.0.0.1", "koimikujido-omikujido.com.evil.example"]) {

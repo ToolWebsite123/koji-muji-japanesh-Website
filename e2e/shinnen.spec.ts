@@ -43,7 +43,7 @@ test("新年恋みくじ: draw once, same result after reload, 12 months, share 
   expect(graph[4].mainEntity).toHaveLength(8);
   await expect(page.locator("section:has(> h2#faq) details")).toHaveCount(8);
   const llms = await page.request.get("/llms.txt");
-  expect(await llms.text()).toContain("[新年のおみくじ（新年恋みくじ）](https://koimikujido-omikujido.com/shinnen)");
+  expect(await llms.text()).toContain("[新年のおみくじ（新年恋みくじ）](https://www.koimikujido-omikujido.com/shinnen)");
   await page.getByRole("button", { name: "新年恋みくじをひく" }).click();
 
   const months = page.getByRole("region", { name: /12か月の恋ごよみ/ }).getByRole("listitem");

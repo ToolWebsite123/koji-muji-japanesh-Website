@@ -52,7 +52,7 @@ test("季節の恋みくじ: coming soon outside the season, one message per day
   await expect(kikan).toContainText("12月20日〜12月25日");
   await expect(kikan).toContainText("50通");
   const llms = await page.request.get("/llms.txt");
-  expect(await llms.text()).toContain("[季節の恋みくじ](https://koimikujido-omikujido.com/season)");
+  expect(await llms.text()).toContain("[季節の恋みくじ](https://www.koimikujido-omikujido.com/season)");
   const soon = page.getByRole("heading", { name: "ただいま準備中です" });
   // The static HTML is a neutral loading note; wait for the real season state
   await expect

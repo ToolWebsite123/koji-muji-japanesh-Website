@@ -56,9 +56,9 @@ test("おみくじ順番: title, one H1, H2 ids, tables, odds from constants, FA
     "FAQPage",
     "Organization",
   ]);
-  expect(graph[1].author).toEqual({ "@id": "https://koimikujido-omikujido.com/#organization" });
-  expect(graph[1].publisher).toEqual({ "@id": "https://koimikujido-omikujido.com/#organization" });
-  expect(graph[3]["@id"]).toBe("https://koimikujido-omikujido.com/#organization");
+  expect(graph[1].author).toEqual({ "@id": "https://www.koimikujido-omikujido.com/#organization" });
+  expect(graph[1].publisher).toEqual({ "@id": "https://www.koimikujido-omikujido.com/#organization" });
+  expect(graph[3]["@id"]).toBe("https://www.koimikujido-omikujido.com/#organization");
   expect(graph[1].dateModified).toBe("2026-12-21");
   const visibleFaq = await page.locator("section:has(> h2#faq) details").evaluateAll((els) =>
     els.map((el) => ({
@@ -82,7 +82,7 @@ test("おみくじ順番: title, one H1, H2 ids, tables, odds from constants, FA
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("/omikuji-junban");
   const llms = await (await request.get("/llms.txt")).text();
-  expect(llms).toContain("[おみくじ順番（大吉・吉・中吉・小吉・末吉の意味）](https://koimikujido-omikujido.com/omikuji-junban):");
+  expect(llms).toContain("[おみくじ順番（大吉・吉・中吉・小吉・末吉の意味）](https://www.koimikujido-omikujido.com/omikuji-junban):");
   await page.goto("/tools");
   await expect(page.locator('main a[href="/omikuji-junban"]')).toHaveCount(1);
   await page.setViewportSize({ width: 375, height: 812 });

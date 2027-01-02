@@ -51,7 +51,7 @@ test.describe("Phase B-E", () => {
   test("one sitemap lists the new pages, sub-sitemaps are gone (audit H9)", async ({ request }) => {
     const main = await (await request.get("/sitemap.xml")).text();
     for (const path of ["/column", "/seiza", "/ema", "/aisho/gogyo"]) {
-      expect(main, path).toContain(`<loc>https://koimikujido-omikujido.com${path}</loc>`);
+      expect(main, path).toContain(`<loc>https://www.koimikujido-omikujido.com${path}</loc>`);
     }
     for (const file of ["/sitemap-pages.xml", "/sitemap-kotoba.xml", "/sitemap-love-type.xml"]) {
       const res = await request.get(file);
