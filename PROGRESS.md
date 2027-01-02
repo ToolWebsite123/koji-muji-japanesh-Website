@@ -5,6 +5,11 @@ Rules: no push/deploy without the owner's clear "go" (push to main = live deploy
 Checks per task: `npm run check` (typecheck + lint + unit), `npm run test:e2e`, dev server at 375px + dark mode.
 
 
+## 2027-01-02 CLS fix (local only, not pushed)
+- PageSpeed live: mobile Perf 76 CLS 0.793, desktop 79 CLS 0.5. Culprit measured locally (production preview, layout-shift observer): EveryoneStats skeleton->loaded DOM swap removed a ~770px block = CLS 0.71 mobile / 0.50 desktop. Fixed: one structure always, "—" placeholders, reserved min-height, zero-count rows kept. Local CLS after: 0.000 mobile + desktop.
+- Font: Shippori preload + stylesheet in head (was idle-loaded late swap). Animations: filter/background-position removed (hero-rise, ink-in, gold-shine, hero-shine) — transform/opacity only.
+- npm check 328/328. Live PageSpeed re-check after push pending.
+
 ## 2027-01-01 HIGH/MEDIUM/LOW list verify + fix (local only, not pushed)
 - Already present (proof in report): FAQPage 30/30 FAQ templates, security headers CSP/XFO/HSTS/Referrer live, cookie consent before GA (ads none), PWA manifest+SW, dark default+toggle, EveryoneStats real counter.
 - Fixed: WebSite+Organization site-wide in layout + helpers, home meta 427/17 stats, blur mode in home features, About methodology section (odds), /en English explainer, Halloween + Christmas Eve columns (8 total).

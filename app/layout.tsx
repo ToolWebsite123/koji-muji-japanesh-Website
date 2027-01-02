@@ -56,6 +56,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ja" suppressHydrationWarning>
       <head>
+        {/* Heading font up front (was idle-loaded: late swap shifted headings, CLS) */}
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/shippori-mincho-800.7e9c186b.woff2" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="/fonts/fonts.css" />
         {/* Static snippet only (no user input): prevents theme flash before hydration */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         {/* Site-wide WebSite + Organization entities (same @id everywhere) */}

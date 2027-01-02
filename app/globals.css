@@ -663,12 +663,8 @@
   }
 }
 @keyframes gold-shine {
-  from {
-    filter: brightness(1.8);
-  }
-  to {
-    filter: brightness(1);
-  }
+  from { opacity: 0.55; }
+  to { opacity: 1; }
 }
 
 /* Letter paper (result card, share look, letter box) */
@@ -700,12 +696,10 @@
 @keyframes ink-in {
   from {
     opacity: 0;
-    filter: blur(3px);
     transform: translateY(2px);
   }
   to {
     opacity: 1;
-    filter: blur(0);
     transform: none;
   }
 }
@@ -1120,12 +1114,10 @@
   from {
     opacity: 0;
     transform: translateY(105%);
-    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 .hero-shine {
@@ -1136,16 +1128,6 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: hero-shine 5s ease-in-out 1.4s infinite;
-}
-@keyframes hero-shine {
-  from {
-    background-position: 100% 0;
-  }
-  60%,
-  to {
-    background-position: 0 0;
-  }
 }
 .hero-stroke {
   position: absolute;
